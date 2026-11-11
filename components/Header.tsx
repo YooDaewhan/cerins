@@ -206,7 +206,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                       <Link
                         href={item.href}
                         onMouseEnter={() => setHovered(item.label)}
-                        className={`group relative flex items-center overflow-hidden whitespace-nowrap px-6 py-4 text-base font-bold tracking-wider uppercase transition-colors duration-300 ${
+                        className={`group relative flex items-center overflow-hidden whitespace-nowrap px-4 py-4 text-[15px] font-bold tracking-wide uppercase transition-colors duration-300 ${
                           filled ? "text-white" : "text-gray-700"
                         }`}
                         onClick={() => setOpenMenu(null)}
@@ -220,7 +220,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                         <span className="relative z-10">{item.label}</span>
                         {/* 활성 상태 흰색 밑줄 */}
                         <span
-                          className={`pointer-events-none absolute left-5 right-5 bottom-3 z-10 h-0.5 bg-white origin-left transition-transform duration-300 ${
+                          className={`pointer-events-none absolute left-3 right-3 bottom-3 z-10 h-0.5 bg-white origin-left transition-transform duration-300 ${
                             active ? "scale-x-100" : "scale-x-0"
                           }`}
                         />
@@ -240,7 +240,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                         setHovered(item.label);
                         if (openMenu) setOpenMenu(item.label);
                       }}
-                      className={`group relative flex items-center overflow-hidden whitespace-nowrap px-6 py-4 text-base font-bold tracking-wider uppercase transition-colors duration-300 ${
+                      className={`group relative flex items-center overflow-hidden whitespace-nowrap px-4 py-4 text-[15px] font-bold tracking-wide uppercase transition-colors duration-300 ${
                         filled ? "text-white" : "text-gray-700"
                       }`}
                     >
@@ -253,7 +253,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                       <span className="relative z-10">{item.label}</span>
                       {/* 활성 상태 흰색 밑줄 */}
                       <span
-                        className={`pointer-events-none absolute left-5 right-5 bottom-3 z-10 h-0.5 bg-white origin-left transition-transform duration-300 ${
+                        className={`pointer-events-none absolute left-3 right-3 bottom-3 z-10 h-0.5 bg-white origin-left transition-transform duration-300 ${
                           isOpen || active ? "scale-x-100" : "scale-x-0"
                         }`}
                       />

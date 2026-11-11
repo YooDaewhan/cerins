@@ -6,6 +6,8 @@ import type { LocaleCode } from "@/src/lib/types";
 interface MapLocation {
   label: string;
   address: string;
+  /** Romanized address shown on non-Korean pages (falls back to `address`). */
+  addressIntl?: string;
   tel?: string;
   email?: string;
   /** Optional search query for the map embed; falls back to `address`. */
@@ -75,7 +77,7 @@ export default function LocationMap({ locale }: { locale: LocaleCode }) {
           </div>
 
           <div className="pl-4 space-y-1 mb-5 text-gray-600 leading-relaxed">
-            <p>{loc.address}</p>
+            <p>{locale === "ko" ? loc.address : (loc.addressIntl ?? loc.address)}</p>
             {loc.tel && (
               <p>
                 <span className="font-semibold text-(--brand)">{cap.tel}</span> {loc.tel}
