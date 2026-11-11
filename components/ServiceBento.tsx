@@ -169,7 +169,7 @@ function BigCard({ item, index, viewMore }: { item: BentoItem; index: number; vi
             <div className="inline-flex w-11 h-11 items-center justify-center rounded-lg bg-white/12 backdrop-blur-md text-white ring-1 ring-white/25">
               {item.icon}
             </div>
-            <span className="text-[10px] font-semibold tracking-[0.3em] text-white/65 uppercase">
+            <span className="text-[10px] font-semibold tracking-[0.12em] text-white/65 uppercase">
               {item.eyebrow}
             </span>
           </div>
@@ -235,13 +235,13 @@ function SmallCard({ item, index }: { item: BentoItem; index: number }) {
         </div>
 
         <div className="relative flex flex-col flex-1 p-5">
-          <span className="text-[10px] font-semibold tracking-[0.25em] text-(--brand) uppercase mb-2">
+          <span className="text-[10px] font-semibold tracking-[0.12em] text-(--brand) uppercase mb-2">
             {item.eyebrow}
           </span>
           <h3 className="text-base lg:text-lg font-semibold text-(--on-brand) mb-1.5 tracking-tight leading-snug">
             {item.title}
           </h3>
-          <p className="text-xs text-(--ink-muted) leading-snug line-clamp-1">
+          <p className="text-xs text-(--ink-muted) leading-snug line-clamp-2">
             {item.description}
           </p>
           <div className="mt-auto pt-3 inline-flex items-center text-(--brand) transition-transform group-hover:translate-x-1">
@@ -284,7 +284,7 @@ export default function ServiceBento({ locale }: { locale: LocaleCode }) {
         <div className="mb-6 lg:mb-8">
           <div className="flex items-center gap-3 mb-3">
             <div className="w-10 h-px bg-white/60" />
-            <span className="text-[10px] font-bold tracking-[0.3em] text-white/70 uppercase">
+            <span className="text-[10px] font-bold tracking-[0.15em] text-white/70 uppercase">
               {t.eyebrow}
             </span>
           </div>

@@ -151,7 +151,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
 
       <div className="relative z-[5] h-full flex items-center">
         <div className="max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-12">
-          <div className="lg:grid lg:grid-cols-[1fr_auto] lg:gap-14 lg:items-center">
+          <div className="lg:grid lg:grid-cols-[minmax(460px,1fr)_minmax(0,auto)] lg:gap-14 lg:items-center">
             <div className="max-w-2xl" key={`text-${displayIdx}`}>
             <div
               className="flex items-center gap-3 mb-6"
@@ -160,7 +160,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
               }}
             >
               <div className="w-10 h-px bg-(--brand)" />
-              <span className="text-xs font-bold tracking-[0.3em] text-(--brand) uppercase">
+              <span className="text-xs font-bold tracking-[0.15em] text-(--gold) uppercase whitespace-nowrap">
                 {textSlide.eyebrow}
               </span>
             </div>
@@ -211,7 +211,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
                     <a
                       key={c.slug}
                       href={localized(`/certification/russia/${c.slug}`, locale)}
-                      className="text-xl font-semibold text-white/90 leading-none whitespace-nowrap hover:text-white transition-colors"
+                      className="text-lg font-semibold text-white/90 leading-snug max-w-[240px] hover:text-white transition-colors"
                       style={{
                         animation: `tagFloat 0.6s cubic-bezier(.2,.7,.2,1) ${0.28 + i * 0.04}s both`,
                       }}
@@ -219,20 +219,6 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
                       {c.title}
                     </a>
                   ))}
-                  <div className="mt-4 flex flex-wrap justify-end gap-x-3 gap-y-1 max-w-[240px]">
-                    {shownTags.slice(0, 5).map((t, i) => (
-                      <a
-                        key={t.href}
-                        href={t.href}
-                        className="text-[11px] font-medium leading-none whitespace-nowrap text-white/45 hover:text-white/80 transition-colors"
-                        style={{
-                          animation: `tagFloat 0.6s cubic-bezier(.2,.7,.2,1) ${0.28 + (5 + i) * 0.04}s both`,
-                        }}
-                      >
-                        {t.title}
-                      </a>
-                    ))}
-                  </div>
                 </div>
 
                 {/* 오른쪽 줄: certification 국가 목록 — 각각 /certification/{slug} 로 이동. */}
@@ -241,7 +227,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
                     <a
                       key={c.slug}
                       href={localized(`/certification/${c.slug}`, locale)}
-                      className="text-xl font-semibold text-white/90 leading-none whitespace-nowrap hover:text-white transition-colors"
+                      className="text-lg font-semibold text-white/90 leading-snug max-w-[240px] hover:text-white transition-colors"
                       style={{
                         animation: `tagFloat 0.6s cubic-bezier(.2,.7,.2,1) ${0.32 + i * 0.04}s both`,
                       }}
