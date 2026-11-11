@@ -235,7 +235,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                       <Link
                         href={item.href}
                         onMouseEnter={() => setHovered(item.label)}
-                        className={`group relative flex items-center overflow-hidden whitespace-nowrap px-4 py-4 text-[15px] font-bold tracking-wide uppercase transition-colors duration-300 ${
+                        className={`group relative flex items-center overflow-hidden whitespace-nowrap px-3.5 py-4 text-[15px] font-bold tracking-wide uppercase transition-colors duration-300 ${
                           filled ? "text-white" : "text-gray-700"
                         }`}
                         onClick={() => setOpenMenu(null)}
@@ -269,7 +269,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                         setHovered(item.label);
                         if (openMenu) setOpenMenu(item.label);
                       }}
-                      className={`group relative flex items-center overflow-hidden whitespace-nowrap px-4 py-4 text-[15px] font-bold tracking-wide uppercase transition-colors duration-300 ${
+                      className={`group relative flex items-center overflow-hidden whitespace-nowrap px-3.5 py-4 text-[15px] font-bold tracking-wide uppercase transition-colors duration-300 ${
                         filled ? "text-white" : "text-gray-700"
                       }`}
                     >
@@ -334,7 +334,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
               className="hidden lg:flex items-center gap-2 shrink-0"
             >
               <form onSubmit={handleSearch}>
-                <div className="relative flex items-center w-69 rounded-full bg-gray-100 border border-gray-200 focus-within:border-(--brand) focus-within:bg-white transition-all duration-300">
+                <div className="relative flex items-center w-52 rounded-full bg-gray-100 border border-gray-200 focus-within:border-(--brand) focus-within:bg-white transition-all duration-300">
                   <input
                     type="search"
                     value={query}
