@@ -13,6 +13,7 @@ import {
 } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
+import { siteText } from "@/src/lib/siteText";
 
 interface Props {
   params: Promise<{ locale: string; slug: string; item: string }>;
@@ -56,6 +57,7 @@ export default async function InspectionItemPage({ params }: Props) {
   const { locale, slug, item } = await params;
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
+  const t = siteText(code).common;
 
   const parent = await getPageWithTranslation(slug, code);
   if (
@@ -139,7 +141,7 @@ export default async function InspectionItemPage({ params }: Props) {
                     d="M15 19l-7-7 7-7"
                   />
                 </svg>
-                Back to {parent.translation.title}
+                {t.backTo(parent.translation.title)}
               </Link>
             </div>
           </div>

@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import type { LocaleCode } from "@/src/lib/types";
+import { siteText } from "@/src/lib/siteText";
 
 interface ValueSlide {
   id: string;
@@ -13,64 +15,34 @@ interface ValueSlide {
   metric: string;
 }
 
-const VALUES: ValueSlide[] = [
-  {
-    id: "speed",
-    accent: "01",
-    eyebrow: "신속성",
-    title: (
-      <>
-        시장 출시 기간을 <span className="text-(--brand)">몇 달</span> 단축하세요.
-      </>
-    ),
-    desc:
-      "인증·시험·서류를 병렬로 진행 — 품질 타협 없이 기간을 압축합니다.",
-    metric: "EAC + GOST-R 평균 6~8주 처리",
-  },
-  {
-    id: "coverage",
-    accent: "02",
-    eyebrow: "커버리지",
-    title: (
-      <>
-        하나의 창구. <span className="text-(--brand)">러시아부터 베트남까지.</span>
-      </>
-    ),
-    desc:
-      "서울·모스크바·호치민 직영 사무소 — CIS·EU·걸프·남아시아 공인 파트너 네트워크.",
-    metric: "30개국 이상 · 직영 사무소 3개",
-  },
-  {
-    id: "compliance",
-    accent: "03",
-    eyebrow: "컴플라이언스",
-    title: (
-      <>
-        감사 수준의 <span className="text-(--brand)">모든 인증서.</span>
-      </>
-    ),
-    desc:
-      "TR CU·GOST-R·CE·BIS 인증기관 직접 계약. 재판매 없이, 통관에서 놀랄 일 없습니다.",
-    metric: "2024년 통관 거절 0건",
-  },
-  {
-    id: "trust",
-    accent: "04",
-    eyebrow: "신뢰",
-    title: (
-      <>
-        15년. <span className="text-(--brand)">1,000건 이상의 프로젝트.</span>
-      </>
-    ),
-    desc:
-      "현대급 OEM 수출부터 첫 수출 중소기업까지 — 2009년부터 동일한 전문 팀이 함께합니다.",
-    metric: "2009년 설립 · 서울 본사",
-  },
-];
+const VALUE_IDS = [
+  { id: "speed", accent: "01" },
+  { id: "coverage", accent: "02" },
+  { id: "compliance", accent: "03" },
+  { id: "trust", accent: "04" },
+] as const;
 
 const AUTO_MS = 5800;
 
-export default function ServiceValues() {
+export default function ServiceValues({ locale }: { locale: LocaleCode }) {
+  const t = siteText(locale).values;
+  const VALUES: ValueSlide[] = VALUE_IDS.map(({ id, accent }) => {
+    const v = t.slides[id];
+    return {
+      id,
+      accent,
+      eyebrow: v.eyebrow,
+      title: (
+        <>
+          {v.title.pre}
+          <span className="text-(--brand)">{v.title.hi}</span>
+          {v.title.post}
+        </>
+      ),
+      desc: v.desc,
+      metric: v.metric,
+    };
+  });
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -86,7 +58,7 @@ export default function ServiceValues() {
       const pct = Math.min(elapsed / AUTO_MS, 1);
       setProgress(pct);
       if (pct >= 1) {
-        setActive((a) => (a + 1) % VALUES.length);
+        setActive((a) => (a + 1) % VALUE_IDS.length);
         return;
       }
       rafRef.current = requestAnimationFrame(tick);
@@ -105,7 +77,7 @@ export default function ServiceValues() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className="relative w-full h-full overflow-hidden"
-      aria-label="Why CERINS"
+      aria-label={t.eyebrow}
     >
       <video
         className="absolute inset-0 w-full h-full object-cover"
@@ -128,7 +100,7 @@ export default function ServiceValues() {
           <div className="flex items-center gap-3">
             <div className="w-10 h-px bg-white/60" />
             <span className="text-[10px] font-bold tracking-[0.3em] text-white/70 uppercase">
-              CERINS를 선택하는 이유
+              {t.eyebrow}
             </span>
           </div>
           <div className="font-mono text-[10px] tracking-[0.25em] text-white/60 uppercase">
@@ -149,7 +121,7 @@ export default function ServiceValues() {
               <div className="text-[10px] font-bold tracking-[0.3em] text-white/60 uppercase mb-5">
                 <span className="text-white">{current.eyebrow}</span>
                 <span className="mx-2 text-white/30">/</span>
-                운영 원칙
+                {t.principles}
               </div>
               <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight leading-[1.04] text-white max-w-4xl">
                 {current.title}

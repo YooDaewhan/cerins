@@ -13,6 +13,7 @@ import {
 } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
+import { siteText } from "@/src/lib/siteText";
 
 interface Props {
   params: Promise<{ locale: string; country: string }>;
@@ -56,6 +57,7 @@ export default async function CertificationDetailPage({ params }: Props) {
   const { locale, country } = await params;
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
+  const t = siteText(code).common;
 
   const page = await getPageWithTranslation(country, code);
   if (
@@ -86,7 +88,7 @@ export default async function CertificationDetailPage({ params }: Props) {
           <aside className="lg:w-56 flex-shrink-0">
             <div className="bg-[#f8f9fc] border border-gray-100 rounded-lg overflow-hidden">
               <div className="px-4 py-3 bg-[#4C4C3C]">
-                <span className="text-xs font-bold text-white uppercase tracking-wider">Certification</span>
+                <span className="text-xs font-bold text-white uppercase tracking-wider">{t.certification}</span>
               </div>
               <nav className="py-2">
                 {sideNav.map((item) => (
@@ -109,7 +111,7 @@ export default async function CertificationDetailPage({ params }: Props) {
           <div className="flex-1 min-w-0">
             <div className="bg-[#f0f4fa] border-l-4 border-[#c9a84c] rounded-r-lg px-5 py-4 mb-8">
               <p className="text-sm text-(--brand) font-medium">
-                CERINS provides end-to-end certification support for the <strong>{page.translation.title}</strong> — from documentation preparation to certificate issuance.
+                {t.certIntro.pre}<strong>{page.translation.title}</strong>{t.certIntro.post}
               </p>
             </div>
 
@@ -117,7 +119,7 @@ export default async function CertificationDetailPage({ params }: Props) {
               <div className="mb-10">
                 <div className="flex items-center gap-3 mb-5">
                   <div className="w-1 h-6 bg-[#c9a84c] rounded" />
-                  <h2 className="text-xl font-bold text-(--brand)">인증 항목</h2>
+                  <h2 className="text-xl font-bold text-(--brand)">{t.certItems}</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {children.map((c) => (
@@ -176,14 +178,14 @@ export default async function CertificationDetailPage({ params }: Props) {
 
             <div className="mt-12 bg-(--brand) rounded-lg p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <p className="text-white font-semibold text-base mb-1">Need a certification quote?</p>
-                <p className="text-gray-400 text-sm">Our experts will review your product and provide a detailed proposal.</p>
+                <p className="text-white font-semibold text-base mb-1">{t.needCertQuote}</p>
+                <p className="text-gray-400 text-sm">{t.needCertQuoteDesc}</p>
               </div>
               <Link
-                href={buildLocalizedPath(code, "/contact")}
+                href={buildLocalizedPath(code, "/requests")}
                 className="flex-shrink-0 px-6 py-2.5 bg-[#c9a84c] text-(--brand) font-semibold text-sm rounded hover:bg-[#b8973b] transition"
               >
-                Request a Quote
+                {t.requestQuote}
               </Link>
             </div>
 
@@ -192,7 +194,7 @@ export default async function CertificationDetailPage({ params }: Props) {
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
-                Back to Certification
+                {t.backToCertification}
               </Link>
             </div>
           </div>

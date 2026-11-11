@@ -121,16 +121,16 @@ export default async function HomePage({ params }: Props) {
         />
       </div>
       <div className={snapFull}>
-        <ServiceBento />
+        <ServiceBento locale={code} />
       </div>
       <div className={snapFull}>
-        <ServiceProcess steps={certSteps} />
+        <ServiceProcess steps={certSteps} locale={code} />
       </div>
       <div className={snapFull}>
-        <ServiceFlatMap steps={certSteps} />
+        <ServiceFlatMap steps={certSteps} locale={code} />
       </div>
       <div className={snapFull}>
-        <ServiceValues />
+        <ServiceValues locale={code} />
       </div>
       <PartnerSlider partners={partners} />
       <div className={snapFull}>

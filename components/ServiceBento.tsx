@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import type { LocaleCode } from "@/src/lib/types";
+import { buildLocalizedPath } from "@/src/lib/i18n";
+import { siteText } from "@/src/lib/siteText";
 
 // Swap any of these for your own photo URLs.
 // Unsplash format: https://images.unsplash.com/{id}?auto=format&fit=crop&w={width}&q=80
@@ -29,8 +32,10 @@ const VIDEOS: Partial<Record<keyof typeof IMAGES, string>> = {
     "https://videos.pexels.com/video-files/4488879/4488879-uhd_2560_1440_25fps.mp4",
 };
 
+type BentoId = "certification" | "inspection" | "ndt" | "documentation" | "pm" | "customs";
+
 interface BentoItem {
-  id: string;
+  id: BentoId;
   title: string;
   eyebrow: string;
   description: string;
@@ -73,13 +78,9 @@ const ship = (
   </svg>
 );
 
-const ITEMS: BentoItem[] = [
+const ITEMS: Omit<BentoItem, "title" | "eyebrow" | "description">[] = [
   {
     id: "certification",
-    title: "인증",
-    eyebrow: "시장 진입",
-    description:
-      "러시아·CIS·유럽·아시아 시장을 위한 EAC, GOST-R, CE, BIS 원스톱 인증.",
     href: "/certification/russia",
     className: "lg:col-span-2 lg:row-span-2",
     icon: cert,
@@ -89,9 +90,6 @@ const ITEMS: BentoItem[] = [
   },
   {
     id: "inspection",
-    title: "선적 전 검사",
-    eyebrow: "품질",
-    description: "30개국 이상 공인 검사원의 현장 품질검사 및 선적전 검사.",
     href: "/inspection/pre-shipment-inspection",
     className: "lg:col-span-1 lg:row-span-1",
     icon: search,
@@ -99,9 +97,6 @@ const ITEMS: BentoItem[] = [
   },
   {
     id: "ndt",
-    title: "NDT & 실험실 시험",
-    eyebrow: "엔지니어링",
-    description: "초음파·방사선·자기 — 파괴 및 비파괴 검사.",
     href: "/inspection/ndt",
     className: "lg:col-span-1 lg:row-span-1",
     icon: flask,
@@ -109,9 +104,6 @@ const ITEMS: BentoItem[] = [
   },
   {
     id: "documentation",
-    title: "서류 작성",
-    eyebrow: "컴플라이언스",
-    description: "목적국 기준에 맞춘 서류 작성·번역·공증.",
     href: "/services/documentation",
     className: "lg:col-span-1 lg:row-span-1",
     icon: doc,
@@ -119,9 +111,6 @@ const ITEMS: BentoItem[] = [
   },
   {
     id: "pm",
-    title: "프로젝트 관리",
-    eyebrow: "조율",
-    description: "다국가·다업체 무역 프로젝트 일괄 관리.",
     href: "/services/project-management-custom-brokerage",
     className: "lg:col-span-1 lg:row-span-1",
     icon: brief,
@@ -129,9 +118,6 @@ const ITEMS: BentoItem[] = [
   },
   {
     id: "customs",
-    title: "통관 대리",
-    eyebrow: "통관",
-    description: "러시아·CIS·베트남·한국 자체 면허 통관사 운영.",
     href: "/services/project-management-custom-brokerage",
     className: "lg:col-span-1 lg:row-span-1",
     icon: ship,
@@ -139,7 +125,7 @@ const ITEMS: BentoItem[] = [
   },
 ];
 
-function BigCard({ item, index }: { item: BentoItem; index: number }) {
+function BigCard({ item, index, viewMore }: { item: BentoItem; index: number; viewMore: string }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -196,7 +182,7 @@ function BigCard({ item, index }: { item: BentoItem; index: number }) {
               {item.description}
             </p>
             <div className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-(--gold) group-hover:gap-3 transition-all">
-              <span className="tracking-wider uppercase">자세히 보기</span>
+              <span className="tracking-wider uppercase">{viewMore}</span>
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
@@ -269,7 +255,13 @@ function SmallCard({ item, index }: { item: BentoItem; index: number }) {
   );
 }
 
-export default function ServiceBento() {
+export default function ServiceBento({ locale }: { locale: LocaleCode }) {
+  const t = siteText(locale).bento;
+  const items: BentoItem[] = ITEMS.map((it) => ({
+    ...it,
+    ...t.items[it.id],
+    href: buildLocalizedPath(locale, it.href),
+  }));
   return (
     <section className="relative w-full h-full overflow-hidden text-(--on-brand)">
       <video
@@ -293,23 +285,23 @@ export default function ServiceBento() {
           <div className="flex items-center gap-3 mb-3">
             <div className="w-10 h-px bg-white/60" />
             <span className="text-[10px] font-bold tracking-[0.3em] text-white/70 uppercase">
-              서비스
+              {t.eyebrow}
             </span>
           </div>
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
             <h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white">
-              글로벌 진출에 필요한 <span className="text-(--gold)">모든 것</span>.
+              {t.title.pre}<span className="text-(--gold)">{t.title.hi}</span>{t.title.post}
             </h2>
             <p className="text-sm lg:text-base text-white/65 max-w-md">
-              6가지 서비스, 하나의 창구. 인증부터 통관까지 CERINS가 국경을 넘겨드립니다.
+              {t.intro}
             </p>
           </div>
         </div>
 
         <div className="grid flex-1 min-h-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-3 gap-3 lg:gap-4">
-          {ITEMS.map((item, i) =>
+          {items.map((item, i) =>
             item.big ? (
-              <BigCard key={item.id} item={item} index={i} />
+              <BigCard key={item.id} item={item} index={i} viewMore={t.viewMore} />
             ) : (
               <SmallCard key={item.id} item={item} index={i} />
             ),

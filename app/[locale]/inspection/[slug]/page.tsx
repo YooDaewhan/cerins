@@ -13,6 +13,7 @@ import {
 } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
+import { siteText } from "@/src/lib/siteText";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -49,6 +50,7 @@ export default async function InspectionDetailPage({ params }: Props) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
+  const t = siteText(code).common;
 
   const page = await getPageWithTranslation(slug, code);
   if (
@@ -79,7 +81,7 @@ export default async function InspectionDetailPage({ params }: Props) {
           <aside className="lg:w-56 flex-shrink-0">
             <div className="bg-[#f8f9fc] border border-gray-100 rounded-lg overflow-hidden">
               <div className="px-4 py-3 bg-[#4C4C3C]">
-                <span className="text-xs font-bold text-white uppercase tracking-wider">Inspection</span>
+                <span className="text-xs font-bold text-white uppercase tracking-wider">{t.inspection}</span>
               </div>
               <nav className="py-2">
                 {sideNav.map((item) => (
@@ -99,13 +101,13 @@ export default async function InspectionDetailPage({ params }: Props) {
             </div>
 
             <div className="mt-4 border border-gray-100 rounded-lg p-4 bg-white">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Enquiries</p>
-              <p className="text-sm text-gray-600 mb-3">Have a project in mind? Reach out to our inspection team.</p>
+              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">{t.enquiries}</p>
+              <p className="text-sm text-gray-600 mb-3">{t.inspectionEnquiry}</p>
               <Link
                 href={buildLocalizedPath(code, "/contact")}
                 className="block text-center text-xs font-semibold text-white bg-(--brand) px-4 py-2 rounded hover:bg-[#0d2a5a] transition"
               >
-                Contact Us
+                {t.contactUs}
               </Link>
             </div>
           </aside>
@@ -115,7 +117,7 @@ export default async function InspectionDetailPage({ params }: Props) {
               <div className="mb-10">
                 <div className="flex items-center gap-3 mb-5">
                   <div className="w-1 h-6 bg-[#c9a84c] rounded" />
-                  <h2 className="text-xl font-bold text-(--brand)">세부 항목</h2>
+                  <h2 className="text-xl font-bold text-(--brand)">{t.detailItems}</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {children.map((c) => (
@@ -167,7 +169,7 @@ export default async function InspectionDetailPage({ params }: Props) {
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
-                Back to Inspection
+                {t.backToInspection}
               </Link>
             </div>
           </div>

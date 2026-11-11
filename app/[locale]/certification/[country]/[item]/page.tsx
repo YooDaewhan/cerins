@@ -13,6 +13,7 @@ import {
 } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
+import { siteText } from "@/src/lib/siteText";
 
 interface Props {
   params: Promise<{ locale: string; country: string; item: string }>;
@@ -56,6 +57,7 @@ export default async function CertificationItemPage({ params }: Props) {
   const { locale, country, item } = await params;
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
+  const t = siteText(code).common;
 
   const parent = await getPageWithTranslation(country, code);
   if (
@@ -128,17 +130,17 @@ export default async function CertificationItemPage({ params }: Props) {
             <div className="mt-12 bg-(--brand) rounded-lg p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <p className="text-white font-semibold text-base mb-1">
-                  Need a certification quote?
+                  {t.needCertQuote}
                 </p>
                 <p className="text-gray-400 text-sm">
-                  Our experts will review your product and provide a detailed proposal.
+                  {t.needCertQuoteDesc}
                 </p>
               </div>
               <Link
-                href={buildLocalizedPath(code, "/contact")}
+                href={buildLocalizedPath(code, "/requests")}
                 className="flex-shrink-0 px-6 py-2.5 bg-[#c9a84c] text-(--brand) font-semibold text-sm rounded hover:bg-[#b8973b] transition"
               >
-                Request a Quote
+                {t.requestQuote}
               </Link>
             </div>
 
@@ -160,7 +162,7 @@ export default async function CertificationItemPage({ params }: Props) {
                     d="M15 19l-7-7 7-7"
                   />
                 </svg>
-                Back to {parent.translation.title}
+                {t.backTo(parent.translation.title)}
               </Link>
             </div>
           </div>

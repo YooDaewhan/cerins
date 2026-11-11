@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { LocaleCode } from "@/src/lib/types";
+import { siteText } from "@/src/lib/siteText";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import type { CertificationLink } from "@/src/lib/types";
@@ -77,7 +79,14 @@ export const STEPS: Step[] = [
 
 const AUTOPLAY_MS = 5000;
 
-export default function ServiceProcess({ steps = STEPS }: { steps?: Step[] }) {
+export default function ServiceProcess({
+  steps = STEPS,
+  locale,
+}: {
+  steps?: Step[];
+  locale: LocaleCode;
+}) {
+  const t = siteText(locale).process;
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
@@ -117,7 +126,7 @@ export default function ServiceProcess({ steps = STEPS }: { steps?: Step[] }) {
     <section
       ref={sectionRef}
       className="relative h-full w-full overflow-hidden"
-      aria-label="Our delivery process"
+      aria-label={t.ariaLabel}
     >
       <video
         className="absolute inset-0 w-full h-full object-cover"
@@ -140,7 +149,7 @@ export default function ServiceProcess({ steps = STEPS }: { steps?: Step[] }) {
           <div className="flex items-center gap-3 mb-10">
             <div className="w-10 h-px bg-white/60" />
             <span className="text-[10px] font-bold tracking-[0.3em] text-white/70 uppercase">
-              인증 서비스 국가
+              {t.eyebrow}
             </span>
           </div>
 
@@ -225,7 +234,7 @@ export default function ServiceProcess({ steps = STEPS }: { steps?: Step[] }) {
 
                 <div className="mt-6">
                   <div className="mb-3 text-[10px] font-bold tracking-[0.25em] text-(--ink-muted) uppercase">
-                    인증 항목
+                    {t.certItems}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {current.certifications.map((c) =>
@@ -277,7 +286,7 @@ export default function ServiceProcess({ steps = STEPS }: { steps?: Step[] }) {
         onClick={() => step(-1)}
         disabled={active === 0}
         className="hidden sm:flex absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 items-center justify-center rounded-full border border-white/30 text-white bg-white/5 backdrop-blur-sm hover:bg-white hover:text-(--brand) hover:border-white transition-all duration-300 disabled:opacity-0 disabled:pointer-events-none"
-        aria-label="Previous country"
+        aria-label={t.prevCountry}
       >
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -288,7 +297,7 @@ export default function ServiceProcess({ steps = STEPS }: { steps?: Step[] }) {
         onClick={() => step(1)}
         disabled={active === steps.length - 1}
         className="hidden sm:flex absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 items-center justify-center rounded-full border border-white/30 text-white bg-white/5 backdrop-blur-sm hover:bg-white hover:text-(--brand) hover:border-white transition-all duration-300 disabled:opacity-0 disabled:pointer-events-none"
-        aria-label="Next country"
+        aria-label={t.nextCountry}
       >
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

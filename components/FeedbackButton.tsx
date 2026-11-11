@@ -22,10 +22,12 @@ interface Props {
   currentUser: FeedbackUser | null;
   // 직원이 아닌 방문자(고객/비로그인)를 문의 페이지로 보낼 때 사용할 경로.
   contactHref: string;
+  /** Button text, already localized by the caller. */
+  label?: string;
 }
 
 // 평가 팝업은 직원 전용. 그 외(고객/비로그인)는 설문 없이 문의 페이지로 이동.
-export default function FeedbackButton({ currentUser, contactHref }: Props) {
+export default function FeedbackButton({ currentUser, contactHref, label = "Contact Us" }: Props) {
   const [open, setOpen] = useState(false);
 
   const isStaff = currentUser?.user_level === USER_LEVELS.staff;
@@ -48,7 +50,7 @@ export default function FeedbackButton({ currentUser, contactHref }: Props) {
   if (!isStaff) {
     return (
       <a href={contactHref} className={className}>
-        Contact Us
+        {label}
         {arrow}
       </a>
     );

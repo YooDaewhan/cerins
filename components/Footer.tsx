@@ -2,6 +2,7 @@ import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import FeedbackButton, { type FeedbackUser } from "./FeedbackButton";
 import type { LocaleCode, MenuNode } from "@/src/lib/types";
+import { siteText } from "@/src/lib/siteText";
 
 interface FooterProps {
   menus: MenuNode[];
@@ -21,6 +22,8 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
   const contactHref = localized("/contact", locale);
   const requestsHref = localized("/requests", locale);
   const newsHref = localized("/news", locale);
+  const t = siteText(locale).footer;
+  const getQuote = siteText(locale).common.getQuote;
 
   return (
     <footer className="snap-start snap-always bg-[#1e1e1e] text-white relative">
@@ -31,11 +34,11 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
           <div className="flex items-center gap-3">
             <div className="w-8 h-0.5 bg-(--brand)" />
             <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-(--brand)">
-              Ready to start?
+              {t.readyToStart}
             </span>
           </div>
           <h3 className="text-xl sm:text-2xl font-bold text-white text-center">
-            Bring your products to global markets with{" "}
+            {t.tagline}{" "}
             <span className="text-(--brand)">CERINS</span>
           </h3>
           <div className="flex flex-col sm:flex-row items-center gap-3">
@@ -43,7 +46,7 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
               href={requestsHref}
               className="group inline-flex items-center gap-2 px-6 py-3 bg-(--brand) hover:opacity-90 text-white text-sm font-bold tracking-wider uppercase rounded-full transition-opacity"
             >
-              Get a Quote
+              {getQuote}
               <svg
                 className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
                 fill="none"
@@ -58,7 +61,11 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
                 />
               </svg>
             </Link>
-            <FeedbackButton currentUser={currentUser} contactHref={contactHref} />
+            <FeedbackButton
+              currentUser={currentUser}
+              contactHref={contactHref}
+              label={siteText(locale).common.contactUs}
+            />
           </div>
         </div>
       </div>
@@ -71,8 +78,7 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
               <span className="text-(--brand)">INS</span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
-              Global Certification & Inspection Partner. Connecting Standards,
-              Markets and Trust since 2009.
+              {t.about}
             </p>
             <div className="flex items-center gap-2">
               {["E", "L", "K"].map((c) => (
@@ -117,13 +123,13 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
         <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
           <div>
             <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-(--brand) mb-2">
-              Headquarters
+              {t.headquarters}
             </div>
-            <p className="text-gray-300 leading-relaxed">Seoul, Republic of Korea</p>
+            <p className="text-gray-300 leading-relaxed">{t.hqAddress}</p>
           </div>
           <div>
             <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-(--brand) mb-2">
-              Email
+              {t.email}
             </div>
             <a href="mailto:info@cerins.com" className="text-gray-300 hover:text-white transition-colors">
               info@cerins.com
@@ -131,9 +137,9 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
           </div>
           <div>
             <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-(--brand) mb-2">
-              Global Offices
+              {t.globalOffices}
             </div>
-            <p className="text-gray-300 leading-relaxed">Seoul · Moscow · Ho Chi Minh</p>
+            <p className="text-gray-300 leading-relaxed">{t.officeList}</p>
           </div>
         </div>
       </div>
@@ -142,18 +148,18 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-gray-500">
             © {new Date().getFullYear()}{" "}
-            <span className="text-(--brand) font-semibold">CERINS</span>. All rights reserved.
+            <span className="text-(--brand) font-semibold">CERINS</span>. {t.rights}
           </p>
           <ThemeToggle />
           <div className="flex gap-5">
             <Link href={contactHref} className="text-xs text-gray-500 hover:text-(--brand) transition-colors">
-              Contact
+              {t.contact}
             </Link>
             <Link href={newsHref} className="text-xs text-gray-500 hover:text-(--brand) transition-colors">
-              News
+              {t.news}
             </Link>
-            <span className="text-xs text-gray-500">Privacy</span>
-            <span className="text-xs text-gray-500">Terms</span>
+            <span className="text-xs text-gray-500">{t.privacy}</span>
+            <span className="text-xs text-gray-500">{t.terms}</span>
           </div>
         </div>
       </div>

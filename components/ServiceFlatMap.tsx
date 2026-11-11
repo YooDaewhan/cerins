@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState } from "react";
+import type { LocaleCode } from "@/src/lib/types";
+import { siteText } from "@/src/lib/siteText";
 import Link from "next/link";
 import { geoCentroid, geoGraticule, geoNaturalEarth1, geoPath } from "d3-geo";
 import { type Step } from "./ServiceProcess";
@@ -21,7 +23,8 @@ const REGION = {
   ]],
 };
 
-export default function ServiceFlatMap({ steps }: { steps?: Step[] }) {
+export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; locale: LocaleCode }) {
+  const t = siteText(locale).map;
   const allCountries = useMemo(() => loadWorldCountries(), []);
 
   const countryToStep = useMemo(() => {
@@ -134,7 +137,7 @@ export default function ServiceFlatMap({ steps }: { steps?: Step[] }) {
   return (
     <section
       className="relative h-full w-full overflow-hidden bg-(--on-brand)"
-      aria-label="Interactive service coverage flat map"
+      aria-label={t.ariaLabel}
     >
       {mounted && (
       <svg
@@ -354,14 +357,14 @@ export default function ServiceFlatMap({ steps }: { steps?: Step[] }) {
           <div className="flex items-center gap-3 mb-8">
             <div className="w-10 h-px bg-white/60" />
             <span className="text-[10px] font-bold tracking-[0.3em] text-white/70 uppercase">
-              서비스 커버리지
+              {t.eyebrow}
             </span>
           </div>
           <h3 className="text-3xl xl:text-4xl font-semibold text-white tracking-tight drop-shadow-[0_2px_12px_rgba(10,31,68,0.8)]">
-            평면 지도로 한눈에 확인하세요.
+            {t.title}
           </h3>
           <p className="mt-4 text-sm text-white/70 leading-relaxed drop-shadow-[0_2px_8px_rgba(10,31,68,0.8)]">
-            강조된 국가에 마우스를 올리거나 클릭하면 해당 지역의 인증 서비스 정보가 표시됩니다.
+            {t.intro}
           </p>
 
           <div className="mt-8 min-h-[220px]">
@@ -397,7 +400,7 @@ export default function ServiceFlatMap({ steps }: { steps?: Step[] }) {
               </div>
             ) : (
               <div className="rounded-2xl border border-dashed border-white/15 bg-(--on-brand)/60 backdrop-blur-sm p-6 text-sm text-white/50">
-                강조된 국가를 클릭해 보세요.
+                {t.hint}
               </div>
             )}
           </div>

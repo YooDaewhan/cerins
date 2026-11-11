@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { siteText } from "@/src/lib/siteText";
 import type { HeroSlide, HeroTag, LocaleCode } from "@/src/lib/types";
 import { isVideoUrl } from "@/src/lib/media";
 import FeedbackButton, { type FeedbackUser } from "@/components/FeedbackButton";
@@ -29,6 +30,7 @@ function localized(path: string, locale: LocaleCode): string {
 }
 
 export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [], countries = [], feedbackUser = null, heroVideo = "" }: HeroSliderProps) {
+  const t = siteText(locale).hero;
   const total = slides.length;
 
   const [current, setCurrent] = useState(0);
@@ -191,9 +193,13 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
                 href={localized("/certification", locale)}
                 className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/50 text-white text-sm font-semibold rounded-full hover:bg-white hover:text-(--brand) hover:border-white transition-all duration-300"
               >
-                Our Services
+                {t.ourServices}
               </a>
-              <FeedbackButton currentUser={feedbackUser} contactHref={localized("/contact", locale)} />
+              <FeedbackButton
+                currentUser={feedbackUser}
+                contactHref={localized("/contact", locale)}
+                label={siteText(locale).common.contactUs}
+              />
             </div>
             </div>
 
@@ -255,7 +261,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
                   transform: "translateX(30%)",
                   animation: "tagFloat 0.6s cubic-bezier(.2,.7,.2,1) 0.4s both",
                 }}
-                aria-label="소개 동영상 확대 재생"
+                aria-label={t.playVideo}
               >
                 {heroVideo && (
                   <>
@@ -285,7 +291,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
         type="button"
         onClick={prev}
         className="group absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-[10] w-12 h-12 hidden sm:flex items-center justify-center rounded-full border border-white/30 text-white bg-white/5 backdrop-blur-sm hover:bg-white hover:text-(--brand) hover:border-white transition-all duration-300 hover:scale-110"
-        aria-label="Previous slide"
+        aria-label={t.prevSlide}
       >
         <svg
           className="w-5 h-5 transition-transform duration-300 group-hover:-translate-x-0.5"
@@ -306,7 +312,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
         type="button"
         onClick={next}
         className="group absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-[10] w-12 h-12 hidden sm:flex items-center justify-center rounded-full border border-white/30 text-white bg-white/5 backdrop-blur-sm hover:bg-white hover:text-(--brand) hover:border-white transition-all duration-300 hover:scale-110"
-        aria-label="Next slide"
+        aria-label={t.nextSlide}
       >
         <svg
           className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5"
@@ -379,7 +385,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
           <button
             type="button"
             onClick={(e) => (e.stopPropagation(), setMuted((m) => !m))}
-            aria-label={muted ? "소리 켜기" : "음소거"}
+            aria-label={muted ? t.soundOn : t.mute}
             className="absolute bottom-6 left-6 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
@@ -394,7 +400,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
           <button
             type="button"
             onClick={() => setExpanded(false)}
-            aria-label="닫기"
+            aria-label={t.close}
             className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>

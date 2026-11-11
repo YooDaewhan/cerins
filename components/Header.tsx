@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { siteText } from "@/src/lib/siteText";
 import { useState, useRef, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { Locale, LocaleCode, MenuNode } from "@/src/lib/types";
@@ -293,22 +294,22 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                     type="search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="인증·국가 검색"
-                    aria-label="인증 검색"
+                    placeholder={siteText(locale).header.searchPlaceholder}
+                    aria-label={siteText(locale).header.searchLabel}
                     className="flex-1 min-w-0 bg-transparent pl-4 pr-1 py-1.5 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none"
                   />
                   <button
                     type="button"
-                    aria-label="Advanced search"
+                    aria-label={siteText(locale).header.advancedSearch}
                     onClick={() => setAdvOpen(true)}
                     className="flex items-center gap-1 px-2.5 py-1 mr-1 text-xs font-bold text-gray-600 hover:text-[#4C4C3C] border border-gray-300 rounded-full hover:border-[#4C4C3C] transition-colors whitespace-nowrap"
                   >
                     <span className="text-sm leading-none">+</span>
-                    Advanced
+                    {siteText(locale).header.advanced}
                   </button>
                   <button
                     type="submit"
-                    aria-label="검색"
+                    aria-label={siteText(locale).header.searchLabel}
                     className="w-7 h-7 mr-1 flex items-center justify-center rounded-full text-gray-500 hover:text-[#4C4C3C] transition-colors duration-300"
                   >
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -374,7 +375,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
             <button
               type="button"
               className="lg:hidden ml-auto relative w-9 h-9 flex items-center justify-center text-gray-700 hover:text-[#4C4C3C] transition-colors"
-              aria-label="Toggle menu"
+              aria-label={siteText(locale).header.toggleMenu}
               onClick={() => setMobileOpen((v) => !v)}
             >
               <span className={`absolute block h-0.5 w-5 bg-current transition-all duration-300 ${mobileOpen ? "rotate-45 translate-y-0" : "-translate-y-1.5"}`} />

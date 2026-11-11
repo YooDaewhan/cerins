@@ -1,0 +1,572 @@
+import type { LocaleCode } from "@/src/lib/types";
+
+/**
+ * Public-site UI text (buttons, section headings, fixed copy) for each locale.
+ * Page content lives in the DB/admin; this file only covers text that is
+ * written in components. ko / en / vi are reviewed; ru / kk / zh / ja fall
+ * back to English until translations are added below.
+ */
+
+/** A heading with one highlighted part: pre + <hi> + post */
+export interface Highlight {
+  pre: string;
+  hi: string;
+  post: string;
+}
+
+export interface SiteText {
+  common: {
+    getQuote: string;
+    requestQuote: string;
+    contactUs: string;
+    viewDetails: string;
+    backTo: (title: string) => string;
+    certification: string;
+    inspection: string;
+    backToCertification: string;
+    backToInspection: string;
+    needCertQuote: string;
+    needCertQuoteDesc: string;
+    certItems: string;
+    detailItems: string;
+    enquiries: string;
+    inspectionEnquiry: string;
+    certIntro: { pre: string; post: string };
+    viewAllNews: string;
+  };
+  header: {
+    searchPlaceholder: string;
+    searchLabel: string;
+    advancedSearch: string;
+    advanced: string;
+    toggleMenu: string;
+  };
+  user: {
+    login: string;
+    myPage: string;
+    admin: string;
+    adminPage: string;
+    logout: string;
+    loggingOut: string;
+  };
+  footer: {
+    readyToStart: string;
+    tagline: string; // followed by brand name
+    about: string;
+    headquarters: string;
+    hqAddress: string;
+    email: string;
+    globalOffices: string;
+    officeList: string;
+    rights: string;
+    contact: string;
+    news: string;
+    privacy: string;
+    terms: string;
+  };
+  hero: {
+    ourServices: string;
+    playVideo: string;
+    soundOn: string;
+    mute: string;
+    close: string;
+    prevSlide: string;
+    nextSlide: string;
+  };
+  bento: {
+    eyebrow: string;
+    title: Highlight;
+    intro: string;
+    viewMore: string;
+    items: Record<
+      "certification" | "inspection" | "ndt" | "documentation" | "pm" | "customs",
+      { title: string; eyebrow: string; description: string }
+    >;
+  };
+  process: {
+    eyebrow: string;
+    certItems: string;
+    ariaLabel: string;
+    prevCountry: string;
+    nextCountry: string;
+  };
+  map: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    hint: string;
+    ariaLabel: string;
+  };
+  values: {
+    eyebrow: string;
+    principles: string;
+    slides: Record<
+      "speed" | "coverage" | "compliance" | "trust",
+      { eyebrow: string; title: Highlight; desc: string; metric: string }
+    >;
+  };
+  news: {
+    eyebrow: string;
+    title: string;
+    more: string;
+  };
+}
+
+const ko: SiteText = {
+  common: {
+    getQuote: "견적 요청",
+    requestQuote: "견적 요청",
+    contactUs: "문의하기",
+    viewDetails: "자세히 보기",
+    backTo: (t) => `${t}(으)로 돌아가기`,
+    certification: "인증",
+    inspection: "검사",
+    backToCertification: "인증 목록으로",
+    backToInspection: "검사 목록으로",
+    needCertQuote: "인증 견적이 필요하신가요?",
+    needCertQuoteDesc: "전문가가 제품을 검토하고 상세 제안서를 드립니다.",
+    certItems: "인증 항목",
+    detailItems: "세부 항목",
+    enquiries: "문의",
+    inspectionEnquiry: "진행하실 프로젝트가 있나요? 검사팀에 문의해 주세요.",
+    certIntro: {
+      pre: "CERINS는 ",
+      post: " 시장을 위한 인증을 서류 준비부터 인증서 발급까지 원스톱으로 지원합니다.",
+    },
+    viewAllNews: "← 전체 뉴스 보기",
+  },
+  header: {
+    searchPlaceholder: "인증·국가 검색",
+    searchLabel: "인증 검색",
+    advancedSearch: "상세 검색",
+    advanced: "상세",
+    toggleMenu: "메뉴 열기/닫기",
+  },
+  user: {
+    login: "로그인",
+    myPage: "마이페이지",
+    admin: "관리자",
+    adminPage: "관리자 페이지",
+    logout: "로그아웃",
+    loggingOut: "로그아웃 중...",
+  },
+  footer: {
+    readyToStart: "시작할 준비가 되셨나요?",
+    tagline: "글로벌 시장 진출, 함께하는 파트너",
+    about: "글로벌 인증 및 검사 파트너. 2009년부터 표준, 시장, 신뢰를 연결합니다.",
+    headquarters: "본사",
+    hqAddress: "대한민국 서울",
+    email: "이메일",
+    globalOffices: "해외 사무소",
+    officeList: "서울 · 모스크바 · 호치민",
+    rights: "All rights reserved.",
+    contact: "문의",
+    news: "뉴스",
+    privacy: "개인정보처리방침",
+    terms: "이용약관",
+  },
+  hero: {
+    ourServices: "서비스 보기",
+    playVideo: "소개 동영상 확대 재생",
+    soundOn: "소리 켜기",
+    mute: "음소거",
+    close: "닫기",
+    prevSlide: "이전 슬라이드",
+    nextSlide: "다음 슬라이드",
+  },
+  bento: {
+    eyebrow: "서비스",
+    title: { pre: "글로벌 진출에 필요한 ", hi: "모든 것", post: "." },
+    intro: "6가지 서비스, 하나의 창구. 인증부터 통관까지 CERINS가 국경을 넘겨드립니다.",
+    viewMore: "자세히 보기",
+    items: {
+      certification: {
+        title: "인증",
+        eyebrow: "시장 진입",
+        description: "러시아·CIS·유럽·아시아 시장을 위한 EAC, GOST-R, CE, BIS 원스톱 인증.",
+      },
+      inspection: {
+        title: "선적 전 검사",
+        eyebrow: "품질",
+        description: "30개국 이상 공인 검사원의 현장 품질검사 및 선적전 검사.",
+      },
+      ndt: {
+        title: "NDT & 실험실 시험",
+        eyebrow: "엔지니어링",
+        description: "초음파·방사선·자기 — 파괴 및 비파괴 검사.",
+      },
+      documentation: {
+        title: "서류 작성",
+        eyebrow: "컴플라이언스",
+        description: "목적국 기준에 맞춘 서류 작성·번역·공증.",
+      },
+      pm: {
+        title: "프로젝트 관리",
+        eyebrow: "조율",
+        description: "다국가·다업체 무역 프로젝트 일괄 관리.",
+      },
+      customs: {
+        title: "통관 대리",
+        eyebrow: "통관",
+        description: "러시아·CIS·베트남·한국 자체 면허 통관사 운영.",
+      },
+    },
+  },
+  process: {
+    eyebrow: "인증 서비스 국가",
+    certItems: "인증 항목",
+    ariaLabel: "인증 서비스 국가",
+    prevCountry: "이전 국가",
+    nextCountry: "다음 국가",
+  },
+  map: {
+    eyebrow: "서비스 커버리지",
+    title: "평면 지도로 한눈에 확인하세요.",
+    intro: "강조된 국가에 마우스를 올리거나 클릭하면 해당 지역의 인증 서비스 정보가 표시됩니다.",
+    hint: "강조된 국가를 클릭해 보세요.",
+    ariaLabel: "서비스 커버리지 지도",
+  },
+  values: {
+    eyebrow: "CERINS를 선택하는 이유",
+    principles: "운영 원칙",
+    slides: {
+      speed: {
+        eyebrow: "신속성",
+        title: { pre: "시장 출시 기간을 ", hi: "몇 달", post: " 단축하세요." },
+        desc: "인증·시험·서류를 병렬로 진행 — 품질 타협 없이 기간을 압축합니다.",
+        metric: "EAC + GOST-R 평균 6~8주 처리",
+      },
+      coverage: {
+        eyebrow: "커버리지",
+        title: { pre: "하나의 창구. ", hi: "러시아부터 베트남까지.", post: "" },
+        desc: "서울·모스크바·호치민 직영 사무소 — CIS·EU·걸프·남아시아 공인 파트너 네트워크.",
+        metric: "30개국 이상 · 직영 사무소 3개",
+      },
+      compliance: {
+        eyebrow: "컴플라이언스",
+        title: { pre: "감사 수준의 ", hi: "모든 인증서.", post: "" },
+        desc: "TR CU·GOST-R·CE·BIS 인증기관 직접 계약. 재판매 없이, 통관에서 놀랄 일 없습니다.",
+        metric: "2024년 통관 거절 0건",
+      },
+      trust: {
+        eyebrow: "신뢰",
+        title: { pre: "15년. ", hi: "1,000건 이상의 프로젝트.", post: "" },
+        desc: "현대급 OEM 수출부터 첫 수출 중소기업까지 — 2009년부터 동일한 전문 팀이 함께합니다.",
+        metric: "2009년 설립 · 서울 본사",
+      },
+    },
+  },
+  news: {
+    eyebrow: "최신 소식",
+    title: "뉴스룸",
+    more: "더 보기",
+  },
+};
+
+const en: SiteText = {
+  common: {
+    getQuote: "Get a Quote",
+    requestQuote: "Request a Quote",
+    contactUs: "Contact Us",
+    viewDetails: "View Details",
+    backTo: (t) => `Back to ${t}`,
+    certification: "Certification",
+    inspection: "Inspection",
+    backToCertification: "Back to Certification",
+    backToInspection: "Back to Inspection",
+    needCertQuote: "Need a certification quote?",
+    needCertQuoteDesc: "Our experts will review your product and provide a detailed proposal.",
+    certItems: "Certification Items",
+    detailItems: "Details",
+    enquiries: "Enquiries",
+    inspectionEnquiry: "Have a project in mind? Reach out to our inspection team.",
+    certIntro: {
+      pre: "CERINS provides end-to-end certification support for ",
+      post: " — from documentation preparation to certificate issuance.",
+    },
+    viewAllNews: "← View All News",
+  },
+  header: {
+    searchPlaceholder: "Search certifications or countries",
+    searchLabel: "Search",
+    advancedSearch: "Advanced search",
+    advanced: "Advanced",
+    toggleMenu: "Toggle menu",
+  },
+  user: {
+    login: "Login",
+    myPage: "My Page",
+    admin: "Admin",
+    adminPage: "Admin Page",
+    logout: "Logout",
+    loggingOut: "Logging out...",
+  },
+  footer: {
+    readyToStart: "Ready to start?",
+    tagline: "Bring your products to global markets with",
+    about: "Global Certification & Inspection Partner. Connecting Standards, Markets and Trust since 2009.",
+    headquarters: "Headquarters",
+    hqAddress: "Seoul, Republic of Korea",
+    email: "Email",
+    globalOffices: "Global Offices",
+    officeList: "Seoul · Moscow · Ho Chi Minh City",
+    rights: "All rights reserved.",
+    contact: "Contact",
+    news: "News",
+    privacy: "Privacy",
+    terms: "Terms",
+  },
+  hero: {
+    ourServices: "Our Services",
+    playVideo: "Play introduction video",
+    soundOn: "Turn sound on",
+    mute: "Mute",
+    close: "Close",
+    prevSlide: "Previous slide",
+    nextSlide: "Next slide",
+  },
+  bento: {
+    eyebrow: "Services",
+    title: { pre: "Everything you need to ", hi: "go global", post: "." },
+    intro: "Six services, one point of contact. From certification to customs, CERINS takes you across borders.",
+    viewMore: "View Details",
+    items: {
+      certification: {
+        title: "Certification",
+        eyebrow: "Market Access",
+        description: "One-stop EAC, GOST-R, CE and BIS certification for Russia, CIS, Europe and Asia.",
+      },
+      inspection: {
+        title: "Pre-Shipment Inspection",
+        eyebrow: "Quality",
+        description: "On-site quality and pre-shipment inspection by accredited inspectors in 30+ countries.",
+      },
+      ndt: {
+        title: "NDT & Laboratory Testing",
+        eyebrow: "Engineering",
+        description: "Ultrasonic, radiographic and magnetic — destructive and non-destructive testing.",
+      },
+      documentation: {
+        title: "Documentation",
+        eyebrow: "Compliance",
+        description: "Document preparation, translation and notarization to destination-country rules.",
+      },
+      pm: {
+        title: "Project Management",
+        eyebrow: "Coordination",
+        description: "End-to-end management of multi-country, multi-supplier trade projects.",
+      },
+      customs: {
+        title: "Customs Brokerage",
+        eyebrow: "Customs",
+        description: "Licensed in-house customs brokers in Russia, CIS, Vietnam and Korea.",
+      },
+    },
+  },
+  process: {
+    eyebrow: "Certification Countries",
+    certItems: "Certification Items",
+    ariaLabel: "Certification countries",
+    prevCountry: "Previous country",
+    nextCountry: "Next country",
+  },
+  map: {
+    eyebrow: "Service Coverage",
+    title: "See our coverage at a glance.",
+    intro: "Hover over or click a highlighted country to see the certification services for that region.",
+    hint: "Click a highlighted country.",
+    ariaLabel: "Service coverage map",
+  },
+  values: {
+    eyebrow: "Why CERINS",
+    principles: "Operating Principles",
+    slides: {
+      speed: {
+        eyebrow: "Speed",
+        title: { pre: "Cut ", hi: "months", post: " from your time to market." },
+        desc: "Certification, testing and documents run in parallel — shorter timelines without compromising quality.",
+        metric: "EAC + GOST-R in 6–8 weeks on average",
+      },
+      coverage: {
+        eyebrow: "Coverage",
+        title: { pre: "One point of contact. ", hi: "From Russia to Vietnam.", post: "" },
+        desc: "Own offices in Seoul, Moscow and Ho Chi Minh City — an accredited partner network across CIS, EU, the Gulf and South Asia.",
+        metric: "30+ countries · 3 own offices",
+      },
+      compliance: {
+        eyebrow: "Compliance",
+        title: { pre: "Every certificate, ", hi: "audit-ready.", post: "" },
+        desc: "Direct contracts with TR CU, GOST-R, CE and BIS certification bodies. No resellers, no surprises at customs.",
+        metric: "Zero customs rejections in 2024",
+      },
+      trust: {
+        eyebrow: "Trust",
+        title: { pre: "15 years. ", hi: "1,000+ projects.", post: "" },
+        desc: "From large OEM exporters to first-time SME exporters — the same expert team since 2009.",
+        metric: "Founded 2009 · Headquartered in Seoul",
+      },
+    },
+  },
+  news: {
+    eyebrow: "Latest News",
+    title: "Newsroom",
+    more: "View More",
+  },
+};
+
+const vi: SiteText = {
+  common: {
+    getQuote: "Yêu cầu báo giá",
+    requestQuote: "Yêu cầu báo giá",
+    contactUs: "Liên hệ",
+    viewDetails: "Xem chi tiết",
+    backTo: (t) => `Quay lại ${t}`,
+    certification: "Chứng nhận",
+    inspection: "Giám định",
+    backToCertification: "Quay lại Chứng nhận",
+    backToInspection: "Quay lại Giám định",
+    needCertQuote: "Cần báo giá chứng nhận?",
+    needCertQuoteDesc: "Chuyên gia của chúng tôi sẽ xem xét sản phẩm và gửi đề xuất chi tiết.",
+    certItems: "Hạng mục chứng nhận",
+    detailItems: "Hạng mục chi tiết",
+    enquiries: "Liên hệ",
+    inspectionEnquiry: "Bạn có dự án cần giám định? Hãy liên hệ đội ngũ giám định của chúng tôi.",
+    certIntro: {
+      pre: "CERINS hỗ trợ trọn gói chứng nhận cho thị trường ",
+      post: " — từ chuẩn bị hồ sơ đến cấp chứng chỉ.",
+    },
+    viewAllNews: "← Xem tất cả tin tức",
+  },
+  header: {
+    searchPlaceholder: "Tìm chứng nhận, quốc gia",
+    searchLabel: "Tìm kiếm",
+    advancedSearch: "Tìm kiếm nâng cao",
+    advanced: "Nâng cao",
+    toggleMenu: "Mở/đóng menu",
+  },
+  user: {
+    login: "Đăng nhập",
+    myPage: "Trang của tôi",
+    admin: "Quản trị",
+    adminPage: "Trang quản trị",
+    logout: "Đăng xuất",
+    loggingOut: "Đang đăng xuất...",
+  },
+  footer: {
+    readyToStart: "Sẵn sàng bắt đầu?",
+    tagline: "Đưa sản phẩm của bạn ra thị trường toàn cầu cùng",
+    about: "Đối tác chứng nhận và giám định toàn cầu. Kết nối tiêu chuẩn, thị trường và niềm tin từ năm 2009.",
+    headquarters: "Trụ sở chính",
+    hqAddress: "Seoul, Hàn Quốc",
+    email: "Email",
+    globalOffices: "Văn phòng toàn cầu",
+    officeList: "Seoul · Moscow · TP. Hồ Chí Minh",
+    rights: "Bảo lưu mọi quyền.",
+    contact: "Liên hệ",
+    news: "Tin tức",
+    privacy: "Chính sách bảo mật",
+    terms: "Điều khoản sử dụng",
+  },
+  hero: {
+    ourServices: "Dịch vụ của chúng tôi",
+    playVideo: "Phát video giới thiệu",
+    soundOn: "Bật âm thanh",
+    mute: "Tắt âm thanh",
+    close: "Đóng",
+    prevSlide: "Slide trước",
+    nextSlide: "Slide tiếp theo",
+  },
+  bento: {
+    eyebrow: "Dịch vụ",
+    title: { pre: "Mọi thứ bạn cần để ", hi: "vươn ra toàn cầu", post: "." },
+    intro: "Sáu dịch vụ, một đầu mối. Từ chứng nhận đến thông quan, CERINS đồng hành cùng bạn qua mọi biên giới.",
+    viewMore: "Xem chi tiết",
+    items: {
+      certification: {
+        title: "Chứng nhận",
+        eyebrow: "Tiếp cận thị trường",
+        description: "Chứng nhận EAC, GOST-R, CE, BIS trọn gói cho thị trường Nga, CIS, châu Âu và châu Á.",
+      },
+      inspection: {
+        title: "Giám định trước khi xếp hàng",
+        eyebrow: "Chất lượng",
+        description: "Giám định chất lượng tại hiện trường và trước khi xếp hàng bởi giám định viên tại hơn 30 quốc gia.",
+      },
+      ndt: {
+        title: "NDT và thử nghiệm",
+        eyebrow: "Kỹ thuật",
+        description: "Siêu âm, chụp ảnh phóng xạ, từ tính — thử nghiệm phá hủy và không phá hủy.",
+      },
+      documentation: {
+        title: "Lập hồ sơ",
+        eyebrow: "Tuân thủ",
+        description: "Lập hồ sơ, dịch thuật và công chứng theo quy định của nước nhập khẩu.",
+      },
+      pm: {
+        title: "Quản lý dự án",
+        eyebrow: "Điều phối",
+        description: "Quản lý trọn gói các dự án thương mại nhiều quốc gia, nhiều nhà cung cấp.",
+      },
+      customs: {
+        title: "Đại lý hải quan",
+        eyebrow: "Thông quan",
+        description: "Đại lý hải quan có giấy phép tại Nga, CIS, Việt Nam và Hàn Quốc.",
+      },
+    },
+  },
+  process: {
+    eyebrow: "Quốc gia chứng nhận",
+    certItems: "Hạng mục chứng nhận",
+    ariaLabel: "Quốc gia chứng nhận",
+    prevCountry: "Quốc gia trước",
+    nextCountry: "Quốc gia tiếp theo",
+  },
+  map: {
+    eyebrow: "Phạm vi dịch vụ",
+    title: "Xem phạm vi dịch vụ trên bản đồ.",
+    intro: "Di chuột hoặc nhấp vào quốc gia được tô sáng để xem dịch vụ chứng nhận tại khu vực đó.",
+    hint: "Nhấp vào một quốc gia được tô sáng.",
+    ariaLabel: "Bản đồ phạm vi dịch vụ",
+  },
+  values: {
+    eyebrow: "Vì sao chọn CERINS",
+    principles: "Nguyên tắc hoạt động",
+    slides: {
+      speed: {
+        eyebrow: "Tốc độ",
+        title: { pre: "Rút ngắn ", hi: "nhiều tháng", post: " để đưa sản phẩm ra thị trường." },
+        desc: "Chứng nhận, thử nghiệm và hồ sơ được triển khai song song — rút ngắn thời gian mà không đánh đổi chất lượng.",
+        metric: "EAC + GOST-R trung bình 6–8 tuần",
+      },
+      coverage: {
+        eyebrow: "Phạm vi",
+        title: { pre: "Một đầu mối. ", hi: "Từ Nga đến Việt Nam.", post: "" },
+        desc: "Văn phòng trực tiếp tại Seoul, Moscow và TP. Hồ Chí Minh — mạng lưới đối tác được công nhận tại CIS, EU, vùng Vịnh và Nam Á.",
+        metric: "Hơn 30 quốc gia · 3 văn phòng trực tiếp",
+      },
+      compliance: {
+        eyebrow: "Tuân thủ",
+        title: { pre: "Mọi chứng chỉ ", hi: "đều sẵn sàng cho đánh giá.", post: "" },
+        desc: "Hợp đồng trực tiếp với các tổ chức chứng nhận TR CU, GOST-R, CE và BIS. Không qua trung gian, không bất ngờ khi thông quan.",
+        metric: "Không lô hàng nào bị từ chối thông quan năm 2024",
+      },
+      trust: {
+        eyebrow: "Uy tín",
+        title: { pre: "15 năm. ", hi: "Hơn 1,000 dự án.", post: "" },
+        desc: "Từ các nhà xuất khẩu OEM lớn đến doanh nghiệp nhỏ và vừa lần đầu xuất khẩu — cùng một đội ngũ chuyên gia từ năm 2009.",
+        metric: "Thành lập năm 2009 · Trụ sở tại Seoul",
+      },
+    },
+  },
+  news: {
+    eyebrow: "Tin mới nhất",
+    title: "Tin tức",
+    more: "Xem thêm",
+  },
+};
+
+const DICTS: Partial<Record<LocaleCode, SiteText>> = { ko, en, vi };
+
+export function siteText(locale: LocaleCode): SiteText {
+  return DICTS[locale] ?? en;
+}

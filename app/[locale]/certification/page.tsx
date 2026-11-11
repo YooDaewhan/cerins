@@ -10,6 +10,7 @@ import {
 } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
+import { siteText } from "@/src/lib/siteText";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -35,6 +36,7 @@ export default async function CertificationIndexPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
+  const t = siteText(code).common;
 
   const root = await getPageWithTranslation("certification", code);
   if (!root) notFound();
@@ -69,7 +71,7 @@ export default async function CertificationIndexPage({ params }: Props) {
                 <p className="text-sm text-gray-500 leading-relaxed">{c.translation.meta_description}</p>
               </div>
               <div className="px-5 pb-4 flex items-center gap-1 text-xs font-semibold text-(--brand)">
-                View details
+                {t.viewDetails}
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>

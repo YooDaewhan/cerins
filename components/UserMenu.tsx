@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { siteText } from "@/src/lib/siteText";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { buildLocalizedPath } from "@/src/lib/i18n";
@@ -29,6 +30,7 @@ export default function UserMenu({ user, locale, variant = "desktop" }: Props) {
   const signupHref = buildLocalizedPath(locale, "/signup");
   const myPageHref = buildLocalizedPath(locale, "/mypage");
   const adminHref = buildLocalizedPath(locale, "/admin");
+  const t = siteText(locale).user;
   const primaryHref = user?.is_admin ? adminHref : myPageHref;
 
   useEffect(() => {
@@ -59,7 +61,7 @@ export default function UserMenu({ user, locale, variant = "desktop" }: Props) {
           href={loginHref}
           className="block w-full text-center rounded-full bg-(--brand) text-white text-sm font-bold px-4 py-2 hover:opacity-90"
         >
-          로그인
+          {t.login}
         </Link>
       );
     }
@@ -68,7 +70,7 @@ export default function UserMenu({ user, locale, variant = "desktop" }: Props) {
         href={loginHref}
         className="flex items-center justify-center gap-1.5 min-w-30 px-4 py-1.5 text-xs font-bold text-white bg-(--brand) rounded-full hover:opacity-90 transition-opacity"
       >
-        로그인
+        {t.login}
       </Link>
     );
   }
@@ -93,7 +95,7 @@ export default function UserMenu({ user, locale, variant = "desktop" }: Props) {
             href={primaryHref}
             className="text-center rounded-md border border-gray-300 text-sm font-semibold py-2 hover:bg-gray-50"
           >
-            {user.is_admin ? "관리자" : "마이페이지"}
+            {user.is_admin ? t.admin : t.myPage}
           </Link>
           <button
             type="button"
@@ -101,7 +103,7 @@ export default function UserMenu({ user, locale, variant = "desktop" }: Props) {
             onClick={logout}
             className="rounded-md bg-(--brand) text-white text-sm font-semibold py-2 hover:opacity-90 disabled:opacity-60"
           >
-            {loggingOut ? "..." : "로그아웃"}
+            {loggingOut ? "..." : t.logout}
           </button>
         </div>
       </div>
@@ -157,7 +159,7 @@ export default function UserMenu({ user, locale, variant = "desktop" }: Props) {
             onClick={() => setOpen(false)}
             className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
           >
-            마이페이지
+            {t.myPage}
           </Link>
           {user.is_admin && (
             <Link
@@ -165,7 +167,7 @@ export default function UserMenu({ user, locale, variant = "desktop" }: Props) {
               onClick={() => setOpen(false)}
               className="block px-4 py-2 text-sm text-(--brand) font-semibold hover:bg-gray-50"
             >
-              관리자 페이지
+              {t.adminPage}
             </Link>
           )}
           {!user.is_admin && (
@@ -182,7 +184,7 @@ export default function UserMenu({ user, locale, variant = "desktop" }: Props) {
             onClick={logout}
             className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 border-t border-gray-100 disabled:opacity-60"
           >
-            {loggingOut ? "로그아웃 중..." : "로그아웃"}
+            {loggingOut ? t.loggingOut : t.logout}
           </button>
         </div>
       )}

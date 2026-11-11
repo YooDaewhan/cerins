@@ -9,6 +9,7 @@ import {
 } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
+import { siteText } from "@/src/lib/siteText";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +34,7 @@ export default async function NewsDetailPage({ params }: Props) {
   const { locale, id } = await params;
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
+  const t = siteText(code).common;
 
   const item =
     (await getPostBySlug("news", id, code)) ??
@@ -141,7 +143,7 @@ export default async function NewsDetailPage({ params }: Props) {
             href={buildLocalizedPath(code, "/news")}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-(--brand) border border-(--brand) rounded px-5 py-2 hover:bg-(--brand) hover:text-white transition"
           >
-            ← View All News
+            {t.viewAllNews}
           </Link>
         </div>
       </div>
