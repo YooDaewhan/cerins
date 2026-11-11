@@ -6,7 +6,6 @@ import { useState, useRef, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { Locale, LocaleCode, MenuNode } from "@/src/lib/types";
 import UserMenu, { type HeaderUser } from "@/components/UserMenu";
-import AdvancedSearchModal from "@/components/AdvancedSearchModal";
 import { buildLocalizedPath } from "@/src/lib/i18n";
 
 interface HeaderProps {
@@ -72,7 +71,6 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
   const [langOpen, setLangOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [query, setQuery] = useState("");
-  const [advOpen, setAdvOpen] = useState(false);
   const headerRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -344,15 +342,6 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                     className="flex-1 min-w-0 bg-transparent pl-4 pr-1 py-1.5 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none"
                   />
                   <button
-                    type="button"
-                    aria-label={siteText(locale).header.advancedSearch}
-                    onClick={() => setAdvOpen(true)}
-                    className="flex items-center gap-1 px-2.5 py-1 mr-1 text-xs font-bold text-gray-600 hover:text-[#4C4C3C] border border-gray-300 rounded-full hover:border-[#4C4C3C] transition-colors whitespace-nowrap"
-                  >
-                    <span className="text-sm leading-none">+</span>
-                    {siteText(locale).header.advanced}
-                  </button>
-                  <button
                     type="submit"
                     aria-label={siteText(locale).header.searchLabel}
                     className="w-7 h-7 mr-1 flex items-center justify-center rounded-full text-gray-500 hover:text-[#4C4C3C] transition-colors duration-300"
@@ -409,12 +398,6 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                 )}
               </div>
             </div>
-
-            <AdvancedSearchModal
-              locale={locale}
-              open={advOpen}
-              onClose={() => setAdvOpen(false)}
-            />
 
             {/* 모바일 햄버거 */}
             <button

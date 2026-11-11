@@ -107,6 +107,20 @@ export interface SiteText {
       { eyebrow: string; title: Highlight; desc: string; metric: string }
     >;
   };
+  search: {
+    breadcrumb: string;
+    title: (q: string) => string;
+    titleEmpty: string;
+    count: (n: number) => string;
+    prompt: string;
+    noResults: (q: string) => string;
+    tryAgain: string;
+    notFound: string;
+    contactLink: string;
+    prev: string;
+    next: string;
+    types: Record<string, string>;
+  };
   news: {
     eyebrow: string;
     title: string;
@@ -145,7 +159,7 @@ const ko: SiteText = {
     viewAllNews: "← 전체 뉴스 보기",
   },
   header: {
-    searchPlaceholder: "인증·국가 검색",
+    searchPlaceholder: "검색",
     searchLabel: "인증 검색",
     advancedSearch: "상세 검색",
     advanced: "상세",
@@ -267,6 +281,20 @@ const ko: SiteText = {
       },
     },
   },
+  search: {
+    breadcrumb: "검색",
+    title: (q) => `“${q}” 검색 결과`,
+    titleEmpty: "검색",
+    count: (n) => `${n}건`,
+    prompt: "검색어를 입력해 주세요.",
+    noResults: (q) => `“${q}”에 대한 검색 결과가 없습니다.`,
+    tryAgain: "다른 검색어로 다시 시도해 보세요.",
+    notFound: "찾으시는 내용이 없나요?",
+    contactLink: "문의하기",
+    prev: "이전",
+    next: "다음",
+    types: { home: "홈", about: "회사소개", certification: "인증", inspection: "검사", services: "서비스", news_list: "뉴스", faq_list: "FAQ", contact: "문의", simple: "페이지", news: "뉴스", faq: "FAQ" },
+  },
   news: {
     eyebrow: "최신 소식",
     title: "뉴스룸",
@@ -305,7 +333,7 @@ const en: SiteText = {
     viewAllNews: "← View All News",
   },
   header: {
-    searchPlaceholder: "Search certifications or countries",
+    searchPlaceholder: "Search",
     searchLabel: "Search",
     advancedSearch: "Advanced search",
     advanced: "Advanced",
@@ -427,6 +455,20 @@ const en: SiteText = {
       },
     },
   },
+  search: {
+    breadcrumb: "Search",
+    title: (q) => `Search results for “${q}”`,
+    titleEmpty: "Search",
+    count: (n) => `${n} result${n === 1 ? "" : "s"}`,
+    prompt: "Enter a search term.",
+    noResults: (q) => `No results for “${q}”.`,
+    tryAgain: "Try a different search term.",
+    notFound: "Can’t find what you need?",
+    contactLink: "Contact us",
+    prev: "Previous",
+    next: "Next",
+    types: { home: "Home", about: "About", certification: "Certification", inspection: "Inspection", services: "Services", news_list: "News", faq_list: "FAQ", contact: "Contact", simple: "Page", news: "News", faq: "FAQ" },
+  },
   news: {
     eyebrow: "Latest News",
     title: "Newsroom",
@@ -465,7 +507,7 @@ const vi: SiteText = {
     viewAllNews: "← Xem Tất Cả Tin Tức",
   },
   header: {
-    searchPlaceholder: "Tìm chứng nhận, quốc gia",
+    searchPlaceholder: "Tìm kiếm",
     searchLabel: "Tìm kiếm",
     advancedSearch: "Tìm kiếm nâng cao",
     advanced: "Nâng Cao",
@@ -586,6 +628,20 @@ const vi: SiteText = {
         metric: "Thành lập năm 2009 · Trụ sở tại Seoul",
       },
     },
+  },
+  search: {
+    breadcrumb: "Tìm Kiếm",
+    title: (q) => `Kết quả tìm kiếm “${q}”`,
+    titleEmpty: "Tìm Kiếm",
+    count: (n) => `Tìm thấy ${n} kết quả`,
+    prompt: "Vui lòng nhập từ khóa tìm kiếm.",
+    noResults: (q) => `Không tìm thấy kết quả cho “${q}”.`,
+    tryAgain: "Hãy thử với từ khóa khác.",
+    notFound: "Không tìm thấy nội dung cần tìm?",
+    contactLink: "Liên hệ chúng tôi",
+    prev: "Trước",
+    next: "Sau",
+    types: { home: "Trang Chủ", about: "Giới Thiệu", certification: "Chứng Nhận", inspection: "Giám Định", services: "Dịch Vụ", news_list: "Tin Tức", faq_list: "FAQ", contact: "Liên Hệ", simple: "Trang", news: "Tin Tức", faq: "FAQ" },
   },
   news: {
     eyebrow: "Tin Mới Nhất",

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { searchSite, type SearchCondition } from "@/src/lib/mockRepository";
-import { isLocale } from "@/src/lib/i18n";
+import { buildLocalizedPath, isLocale } from "@/src/lib/i18n";
+import { siteText } from "@/src/lib/siteText";
 import type {
   LocaleCode,
   SearchMode,
@@ -35,7 +36,7 @@ function asMode(v: unknown): SearchMode {
   return v === "exact" || v === "begin" ? v : "near";
 }
 
-const OP_LABEL: Record<SearchOp, string> = { and: "그리고", or: "또는", not: "제외" };
+const OP_LABEL: Record<SearchOp, string> = { and: "+", or: "|", not: "−" };
 
 function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -98,6 +99,11 @@ export default async function SearchPage({ params, searchParams }: Props) {
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
 
+  const t = siteText(code).search;
+  // 검색 결과의 유형 라벨(한국어)을 현재 언어로.
+  const KO_TYPE: Record<string, string> = { 홈: "home", 회사소개: "about", 인증: "certification", 검사: "inspection", 서비스: "services", 뉴스: "news", FAQ: "faq", 문의: "contact", 페이지: "simple" };
+  const typeLabel = (k: string) => t.types[KO_TYPE[k] ?? ""] ?? k;
+  const contactHref = buildLocalizedPath(code, "/contact");
   const sp = await searchParams;
   const conditions = parseConditions(one(sp.terms), one(sp.q));
   const query = conditionsToText(conditions);
@@ -125,23 +131,23 @@ export default async function SearchPage({ params, searchParams }: Props) {
   return (
     <>
       <PageHero
-        title={query ? `“${query}” 검색 결과` : "검색"}
+        title={query ? t.title(query) : t.titleEmpty}
         subtitle={
-          query ? `${hits.length}건` : "검색어를 입력해 검색하세요."
+          query ? t.count(hits.length) : t.prompt
         }
-        breadcrumb="Search"
+        breadcrumb={t.breadcrumb}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {!query ? (
-          <p className="text-gray-500 text-sm">검색어를 입력해 주세요.</p>
+          <p className="text-gray-500 text-sm">{t.prompt}</p>
         ) : hits.length === 0 ? (
           <div className="text-center py-16">
             <p className="text-lg font-semibold text-gray-700 mb-2">
-              “{query}”에 대한 검색 결과가 없습니다.
+              {t.noResults(query)}
             </p>
             <p className="text-sm text-gray-500">
-              다른 검색어나 검색 범위로 다시 시도해 보세요.
+              {t.tryAgain}
             </p>
           </div>
         ) : (
@@ -151,7 +157,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
               <li key={`${hit.href}-${i}`} className="py-5">
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-[11px] font-bold uppercase tracking-wide text-(--brand) bg-(--brand)/10 rounded px-2 py-0.5">
-                    {hit.type}
+                    {typeLabel(hit.type)}
                   </span>
                   {hit.context && (
                     <span className="text-xs text-gray-400">{hit.context}</span>
@@ -175,7 +181,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
             <nav className="mt-10 flex items-center justify-center gap-1">
               {cur > 1 && (
                 <Link href={pageHref(cur - 1)} className="px-3 py-2 text-sm text-gray-500 hover:text-(--brand)">
-                  이전
+                  {t.prev}
                 </Link>
               )}
               {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => (
@@ -193,12 +199,20 @@ export default async function SearchPage({ params, searchParams }: Props) {
               ))}
               {cur < pageCount && (
                 <Link href={pageHref(cur + 1)} className="px-3 py-2 text-sm text-gray-500 hover:text-(--brand)">
-                  다음
+                  {t.next}
                 </Link>
               )}
             </nav>
           )}
           </>
+        )}
+        {query && (
+          <p className="mt-10 text-center text-sm text-gray-500">
+            {t.notFound}{" "}
+            <Link href={contactHref} className="font-semibold text-(--brand) hover:underline">
+              {t.contactLink}
+            </Link>
+          </p>
         )}
       </div>
     </>
