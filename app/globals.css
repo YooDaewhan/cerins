@@ -315,3 +315,72 @@ body {
   height: 0;
   pointer-events: none;
 }
+/* ── Dark mode for page bodies (wave 2) ──
+   Pages use Tailwind's light utility classes directly; in dark mode we remap
+   the common ones inside <main>. Admin pages stay light (ThemeProvider). */
+[data-mode="dark"] {
+  --background: #0b1b3a;
+  --foreground: #e6eaf2;
+  --surface: #0d2248;
+  --surface-2: #10264f;
+  --ink-muted: #9aa6bd;
+  --hairline: #1d3566;
+  color-scheme: dark;
+}
+[data-mode="dark"] body { background: #0b1b3a; color: #e6eaf2; }
+[data-mode="dark"] main .bg-white { background-color: #10264f; }
+[data-mode="dark"] main .bg-gray-50,
+[data-mode="dark"] main .bg-\[\#f8f9fc\],
+[data-mode="dark"] main .bg-\[\#faf9f6\],
+[data-mode="dark"] main .bg-\[\#f6f5f1\] { background-color: #0d2248; }
+[data-mode="dark"] main .bg-gray-100,
+[data-mode="dark"] main .bg-\[\#f3f1ea\] { background-color: #132c5a; }
+[data-mode="dark"] main .bg-gray-200 { background-color: #1a3566; }
+[data-mode="dark"] main .bg-white\/60,
+[data-mode="dark"] main .bg-white\/80,
+[data-mode="dark"] main .bg-white\/90 { background-color: rgb(16 38 79 / 0.85); }
+[data-mode="dark"] main .text-gray-900,
+[data-mode="dark"] main .text-gray-800,
+[data-mode="dark"] main .text-black { color: #f1f4f9; }
+[data-mode="dark"] main .text-gray-700 { color: #dfe4ee; }
+[data-mode="dark"] main .text-gray-600 { color: #c3cbdb; }
+[data-mode="dark"] main .text-gray-500 { color: #9aa6bd; }
+[data-mode="dark"] main .text-gray-400 { color: #8190aa; }
+[data-mode="dark"] main .text-gray-300 { color: #5f6f8c; }
+[data-mode="dark"] main .text-\[\#0a1f44\],
+[data-mode="dark"] main .text-\(--on-brand\) { color: #ffffff; }
+[data-mode="dark"] main .border-gray-100,
+[data-mode="dark"] main .border-gray-200,
+[data-mode="dark"] main .border-gray-300 { border-color: #1d3566; }
+[data-mode="dark"] main .divide-gray-100 > * + *,
+[data-mode="dark"] main .divide-gray-200 > * + * { border-color: #1d3566; }
+[data-mode="dark"] main input:not([type="checkbox"]):not([type="radio"]),
+[data-mode="dark"] main select,
+[data-mode="dark"] main textarea { background-color: #0d2248; color: #e6eaf2; border-color: #2a4677; }
+[data-mode="dark"] main input::placeholder,
+[data-mode="dark"] main textarea::placeholder { color: #7d8aa3; }
+[data-mode="dark"] main .hover\:bg-gray-50:hover,
+[data-mode="dark"] main .hover\:bg-gray-100:hover { background-color: #163265; }
+/* Article / page content from the editor */
+[data-mode="dark"] .post-content { color: #dfe4ee; }
+[data-mode="dark"] .post-content h1,
+[data-mode="dark"] .post-content h2,
+[data-mode="dark"] .post-content h3,
+[data-mode="dark"] .post-content h4 { color: #ffffff; }
+[data-mode="dark"] .post-content th { background-color: #132c5a; color: #ffffff; }
+[data-mode="dark"] .post-content td,
+[data-mode="dark"] .post-content th,
+[data-mode="dark"] .post-content table { border-color: #1d3566; }
+[data-mode="dark"] .post-content blockquote { color: #c3cbdb; }
+[data-mode="dark"] .post-content code,
+[data-mode="dark"] .post-content pre { background-color: #0d2248; color: #e6eaf2; }
+[data-mode="dark"] main .text-\(--brand\),
+[data-mode="dark"] .post-content a { color: #ff5a7a; }
+[data-mode="dark"] main .hover\:text-\(--brand\):hover { color: #ff5a7a; }
+[data-mode="dark"] main .bg-\[\#f0f4fa\] { background-color: #132c5a; }
+[data-mode="dark"] main .bg-red-50 { background-color: rgb(180 18 58 / 0.16); }
+[data-mode="dark"] main .bg-amber-50,
+[data-mode="dark"] main .bg-amber-100 { background-color: rgb(201 168 76 / 0.16); }
+[data-mode="dark"] main .bg-green-50,
+[data-mode="dark"] main .bg-green-100 { background-color: rgb(34 197 94 / 0.14); }
+[data-mode="dark"] main .bg-blue-50 { background-color: rgb(59 130 246 / 0.14); }

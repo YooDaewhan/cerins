@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Light/dark mode before first paint: saved choice, else the visitor's OS setting. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var m=localStorage.getItem('cerins-mode');if(m!=='light'&&m!=='dark'){m=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-mode',m)}catch(e){}`,
+            __html: `try{var m=localStorage.getItem('cerins-mode');if(m!=='light'&&m!=='dark'){m=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}if(/(^|\\/)admin(\\/|$)/.test(location.pathname))m='light';document.documentElement.setAttribute('data-mode',m)}catch(e){}`,
           }}
         />
       </head>

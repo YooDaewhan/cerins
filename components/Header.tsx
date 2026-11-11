@@ -178,7 +178,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
         } border-b border-(--hdr-border)`}
       >
         {/* ── 유틸 바 (데스크톱): 인증서 조회 · 로그인 · 언어 · 밝게/어둡게 ── */}
-        <div className="hidden lg:flex items-center justify-end gap-4 h-9 px-4 sm:px-6 bg-(--ub-bg) text-(--ub-fg) text-xs border-b border-(--hdr-border)">
+        <div className="hidden lg:flex items-center justify-end gap-4 h-10 px-4 sm:px-6 bg-(--ub-bg) text-(--ub-fg) text-xs border-b border-(--hdr-border)">
           <Link
             href={buildLocalizedPath(locale, "/certificate-verification")}
             title={siteText(locale).header.verifyTitle}
