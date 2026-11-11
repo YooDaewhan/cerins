@@ -111,6 +111,13 @@ export interface SiteText {
     eyebrow: string;
     title: string;
     more: string;
+    totalPre: string;
+    totalPost: string;
+    pageOf: (page: number, total: number) => string;
+    colNo: string;
+    colTitle: string;
+    colAuthor: string;
+    colDate: string;
   };
 }
 
@@ -264,6 +271,13 @@ const ko: SiteText = {
     eyebrow: "최신 소식",
     title: "뉴스룸",
     more: "더 보기",
+    totalPre: "총 ",
+    totalPost: "건",
+    pageOf: (p, t) => `${p} / ${t} 페이지`,
+    colNo: "번호",
+    colTitle: "제목",
+    colAuthor: "작성자",
+    colDate: "날짜",
   },
 };
 
@@ -417,6 +431,13 @@ const en: SiteText = {
     eyebrow: "Latest News",
     title: "Newsroom",
     more: "View More",
+    totalPre: "Total ",
+    totalPost: " articles",
+    pageOf: (p, t) => `Page ${p} of ${t}`,
+    colNo: "No.",
+    colTitle: "Title",
+    colAuthor: "Author",
+    colDate: "Date",
   },
 };
 
@@ -570,6 +591,13 @@ const vi: SiteText = {
     eyebrow: "Tin Mới Nhất",
     title: "Tin Tức",
     more: "Xem Thêm",
+    totalPre: "Tổng cộng ",
+    totalPost: " bài viết",
+    pageOf: (p, t) => `Trang ${p}/${t}`,
+    colNo: "STT",
+    colTitle: "Tiêu Đề",
+    colAuthor: "Người Đăng",
+    colDate: "Ngày",
   },
 };
 

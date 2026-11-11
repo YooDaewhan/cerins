@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { siteText } from "@/src/lib/siteText";
 import Link from "next/link";
 import Pagination from "@/components/Pagination";
 import type { LocaleCode } from "@/src/lib/types";
@@ -28,6 +29,7 @@ function localized(path: string, locale: LocaleCode): string {
 }
 
 export default function NewsListClient({ rows, locale }: NewsListClientProps) {
+  const t = siteText(locale).news;
   const [page, setPage] = useState(1);
   const totalPages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
   const start = (page - 1) * PER_PAGE;
@@ -37,19 +39,19 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="flex items-center justify-between mb-6">
         <p className="text-sm text-gray-500">
-          Total <span className="font-semibold text-(--brand)">{rows.length}</span> articles
+          {t.totalPre}<span className="font-semibold text-(--brand)">{rows.length}</span>{t.totalPost}
         </p>
         <p className="text-sm text-gray-400">
-          Page {page} of {totalPages}
+          {t.pageOf(page, totalPages)}
         </p>
       </div>
 
       <div className="border border-gray-200 rounded-lg overflow-hidden">
         <div className="hidden sm:grid grid-cols-[60px_1fr_140px_110px] bg-(--brand) text-xs font-semibold text-gray-300 uppercase tracking-wider px-4 py-3">
-          <span>No.</span>
-          <span>Title</span>
-          <span>Author</span>
-          <span>Date</span>
+          <span>{t.colNo}</span>
+          <span>{t.colTitle}</span>
+          <span>{t.colAuthor}</span>
+          <span>{t.colDate}</span>
         </div>
 
         <div className="divide-y divide-gray-100">

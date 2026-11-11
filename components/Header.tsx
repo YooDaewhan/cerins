@@ -290,16 +290,16 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
 
                     {/* 드롭다운 — 세로 목록. 항목이 많으면 2열(인증은 지역별 그룹). */}
                     {isOpen && (
-                      <div className="absolute top-full left-0 z-[110] mt-2 min-w-[240px] overflow-hidden rounded-xl border border-gray-100 bg-white py-2 shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]">
+                      <div className="absolute top-full left-0 z-[110] mt-2 w-max min-w-[240px] overflow-hidden rounded-xl border border-gray-100 bg-white py-2 shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]">
                         {/* 상단 브랜드 액센트 */}
                         <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />
                         {(() => {
                           const cols = dropdownColumns(item.children, locale);
                           let n = 0;
                           return (
-                            <div className={cols.length > 1 ? "grid grid-cols-2 gap-x-2" : ""}>
+                            <div className={cols.length > 1 ? "grid grid-cols-[repeat(2,max-content)] gap-x-2" : ""}>
                               {cols.map((col, coli) => (
-                                <div key={coli} className="flex min-w-[210px] flex-col">
+                                <div key={coli} className="flex min-w-[200px] flex-col">
                                   {col.caption && (
                                     <span className="px-5 pt-2 pb-1 text-[11px] font-semibold text-gray-400">
                                       {col.caption}
