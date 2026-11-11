@@ -13,6 +13,47 @@
   --hairline: rgba(10, 31, 68, 0.10);
 }
 
+/* ── Light / dark mode for header & footer (data-mode on <html>) ── */
+:root {
+  --hdr-bg: #ffffff;
+  --hdr-fg: #1f2937;
+  --hdr-border: rgba(10, 31, 68, 0.10);
+  --ub-bg: #f3f1ea;
+  --ub-fg: #4b5060;
+  --dd-bg: #ffffff;
+  --dd-fg: #374151;
+  --dd-hover: #f3f1ea;
+  --menu-fill: #4C4C3C;
+  --ft-bg: #f6f5f1;
+  --ft-fg: #3d4152;
+  --ft-head: #0a1f44;
+  --ft-muted: #6b6f7c;
+  --ft-border: #e3e0d7;
+  --ft-bot: #eceae3;
+  --cta-bg: #0a1f44;
+}
+[data-mode="dark"] {
+  --hdr-bg: #0a1f44;
+  --hdr-fg: #e6eaf2;
+  --hdr-border: #1d3566;
+  --ub-bg: #071530;
+  --ub-fg: #c9d1e0;
+  --dd-bg: #0d2550;
+  --dd-fg: #dfe4ee;
+  --dd-hover: #11285a;
+  --menu-fill: #B4123A;
+  --ft-bg: #071530;
+  --ft-fg: #c9d1e0;
+  --ft-head: #ffffff;
+  --ft-muted: #8e9ab3;
+  --ft-border: #1d3566;
+  --ft-bot: #050f24;
+  --cta-bg: #0d2550;
+}
+.logo-dark { display: none; }
+[data-mode="dark"] .logo-light { display: none; }
+[data-mode="dark"] .logo-dark { display: block; }
+
 [data-theme="navy"] {
   --brand: #0a1f44;
   --brand-dark: #071530;

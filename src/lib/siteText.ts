@@ -42,6 +42,10 @@ export interface SiteText {
     groupEaeu: string;
     groupAsiaEurope: string;
     toggleMenu: string;
+    verify: string;
+    verifyTitle: string;
+    modeLight: string;
+    modeDark: string;
   };
   user: {
     login: string;
@@ -65,6 +69,10 @@ export interface SiteText {
     news: string;
     privacy: string;
     terms: string;
+    phone: string;
+    offices: string;
+    cities: string[];
+    allOffices: string;
   };
   hero: {
     ourServices: string;
@@ -166,6 +174,10 @@ const ko: SiteText = {
     groupEaeu: "EAEU · CIS",
     groupAsiaEurope: "아시아 · 유럽",
     toggleMenu: "메뉴 열기/닫기",
+    verify: "인증서 조회",
+    verifyTitle: "인증서 조회",
+    modeLight: "밝은 화면",
+    modeDark: "어두운 화면",
   },
   user: {
     login: "로그인",
@@ -189,6 +201,10 @@ const ko: SiteText = {
     news: "뉴스",
     privacy: "개인정보처리방침",
     terms: "이용약관",
+    phone: "전화",
+    offices: "사무소",
+    cities: ["서울", "모스크바", "알마티", "타슈켄트", "상하이", "호치민", "구자라트"],
+    allOffices: "전체 사무소 보기 →",
   },
   hero: {
     ourServices: "서비스 보기",
@@ -340,6 +356,10 @@ const en: SiteText = {
     groupEaeu: "EAEU · CIS",
     groupAsiaEurope: "Asia · Europe",
     toggleMenu: "Toggle menu",
+    verify: "Verify",
+    verifyTitle: "Certificate Verification",
+    modeLight: "Light mode",
+    modeDark: "Dark mode",
   },
   user: {
     login: "Login",
@@ -363,6 +383,10 @@ const en: SiteText = {
     news: "News",
     privacy: "Privacy",
     terms: "Terms",
+    phone: "Phone",
+    offices: "Offices",
+    cities: ["Seoul", "Moscow", "Almaty", "Tashkent", "Shanghai", "Ho Chi Minh City", "Gujarat"],
+    allOffices: "View All Offices →",
   },
   hero: {
     ourServices: "Our Services",
@@ -514,6 +538,10 @@ const vi: SiteText = {
     groupEaeu: "EAEU · CIS",
     groupAsiaEurope: "Châu Á · Châu Âu",
     toggleMenu: "Mở/đóng menu",
+    verify: "Tra Cứu",
+    verifyTitle: "Tra Cứu Chứng Chỉ",
+    modeLight: "Giao diện sáng",
+    modeDark: "Giao diện tối",
   },
   user: {
     login: "Đăng Nhập",
@@ -537,6 +565,10 @@ const vi: SiteText = {
     news: "Tin Tức",
     privacy: "Chính Sách Bảo Mật",
     terms: "Điều Khoản Sử Dụng",
+    phone: "Điện Thoại",
+    offices: "Văn Phòng",
+    cities: ["Seoul", "Moscow", "Almaty", "Tashkent", "Thượng Hải", "TP. Hồ Chí Minh", "Gujarat"],
+    allOffices: "Xem Tất Cả Văn Phòng →",
   },
   hero: {
     ourServices: "Dịch Vụ Của Chúng Tôi",

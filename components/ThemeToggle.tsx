@@ -2,30 +2,24 @@
 
 import { useTheme } from "./ThemeProvider";
 
-export default function ThemeToggle() {
-  const { theme, toggle } = useTheme();
-  const isNavy = theme === "navy";
-
+/** Sun / moon switch for light and dark mode. */
+export default function ThemeToggle({ labels }: { labels: { light: string; dark: string } }) {
+  const { mode, toggle } = useTheme();
+  const isDark = mode === "dark";
   return (
     <button
+      type="button"
       onClick={toggle}
-      aria-label="Toggle color theme"
-      className="flex items-center gap-2.5 group"
+      aria-label={isDark ? labels.light : labels.dark}
+      title={isDark ? labels.light : labels.dark}
+      className="flex items-center gap-0.5 rounded-full border border-(--hdr-border) p-0.5 text-[11px] leading-none"
     >
-      <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500 group-hover:text-gray-300 transition-colors">
-        {isNavy ? "Navy" : "Red"}
+      <span className={`rounded-full px-1.5 py-1 ${!isDark ? "bg-(--brand) text-white" : "opacity-70"}`} aria-hidden>
+        ☀
       </span>
-      <div
-        className={`relative w-11 h-6 rounded-full transition-colors duration-300 ${
-          isNavy ? "bg-[#0a1f44]" : "bg-[#B4123A]"
-        }`}
-      >
-        <span
-          className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow transition-all duration-300 ${
-            isNavy ? "left-1" : "left-6"
-          }`}
-        />
-      </div>
+      <span className={`rounded-full px-1.5 py-1 ${isDark ? "bg-(--brand) text-white" : "opacity-70"}`} aria-hidden>
+        ☾
+      </span>
     </button>
   );
 }

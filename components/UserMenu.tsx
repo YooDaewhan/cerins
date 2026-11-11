@@ -68,7 +68,7 @@ export default function UserMenu({ user, locale, variant = "desktop" }: Props) {
     return (
       <Link
         href={loginHref}
-        className="flex items-center justify-center gap-1.5 min-w-30 px-4 py-1.5 text-xs font-bold text-white bg-(--brand) rounded-full hover:opacity-90 transition-opacity"
+        className="flex items-center justify-center gap-1.5 min-w-24 px-3.5 py-1 text-xs font-bold text-white bg-(--brand) rounded-full hover:opacity-90 transition-opacity"
       >
         {t.login}
       </Link>
@@ -116,10 +116,10 @@ export default function UserMenu({ user, locale, variant = "desktop" }: Props) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex items-center gap-2 px-2 py-1 rounded-full hover:bg-gray-100 transition-colors"
+        className="flex items-center gap-2 px-2 py-0.5 rounded-full hover:bg-black/5 transition-colors"
       >
         <Avatar initial={initial} admin={user.is_admin} />
-        <span className="hidden xl:inline text-sm font-semibold text-gray-700 max-w-[8rem] truncate">
+        <span className="hidden xl:inline text-xs font-semibold max-w-[8rem] truncate">
           {user.login_id}
         </span>
         <svg
