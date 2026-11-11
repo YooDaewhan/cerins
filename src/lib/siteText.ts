@@ -39,6 +39,8 @@ export interface SiteText {
     searchLabel: string;
     advancedSearch: string;
     advanced: string;
+    groupEaeu: string;
+    groupAsiaEurope: string;
     toggleMenu: string;
   };
   user: {
@@ -140,6 +142,8 @@ const ko: SiteText = {
     searchLabel: "인증 검색",
     advancedSearch: "상세 검색",
     advanced: "상세",
+    groupEaeu: "EAEU · CIS",
+    groupAsiaEurope: "아시아 · 유럽",
     toggleMenu: "메뉴 열기/닫기",
   },
   user: {
@@ -291,6 +295,8 @@ const en: SiteText = {
     searchLabel: "Search",
     advancedSearch: "Advanced search",
     advanced: "Advanced",
+    groupEaeu: "EAEU · CIS",
+    groupAsiaEurope: "Asia · Europe",
     toggleMenu: "Toggle menu",
   },
   user: {
@@ -442,6 +448,8 @@ const vi: SiteText = {
     searchLabel: "Tìm kiếm",
     advancedSearch: "Tìm kiếm nâng cao",
     advanced: "Nâng Cao",
+    groupEaeu: "EAEU · CIS",
+    groupAsiaEurope: "Châu Á · Châu Âu",
     toggleMenu: "Mở/đóng menu",
   },
   user: {

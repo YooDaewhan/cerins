@@ -35,6 +35,35 @@ function buildLocalizedHref(target: LocaleCode, currentPathname: string, enabled
   return "/" + target + rest;
 }
 
+// 인증 드롭다운: 지역별 2열. 그 외 7개 이상이면 반으로 나눠 2열, 아니면 1열.
+const CERT_GROUPS: { key: "groupEaeu" | "groupAsiaEurope"; slugs: string[] }[] = [
+  { key: "groupEaeu", slugs: ["russia", "kazakhstan", "uzbekistan", "turkmenistan", "ukraine"] },
+  { key: "groupAsiaEurope", slugs: ["vietnam", "china", "indiacerti", "europe"] },
+];
+
+function dropdownColumns(
+  children: MenuNode[],
+  locale: LocaleCode,
+): { caption?: string; items: MenuNode[] }[] {
+  const lastSeg = (href: string) => href.split("?")[0].replace(/\/+$/, "").split("/").pop() ?? "";
+  const isCert = children.length > 0 && children.every((c) => /\/certification\/[^/]+\/?$/.test(c.href));
+  if (isCert) {
+    const t = siteText(locale).header;
+    const cols = CERT_GROUPS.map((g) => ({
+      caption: t[g.key],
+      items: children.filter((c) => g.slugs.includes(lastSeg(c.href))),
+    }));
+    const rest = children.filter((c) => !CERT_GROUPS.some((g) => g.slugs.includes(lastSeg(c.href))));
+    cols[1].items.push(...rest);
+    return cols.filter((c) => c.items.length > 0);
+  }
+  if (children.length > 6) {
+    const half = Math.ceil(children.length / 2);
+    return [{ items: children.slice(0, half) }, { items: children.slice(half) }];
+  }
+  return [{ items: children }];
+}
+
 export default function Header({ menus, locale, enabledLocales, currentUser }: HeaderProps) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -259,23 +288,39 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                       />
                     </button>
 
-                    {/* 간단한 드롭다운 — 가로로 한 줄 */}
+                    {/* 드롭다운 — 세로 목록. 항목이 많으면 2열(인증은 지역별 그룹). */}
                     {isOpen && (
-                      <div className="absolute top-full left-0 z-[110] mt-2 flex items-stretch divide-x divide-gray-100 overflow-hidden rounded-xl border border-gray-100 bg-white shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]">
+                      <div className="absolute top-full left-0 z-[110] mt-2 min-w-[240px] overflow-hidden rounded-xl border border-gray-100 bg-white py-2 shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]">
                         {/* 상단 브랜드 액센트 */}
                         <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />
-                        {item.children.map((child, ci) => (
-                          <Link
-                            key={child.id}
-                            href={child.href}
-                            onClick={() => setOpenMenu(null)}
-                            style={{ animation: `ddItemIn .3s cubic-bezier(.2,.7,.2,1) ${0.04 + ci * 0.04}s both` }}
-                            className="group flex items-center gap-2.5 whitespace-nowrap px-6 py-4 text-sm font-semibold tracking-wide uppercase text-gray-600 transition-colors duration-200 hover:bg-[#f1f1ec] hover:text-[#4C4C3C]"
-                          >
-                            <span className="h-1 w-1 shrink-0 rounded-full bg-gray-300 transition-all duration-300 group-hover:w-4 group-hover:bg-[#4C4C3C]" />
-                            {child.label}
-                          </Link>
-                        ))}
+                        {(() => {
+                          const cols = dropdownColumns(item.children, locale);
+                          let n = 0;
+                          return (
+                            <div className={cols.length > 1 ? "grid grid-cols-2 gap-x-2" : ""}>
+                              {cols.map((col, coli) => (
+                                <div key={coli} className="flex min-w-[210px] flex-col">
+                                  {col.caption && (
+                                    <span className="px-5 pt-2 pb-1 text-[11px] font-semibold text-gray-400">
+                                      {col.caption}
+                                    </span>
+                                  )}
+                                  {col.items.map((child) => (
+                                    <Link
+                                      key={child.id}
+                                      href={child.href}
+                                      onClick={() => setOpenMenu(null)}
+                                      style={{ animation: `ddItemIn .3s cubic-bezier(.2,.7,.2,1) ${0.04 + n++ * 0.03}s both` }}
+                                      className="whitespace-nowrap border-l-2 border-transparent px-5 py-2.5 text-sm font-medium text-gray-700 transition-colors duration-200 hover:border-(--brand) hover:bg-[#f3f1ea] hover:text-(--brand)"
+                                    >
+                                      {child.label}
+                                    </Link>
+                                  ))}
+                                </div>
+                              ))}
+                            </div>
+                          );
+                        })()}
                       </div>
                     )}
                   </div>
