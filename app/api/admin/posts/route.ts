@@ -70,7 +70,7 @@ function validateTranslation(
       popup_type: t.popup_type ?? 1,
       popup_start,
       popup_end,
-      category: t.category === "regulation" ? "regulation" : "company",
+      category: t.category === "regulation" || t.category === "other" ? t.category : "company",
       published_at,
     },
   };

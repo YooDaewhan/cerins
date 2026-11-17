@@ -125,7 +125,7 @@ export interface PostTranslationInput {
   published_at: string;
 }
 
-export const POST_CATEGORIES = ["company", "regulation"] as const;
+export const POST_CATEGORIES = ["company", "regulation", "other"] as const;
 
 export interface UpsertResult {
   slug: string;

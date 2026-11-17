@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { normalizeNewsContent } from "@/src/lib/newsContent";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -96,8 +97,8 @@ export default async function NewsDetailPage({ params }: Props) {
               {item.summary}
             </p>
             <div
-              className="post-content text-gray-700 leading-relaxed text-base"
-              dangerouslySetInnerHTML={{ __html: item.content }}
+              className="post-content news-body text-gray-700 leading-relaxed text-base"
+              dangerouslySetInnerHTML={{ __html: normalizeNewsContent(item.content, item.title) }}
             />
           </div>
         </article>

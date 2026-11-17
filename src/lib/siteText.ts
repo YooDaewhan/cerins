@@ -147,6 +147,7 @@ export interface SiteText {
     filterAll: string;
     catCompany: string;
     catRegulation: string;
+    catOther: string;
   };
 }
 
@@ -334,7 +335,8 @@ const ko: SiteText = {
     colCategory: "분류",
     filterAll: "전체",
     catCompany: "회사 소식",
-    catRegulation: "규정 업데이트",
+    catRegulation: "시장 소식",
+    catOther: "기타 소식",
   },
 };
 
@@ -522,7 +524,8 @@ const en: SiteText = {
     colCategory: "Category",
     filterAll: "All",
     catCompany: "Company News",
-    catRegulation: "Regulatory Updates",
+    catRegulation: "Market News",
+    catOther: "Other News",
   },
 };
 
@@ -710,7 +713,8 @@ const vi: SiteText = {
     colCategory: "Loại",
     filterAll: "Tất Cả",
     catCompany: "Tin Công Ty",
-    catRegulation: "Cập Nhật Quy Định",
+    catRegulation: "Tin Thị Trường",
+    catOther: "Tin Khác",
   },
 };
 

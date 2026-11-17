@@ -41,7 +41,15 @@ const Video = Node.create({
   },
 });
 
+// HTML that the visual editor cannot hold (flowcharts, boxes) → edit as HTML code so nothing is lost
+const NEEDS_SOURCE = /<(div|figure|style|article)\b/i;
+
 export default function TiptapEditor({ value, onChange, placeholder }: Props) {
+  const [source, setSource] = useState(() => NEEDS_SOURCE.test(value || ""));
+  useEffect(() => {
+    if (NEEDS_SOURCE.test(value || "")) setSource(true);
+  }, [value]);
+
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
@@ -82,18 +90,63 @@ export default function TiptapEditor({ value, onChange, placeholder }: Props) {
 
   // Reflect external value changes (e.g. switching language tabs)
   useEffect(() => {
-    if (!editor) return;
+    if (!editor || source) return;
     const current = editor.getHTML();
     if (value !== current) {
       editor.commands.setContent(value || "", { emitUpdate: false });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value, editor]);
+  }, [value, editor, source]);
+
+  function toggleSource() {
+    if (source) {
+      if (
+        NEEDS_SOURCE.test(value || "") &&
+        !window.confirm(
+          "Bài này có lưu đồ / khung HTML. Chuyển về trình soạn thảo thường sẽ làm mất định dạng các phần đó. Tiếp tục?\n" +
+            "이 글에는 HTML 블록(흐름도 등)이 있어 일반 편집기로 바꾸면 서식이 사라집니다. 계속할까요?",
+        )
+      )
+        return;
+      editor?.commands.setContent(value || "", { emitUpdate: true });
+      setSource(false);
+    } else {
+      setSource(true);
+    }
+  }
 
   return (
     <div className="border border-gray-300 rounded-md bg-white">
-      <Toolbar editor={editor} />
-      <EditorContent editor={editor} />
+      <div className="flex items-center justify-end gap-2 border-b border-gray-200 px-2 py-1 bg-gray-50">
+        {source && (
+          <span className="text-[11px] text-gray-500 mr-auto">
+            Mã HTML · dán nguyên bài HTML vào đây (lưu đồ, bảng, khung CERINS hiển thị như nhau ở mọi ngôn ngữ)
+          </span>
+        )}
+        <button
+          type="button"
+          onClick={toggleSource}
+          className={`px-2 py-1 text-xs rounded border ${
+            source ? "bg-(--brand) text-white border-(--brand)" : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+          }`}
+          title="HTML 코드 편집 / Sửa mã HTML"
+        >
+          &lt;/&gt; HTML
+        </button>
+      </div>
+      {source ? (
+        <textarea
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          spellCheck={false}
+          className="block w-full min-h-[460px] px-3 py-2 font-mono text-[12.5px] leading-relaxed focus:outline-none rounded-b-md"
+        />
+      ) : (
+        <>
+          <Toolbar editor={editor} />
+          <EditorContent editor={editor} />
+        </>
+      )}
     </div>
   );
 }

@@ -17,7 +17,7 @@ export interface NewsListRow {
   summary: string;
   published_at: string;
   author: string;
-  category: "company" | "regulation";
+  category: "company" | "regulation" | "other";
   images: string[];
 }
 
@@ -28,38 +28,16 @@ interface NewsListClientProps {
 
 type View = "grid" | "list";
 
-/** Card image: crossfades between several pictures when the post has more than one. */
-function CardImages({ images }: { images: string[] }) {
-  const [idx, setIdx] = useState(0);
-  useEffect(() => {
-    if (images.length < 2) return;
-    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const delay = 3500 + Math.floor(Math.random() * 1500); // stagger cards so they don't all switch together
-    const id = window.setInterval(() => setIdx((i) => (i + 1) % images.length), delay);
-    return () => window.clearInterval(id);
-  }, [images.length]);
+/** Card image: first picture of the post (thumbnail or first image in the text). */
+function CardImage({ src }: { src: string }) {
   return (
-    <>
-      {images.map((src, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={src}
-          src={src}
-          alt=""
-          loading="lazy"
-          className={`absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-700 group-hover:scale-[1.03] ${
-            i === idx ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      ))}
-      {images.length > 1 && (
-        <span className="absolute bottom-2 right-2.5 flex gap-1" aria-hidden>
-          {images.map((_, i) => (
-            <i key={i} className={`block h-1.5 rounded-full transition-all ${i === idx ? "w-4 bg-white" : "w-1.5 bg-white/60"}`} />
-          ))}
-        </span>
-      )}
-    </>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+    />
   );
 }
 
@@ -71,7 +49,7 @@ function localized(path: string, locale: LocaleCode): string {
 export default function NewsListClient({ rows, locale }: NewsListClientProps) {
   const t = siteText(locale).news;
   const [page, setPage] = useState(1);
-  const [cat, setCat] = useState<"all" | "company" | "regulation">("all");
+  const [cat, setCat] = useState<"all" | NewsListRow["category"]>("all");
   const [view, setView] = useState<View>("grid");
 
   // 보기 방식(카드/목록)은 방문자 브라우저에 기억
@@ -92,11 +70,15 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const start = (page - 1) * PER_PAGE;
   const items = filtered.slice(start, start + PER_PAGE);
-  const catLabel = (c: NewsListRow["category"]) => (c === "regulation" ? t.catRegulation : t.catCompany);
-  const filters: { key: "all" | "company" | "regulation"; label: string; count: number }[] = [
+  const catLabel = (c: NewsListRow["category"]) =>
+    c === "regulation" ? t.catRegulation : c === "other" ? t.catOther : t.catCompany;
+  const catColor = (c: NewsListRow["category"]) =>
+    c === "regulation" ? "text-[#E2014C]" : c === "other" ? "text-gray-500" : "text-[#4C4C3C]";
+  const filters: { key: "all" | NewsListRow["category"]; label: string; count: number }[] = [
     { key: "all", label: t.filterAll, count: rows.length },
     { key: "company", label: t.catCompany, count: rows.filter((r) => r.category === "company").length },
     { key: "regulation", label: t.catRegulation, count: rows.filter((r) => r.category === "regulation").length },
+    { key: "other", label: t.catOther, count: rows.filter((r) => r.category === "other").length },
   ];
 
   return (
@@ -165,7 +147,7 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
             <Link key={item.id} href={localized(`/news/${item.slug}`, locale)} className="news-card group block">
               <div className="relative aspect-[16/10] overflow-hidden bg-[#4C4C3C]">
                 {item.images.length > 0 ? (
-                  <CardImages images={item.images} />
+                  <CardImage src={item.images[0]} />
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -173,19 +155,15 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
                     <span className="text-[13px] tracking-wide text-[#e4e4dc]">{catLabel(item.category)}</span>
                   </div>
                 )}
-                <span
-                  className={`absolute top-2.5 left-2.5 text-xs font-semibold px-2 py-0.5 ${
-                    item.category === "regulation" ? "bg-[#E2014C] text-white" : "bg-[#efeee8] text-[#4C4C3C]"
-                  }`}
-                >
-                  {catLabel(item.category)}
-                </span>
               </div>
-              <h3 className="mt-3 mb-1.5 text-base font-semibold leading-snug text-gray-900 line-clamp-2 group-hover:text-(--brand) transition-colors">
+              <div className={`news-cat mt-3 text-[12px] font-semibold uppercase tracking-wide ${catColor(item.category)}`}>
+                {catLabel(item.category)}
+              </div>
+              <h3 className="mt-1 mb-1.5 text-base font-semibold leading-snug text-gray-900 line-clamp-2 transition-colors">
                 {item.title}
               </h3>
               <div className="text-[13px] text-gray-500 mb-1.5">{item.published_at}</div>
-              <p className="text-sm leading-relaxed text-gray-600 line-clamp-2">{item.summary}</p>
+              <p className="text-sm leading-relaxed text-gray-600 line-clamp-2 text-justify">{item.summary}</p>
             </Link>
           ))}
         </div>
@@ -200,14 +178,14 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
               <span className="hidden sm:block">
                 <span
                   className={`news-tag inline-block text-xs font-semibold px-2 py-0.5 ${
-                    item.category === "regulation" ? "bg-[#fde6ee] text-[#E2014C]" : "bg-[#efeee8] text-[#4C4C3C]"
+                    item.category === "regulation" ? "bg-[#fde6ee] text-[#E2014C]" : item.category === "other" ? "bg-gray-100 text-gray-500" : "bg-[#efeee8] text-[#4C4C3C]"
                   }`}
                 >
                   {catLabel(item.category)}
                 </span>
               </span>
               <span>
-                <span className="block text-[15px] font-semibold text-gray-900 group-hover:text-(--brand) transition-colors">
+                <span className="news-title block text-[15px] font-semibold text-gray-900 transition-colors">
                   {item.title}
                 </span>
                 <span className="text-[13.5px] text-gray-500 mt-0.5 line-clamp-1">{item.summary}</span>

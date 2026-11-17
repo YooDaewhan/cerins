@@ -112,7 +112,7 @@ export interface Post {
   // 팝업 노출기간(YYYY-MM-DD). null = 제한 없음.
   popup_start: string | null;
   popup_end: string | null;
-  // 뉴스 분류: company=회사 소식, regulation=규정 업데이트
+  // 뉴스 분류: company=회사 소식, regulation=시장 소식, other=기타 소식
   category?: string;
   published_at: string;
   created_at: string;

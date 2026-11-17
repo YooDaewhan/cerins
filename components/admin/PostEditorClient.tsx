@@ -369,7 +369,8 @@ export default function PostEditorClient({
                 className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
               >
                 <option value="company">회사 소식 · Tin Công Ty</option>
-                <option value="regulation">규정 업데이트 · Cập Nhật Quy Định</option>
+                <option value="regulation">시장 소식 · Tin Thị Trường</option>
+                <option value="other">기타 소식 · Tin Khác</option>
               </select>
               <p className="text-[11px] text-gray-400 mt-1">모든 언어판에 같은 분류가 적용됩니다.</p>
             </Field>
