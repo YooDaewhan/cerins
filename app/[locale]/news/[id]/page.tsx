@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { normalizeNewsContent } from "@/src/lib/newsContent";
+import { splitNewsMedia } from "@/src/lib/newsContent";
+import NewsGallery from "@/components/NewsGallery";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -50,6 +51,7 @@ export default async function NewsDetailPage({ params }: Props) {
   const author = item.author ?? "CERINS";
   const nt = siteText(code).news;
   const mkt = marketLabel(item.market, code);
+  const gallery = splitNewsMedia(item.content, item.title, item.thumbnail);
 
   return (
     <>
@@ -107,9 +109,10 @@ export default async function NewsDetailPage({ params }: Props) {
           </div>
 
           <div className="px-8 py-8">
+            <NewsGallery media={gallery.media} title={item.title} placeholder={item.category === "regulation" ? nt.catRegulation : item.category === "other" ? nt.catOther : nt.catCompany} />
             <div
               lang={code} className={`post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-700 leading-relaxed text-base`}
-              dangerouslySetInnerHTML={{ __html: normalizeNewsContent(item.content, item.title) }}
+              dangerouslySetInnerHTML={{ __html: gallery.body }}
             />
           </div>
         </article>

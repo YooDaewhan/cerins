@@ -473,7 +473,8 @@ body {
 [data-mode="dark"] main .news-view { border-color: #2a4478; }
 [data-mode="dark"] main .news-view button:not(.is-on) { color: #c9d1e0; }
 /* News article body: justified text */
-.news-body p, .news-body li { text-align: justify; }
+.news-body p, .news-body li, .news-body td, .news-body th, .news-body blockquote,
+.news-body figcaption, .news-body .ctb td, .news-body .ctb th { text-align: justify; }
 
 /* News: title turns CERINS red on hover (card + list) */
 main .news-card:hover h3,
@@ -546,7 +547,8 @@ main .news-row:hover .news-title,
 [data-mode="dark"] main .news-mkt { color: #9aa5bd; }
 
 /* News: Chinese / Japanese — no full justify (long Latin codes stretch the characters apart) */
-.post-content.cjk p, .post-content.cjk li { text-align: start; line-break: strict; }
+.post-content.cjk p, .post-content.cjk li, .post-content.cjk td, .post-content.cjk th,
+.post-content.cjk blockquote, .post-content.cjk figcaption { text-align: start; line-break: strict; }
 
 /* News article blocks: .pf = horizontal milestone timeline (stacks on mobile), .tl = vertical timeline list */
 .post-content .pf { --r: #E2014C; --ink: #4C4C3C; --g: #6B6560; --l: #E3DED7; --s: #f6f5f1; margin: 24px 0; max-width: 960px; color: var(--ink); }
@@ -608,3 +610,9 @@ main .news-row:hover .news-title,
 [data-mode="dark"] .post-content .steps li { background: #0f2a57; border-color: #2a4170; }
 [data-mode="dark"] .post-content .steps b { color: #e6eaf2; }
 [data-mode="dark"] .post-content .steps small { color: #9aa5bd; }
+
+/* News article: every text block justified (tables, quotes, captions too) — Latin scripts only */
+.news-body .ctb td, .news-body .ctb th { text-align: justify; }
+.post-content.cjk .ctb td, .post-content.cjk .ctb th { text-align: start; }
+/* News gallery tiles */
+.news-gallery .ng-tile { cursor: zoom-in; }
