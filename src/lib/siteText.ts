@@ -46,6 +46,9 @@ export interface SiteText {
     verifyTitle: string;
     modeLight: string;
     modeDark: string;
+    // 유틸 바 왼쪽 연락처 (언어별: vi = 베트남 사무소, 그 외 = 본사)
+    contactPhone: string;
+    contactEmail: string;
   };
   user: {
     login: string;
@@ -140,6 +143,10 @@ export interface SiteText {
     colTitle: string;
     colAuthor: string;
     colDate: string;
+    colCategory: string;
+    filterAll: string;
+    catCompany: string;
+    catRegulation: string;
   };
 }
 
@@ -178,6 +185,8 @@ const ko: SiteText = {
     verifyTitle: "인증서 조회",
     modeLight: "밝은 화면",
     modeDark: "어두운 화면",
+    contactPhone: "+82 2 337 4611",
+    contactEmail: "inquiry@cerins.net",
   },
   user: {
     login: "로그인",
@@ -190,7 +199,7 @@ const ko: SiteText = {
   footer: {
     readyToStart: "시작할 준비가 되셨나요?",
     tagline: "글로벌 시장 진출, 함께하는 파트너",
-    about: "글로벌 인증 및 검사 파트너. 2009년부터 표준, 시장, 신뢰를 연결합니다.",
+    about: "표준과 시장, 신뢰를 잇는 글로벌 인증·검사 파트너.",
     headquarters: "본사",
     hqAddress: "대한민국 서울",
     email: "이메일",
@@ -203,7 +212,7 @@ const ko: SiteText = {
     terms: "이용약관",
     phone: "전화",
     offices: "사무소",
-    cities: ["서울", "모스크바", "알마티", "타슈켄트", "상하이", "호치민", "구자라트"],
+    cities: ["서울 (본사)", "모스크바, 러시아", "알마티, 카자흐스탄", "타슈켄트, 우즈베키스탄", "상하이, 중국", "호치민, 베트남", "구자라트, 인도"],
     allOffices: "전체 사무소 보기 →",
   },
   hero: {
@@ -322,6 +331,10 @@ const ko: SiteText = {
     colTitle: "제목",
     colAuthor: "작성자",
     colDate: "날짜",
+    colCategory: "분류",
+    filterAll: "전체",
+    catCompany: "회사 소식",
+    catRegulation: "규정 업데이트",
   },
 };
 
@@ -360,6 +373,8 @@ const en: SiteText = {
     verifyTitle: "Certificate Verification",
     modeLight: "Light mode",
     modeDark: "Dark mode",
+    contactPhone: "+82 2 337 4611",
+    contactEmail: "inquiry@cerins.net",
   },
   user: {
     login: "Login",
@@ -372,7 +387,7 @@ const en: SiteText = {
   footer: {
     readyToStart: "Ready to start?",
     tagline: "Bring your products to global markets with",
-    about: "Global Certification & Inspection Partner. Connecting Standards, Markets and Trust since 2009.",
+    about: "Global certification and inspection partner, connecting standards, markets and trust.",
     headquarters: "Headquarters",
     hqAddress: "Seoul, Republic of Korea",
     email: "Email",
@@ -385,7 +400,7 @@ const en: SiteText = {
     terms: "Terms",
     phone: "Phone",
     offices: "Offices",
-    cities: ["Seoul", "Moscow", "Almaty", "Tashkent", "Shanghai", "Ho Chi Minh City", "Gujarat"],
+    cities: ["Seoul (Headquarters)", "Moscow, Russia", "Almaty, Kazakhstan", "Tashkent, Uzbekistan", "Shanghai, China", "Ho Chi Minh City, Vietnam", "Gujarat, India"],
     allOffices: "View All Offices →",
   },
   hero: {
@@ -504,6 +519,10 @@ const en: SiteText = {
     colTitle: "Title",
     colAuthor: "Author",
     colDate: "Date",
+    colCategory: "Category",
+    filterAll: "All",
+    catCompany: "Company News",
+    catRegulation: "Regulatory Updates",
   },
 };
 
@@ -542,6 +561,8 @@ const vi: SiteText = {
     verifyTitle: "Tra Cứu Chứng Chỉ",
     modeLight: "Giao diện sáng",
     modeDark: "Giao diện tối",
+    contactPhone: "+84 28 3620 2526",
+    contactEmail: "vncerins@cerins.net",
   },
   user: {
     login: "Đăng Nhập",
@@ -554,7 +575,7 @@ const vi: SiteText = {
   footer: {
     readyToStart: "Sẵn sàng bắt đầu?",
     tagline: "Đưa sản phẩm của bạn ra thị trường toàn cầu cùng",
-    about: "Đối tác chứng nhận và giám định toàn cầu. Kết nối tiêu chuẩn, thị trường và niềm tin từ năm 2009.",
+    about: "Đối tác chứng nhận và giám định toàn cầu, kết nối tiêu chuẩn, thị trường và niềm tin.",
     headquarters: "Trụ Sở Chính",
     hqAddress: "Seoul, Hàn Quốc",
     email: "Email",
@@ -567,7 +588,7 @@ const vi: SiteText = {
     terms: "Điều Khoản Sử Dụng",
     phone: "Điện Thoại",
     offices: "Văn Phòng",
-    cities: ["Seoul", "Moscow", "Almaty", "Tashkent", "Thượng Hải", "TP. Hồ Chí Minh", "Gujarat"],
+    cities: ["Seoul (Trụ sở chính)", "Moscow, Nga", "Almaty, Kazakhstan", "Tashkent, Uzbekistan", "Thượng Hải, Trung Quốc", "TP. Hồ Chí Minh, Việt Nam", "Gujarat, Ấn Độ"],
     allOffices: "Xem Tất Cả Văn Phòng →",
   },
   hero: {
@@ -686,6 +707,10 @@ const vi: SiteText = {
     colTitle: "Tiêu Đề",
     colAuthor: "Người Đăng",
     colDate: "Ngày",
+    colCategory: "Loại",
+    filterAll: "Tất Cả",
+    catCompany: "Tin Công Ty",
+    catRegulation: "Cập Nhật Quy Định",
   },
 };
 

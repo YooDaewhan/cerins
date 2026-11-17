@@ -21,6 +21,7 @@ interface FormState {
   popup_type: number;
   popup_start: string;
   popup_end: string;
+  category: string;
   published_at: string;
 }
 
@@ -36,6 +37,7 @@ function emptyForm(): FormState {
     popup_type: 1,
     popup_start: "",
     popup_end: "",
+    category: "company",
     published_at: todayIso(),
   };
 }
@@ -59,6 +61,7 @@ interface InitialTranslation {
   popup_type?: number;
   popup_start?: string | null;
   popup_end?: string | null;
+  category?: string;
   published_at: string;
 }
 
@@ -109,6 +112,7 @@ export default function PostEditorClient({
         popup_type: t.popup_type ?? 1,
         popup_start: t.popup_start ?? "",
         popup_end: t.popup_end ?? "",
+        category: t.category ?? "company",
         published_at: t.published_at,
       };
     }
@@ -358,6 +362,19 @@ export default function PostEditorClient({
             </label>
           </Field>
           {listSlug === "posts" && (
+            <Field label="분류 (Loại tin)">
+              <select
+                value={form.category}
+                onChange={(e) => update({ category: e.target.value })}
+                className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
+              >
+                <option value="company">회사 소식 · Tin Công Ty</option>
+                <option value="regulation">규정 업데이트 · Cập Nhật Quy Định</option>
+              </select>
+              <p className="text-[11px] text-gray-400 mt-1">모든 언어판에 같은 분류가 적용됩니다.</p>
+            </Field>
+          )}
+          {listSlug === "posts" && (
             <Field label="팝업">
               <div className="flex flex-wrap items-center gap-4 pt-1.5">
                 <label className="inline-flex items-center gap-2 text-sm">
@@ -492,6 +509,7 @@ function serialize(f: FormState) {
     popup_type: f.popup_type,
     popup_start: f.popup_start || null,
     popup_end: f.popup_end || null,
+    category: f.category,
     published_at: f.published_at,
   };
 }

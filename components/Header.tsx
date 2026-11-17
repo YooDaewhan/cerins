@@ -177,12 +177,32 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
           scrolled || openMenu ? "shadow-[0_2px_20px_rgba(10,31,68,0.12)]" : ""
         } border-b border-(--hdr-border)`}
       >
-        {/* ── 유틸 바 (데스크톱): 인증서 조회 · 로그인 · 언어 · 밝게/어둡게 ── */}
-        <div className="hidden lg:flex items-center justify-end gap-4 h-10 px-4 sm:px-6 bg-(--ub-bg) text-(--ub-fg) text-xs border-b border-(--hdr-border)">
+        {/* ── 유틸 바 (데스크톱): 왼쪽 연락처(언어별) · 오른쪽 인증서 조회 · 로그인 · 언어 · 밝게/어둡게 ── */}
+        <div className="hidden lg:flex items-center gap-4 h-10 px-4 sm:px-6 bg-(--ub-bg) text-(--ub-fg) text-xs">
+          <div className="flex items-center gap-5 mr-auto">
+            <a
+              href={`tel:${siteText(locale).header.contactPhone.replace(/\s/g, "")}`}
+              className="flex items-center gap-1.5 hover:text-(--ub-hover) transition-colors"
+            >
+              <svg className="w-3.5 h-3.5 text-(--ub-icon)" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
+                <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" />
+              </svg>
+              {siteText(locale).header.contactPhone}
+            </a>
+            <a
+              href={`mailto:${siteText(locale).header.contactEmail}`}
+              className="flex items-center gap-1.5 hover:text-(--ub-hover) transition-colors"
+            >
+              <svg className="w-3.5 h-3.5 text-(--ub-icon)" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
+                <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5z" />
+              </svg>
+              {siteText(locale).header.contactEmail}
+            </a>
+          </div>
           <Link
             href={buildLocalizedPath(locale, "/certificate-verification")}
             title={siteText(locale).header.verifyTitle}
-            className="flex items-center gap-1.5 font-semibold hover:text-(--brand) transition-colors"
+            className="flex items-center gap-1.5 font-semibold hover:text-(--ub-hover) transition-colors"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3zM9 12l2 2 4-4" />
@@ -199,7 +219,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                 e.stopPropagation();
                 setLangOpen((v) => !v);
               }}
-              className="flex items-center gap-1.5 font-bold hover:text-(--brand) transition-colors"
+              className="flex items-center gap-1.5 font-bold hover:text-(--ub-hover) transition-colors"
             >
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />

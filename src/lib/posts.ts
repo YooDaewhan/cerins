@@ -24,6 +24,7 @@ export interface AdminPostTranslation {
   popup_type: number;
   popup_start: string | null;
   popup_end: string | null;
+  category: string;
   published_at: string;
 }
 
@@ -47,6 +48,7 @@ interface PostRow extends RowDataPacket {
   popup_type: number;
   popup_start: string | null;
   popup_end: string | null;
+  category?: string | null;
   published_at: string;
 }
 
@@ -64,6 +66,7 @@ function rowToTranslation(row: PostRow): AdminPostTranslation {
     popup_type: row.popup_type,
     popup_start: row.popup_start,
     popup_end: row.popup_end,
+    category: row.category ?? "company",
     published_at: row.published_at,
   };
 }
@@ -117,8 +120,12 @@ export interface PostTranslationInput {
   // 팝업 노출기간. 빈 값/미지정 = 제한 없음.
   popup_start?: string | null;
   popup_end?: string | null;
+  // 뉴스 분류 (뉴스 게시판만). 저장 시 같은 slug 의 모든 언어판에 동일하게 적용.
+  category?: string;
   published_at: string;
 }
+
+export const POST_CATEGORIES = ["company", "regulation"] as const;
 
 export interface UpsertResult {
   slug: string;
@@ -240,6 +247,15 @@ export async function upsertPostGroup(
         );
         inserted.push(locale);
       }
+    }
+
+    // 분류는 글 단위: 입력된 언어판 중 분류가 지정된 값을 같은 slug 의 모든 언어판에 맞춘다.
+    const cat = Object.values(translations).find((t) => t && t.category)?.category;
+    if (cat && (POST_CATEGORIES as readonly string[]).includes(cat)) {
+      await conn.execute(
+        "UPDATE posts SET category = ? WHERE board_code = ? AND slug = ?",
+        [cat, boardCode, slug],
+      );
     }
 
     await conn.commit();

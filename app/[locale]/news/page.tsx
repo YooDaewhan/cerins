@@ -48,6 +48,7 @@ export default async function NewsListPage({ params }: Props) {
     summary: p.summary,
     published_at: p.published_at,
     author: p.author ?? "CERINS",
+    category: p.category === "regulation" ? "regulation" : "company",
   }));
 
   return (

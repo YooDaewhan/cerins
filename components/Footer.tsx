@@ -51,6 +51,16 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
 
   // 서비스 / 고객지원 열은 관리자 메뉴에서 그대로 가져온다 (메뉴를 고치면 푸터도 바뀜).
   const services = menus[3];
+  // 서비스 열: 인증 · 검사(상위 메뉴) + 서비스 하위 메뉴
+  const serviceItems: LinkItem[] = [
+    ...[
+      findMenu(menus, (h) => /^(\/[a-z]{2})?\/certification(\/|$)/.test(h)),
+      findMenu(menus, (h) => /^(\/[a-z]{2})?\/inspection(\/|$)/.test(h)),
+    ]
+      .filter((m): m is MenuNode => !!m && m !== services)
+      .map((m) => ({ id: m.id, label: m.label, href: m.href })),
+    ...(services ? (services.children.length ? services.children : [services]) : []),
+  ];
   const support = findMenu(menus, (h) => h.includes("certificate-verification") || h.includes("/faq"));
   const news = findMenu(menus, (h) => /\/news(\/|$)/.test(h));
   const supportItems: LinkItem[] = [
@@ -83,13 +93,12 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
 
       {/* 2단: 회사 · 서비스 · 고객지원 · 사무소 */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-12">
           <div>
-            <div className="text-2xl font-bold tracking-widest mb-3">
-              <span className="text-(--ft-head)">CER</span>
-              <span className="text-(--brand)">INS</span>
-            </div>
-            <p className="text-sm leading-relaxed text-(--ft-muted) mb-4">{t.about}</p>
+            {/* 투명 배경 로고: 밝은/어두운 모드 모두 사용 */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/cerins_logo.png" alt="CERINS" className="h-11 w-auto mb-5" />
+            <p className="text-sm leading-relaxed text-(--ft-muted) mb-4 text-justify">{t.about}</p>
             <div className="space-y-1.5 text-sm">
               <p>
                 <span className="font-semibold text-(--ft-head)">{t.headquarters}:</span> {t.hqAddress}
@@ -100,17 +109,17 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
               </p>
               <p>
                 <span className="font-semibold text-(--ft-head)">{t.email}:</span>{" "}
-                <a href="mailto:info@cerins.com" className="hover:text-(--brand)">info@cerins.com</a>
+                <a href="mailto:inquiry@cerins.net" className="hover:text-(--brand)">inquiry@cerins.net</a>
               </p>
             </div>
           </div>
 
-          {services && <Column title={services.label} items={services.children.length ? services.children : [services]} />}
+          {services && <Column title={services.label} items={serviceItems} />}
           {support && <Column title={support.label} items={supportItems} />}
 
           <div>
             <h4 className="mb-4 text-sm font-bold text-(--ft-head)">{t.offices}</h4>
-            <ul className="grid grid-cols-2 lg:grid-cols-1 gap-y-2.5 gap-x-4 text-sm">
+            <ul className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-y-2.5 gap-x-6 text-sm">
               {t.cities.map((c) => (
                 <li key={c}>{c}</li>
               ))}

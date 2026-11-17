@@ -18,16 +18,18 @@
   --hdr-bg: #ffffff;
   --hdr-fg: #1f2937;
   --hdr-border: rgba(10, 31, 68, 0.10);
-  --ub-bg: #f3f1ea;
-  --ub-fg: #4b5060;
+  --ub-bg: #4C4C3C;
+  --ub-fg: #ffffff;
+  --ub-hover: #ff9ab6;
+  --ub-icon: #ff6b93;
   --dd-bg: #ffffff;
   --dd-fg: #374151;
   --dd-hover: #f3f1ea;
   --menu-fill: #4C4C3C;
   --ft-bg: #f6f5f1;
-  --ft-fg: #3d4152;
-  --ft-head: #0a1f44;
-  --ft-muted: #6b6f7c;
+  --ft-fg: #5a5a4c;
+  --ft-head: #4C4C3C;
+  --ft-muted: #6b6b5c;
   --ft-border: #e3e0d7;
   --ft-bot: #eceae3;
   --cta-bg: #0a1f44;
@@ -36,8 +38,10 @@
   --hdr-bg: #0a1f44;
   --hdr-fg: #e6eaf2;
   --hdr-border: #1d3566;
-  --ub-bg: #071530;
-  --ub-fg: #c9d1e0;
+  --ub-bg: #34342a;
+  --ub-fg: #f1f1ea;
+  --ub-hover: #ff9ab6;
+  --ub-icon: #ff6b93;
   --dd-bg: #0d2550;
   --dd-fg: #dfe4ee;
   --dd-hover: #11285a;
@@ -384,3 +388,9 @@ body {
 [data-mode="dark"] main .bg-green-50,
 [data-mode="dark"] main .bg-green-100 { background-color: rgb(34 197 94 / 0.14); }
 [data-mode="dark"] main .bg-blue-50 { background-color: rgb(59 130 246 / 0.14); }
+
+/* ── News category filter (dark mode) ── */
+[data-mode="dark"] main .news-filter:not(.is-on) { color: #dfe4ee; border-color: #2a4478; }
+[data-mode="dark"] main .news-filter.is-on { background: #4C4C3C; border-color: #6b6b56; }
+[data-mode="dark"] main .bg-gray-50\/50 { background-color: #0d2550; }
+[data-mode="dark"] main .hover\:bg-\[\#f8f9fc\]:hover { background-color: #11285a; }

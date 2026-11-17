@@ -28,7 +28,7 @@ export default function ThemeToggle({ labels }: { labels: { light: string; dark:
       onClick={toggle}
       aria-label={isDark ? labels.light : labels.dark}
       title={isDark ? labels.light : labels.dark}
-      className="flex items-center gap-0.5 rounded-full border border-(--hdr-border) p-0.5"
+      className="flex items-center gap-0.5 rounded-full border border-current/30 p-0.5"
     >
       <span className={seg(!isDark)}>
         <Sun />
