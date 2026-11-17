@@ -70,7 +70,7 @@ export const ACCR_CARDS: {
   { group: "cert", badge: "ISE", countries: ["kz"] },
   { group: "insp", logo: "/accreditation/anab.png", std: "ANAB – ISO/IEC 17020:2012", countries: ["kr", "cn", "vn"], site: "https://anab.ansi.org" },
   { group: "insp", logo: "/accreditation/tic-council.png", std: "TIC Council", countries: ["all"], site: "https://www.tic-council.org" },
-  { group: "insp", badge: "DGFT", countries: ["vn", "ru", "cn", "in"], site: "https://www.dgft.gov.in" },
+  { group: "insp", logo: "/accreditation/dgft.png", countries: ["vn", "ru", "cn", "in"], site: "https://www.dgft.gov.in" },
   { group: "insp", logo: "/accreditation/iei.png", countries: ["kr"], site: "https://www.ieindia.org" },
 ];
 

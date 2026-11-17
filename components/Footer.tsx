@@ -27,11 +27,11 @@ function findMenu(menus: MenuNode[], test: (href: string) => boolean): MenuNode 
 function Column({ title, items }: { title: string; items: LinkItem[] }) {
   return (
     <div>
-      <h4 className="mb-4 text-sm font-bold text-(--ft-head)">{title}</h4>
-      <ul className="space-y-2.5">
+      <h4 className="mb-3 text-[13.5px] font-bold text-(--ft-head)">{title}</h4>
+      <ul className="space-y-1.5">
         {items.map((it) => (
           <li key={it.id}>
-            <Link href={it.href} className="text-sm text-(--ft-fg) hover:text-(--brand) transition-colors">
+            <Link href={it.href} className="text-[13px] text-(--ft-fg) hover:text-(--brand) transition-colors">
               {it.label}
             </Link>
           </li>
@@ -92,20 +92,20 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
       </div>
 
       {/* 2단: 회사 · 서비스 · 고객지원 · 사무소 */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-12">
+      <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-9">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] gap-x-7 gap-y-9">
           <div>
             {/* 투명 배경 로고: 밝은/어두운 모드 모두 사용 */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/cerins_logo.png" alt="CERINS" className="h-11 w-auto mb-5" />
-            <p className="text-sm leading-relaxed text-(--ft-muted) mb-4 text-justify">{t.about}</p>
-            <div className="space-y-1.5 text-sm">
+            <img src="/cerins_logo.png" alt="CERINS" className="h-9 w-auto mb-3" />
+            <p className="text-[13px] leading-relaxed text-(--ft-muted) mb-3">{t.about}</p>
+            <div className="space-y-1 text-[13px]">
               <p>
                 <span className="font-semibold text-(--ft-head)">{t.headquarters}:</span> {t.hqAddress}
               </p>
               <p>
                 <span className="font-semibold text-(--ft-head)">{t.phone}:</span>{" "}
-                <a href="tel:+8223374611" className="hover:text-(--brand)">+82-2-337-4611</a>
+                <a href="tel:+8223374611" className="hover:text-(--brand)">+82 2 337 4611</a>
               </p>
               <p>
                 <span className="font-semibold text-(--ft-head)">{t.email}:</span>{" "}
@@ -118,13 +118,13 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
           {support && <Column title={support.label} items={supportItems} />}
 
           <div>
-            <h4 className="mb-4 text-sm font-bold text-(--ft-head)">{t.offices}</h4>
-            <ul className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-y-2.5 gap-x-6 text-sm">
+            <h4 className="mb-3 text-[13.5px] font-bold text-(--ft-head)">{t.offices}</h4>
+            <ul className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-1 gap-y-1.5 gap-x-6 text-[13px]">
               {t.cities.map((c) => (
                 <li key={c}>{c}</li>
               ))}
             </ul>
-            <Link href={officesHref} className="mt-4 inline-block text-sm font-semibold text-(--brand) hover:underline">
+            <Link href={officesHref} className="mt-2.5 inline-block text-[13px] font-semibold text-(--brand) hover:underline">
               {t.allOffices}
             </Link>
           </div>
@@ -133,7 +133,7 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
 
       {/* 3단: 저작권 · 약관 */}
       <div className="bg-(--ft-bot) border-t border-(--ft-border)">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-(--ft-muted)">
+        <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-(--ft-muted)">
           <p>
             © {new Date().getFullYear()} <span className="font-semibold text-(--brand)">CERINS</span>. {t.rights}
           </p>
