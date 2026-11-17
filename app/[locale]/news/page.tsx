@@ -49,6 +49,14 @@ export default async function NewsListPage({ params }: Props) {
     published_at: p.published_at,
     author: p.author ?? "CERINS",
     category: p.category === "regulation" ? "regulation" : "company",
+    // 카드 이미지: 썸네일 + 본문 이미지(최대 5장, 여러 장이면 카드에서 번갈아 표시). 없으면 기본 이미지.
+    images: Array.from(
+      new Set(
+        [p.thumbnail, ...Array.from(p.content.matchAll(/<img[^>]+src=["']([^"']+)["']/gi), (m) => m[1])].filter(
+          (x): x is string => !!x,
+        ),
+      ),
+    ).slice(0, 5),
   }));
 
   return (
