@@ -15,6 +15,14 @@ import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
 
+// 국가 페이지 본문 맨 앞의 <div class="cert-lead" data-items="…">…</div> 는
+// 상단 소개 박스에 표시 (없으면 공통 문구). data-items = 항목 제목 덮어쓰기(예: "Hạng Mục Tư Vấn").
+function splitCertLead(html: string): { lead: string | null; itemsTitle: string | null; rest: string } {
+  const m = (html || "").match(/^\s*<div class="cert-lead"(?:\s+data-items="([^"]*)")?>([\s\S]*?)<\/div>/);
+  if (!m) return { lead: null, itemsTitle: null, rest: html || "" };
+  return { lead: m[2], itemsTitle: m[1] || null, rest: html.slice(m[0].length) };
+}
+
 interface Props {
   params: Promise<{ locale: string; country: string }>;
 }
@@ -73,6 +81,7 @@ export default async function CertificationDetailPage({ params }: Props) {
     listPagesByTemplate("certification", code, page.page.id),
   ]);
   const sideNav = sideNavAll.filter((p) => p.page.slug !== "certification");
+  const { lead, itemsTitle, rest } = splitCertLead(page.translation.content);
 
   return (
     <>
@@ -109,17 +118,24 @@ export default async function CertificationDetailPage({ params }: Props) {
           </aside>
 
           <div className="flex-1 min-w-0">
-            <div className="bg-[#f0f4fa] border-l-4 border-[#c9a84c] rounded-r-lg px-5 py-4 mb-8">
-              <p className="text-sm text-(--brand) font-medium">
-                {t.certIntro.pre}<strong>{page.translation.title}</strong>{t.certIntro.post}
-              </p>
-            </div>
+            {lead ? (
+              <div
+                className="cert-lead bg-[#f6f5f1] border-l-4 border-[#E2014C] px-5 py-4 mb-8"
+                dangerouslySetInnerHTML={{ __html: lead }}
+              />
+            ) : (
+              <div className="bg-[#f0f4fa] border-l-4 border-[#c9a84c] rounded-r-lg px-5 py-4 mb-8">
+                <p className="text-sm text-(--brand) font-medium">
+                  {t.certIntro.pre}<strong>{page.translation.title}</strong>{t.certIntro.post}
+                </p>
+              </div>
+            )}
 
             {children.length > 0 && (
               <div className="mb-10">
                 <div className="flex items-center gap-3 mb-5">
                   <div className="w-1 h-6 bg-[#c9a84c] rounded" />
-                  <h2 className="text-xl font-bold text-(--brand)">{t.certItems}</h2>
+                  <h2 className="text-xl font-bold text-(--brand)">{itemsTitle ?? t.certItems}</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {children.map((c) => (
@@ -171,8 +187,9 @@ export default async function CertificationDetailPage({ params }: Props) {
             )}
 
             <div
-              className="post-content text-gray-600"
-              dangerouslySetInnerHTML={{ __html: page.translation.content }}
+              className={`post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-600`}
+              lang={code}
+              dangerouslySetInnerHTML={{ __html: rest }}
             />
 
 
