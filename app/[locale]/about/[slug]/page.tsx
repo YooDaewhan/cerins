@@ -4,7 +4,8 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import SidePhoto from "@/components/SidePhoto";
 import LocationMap from "@/components/LocationMap";
-import BrochureFlipbook from "@/components/BrochureFlipbook";
+import { AboutAccreditation, AboutDocsBox, AboutEthics, AboutIntro, AboutVision } from "@/components/about/AboutSections";
+import { ABOUT_SLUGS } from "@/src/lib/aboutContent";
 import {
   buildLocalizedPath,
   getAlternateUrls,
@@ -100,12 +101,21 @@ export default async function AboutDetailPage({ params }: Props) {
                   </Link>
                 ))}
               </nav>
+              <AboutDocsBox locale={code} />
             </div>
           </aside>
 
           <div className="flex-1 min-w-0">
             {slug === "location" ? (
               <LocationMap locale={code} />
+            ) : ABOUT_SLUGS.intro.includes(slug) ? (
+              <AboutIntro locale={code} />
+            ) : ABOUT_SLUGS.vision.includes(slug) ? (
+              <AboutVision locale={code} />
+            ) : ABOUT_SLUGS.ethics.includes(slug) ? (
+              <AboutEthics locale={code} />
+            ) : ABOUT_SLUGS.accr.includes(slug) ? (
+              <AboutAccreditation locale={code} />
             ) : (
               <div
                 className="post-content text-gray-600"
@@ -113,19 +123,6 @@ export default async function AboutDetailPage({ params }: Props) {
               />
             )}
 
-            {slug === "about-cerins" && <BrochureFlipbook locale={code} />}
-
-            <div className="mt-14 pt-6 border-t border-gray-100 flex items-center justify-between">
-              <Link href={buildLocalizedPath(code, "/about")} className="text-sm text-gray-400 hover:text-(--brand) transition flex items-center gap-1">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-                {chrome.backToAbout}
-              </Link>
-              <Link href={buildLocalizedPath(code, "/contact")} className="text-sm font-semibold text-white bg-(--brand) px-5 py-2 rounded hover:bg-[#0d2a5a] transition">
-                {chrome.contactUs}
-              </Link>
-            </div>
           </div>
           <SidePhoto
             url={page.translation.side_image}

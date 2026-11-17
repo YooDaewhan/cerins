@@ -123,27 +123,6 @@ export default async function InspectionItemPage({ params }: Props) {
               dangerouslySetInnerHTML={{ __html: page.translation.content }}
             />
 
-            <div className="mt-8 pt-6 border-t border-gray-100">
-              <Link
-                href={buildLocalizedPath(code, `/inspection/${slug}`)}
-                className="text-sm text-gray-400 hover:text-(--brand) transition flex items-center gap-1"
-              >
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 19l-7-7 7-7"
-                  />
-                </svg>
-                {t.backTo(parent.translation.title)}
-              </Link>
-            </div>
           </div>
           <SidePhoto
             url={page.translation.side_image}

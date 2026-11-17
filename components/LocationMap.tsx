@@ -3,7 +3,11 @@ import LocationGallery from "@/components/LocationGallery";
 import DeferredMapFrame from "@/components/DeferredMapFrame";
 import type { LocaleCode } from "@/src/lib/types";
 
+type OfficeKey = "kr" | "ru" | "kz" | "uz" | "cn" | "vn" | "in";
+
 interface MapLocation {
+  /** Office id — used for labels and display order. */
+  key: OfficeKey;
   label: string;
   address: string;
   /** Romanized address shown on non-Korean pages (falls back to `address`). */
@@ -24,19 +28,34 @@ interface MapLocation {
   mapProvider?: "google" | "baidu";
   /** Headquarters photos shown next to the map. */
   images?: string[];
+  /** Chat apps for this office, e.g. [{ "app": "zalo", "number": "+84 ..." }] */
+  messengers?: { app: "whatsapp" | "zalo" | "wechat"; number: string }[];
 }
 
-const locations = (locationsData.locations ?? []) as MapLocation[];
+// Display order (matches the footer): Seoul → Moscow → Almaty → Tashkent → Shanghai → Ho Chi Minh City → Gujarat
+const ORDER: OfficeKey[] = ["kr", "ru", "kz", "uz", "cn", "vn", "in"];
+const locations = ((locationsData.locations ?? []) as MapLocation[])
+  .slice()
+  .sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
 
-// 지점명(도시·국가)과 캡션만 언어별. 주소/전화/이메일은 공통. LABELS 순서는 locations 순서와 일치.
-const LABELS: Record<LocaleCode, string[]> = {
-  ko: ["본사 · 서울, 대한민국", "모스크바, 러시아", "알마티, 카자흐스탄", "구자라트, 인도", "호치민, 베트남", "상하이, 중국", "타슈켄트, 우즈베키스탄"],
-  en: ["Head Office · Seoul, Korea", "Moscow, Russia", "Almaty, Kazakhstan", "Gujarat, India", "Ho Chi Minh City, Vietnam", "Shanghai, China", "Tashkent, Uzbekistan"],
-  ja: ["本社 · ソウル, 韓国", "モスクワ, ロシア", "アルマトイ, カザフスタン", "グジャラート, インド", "ホーチミン, ベトナム", "上海, 中国", "タシケント, ウズベキスタン"],
-  zh: ["总部 · 首尔, 韩国", "莫斯科, 俄罗斯", "阿拉木图, 哈萨克斯坦", "古吉拉特, 印度", "胡志明市, 越南", "上海, 中国", "塔什干, 乌兹别克斯坦"],
-  ru: ["Головной офис · Сеул, Корея", "Москва, Россия", "Алматы, Казахстан", "Гуджарат, Индия", "Хошимин, Вьетнам", "Шанхай, Китай", "Ташкент, Узбекистан"],
-  kk: ["Бас кеңсе · Сеул, Корея", "Мәскеу, Ресей", "Алматы, Қазақстан", "Гуджарат, Үндістан", "Хошимин, Вьетнам", "Шанхай, Қытай", "Ташкент, Өзбекстан"],
-  vi: ["Trụ sở chính · Seoul, Hàn Quốc", "Moscow, Nga", "Almaty, Kazakhstan", "Gujarat, Ấn Độ", "TP. Hồ Chí Minh, Việt Nam", "Thượng Hải, Trung Quốc", "Tashkent, Uzbekistan"],
+// City, country per language; HQ gets a small "(headquarters)" suffix.
+const CITY: Record<LocaleCode, Record<OfficeKey, string>> = {
+  ko: { kr: "서울, 대한민국", ru: "모스크바, 러시아", kz: "알마티, 카자흐스탄", uz: "타슈켄트, 우즈베키스탄", cn: "상하이, 중국", vn: "호치민, 베트남", in: "구자라트, 인도" },
+  en: { kr: "Seoul, Korea", ru: "Moscow, Russia", kz: "Almaty, Kazakhstan", uz: "Tashkent, Uzbekistan", cn: "Shanghai, China", vn: "Ho Chi Minh City, Vietnam", in: "Gujarat, India" },
+  ja: { kr: "ソウル, 韓国", ru: "モスクワ, ロシア", kz: "アルマトイ, カザフスタン", uz: "タシケント, ウズベキスタン", cn: "上海, 中国", vn: "ホーチミン, ベトナム", in: "グジャラート, インド" },
+  zh: { kr: "首尔, 韩国", ru: "莫斯科, 俄罗斯", kz: "阿拉木图, 哈萨克斯坦", uz: "塔什干, 乌兹别克斯坦", cn: "上海, 中国", vn: "胡志明市, 越南", in: "古吉拉特, 印度" },
+  ru: { kr: "Сеул, Корея", ru: "Москва, Россия", kz: "Алматы, Казахстан", uz: "Ташкент, Узбекистан", cn: "Шанхай, Китай", vn: "Хошимин, Вьетнам", in: "Гуджарат, Индия" },
+  kk: { kr: "Сеул, Корея", ru: "Мәскеу, Ресей", kz: "Алматы, Қазақстан", uz: "Ташкент, Өзбекстан", cn: "Шанхай, Қытай", vn: "Хошимин, Вьетнам", in: "Гуджарат, Үндістан" },
+  vi: { kr: "Seoul, Hàn Quốc", ru: "Moscow, Nga", kz: "Almaty, Kazakhstan", uz: "Tashkent, Uzbekistan", cn: "Thượng Hải, Trung Quốc", vn: "TP. Hồ Chí Minh, Việt Nam", in: "Gujarat, Ấn Độ" },
+};
+const HQ: Record<LocaleCode, string> = {
+  ko: "본사", en: "Headquarters", ja: "本社", zh: "总部", ru: "головной офис", kk: "бас кеңсе", vi: "Trụ sở chính",
+};
+
+const MESSENGER: Record<"whatsapp" | "zalo" | "wechat", { label: string; color: string; href: (n: string) => string | null }> = {
+  whatsapp: { label: "WhatsApp", color: "#25D366", href: (n) => `https://wa.me/${n.replace(/\D/g, "")}` },
+  zalo: { label: "Zalo", color: "#0068FF", href: (n) => `https://zalo.me/${n.replace(/\D/g, "").replace(/^84/, "0")}` },
+  wechat: { label: "WeChat", color: "#07C160", href: () => null },
 };
 
 const CAPTIONS: Record<
@@ -64,7 +83,7 @@ function embedUrl(loc: MapLocation) {
 
 export default function LocationMap({ locale }: { locale: LocaleCode }) {
   if (locations.length === 0) return null;
-  const labels = LABELS[locale];
+  const city = CITY[locale] ?? CITY.en;
   const cap = CAPTIONS[locale];
 
   return (
@@ -73,19 +92,50 @@ export default function LocationMap({ locale }: { locale: LocaleCode }) {
         <div key={i}>
           <div className="flex items-center gap-3 mb-4">
             <div className="w-1 h-6 bg-[#c9a84c] rounded" />
-            <h2 className="text-xl font-bold text-(--brand)">{labels[i] ?? loc.label}</h2>
+            <h2 className="text-xl font-bold text-(--brand)">
+              {city[loc.key] ?? loc.label}
+              {loc.key === "kr" && (
+                <span className="ml-2 text-sm font-semibold text-gray-500">({HQ[locale] ?? HQ.en})</span>
+              )}
+            </h2>
           </div>
 
           <div className="pl-4 space-y-1 mb-5 text-gray-600 leading-relaxed">
             <p>{locale === "ko" ? loc.address : (loc.addressIntl ?? loc.address)}</p>
-            {loc.tel && (
-              <p>
-                <span className="font-semibold text-(--brand)">{cap.tel}</span> {loc.tel}
+            {(loc.tel || loc.email) && (
+              <p className="flex flex-wrap gap-x-6 gap-y-1">
+                {loc.tel && (
+                  <span>
+                    <span className="font-semibold text-(--brand)">{cap.tel}</span>{" "}
+                    <a href={`tel:${loc.tel.replace(/\s/g, "")}`} className="hover:text-(--brand)">{loc.tel}</a>
+                  </span>
+                )}
+                {loc.email && (
+                  <span>
+                    <span className="font-semibold text-(--brand)">{cap.email}</span>{" "}
+                    <a href={`mailto:${loc.email}`} className="hover:text-(--brand)">{loc.email}</a>
+                  </span>
+                )}
               </p>
             )}
-            {loc.email && (
-              <p>
-                <span className="font-semibold text-(--brand)">{cap.email}</span> {loc.email}
+            {loc.messengers && loc.messengers.length > 0 && (
+              <p className="flex flex-wrap items-center gap-2 pt-1">
+                {loc.messengers.map((m, k, all) => {
+                  const sameNumber = all.every((x) => x.number === all[0].number);
+                  const cfg = MESSENGER[m.app];
+                  const href = cfg.href(m.number);
+                  const chip = (
+                    <span className="inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold text-white" style={{ background: cfg.color }}>
+                      {cfg.label}
+                    </span>
+                  );
+                  return (
+                    <span key={k} className={`inline-flex items-center gap-1.5 ${sameNumber ? "" : "mr-3"}`}>
+                      {href ? <a href={href} target="_blank" rel="noopener">{chip}</a> : chip}
+                      {(!sameNumber || k === all.length - 1) && <span className="text-sm ml-1">{m.number}</span>}
+                    </span>
+                  );
+                })}
               </p>
             )}
           </div>

@@ -164,14 +164,6 @@ export default async function InspectionDetailPage({ params }: Props) {
             />
 
 
-            <div className="mt-8 pt-6 border-t border-gray-100">
-              <Link href={buildLocalizedPath(code, "/inspection")} className="text-sm text-gray-400 hover:text-(--brand) transition flex items-center gap-1">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-                {t.backToInspection}
-              </Link>
-            </div>
           </div>
           <SidePhoto
             url={page.translation.side_image}
