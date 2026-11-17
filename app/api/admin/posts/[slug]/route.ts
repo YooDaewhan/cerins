@@ -9,6 +9,7 @@ import {
   type PostTranslationInput,
 } from "@/src/lib/posts";
 import type { LocaleCode } from "@/src/lib/types";
+import { isNewsMarket } from "@/src/lib/markets";
 
 const BOARD_CODE = "news";
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -73,6 +74,7 @@ function validateTranslation(
       popup_start,
       popup_end,
       category: t.category === "regulation" || t.category === "other" ? t.category : "company",
+      market: t.market === undefined ? undefined : isNewsMarket(t.market) ? t.market : null,
       published_at,
     },
   };

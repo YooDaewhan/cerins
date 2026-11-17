@@ -1,6 +1,7 @@
 import type { RowDataPacket } from "mysql2/promise";
 import { getPool } from "@/src/lib/db";
 import { sanitizePostHtml } from "@/src/lib/sanitizeHtml";
+import { isNewsMarket } from "@/src/lib/markets";
 import type { LocaleCode } from "@/src/lib/types";
 
 export const SUPPORTED_POST_LOCALES: LocaleCode[] = [
@@ -25,6 +26,7 @@ export interface AdminPostTranslation {
   popup_start: string | null;
   popup_end: string | null;
   category: string;
+  market: string | null;
   published_at: string;
 }
 
@@ -49,6 +51,7 @@ interface PostRow extends RowDataPacket {
   popup_start: string | null;
   popup_end: string | null;
   category?: string | null;
+  market?: string | null;
   published_at: string;
 }
 
@@ -67,6 +70,7 @@ function rowToTranslation(row: PostRow): AdminPostTranslation {
     popup_start: row.popup_start,
     popup_end: row.popup_end,
     category: row.category ?? "company",
+    market: row.market ?? null,
     published_at: row.published_at,
   };
 }
@@ -122,6 +126,7 @@ export interface PostTranslationInput {
   popup_end?: string | null;
   // 뉴스 분류 (뉴스 게시판만). 저장 시 같은 slug 의 모든 언어판에 동일하게 적용.
   category?: string;
+  market?: string | null;
   published_at: string;
 }
 
@@ -255,6 +260,15 @@ export async function upsertPostGroup(
       await conn.execute(
         "UPDATE posts SET category = ? WHERE board_code = ? AND slug = ?",
         [cat, boardCode, slug],
+      );
+    }
+
+    // 시장 태그도 글 단위로 모든 언어판에 맞춘다. 빈 값("") = 태그 없음.
+    const mk = Object.values(translations).find((t) => t && t.market !== undefined)?.market;
+    if (mk !== undefined) {
+      await conn.execute(
+        "UPDATE posts SET market = ? WHERE board_code = ? AND slug = ?",
+        [isNewsMarket(mk) ? mk : null, boardCode, slug],
       );
     }
 

@@ -114,6 +114,8 @@ export interface Post {
   popup_end: string | null;
   // 뉴스 분류: company=회사 소식, regulation=시장 소식, other=기타 소식
   category?: string;
+  // 시장 태그 (vn, ru, kz, …) / Thị trường. null = không gắn
+  market?: string | null;
   published_at: string;
   created_at: string;
   updated_at: string;

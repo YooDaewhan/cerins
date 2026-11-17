@@ -1,0 +1,26 @@
+// 뉴스 시장(국가/지역) 태그 — Thị trường của bài tin. 글 단위(모든 언어판 동일).
+import type { LocaleCode } from "@/src/lib/types";
+
+export const NEWS_MARKETS = ["vn", "ru", "kz", "uz", "in", "cn", "kr", "eu", "global"] as const;
+export type NewsMarket = (typeof NEWS_MARKETS)[number];
+
+const L: Record<NewsMarket, Record<string, string>> = {
+  vn: { vi: "Việt Nam", en: "Vietnam", ko: "베트남", ru: "Вьетнам", kk: "Вьетнам", zh: "越南", ja: "ベトナム" },
+  ru: { vi: "Nga / EAEU", en: "Russia / EAEU", ko: "러시아 / EAEU", ru: "Россия / ЕАЭС", kk: "Ресей / ЕАЭО", zh: "俄罗斯 / 欧亚经济联盟", ja: "ロシア / EAEU" },
+  kz: { vi: "Kazakhstan", en: "Kazakhstan", ko: "카자흐스탄", ru: "Казахстан", kk: "Қазақстан", zh: "哈萨克斯坦", ja: "カザフスタン" },
+  uz: { vi: "Uzbekistan", en: "Uzbekistan", ko: "우즈베키스탄", ru: "Узбекистан", kk: "Өзбекстан", zh: "乌兹别克斯坦", ja: "ウズベキスタン" },
+  in: { vi: "Ấn Độ", en: "India", ko: "인도", ru: "Индия", kk: "Үндістан", zh: "印度", ja: "インド" },
+  cn: { vi: "Trung Quốc", en: "China", ko: "중국", ru: "Китай", kk: "Қытай", zh: "中国", ja: "中国" },
+  kr: { vi: "Hàn Quốc", en: "Korea", ko: "한국", ru: "Корея", kk: "Корея", zh: "韩国", ja: "韓国" },
+  eu: { vi: "EU", en: "EU", ko: "EU", ru: "ЕС", kk: "ЕО", zh: "欧盟", ja: "EU" },
+  global: { vi: "Quốc tế", en: "Global", ko: "국제", ru: "Международные", kk: "Халықаралық", zh: "国际", ja: "国際" },
+};
+
+export function isNewsMarket(v: unknown): v is NewsMarket {
+  return typeof v === "string" && (NEWS_MARKETS as readonly string[]).includes(v);
+}
+
+export function marketLabel(m: string | null | undefined, locale: LocaleCode | string): string {
+  if (!isNewsMarket(m)) return "";
+  return L[m][locale] ?? L[m].en;
+}

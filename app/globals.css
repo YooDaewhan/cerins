@@ -540,3 +540,7 @@ main .news-row:hover .news-title,
 [data-mode="dark"] .post-content .cf .ok b { color: #5fd08e; }
 [data-mode="dark"] .post-content .cf .no { background: #1a2740; }
 [data-mode="dark"] .post-content .cf .no b { color: #c3cbdb; }
+/* News: opening paragraph (lead) — straight text, slightly larger, darker */
+.post-content p.lead { font-size: 1.06rem; color: #2d2d24; font-weight: 500; line-height: 1.7; }
+[data-mode="dark"] .post-content p.lead { color: #e6eaf2; }
+[data-mode="dark"] main .news-mkt { color: #9aa5bd; }

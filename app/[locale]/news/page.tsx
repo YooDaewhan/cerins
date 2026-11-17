@@ -9,6 +9,7 @@ import { isLocale } from "@/src/lib/i18n";
 import PageHero from "@/components/PageHero";
 import NewsListClient, { type NewsListRow } from "./NewsListClient";
 import type { LocaleCode } from "@/src/lib/types";
+import { marketLabel } from "@/src/lib/markets";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -49,6 +50,7 @@ export default async function NewsListPage({ params }: Props) {
     published_at: p.published_at,
     author: p.author ?? "CERINS",
     category: p.category === "regulation" || p.category === "other" ? p.category : "company",
+    market: marketLabel(p.market, code),
     // 카드 이미지: 썸네일 → 본문 첫 이미지 (첫 장만 표시). 없으면 기본 이미지.
     images: Array.from(
       new Set(

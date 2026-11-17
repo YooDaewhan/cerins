@@ -38,6 +38,7 @@ export default async function AdminPostEditPage({ params }: Props) {
       popup_start: t.popup_start,
       popup_end: t.popup_end,
       category: t.category,
+      market: t.market,
       published_at: t.published_at,
     };
   }

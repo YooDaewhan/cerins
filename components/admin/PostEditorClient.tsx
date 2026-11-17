@@ -1,5 +1,6 @@
 "use client";
 
+import { NEWS_MARKETS, marketLabel } from "@/src/lib/markets";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -22,6 +23,7 @@ interface FormState {
   popup_start: string;
   popup_end: string;
   category: string;
+  market: string;
   published_at: string;
 }
 
@@ -38,6 +40,7 @@ function emptyForm(): FormState {
     popup_start: "",
     popup_end: "",
     category: "company",
+    market: "",
     published_at: todayIso(),
   };
 }
@@ -62,6 +65,7 @@ interface InitialTranslation {
   popup_start?: string | null;
   popup_end?: string | null;
   category?: string;
+  market?: string | null;
   published_at: string;
 }
 
@@ -113,6 +117,7 @@ export default function PostEditorClient({
         popup_start: t.popup_start ?? "",
         popup_end: t.popup_end ?? "",
         category: t.category ?? "company",
+        market: t.market ?? "",
         published_at: t.published_at,
       };
     }
@@ -376,6 +381,23 @@ export default function PostEditorClient({
             </Field>
           )}
           {listSlug === "posts" && (
+            <Field label="시장 (Thị trường)">
+              <select
+                value={form.market}
+                onChange={(e) => update({ market: e.target.value })}
+                className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
+              >
+                <option value="">— 없음 · Không gắn —</option>
+                {NEWS_MARKETS.map((m) => (
+                  <option key={m} value={m}>
+                    {marketLabel(m, "ko")} · {marketLabel(m, "vi")}
+                  </option>
+                ))}
+              </select>
+              <p className="text-[11px] text-gray-400 mt-1">모든 언어판에 같은 시장이 적용됩니다.</p>
+            </Field>
+          )}
+          {listSlug === "posts" && (
             <Field label="팝업">
               <div className="flex flex-wrap items-center gap-4 pt-1.5">
                 <label className="inline-flex items-center gap-2 text-sm">
@@ -511,6 +533,7 @@ function serialize(f: FormState) {
     popup_start: f.popup_start || null,
     popup_end: f.popup_end || null,
     category: f.category,
+    market: f.market || null,
     published_at: f.published_at,
   };
 }

@@ -65,6 +65,13 @@ export function normalizeNewsContent(html: string, title: string): string {
     if (h && t && (h === t || h.startsWith(t) || t.startsWith(h))) blocks.splice(firstIdx, 1);
   }
 
+  // 1b) an opening paragraph written entirely in italics becomes a plain "lead" paragraph (less italic text)
+  const leadIdx = blocks.findIndex((b) => !isEmpty(b) && !isPhotoOnly(b));
+  if (leadIdx >= 0) {
+    const m = blocks[leadIdx].match(/^\s*<p>\s*<(em|i)>([\s\S]*)<\/\1>\s*<\/p>\s*$/i);
+    if (m && !/<(em|i)>/i.test(m[2])) blocks[leadIdx] = `<p class="lead">${m[2]}</p>`;
+  }
+
   // 2) trailing photo-only blocks → top
   const tail: string[] = [];
   let i = blocks.length - 1;

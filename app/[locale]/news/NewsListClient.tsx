@@ -18,6 +18,8 @@ export interface NewsListRow {
   published_at: string;
   author: string;
   category: "company" | "regulation" | "other";
+  // 시장 이름 (이미 현재 언어로 번역됨) / Tên thị trường, "" = không có
+  market: string;
   images: string[];
 }
 
@@ -158,6 +160,7 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
               </div>
               <div className={`news-cat mt-3 text-[12px] font-semibold uppercase tracking-wide ${catColor(item.category)}`}>
                 {catLabel(item.category)}
+                {item.market ? ` · ${item.market}` : ""}
               </div>
               <h3 className="mt-1 mb-1.5 text-base font-semibold leading-snug text-gray-900 line-clamp-2 transition-colors">
                 {item.title}
@@ -183,6 +186,7 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
                 >
                   {catLabel(item.category)}
                 </span>
+                {item.market && <span className="news-mkt block mt-1 text-xs text-gray-500">{item.market}</span>}
               </span>
               <span>
                 <span className="news-title block text-[15px] font-semibold text-gray-900 transition-colors">
@@ -190,7 +194,8 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
                 </span>
                 <span className="text-[13.5px] text-gray-500 mt-0.5 line-clamp-1">{item.summary}</span>
                 <span className="sm:hidden block text-xs text-gray-400 mt-1">
-                  {catLabel(item.category)} · {item.published_at}
+                  {catLabel(item.category)}
+                  {item.market ? ` · ${item.market}` : ""} · {item.published_at}
                 </span>
               </span>
               <span className="hidden sm:block text-sm text-gray-500 text-right">{item.published_at}</span>

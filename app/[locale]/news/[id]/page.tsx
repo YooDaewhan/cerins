@@ -11,6 +11,7 @@ import {
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
+import { marketLabel } from "@/src/lib/markets";
 
 export const dynamic = "force-dynamic";
 
@@ -47,6 +48,8 @@ export default async function NewsDetailPage({ params }: Props) {
   const prev = allPosts[idx + 1] ?? null;
   const next = allPosts[idx - 1] ?? null;
   const author = item.author ?? "CERINS";
+  const nt = siteText(code).news;
+  const mkt = marketLabel(item.market, code);
 
   return (
     <>
@@ -68,10 +71,21 @@ export default async function NewsDetailPage({ params }: Props) {
 
         <article className="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
           <div className="border-b border-gray-100 px-8 py-6">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="text-xs font-semibold bg-(--brand) text-white px-2.5 py-0.5 rounded">
-                NEWS
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <span
+                className={`text-xs font-semibold px-2.5 py-0.5 rounded ${
+                  item.category === "regulation"
+                    ? "bg-[#E2014C] text-white"
+                    : item.category === "other"
+                      ? "bg-gray-500 text-white"
+                      : "bg-[#efeee8] text-[#4C4C3C]"
+                }`}
+              >
+                {item.category === "regulation" ? nt.catRegulation : item.category === "other" ? nt.catOther : nt.catCompany}
               </span>
+              {mkt && (
+                <span className="text-xs font-semibold bg-[#4C4C3C] text-white px-2.5 py-0.5 rounded">{mkt}</span>
+              )}
             </div>
             <h1 className="text-xl sm:text-2xl font-bold text-(--brand) leading-snug mb-4">
               {item.title}
@@ -93,9 +107,6 @@ export default async function NewsDetailPage({ params }: Props) {
           </div>
 
           <div className="px-8 py-8">
-            <p className="text-base text-(--brand) font-medium leading-relaxed border-l-4 border-[#c9a84c] pl-4 mb-6 italic">
-              {item.summary}
-            </p>
             <div
               className="post-content news-body text-gray-700 leading-relaxed text-base"
               dangerouslySetInnerHTML={{ __html: normalizeNewsContent(item.content, item.title) }}
