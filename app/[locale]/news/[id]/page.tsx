@@ -108,7 +108,7 @@ export default async function NewsDetailPage({ params }: Props) {
 
           <div className="px-8 py-8">
             <div
-              className="post-content news-body text-gray-700 leading-relaxed text-base"
+              lang={code} className={`post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-700 leading-relaxed text-base`}
               dangerouslySetInnerHTML={{ __html: normalizeNewsContent(item.content, item.title) }}
             />
           </div>
