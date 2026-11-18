@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import ThemeProvider from "@/components/ThemeProvider";
 import ContactModal from "@/components/ContactModal";
 import CookieConsent from "@/components/CookieConsent";
+import ChatFloat from "@/components/ChatFloat";
 import NewsPopup from "@/components/NewsPopup";
 import {
   getEnabledLocales,
@@ -56,6 +57,7 @@ export default async function LocaleLayout({
       <main className="flex-1 pt-[var(--header-h,5rem)]">{children}</main>
       <NewsPopup posts={popupPosts} locale={code} />
       <ContactModal locale={code} />
+      <ChatFloat locale={code} />
       <CookieConsent locale={code} />
       <Footer
         menus={menus}

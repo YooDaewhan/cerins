@@ -616,3 +616,11 @@ main .news-row:hover .news-title,
 .post-content.cjk .ctb td, .post-content.cjk .ctb th { text-align: start; }
 /* News gallery tiles */
 .news-gallery .ng-tile { cursor: zoom-in; }
+
+/* Floating chat button (Zalo / WhatsApp / WeChat): pulsing rings + a short shake every few seconds */
+@keyframes chatRing { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes chatShake { 0%, 86%, 100% { transform: rotate(0); } 88% { transform: rotate(-12deg); } 92% { transform: rotate(12deg); } 96% { transform: rotate(-8deg); } }
+.chat-float-ring { animation: chatRing 1.8s ease-out infinite; pointer-events: none; }
+.chat-float-ring2 { animation-delay: .9s; }
+.chat-float-btn { animation: chatShake 3s infinite; }
+@media (prefers-reduced-motion: reduce) { .chat-float-ring, .chat-float-btn { animation: none; } }
