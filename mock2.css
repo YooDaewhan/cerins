@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a2e;
+  --brand: #B4123A;
+  --brand-dark: #9b0f32;
+  --on-brand: #0a1f44;
+  --gold: #c9a84c;
+  --surface: #faf9f6;
+  --surface-2: #f3f1ea;
+  --ink-muted: #5a6478;
+  --hairline: rgba(10, 31, 68, 0.10);
+}
+
+/* ── Light / dark mode for header & footer (data-mode on <html>) ── */
+:root {
+  --hdr-bg: #ffffff;
+  --hdr-fg: #1f2937;
+  --hdr-border: rgba(10, 31, 68, 0.10);
+  --ub-bg: #f3f1ea;
+  --ub-fg: #4b5060;
+  --dd-bg: #ffffff;
+  --dd-fg: #374151;
+  --dd-hover: #f3f1ea;
+  --menu-fill: #4C4C3C;
+  --ft-bg: #f6f5f1;
+  --ft-fg: #3d4152;
+  --ft-head: #0a1f44;
+  --ft-muted: #6b6f7c;
+  --ft-border: #e3e0d7;
+  --ft-bot: #eceae3;
+  --cta-bg: #0a1f44;
+}
+[data-mode="dark"] {
+  --hdr-bg: #0a1f44;
+  --hdr-fg: #e6eaf2;
+  --hdr-border: #1d3566;
+  --ub-bg: #071530;
+  --ub-fg: #c9d1e0;
+  --dd-bg: #0d2550;
+  --dd-fg: #dfe4ee;
+  --dd-hover: #11285a;
+  --menu-fill: #B4123A;
+  --ft-bg: #071530;
+  --ft-fg: #c9d1e0;
+  --ft-head: #ffffff;
+  --ft-muted: #8e9ab3;
+  --ft-border: #1d3566;
+  --ft-bot: #050f24;
+  --cta-bg: #0d2550;
+}
+.logo-dark { display: none; }
+[data-mode="dark"] .logo-light { display: none; }
+[data-mode="dark"] .logo-dark { display: block; }
+
+[data-theme="navy"] {
+  --brand: #0a1f44;
+  --brand-dark: #071530;
+  --on-brand: #B4123A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* 기본 호버 전환(150ms)이 툭 끊겨서, 조금 길고 끝이 부드럽게 멈추는 곡선으로. */
+  --default-transition-duration: 250ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* 헤더는 메뉴가 두 줄이면 높아진다. 고정 4rem이면 앵커가 헤더 뒤로 숨는다. */
+  scroll-padding-top: var(--header-h, 4rem);
+}
+
+/* 풀스크린 스냅은 홈에서만. 전역으로 두면 다른 페이지에서는 유일한 스냅 대상인
+   Footer로 화면이 끌려간다 - 저장 등으로 높이가 바뀔 때마다 재스냅이 걸린다. */
+html:has(.snap-page) {
+  scroll-snap-type: y proximity;
+}
+
+/* 페이지 진입. fill-mode는 backwards만 - 끝난 뒤에도 transform이 남으면
+   안쪽의 position: fixed 요소(모달 등)가 이 div 기준으로 붙어 버린다. */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* 서브페이지 상단 배너: 배경 천천히 줌아웃 + 글자 순차 페이드업. 한 번만 재생. */
+@keyframes hero-zoom {
+  from { transform: scale(1.06); }
+}
+/* 살짝 흐릿하게 떠오르며 선명해지는 정도. 색·레이아웃은 건드리지 않는다. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+}
+@keyframes line-grow {
+  from { transform: scaleX(0); }
+}
+/* 스크롤로 화면에 들어올 때 페이드업. animation-timeline 미지원 브라우저는 그냥 정적으로 보인다. */
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(16px); filter: blur(3px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-zoom { animation: hero-zoom 2.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .rise-in { animation: rise-in 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .line-grow { transform-origin: left; animation: line-grow 0.9s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@keyframes popup-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Tiptap editor + post content shared typography */
+.tiptap-prose,
+.post-content {
+  line-height: 1.7;
+}
+.tiptap-prose p,
+.post-content p {
+  margin: 0.6em 0;
+}
+.tiptap-prose h1,
+.post-content h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 1.2em 0 0.5em;
+  color: var(--brand);
+}
+.tiptap-prose h2,
+.post-content h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 1.2em 0 0.5em;
+  color: var(--brand);
+}
+.tiptap-prose h3,
+.post-content h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 1em 0 0.4em;
+}
+.tiptap-prose h4,
+.post-content h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1em 0 0.4em;
+}
+.tiptap-prose ul,
+.post-content ul {
+  list-style: disc;
+  padding-left: 1.4em;
+  margin: 0.6em 0;
+}
+.tiptap-prose ol,
+.post-content ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+  margin: 0.6em 0;
+}
+.tiptap-prose li,
+.post-content li {
+  margin: 0.2em 0;
+}
+.tiptap-prose blockquote,
+.post-content blockquote {
+  border-left: 3px solid var(--gold);
+  padding: 0.2em 0 0.2em 0.9em;
+  margin: 0.8em 0;
+  color: #555;
+  font-style: italic;
+}
+.tiptap-prose a,
+.post-content a {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.tiptap-prose img,
+.post-content img,
+.tiptap-prose video,
+.post-content video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin: 0.8em 0;
+}
+.tiptap-prose video,
+.post-content video {
+  display: block;
+  width: 100%;
+}
+/* 이미지 드래그 리사이즈 핸들 (에디터 전용) */
+.tiptap-prose [data-resize-container] {
+  max-width: 100%;
+}
+.tiptap-prose [data-resize-handle] {
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  background: var(--brand);
+  border: 1px solid #fff;
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.tiptap-prose [data-resize-wrapper]:hover [data-resize-handle],
+.tiptap-prose .ProseMirror-selectednode [data-resize-handle] {
+  opacity: 1;
+}
+.tiptap-prose [data-resize-handle="top-left"],
+.tiptap-prose [data-resize-handle="bottom-right"] {
+  cursor: nwse-resize;
+}
+.tiptap-prose [data-resize-handle="top-right"],
+.tiptap-prose [data-resize-handle="bottom-left"] {
+  cursor: nesw-resize;
+}
+.tiptap-prose code,
+.post-content code {
+  background: #f4f4f6;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.tiptap-prose pre,
+.post-content pre {
+  background: #1f2330;
+  color: #f4f4f6;
+  padding: 0.9em 1em;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.8em 0;
+}
+.tiptap-prose hr,
+.post-content hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 1.4em 0;
+}
+.tiptap-prose table,
+.post-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.9em 0;
+  table-layout: fixed;
+  overflow: hidden;
+}
+.tiptap-prose th,
+.post-content th,
+.tiptap-prose td,
+.post-content td {
+  border: 1px solid #d1d5db;
+  padding: 0.5em 0.7em;
+  vertical-align: top;
+  text-align: left;
+}
+.tiptap-prose th,
+.post-content th {
+  background: #f4f4f6;
+  font-weight: 700;
+}
+/* 편집 중 셀 선택 하이라이트 */
+.tiptap-prose .selectedCell:after {
+  background: rgba(37, 99, 235, 0.1);
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tiptap-prose td,
+.tiptap-prose th {
+  position: relative;
+}
+.tiptap-prose .is-editor-empty:first-child::before {
+  color: #9ca3af;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+/* ── Dark mode for page bodies (wave 2) ──
+   Pages use Tailwind's light utility classes directly; in dark mode we remap
+   the common ones inside <main>. Admin pages stay light (ThemeProvider). */
+[data-mode="dark"] {
+  --background: #0b1b3a;
+  --foreground: #e6eaf2;
+  --surface: #0d2248;
+  --surface-2: #10264f;
+  --ink-muted: #9aa6bd;
+  --hairline: #1d3566;
+  color-scheme: dark;
+}
+[data-mode="dark"] body { background: #0b1b3a; color: #e6eaf2; }
+[data-mode="dark"] main .bg-white { background-color: #10264f; }
+[data-mode="dark"] main .bg-gray-50,
+[data-mode="dark"] main .bg-\[\#f8f9fc\],
+[data-mode="dark"] main .bg-\[\#faf9f6\],
+[data-mode="dark"] main .bg-\[\#f6f5f1\] { background-color: #0d2248; }
+[data-mode="dark"] main .bg-gray-100,
+[data-mode="dark"] main .bg-\[\#f3f1ea\] { background-color: #132c5a; }
+[data-mode="dark"] main .bg-gray-200 { background-color: #1a3566; }
+[data-mode="dark"] main .bg-white\/60,
+[data-mode="dark"] main .bg-white\/80,
+[data-mode="dark"] main .bg-white\/90 { background-color: rgb(16 38 79 / 0.85); }
+[data-mode="dark"] main .text-gray-900,
+[data-mode="dark"] main .text-gray-800,
+[data-mode="dark"] main .text-black { color: #f1f4f9; }
+[data-mode="dark"] main .text-gray-700 { color: #dfe4ee; }
+[data-mode="dark"] main .text-gray-600 { color: #c3cbdb; }
+[data-mode="dark"] main .text-gray-500 { color: #9aa6bd; }
+[data-mode="dark"] main .text-gray-400 { color: #8190aa; }
+[data-mode="dark"] main .text-gray-300 { color: #5f6f8c; }
+[data-mode="dark"] main .text-\[\#0a1f44\],
+[data-mode="dark"] main .text-\(--on-brand\) { color: #ffffff; }
+[data-mode="dark"] main .border-gray-100,
+[data-mode="dark"] main .border-gray-200,
+[data-mode="dark"] main .border-gray-300 { border-color: #1d3566; }
+[data-mode="dark"] main .divide-gray-100 > * + *,
+[data-mode="dark"] main .divide-gray-200 > * + * { border-color: #1d3566; }
+[data-mode="dark"] main input:not([type="checkbox"]):not([type="radio"]),
+[data-mode="dark"] main select,
+[data-mode="dark"] main textarea { background-color: #0d2248; color: #e6eaf2; border-color: #2a4677; }
+[data-mode="dark"] main input::placeholder,
+[data-mode="dark"] main textarea::placeholder { color: #7d8aa3; }
+[data-mode="dark"] main .hover\:bg-gray-50:hover,
+[data-mode="dark"] main .hover\:bg-gray-100:hover { background-color: #163265; }
+/* Article / page content from the editor */
+[data-mode="dark"] .post-content { color: #dfe4ee; }
+[data-mode="dark"] .post-content h1,
+[data-mode="dark"] .post-content h2,
+[data-mode="dark"] .post-content h3,
+[data-mode="dark"] .post-content h4 { color: #ffffff; }
+[data-mode="dark"] .post-content th { background-color: #132c5a; color: #ffffff; }
+[data-mode="dark"] .post-content td,
+[data-mode="dark"] .post-content th,
+[data-mode="dark"] .post-content table { border-color: #1d3566; }
+[data-mode="dark"] .post-content blockquote { color: #c3cbdb; }
+[data-mode="dark"] .post-content code,
+[data-mode="dark"] .post-content pre { background-color: #0d2248; color: #e6eaf2; }
+[data-mode="dark"] main .text-\(--brand\),
+[data-mode="dark"] .post-content a { color: #ff5a7a; }
+[data-mode="dark"] main .hover\:text-\(--brand\):hover { color: #ff5a7a; }
+[data-mode="dark"] main .bg-\[\#f0f4fa\] { background-color: #132c5a; }
+[data-mode="dark"] main .bg-red-50 { background-color: rgb(180 18 58 / 0.16); }
+[data-mode="dark"] main .bg-amber-50,
+[data-mode="dark"] main .bg-amber-100 { background-color: rgb(201 168 76 / 0.16); }
+[data-mode="dark"] main .bg-green-50,
+[data-mode="dark"] main .bg-green-100 { background-color: rgb(34 197 94 / 0.14); }
+[data-mode="dark"] main .bg-blue-50 { background-color: rgb(59 130 246 / 0.14); }
+@source "../mock2";

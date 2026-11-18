@@ -8,6 +8,7 @@ import {
   getPageWithTranslation,
   listPagesByTemplateRaw,
 } from "@/src/lib/mockRepository";
+import { splitCertLead } from "@/src/lib/certLead";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 
@@ -49,6 +50,7 @@ export default async function StandalonePage({ params }: Props) {
 
   const page = await getPageWithTranslation(slug, code);
   if (!page || page.page.template !== "simple") notFound();
+  const { lead, rest } = splitCertLead(page.translation.content);
 
   return (
     <>
@@ -58,10 +60,19 @@ export default async function StandalonePage({ params }: Props) {
         image={page.translation.hero_image}
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col lg:flex-row gap-8 items-start">
-        <div
-          className="post-content text-gray-600 flex-1 min-w-0"
-          dangerouslySetInnerHTML={{ __html: page.translation.content }}
-        />
+        <div className="flex-1 min-w-0">
+          {lead && (
+            <div
+              className="cert-lead bg-[#f6f5f1] border-l-4 border-[#E2014C] px-5 py-4 mb-8"
+              dangerouslySetInnerHTML={{ __html: lead }}
+            />
+          )}
+          <div
+            className={`post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-600`}
+            lang={code}
+            dangerouslySetInnerHTML={{ __html: rest }}
+          />
+        </div>
         <SidePhoto url={page.translation.side_image} alt={page.translation.title} />
       </div>
     </>
