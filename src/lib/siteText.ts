@@ -49,6 +49,8 @@ export interface SiteText {
     // 유틸 바 왼쪽 연락처 (언어별: vi = 베트남 사무소, 그 외 = 본사)
     contactPhone: string;
     contactEmail: string;
+    viewAll: string;
+    viewDetail: string;
   };
   user: {
     login: string;
@@ -188,6 +190,8 @@ const ko: SiteText = {
     modeDark: "어두운 화면",
     contactPhone: "+82 2 337 4611",
     contactEmail: "inquiry@cerins.net",
+    viewAll: "모두 보기",
+    viewDetail: "자세히 보기",
   },
   user: {
     login: "로그인",
@@ -377,6 +381,8 @@ const en: SiteText = {
     modeDark: "Dark mode",
     contactPhone: "+82 2 337 4611",
     contactEmail: "inquiry@cerins.net",
+    viewAll: "View all",
+    viewDetail: "View details",
   },
   user: {
     login: "Login",
@@ -565,7 +571,9 @@ const vi: SiteText = {
     modeLight: "Giao diện sáng",
     modeDark: "Giao diện tối",
     contactPhone: "+84 28 3620 2526",
-    contactEmail: "vncerins@cerins.net",
+    contactEmail: "inquiry@cerins.net",
+    viewAll: "Xem Tất Cả",
+    viewDetail: "Xem Chi Tiết",
   },
   user: {
     login: "Đăng Nhập",
@@ -728,8 +736,22 @@ const NEWS_LABELS: Partial<Record<LocaleCode, Pick<SiteText["news"], "filterAll"
   ja: { filterAll: "すべて", catCompany: "会社ニュース", catRegulation: "市場ニュース", catOther: "その他のお知らせ" },
 };
 
+// Mega menu links for locales without their own dictionary.
+const MENU_LABELS: Partial<Record<LocaleCode, { viewAll: string; viewDetail: string }>> = {
+  ru: { viewAll: "Смотреть все", viewDetail: "Подробнее" },
+  kk: { viewAll: "Барлығын көру", viewDetail: "Толығырақ" },
+  zh: { viewAll: "查看全部", viewDetail: "查看详情" },
+  ja: { viewAll: "すべて見る", viewDetail: "詳しく見る" },
+};
+
 export function siteText(locale: LocaleCode): SiteText {
   const base = DICTS[locale] ?? en;
+  if (DICTS[locale]) return base;
   const nl = NEWS_LABELS[locale];
-  return nl && !DICTS[locale] ? { ...base, news: { ...base.news, ...nl } } : base;
+  const ml = MENU_LABELS[locale];
+  return {
+    ...base,
+    news: nl ? { ...base.news, ...nl } : base.news,
+    header: ml ? { ...base.header, ...ml } : base.header,
+  };
 }

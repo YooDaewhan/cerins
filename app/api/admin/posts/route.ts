@@ -71,8 +71,10 @@ function validateTranslation(
       popup_type: t.popup_type ?? 1,
       popup_start,
       popup_end,
-      category: t.category === "regulation" || t.category === "other" ? t.category : "company",
+      category: t.category === "regulation" || t.category === "other" || t.category === "knowledge" ? t.category : "company",
       market: t.market === undefined ? undefined : isNewsMarket(t.market) ? t.market : null,
+      kind: t.kind === undefined ? undefined : typeof t.kind === "string" && t.kind ? t.kind : null,
+      topics: t.topics === undefined ? undefined : typeof t.topics === "string" ? t.topics : null,
       published_at,
     },
   };

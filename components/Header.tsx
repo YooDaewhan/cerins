@@ -7,7 +7,8 @@ import { usePathname, useRouter } from "next/navigation";
 import type { Locale, LocaleCode, MenuNode } from "@/src/lib/types";
 import UserMenu, { type HeaderUser } from "@/components/UserMenu";
 import { buildLocalizedPath } from "@/src/lib/i18n";
-import ThemeToggle from "@/components/ThemeToggle";
+import { SOCIAL_LINKS } from "@/src/lib/social";
+import { openContact } from "@/components/ContactModal";
 
 interface HeaderProps {
   menus: MenuNode[];
@@ -177,8 +178,8 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
           scrolled || openMenu ? "shadow-[0_2px_20px_rgba(10,31,68,0.12)]" : ""
         } border-b border-(--hdr-border)`}
       >
-        {/* ── 유틸 바 (데스크톱): 왼쪽 연락처(언어별) · 오른쪽 인증서 조회 · 로그인 · 언어 · 밝게/어둡게 ── */}
-        <div className="hidden lg:flex items-center gap-4 h-10 px-4 sm:px-6 bg-(--ub-bg) text-(--ub-fg) text-xs">
+        {/* ── 유틸 바 (데스크톱): 왼쪽 연락처 · 가운데 SNS · 오른쪽 (로그인 사용자) 계정 · 언어 ── */}
+        <div className="relative hidden lg:flex items-center gap-4 h-10 px-4 sm:px-6 bg-(--ub-bg) text-(--ub-fg) text-xs">
           <div className="flex items-center gap-5 mr-auto">
             <a
               href={`tel:${siteText(locale).header.contactPhone.replace(/\s/g, "")}`}
@@ -199,19 +200,15 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
               {siteText(locale).header.contactEmail}
             </a>
           </div>
-          <Link
-            href={buildLocalizedPath(locale, "/certificate-verification")}
-            title={siteText(locale).header.verifyTitle}
-            className="flex items-center gap-1.5 font-semibold hover:text-(--ub-hover) transition-colors"
-          >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3zM9 12l2 2 4-4" />
-            </svg>
-            {siteText(locale).header.verify}
-          </Link>
-          <span className="w-px h-3.5 bg-current opacity-25" aria-hidden />
-          <UserMenu user={currentUser} locale={locale} />
-          <span className="w-px h-3.5 bg-current opacity-25" aria-hidden />
+          {/* 가운데: 공식 SNS (링크가 있는 것만) */}
+          <SocialIcons className="absolute left-1/2 -translate-x-1/2" />
+          {/* 로그인한 사용자만 계정 메뉴 표시 (로그인 링크는 푸터로 이동) */}
+          {currentUser && (
+            <>
+              <UserMenu user={currentUser} locale={locale} />
+              <span className="w-px h-3.5 bg-current opacity-25" aria-hidden />
+            </>
+          )}
           <div className="relative">
             <button
               type="button"
@@ -254,7 +251,6 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
               </div>
             )}
           </div>
-          <ThemeToggle labels={{ light: siteText(locale).header.modeLight, dark: siteText(locale).header.modeDark }} />
         </div>
 
         {/* 헤더는 max-w 제한 없이 화면 폭을 그대로 쓴다 (메뉴가 긴 로케일의 여유 확보) */}
@@ -321,6 +317,24 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                   <span key={`divider-${item.id}`} className="w-px h-5 bg-current opacity-30" aria-hidden />
                 ) : null;
 
+                if (item.children.length === 0 && /\/contact\/?$/.test(item.href)) {
+                  // "Liên Hệ": nút đỏ mở popup liên hệ
+                  return (
+                    <div key={item.id} className="flex items-center pl-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpenMenu(null);
+                          openContact();
+                        }}
+                        className="whitespace-nowrap rounded-md bg-(--brand) px-4 py-2 text-[14px] font-bold uppercase tracking-wide text-white hover:opacity-90"
+                      >
+                        {item.label}
+                      </button>
+                    </div>
+                  );
+                }
+
                 if (item.children.length === 0) {
                   return (
                     <div key={item.id} className="flex items-center">
@@ -382,7 +396,10 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                     </button>
 
                     {/* 드롭다운 — 세로 목록. 항목이 많으면 2열(인증은 지역별 그룹). */}
-                    {isOpen && (
+                    {isOpen && item.children.some((c) => c.children.length > 0) && (
+                      <MegaPanel item={item} locale={locale} onNavigate={() => setOpenMenu(null)} />
+                    )}
+                    {isOpen && !item.children.some((c) => c.children.length > 0) && (
                       <div className="absolute top-full left-0 z-[110] mt-2 w-max min-w-[240px] overflow-hidden rounded-xl border border-(--hdr-border) bg-(--dd-bg) py-2 shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]">
                         {/* 상단 브랜드 액센트 */}
                         <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />
@@ -494,6 +511,17 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                     >
                       {item.label}
                     </button>
+                  ) : /\/contact\/?$/.test(item.href) ? (
+                    <button
+                      type="button"
+                      className="flex-1 text-left px-5 py-4 text-sm font-bold uppercase tracking-wider text-(--brand)"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        openContact();
+                      }}
+                    >
+                      {item.label}
+                    </button>
                   ) : (
                     <Link
                       href={item.href}
@@ -512,53 +540,75 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                   )}
                 </div>
                 {item.children.length > 0 && (
-                  <div className={`bg-(--ub-bg) border-t border-(--hdr-border) overflow-hidden transition-all duration-300 ${mobileExpanded === item.label ? "max-h-[600px]" : "max-h-0"}`}>
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.id}
-                        href={child.href}
-                        className="flex items-center gap-2.5 pl-8 pr-5 py-3 text-sm text-(--hdr-fg) hover:text-(--brand) border-b border-(--hdr-border) last:border-0 transition-colors"
-                        onClick={() => setMobileOpen(false)}
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-(--brand)" />
-                        {child.label}
-                      </Link>
-                    ))}
+                  <div className={`bg-(--ub-bg) border-t border-(--hdr-border) overflow-hidden transition-all duration-300 ${mobileExpanded === item.label ? "max-h-[1200px]" : "max-h-0"}`}>
+                    {item.children.map((child) =>
+                      child.children.length > 0 ? (
+                        <div key={child.id} className="border-b border-(--hdr-border) last:border-0">
+                          <Link
+                            href={child.href}
+                            className="block pl-8 pr-5 pt-3 pb-1 text-[13px] font-bold text-(--brand)"
+                            onClick={() => setMobileOpen(false)}
+                          >
+                            {child.label}
+                          </Link>
+                          {child.children.map((g) => (
+                            <Link
+                              key={g.id}
+                              href={g.href}
+                              className="flex items-center gap-2.5 pl-10 pr-5 py-2 text-sm text-(--hdr-fg) hover:text-(--brand) transition-colors"
+                              onClick={() => setMobileOpen(false)}
+                            >
+                              <span className="w-1 h-1 rounded-full bg-(--brand)" />
+                              {g.label}
+                            </Link>
+                          ))}
+                          <div className="h-2" />
+                        </div>
+                      ) : (
+                        <Link
+                          key={child.id}
+                          href={child.href}
+                          className="flex items-center gap-2.5 pl-8 pr-5 py-3 text-sm text-(--hdr-fg) hover:text-(--brand) border-b border-(--hdr-border) last:border-0 transition-colors"
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-(--brand)" />
+                          {child.label}
+                        </Link>
+                      ),
+                    )}
                   </div>
                 )}
               </div>
             ))}
-            <div className="px-5 py-3 flex items-center justify-between bg-(--ub-bg) border-t border-(--hdr-border)">
-              <Link
-                href={buildLocalizedPath(locale, "/certificate-verification")}
-                onClick={() => setMobileOpen(false)}
-                className="text-sm font-semibold hover:text-(--brand)"
-              >
-                {siteText(locale).header.verifyTitle}
-              </Link>
-              <ThemeToggle labels={{ light: siteText(locale).header.modeLight, dark: siteText(locale).header.modeDark }} />
+            <div className="px-5 py-4 flex items-center justify-between gap-3 bg-(--ub-bg) border-t border-(--hdr-border)">
+              <SocialIcons />
+              {/* 언어: 드롭다운 (모든 코드를 나열하지 않음) */}
+              <label className="flex items-center gap-1.5 text-sm">
+                <svg className="w-4 h-4 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
+                </svg>
+                <select
+                  aria-label="Language"
+                  value={locale}
+                  onChange={(e) => {
+                    setMobileOpen(false);
+                    router.push(buildLocalizedHref(e.target.value as LocaleCode, pathname, enabledCodes));
+                  }}
+                  className="rounded-md border border-(--hdr-border) bg-(--hdr-bg) px-2 py-1.5 text-sm font-semibold"
+                >
+                  {enabledLocales.map((l) => (
+                    <option key={l.code} value={l.code}>
+                      {l.native_name}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
-            <div className="px-5 py-4 bg-(--ub-bg) border-t border-(--hdr-border)">
-              <UserMenu user={currentUser} locale={locale} variant="mobile" />
-            </div>
-            <div className="px-5 py-4 flex items-center gap-3 bg-(--ub-bg) flex-wrap">
-              {enabledLocales.map((l, i) => {
-                const href = buildLocalizedHref(l.code, pathname, enabledCodes);
-                const isCurrent = l.code === locale;
-                return (
-                  <span key={l.code} className="flex items-center gap-3">
-                    {i > 0 && <span className="text-gray-300 text-xs">|</span>}
-                    <Link
-                      href={href}
-                      onClick={() => setMobileOpen(false)}
-                      className={`text-sm ${isCurrent ? "font-semibold text-(--brand)" : "opacity-70"}`}
-                    >
-                      {l.code.toUpperCase()}
-                    </Link>
-                  </span>
-                );
-              })}
-            </div>
+            {currentUser && (
+              <div className="px-5 py-4 bg-(--ub-bg) border-t border-(--hdr-border)">
+                <UserMenu user={currentUser} locale={locale} variant="mobile" />
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -596,5 +646,71 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
         }
       `}</style>
     </>
+  );
+}
+
+function SocialIcons({ className = "" }: { className?: string }) {
+  const links = SOCIAL_LINKS.filter((l) => l.href);
+  if (links.length === 0) return null;
+  return (
+    <div className={`flex items-center gap-4 ${className}`}>
+      {links.map((l) => (
+        <a
+          key={l.key}
+          href={l.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={l.label}
+          title={l.label}
+          className="opacity-80 hover:opacity-100 hover:text-(--brand) transition-colors"
+        >
+          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+            {l.key === "facebook" && <path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z" />}
+            {l.key === "linkedin" && <path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21H9z" />}
+            {l.key === "youtube" && <path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.8 15.1V8.9l5.4 3.1-5.4 3.1z" />}
+          </svg>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+// 메가 메뉴: 하위 메뉴가 그룹(손자 메뉴 보유)일 때 그룹마다 1열 — 빨간 제목 · 한 줄 설명 · 항목 · "모두 보기".
+// 손자가 없는 하위 메뉴(예: NDT)는 제목 + 설명 + "자세히 보기" 만 있는 열이 된다.
+function MegaPanel({ item, locale, onNavigate }: { item: MenuNode; locale: LocaleCode; onNavigate: () => void }) {
+  const t = siteText(locale).header;
+  const cols = item.children;
+  return (
+    <div
+      className="absolute top-full left-1/2 -translate-x-1/2 z-[110] mt-2 overflow-hidden rounded-xl border border-(--hdr-border) bg-(--dd-bg) shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]"
+      style={{ width: `min(${cols.length * 250 + 32}px, calc(100vw - 32px))` }}
+    >
+      <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />
+      <div className="grid gap-6 p-5" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(0, 1fr))` }}>
+        {cols.map((g) => (
+          <div key={g.id} className="flex min-w-0 flex-col">
+            <Link href={g.href} onClick={onNavigate} className="text-[14px] font-bold text-(--brand) hover:underline">
+              {g.label}
+            </Link>
+            {g.description && <p className="mt-1 mb-2 text-[12px] leading-snug opacity-60">{g.description}</p>}
+            <div className="mt-1 flex flex-col">
+              {g.children.map((c) => (
+                <Link
+                  key={c.id}
+                  href={c.href}
+                  onClick={onNavigate}
+                  className="border-l-2 border-transparent py-1.5 pl-2 text-sm font-medium text-(--dd-fg) transition-colors hover:border-(--brand) hover:text-(--brand)"
+                >
+                  {c.label}
+                </Link>
+              ))}
+            </div>
+            <Link href={g.href} onClick={onNavigate} className="mt-2 text-[12px] font-semibold text-(--brand) hover:underline">
+              {g.children.length > 0 ? t.viewAll : t.viewDetail} →
+            </Link>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

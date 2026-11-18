@@ -1,0 +1,58 @@
+// "Kiến Thức" (Insights) articles: they live in the news board with category "knowledge".
+// kind = loại bài; topics = chủ đề (comma separated, e.g. "TR CU, CE").
+import type { LocaleCode } from "@/src/lib/types";
+
+export const KNOWLEDGE_KINDS = ["compare", "guide", "experience"] as const;
+export type KnowledgeKind = (typeof KNOWLEDGE_KINDS)[number];
+
+export function isKnowledgeKind(v: unknown): v is KnowledgeKind {
+  return typeof v === "string" && (KNOWLEDGE_KINDS as readonly string[]).includes(v);
+}
+
+const KIND_LABELS: Record<LocaleCode, Record<KnowledgeKind, string>> = {
+  vi: { compare: "So Sánh Kỹ Thuật", guide: "Hướng Dẫn Thủ Tục", experience: "Chia Sẻ Kinh Nghiệm" },
+  en: { compare: "Technical Comparison", guide: "Procedure Guide", experience: "Field Experience" },
+  ko: { compare: "기술 비교", guide: "절차 안내", experience: "경험 공유" },
+  ru: { compare: "Техническое сравнение", guide: "Порядок оформления", experience: "Опыт и практика" },
+  kk: { compare: "Техникалық салыстыру", guide: "Рәсімдеу тәртібі", experience: "Тәжірибе бөлісу" },
+  zh: { compare: "技术对比", guide: "办理指南", experience: "经验分享" },
+  ja: { compare: "技術比較", guide: "手続きガイド", experience: "経験の共有" },
+};
+
+export function kindLabel(kind: string | null | undefined, locale: LocaleCode): string {
+  if (!isKnowledgeKind(kind)) return "";
+  return (KIND_LABELS[locale] ?? KIND_LABELS.en)[kind];
+}
+
+export function parseTopics(raw: string | null | undefined): string[] {
+  return (raw ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .slice(0, 8);
+}
+
+/** Labels for the news / knowledge list filters and knowledge article extras. */
+export const NEWS_UI: Record<
+  LocaleCode,
+  {
+    catKnowledge: string; all: string; type: string; market: string; kind: string; topic: string;
+    knowledgeTitle: string; knowledgeLead: string; minRead: (n: number) => string; author: string;
+    toc: string; related: string; empty: string;
+  }
+> = {
+  vi: { catKnowledge: "Kiến Thức", all: "Tất Cả", type: "Loại tin", market: "Thị trường", kind: "Loại bài", topic: "Chủ đề", knowledgeTitle: "Kiến Thức", knowledgeLead: "So sánh kỹ thuật, hướng dẫn thủ tục và chia sẻ kinh nghiệm từ chuyên gia CERINS.", minRead: (n) => `${n} phút đọc`, author: "CERINS Teams", toc: "Mục Lục", related: "Bài Liên Quan", empty: "Chưa có bài viết." },
+  en: { catKnowledge: "Insights", all: "All", type: "Type", market: "Market", kind: "Article type", topic: "Topic", knowledgeTitle: "Insights", knowledgeLead: "Technical comparisons, procedure guides and field experience from CERINS experts.", minRead: (n) => `${n} min read`, author: "CERINS Teams", toc: "Contents", related: "Related Articles", empty: "No articles yet." },
+  ko: { catKnowledge: "인사이트", all: "전체", type: "분류", market: "시장", kind: "글 유형", topic: "주제", knowledgeTitle: "인사이트", knowledgeLead: "CERINS 전문가의 기술 비교, 절차 안내, 경험 공유.", minRead: (n) => `${n}분 읽기`, author: "CERINS Teams", toc: "목차", related: "관련 글", empty: "아직 글이 없습니다." },
+  ru: { catKnowledge: "Экспертиза", all: "Все", type: "Тип", market: "Рынок", kind: "Тип статьи", topic: "Тема", knowledgeTitle: "Экспертиза", knowledgeLead: "Технические сравнения, порядок оформления и практический опыт экспертов CERINS.", minRead: (n) => `${n} мин чтения`, author: "CERINS Teams", toc: "Содержание", related: "Похожие статьи", empty: "Статей пока нет." },
+  kk: { catKnowledge: "Білім", all: "Барлығы", type: "Түрі", market: "Нарық", kind: "Мақала түрі", topic: "Тақырып", knowledgeTitle: "Білім", knowledgeLead: "CERINS сарапшыларының техникалық салыстырулары, рәсімдеу тәртібі және тәжірибесі.", minRead: (n) => `${n} мин оқу`, author: "CERINS Teams", toc: "Мазмұны", related: "Ұқсас мақалалар", empty: "Әзірге мақала жоқ." },
+  zh: { catKnowledge: "专业知识", all: "全部", type: "类别", market: "市场", kind: "文章类型", topic: "主题", knowledgeTitle: "专业知识", knowledgeLead: "来自 CERINS 专家的技术对比、办理指南与经验分享。", minRead: (n) => `阅读约 ${n} 分钟`, author: "CERINS Teams", toc: "目录", related: "相关文章", empty: "暂无文章。" },
+  ja: { catKnowledge: "ナレッジ", all: "すべて", type: "種類", market: "市場", kind: "記事の種類", topic: "テーマ", knowledgeTitle: "ナレッジ", knowledgeLead: "CERINSの専門家による技術比較、手続きガイド、経験の共有。", minRead: (n) => `${n}分で読めます`, author: "CERINS Teams", toc: "目次", related: "関連記事", empty: "まだ記事はありません。" },
+};
+
+/** Reading time from HTML (about 200 words / 500 CJK characters per minute). */
+export function readingMinutes(html: string, locale: LocaleCode): number {
+  const text = (html || "").replace(/<[^>]+>/g, " ");
+  if (locale === "zh" || locale === "ja") return Math.max(1, Math.round(text.replace(/\s/g, "").length / 500));
+  return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 200));
+}

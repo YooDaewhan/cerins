@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { SITE_URL } from "@/src/lib/site";
 
@@ -20,20 +19,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html className={`${inter.variable} h-full`} suppressHydrationWarning>
       <head>
-        {/* Light/dark mode before first paint: saved choice, else the visitor's OS setting. */}
+        {/* Light mode only (dark mode retired 18/11/2026). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var m=localStorage.getItem('cerins-mode');if(m!=='light'&&m!=='dark'){m=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}if(/(^|\\/)admin(\\/|$)/.test(location.pathname))m='light';document.documentElement.setAttribute('data-mode',m)}catch(e){}`,
+            __html: `try{document.documentElement.setAttribute('data-mode','light');localStorage.removeItem('cerins-mode')}catch(e){}`,
           }}
         />
       </head>
       <body className="min-h-full flex flex-col">
         {children}
-        {/* Google Ads tag (AW-16516837572) */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=AW-16516837572" strategy="afterInteractive" />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-16516837572');`}
-        </Script>
+        {/* Google Ads tag: loaded by components/CookieConsent after the visitor accepts cookies */}
       </body>
     </html>
   );

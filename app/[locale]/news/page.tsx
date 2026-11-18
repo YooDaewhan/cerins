@@ -10,6 +10,8 @@ import PageHero from "@/components/PageHero";
 import NewsListClient, { type NewsListRow } from "./NewsListClient";
 import type { LocaleCode } from "@/src/lib/types";
 import { marketLabel } from "@/src/lib/markets";
+import { isKnowledgeKind, parseTopics } from "@/src/lib/knowledge";
+import { Suspense } from "react";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -49,8 +51,11 @@ export default async function NewsListPage({ params }: Props) {
     summary: p.summary,
     published_at: p.published_at,
     author: p.author ?? "CERINS",
-    category: p.category === "regulation" || p.category === "other" ? p.category : "company",
+    category:
+      p.category === "regulation" || p.category === "other" || p.category === "knowledge" ? p.category : "company",
     market: marketLabel(p.market, code),
+    kind: isKnowledgeKind(p.kind) ? p.kind : "",
+    topics: parseTopics(p.topics),
     // 카드 이미지: 썸네일 → 본문 첫 이미지 (첫 장만 표시). 없으면 기본 이미지.
     images: Array.from(
       new Set(
@@ -69,7 +74,9 @@ export default async function NewsListPage({ params }: Props) {
         breadcrumb="News"
         image={root.translation.hero_image}
       />
-      <NewsListClient rows={rows} locale={code} />
+      <Suspense>
+        <NewsListClient rows={rows} locale={code} />
+      </Suspense>
     </>
   );
 }

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import ContactButton from "@/components/ContactButton";
+import { USER_LEVELS } from "@/src/lib/userTypes";
 import FeedbackButton, { type FeedbackUser } from "./FeedbackButton";
 import type { LocaleCode, MenuNode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
@@ -43,7 +45,6 @@ function Column({ title, items }: { title: string; items: LinkItem[] }) {
 
 export default function Footer({ menus, locale, currentUser }: FooterProps) {
   const contactHref = localized("/contact", locale);
-  const requestsHref = localized("/requests", locale);
   const newsHref = localized("/news", locale);
   const officesHref = localized("/about/location", locale);
   const all = siteText(locale);
@@ -80,13 +81,14 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
             </h3>
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <Link
-              href={requestsHref}
+            {/* 견적·문의: 모두 문의 팝업 (직원은 기존 평가 팝업 유지) */}
+            <ContactButton
+              label={all.common.getQuote}
               className="whitespace-nowrap px-6 py-3 rounded-full bg-(--brand) text-white text-sm font-bold hover:opacity-90 transition-opacity"
-            >
-              {all.common.getQuote}
-            </Link>
-            <FeedbackButton currentUser={currentUser} contactHref={contactHref} label={all.common.contactUs} />
+            />
+            {currentUser?.user_level === USER_LEVELS.staff && (
+              <FeedbackButton currentUser={currentUser} contactHref={contactHref} label={all.common.contactUs} />
+            )}
           </div>
         </div>
       </div>
@@ -140,6 +142,12 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
           <div className="flex gap-5">
             <span>{t.privacy}</span>
             <span>{t.terms}</span>
+            {/* 로그인: 상단 바에서 푸터로 이동 (고객·직원용 작은 링크) */}
+            {!currentUser && (
+              <Link href={localized("/login", locale)} className="hover:text-(--brand) transition-colors">
+                {all.user.login}
+              </Link>
+            )}
           </div>
         </div>
       </div>

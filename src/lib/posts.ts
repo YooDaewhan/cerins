@@ -2,6 +2,7 @@ import type { RowDataPacket } from "mysql2/promise";
 import { getPool } from "@/src/lib/db";
 import { sanitizePostHtml } from "@/src/lib/sanitizeHtml";
 import { isNewsMarket } from "@/src/lib/markets";
+import { isKnowledgeKind } from "@/src/lib/knowledge";
 import type { LocaleCode } from "@/src/lib/types";
 
 export const SUPPORTED_POST_LOCALES: LocaleCode[] = [
@@ -27,6 +28,8 @@ export interface AdminPostTranslation {
   popup_end: string | null;
   category: string;
   market: string | null;
+  kind: string | null;
+  topics: string | null;
   published_at: string;
 }
 
@@ -52,6 +55,8 @@ interface PostRow extends RowDataPacket {
   popup_end: string | null;
   category?: string | null;
   market?: string | null;
+  kind?: string | null;
+  topics?: string | null;
   published_at: string;
 }
 
@@ -71,6 +76,8 @@ function rowToTranslation(row: PostRow): AdminPostTranslation {
     popup_end: row.popup_end,
     category: row.category ?? "company",
     market: row.market ?? null,
+    kind: row.kind ?? null,
+    topics: row.topics ?? null,
     published_at: row.published_at,
   };
 }
@@ -127,10 +134,12 @@ export interface PostTranslationInput {
   // 뉴스 분류 (뉴스 게시판만). 저장 시 같은 slug 의 모든 언어판에 동일하게 적용.
   category?: string;
   market?: string | null;
+  kind?: string | null;
+  topics?: string | null;
   published_at: string;
 }
 
-export const POST_CATEGORIES = ["company", "regulation", "other"] as const;
+export const POST_CATEGORIES = ["company", "regulation", "knowledge", "other"] as const;
 
 export interface UpsertResult {
   slug: string;
@@ -270,6 +279,20 @@ export async function upsertPostGroup(
         "UPDATE posts SET market = ? WHERE board_code = ? AND slug = ?",
         [isNewsMarket(mk) ? mk : null, boardCode, slug],
       );
+    }
+
+    // Kiến Thức: loại bài + chủ đề, cũng theo slug (cần migration 2026-11-18-news-knowledge.sql)
+    const kd = Object.values(translations).find((t) => t && t.kind !== undefined)?.kind;
+    const tp = Object.values(translations).find((t) => t && t.topics !== undefined)?.topics;
+    if (kd !== undefined || tp !== undefined) {
+      try {
+        if (kd !== undefined)
+          await conn.execute("UPDATE posts SET kind = ? WHERE board_code = ? AND slug = ?", [isKnowledgeKind(kd) ? kd : null, boardCode, slug]);
+        if (tp !== undefined)
+          await conn.execute("UPDATE posts SET topics = ? WHERE board_code = ? AND slug = ?", [(tp ?? "").trim().slice(0, 255) || null, boardCode, slug]);
+      } catch (e) {
+        console.error("posts.kind/topics missing? run db/migrations/2026-11-18-news-knowledge.sql", e);
+      }
     }
 
     await conn.commit();

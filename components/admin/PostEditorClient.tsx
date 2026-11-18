@@ -1,6 +1,7 @@
 "use client";
 
 import { NEWS_MARKETS, marketLabel } from "@/src/lib/markets";
+import { KNOWLEDGE_KINDS, kindLabel } from "@/src/lib/knowledge";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -24,6 +25,8 @@ interface FormState {
   popup_end: string;
   category: string;
   market: string;
+  kind: string;
+  topics: string;
   published_at: string;
 }
 
@@ -41,6 +44,8 @@ function emptyForm(): FormState {
     popup_end: "",
     category: "company",
     market: "",
+    kind: "",
+    topics: "",
     published_at: todayIso(),
   };
 }
@@ -66,6 +71,8 @@ interface InitialTranslation {
   popup_end?: string | null;
   category?: string;
   market?: string | null;
+  kind?: string | null;
+  topics?: string | null;
   published_at: string;
 }
 
@@ -118,6 +125,8 @@ export default function PostEditorClient({
         popup_end: t.popup_end ?? "",
         category: t.category ?? "company",
         market: t.market ?? "",
+        kind: t.kind ?? "",
+        topics: t.topics ?? "",
         published_at: t.published_at,
       };
     }
@@ -375,6 +384,7 @@ export default function PostEditorClient({
               >
                 <option value="company">회사 소식 · Tin Công Ty</option>
                 <option value="regulation">시장 소식 · Tin Thị Trường</option>
+                <option value="knowledge">지식 · Kiến Thức</option>
                 <option value="other">기타 소식 · Tin Khác</option>
               </select>
               <p className="text-[11px] text-gray-400 mt-1">모든 언어판에 같은 분류가 적용됩니다.</p>
@@ -395,6 +405,33 @@ export default function PostEditorClient({
                 ))}
               </select>
               <p className="text-[11px] text-gray-400 mt-1">모든 언어판에 같은 시장이 적용됩니다.</p>
+            </Field>
+          )}
+          {listSlug === "posts" && form.category === "knowledge" && (
+            <Field label="글 종류 (Loại bài)">
+              <select
+                value={form.kind}
+                onChange={(e) => update({ kind: e.target.value })}
+                className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
+              >
+                <option value="">— 없음 · Không gắn —</option>
+                {KNOWLEDGE_KINDS.map((k) => (
+                  <option key={k} value={k}>
+                    {kindLabel(k, "ko")} · {kindLabel(k, "vi")}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          )}
+          {listSlug === "posts" && form.category === "knowledge" && (
+            <Field label="주제 (Chủ đề)">
+              <input
+                value={form.topics}
+                onChange={(e) => update({ topics: e.target.value })}
+                placeholder="TR CU, CE, BIS"
+                className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
+              />
+              <p className="text-[11px] text-gray-400 mt-1">쉼표로 구분 · cách nhau bằng dấu phẩy</p>
             </Field>
           )}
           {listSlug === "posts" && (
@@ -534,6 +571,8 @@ function serialize(f: FormState) {
     popup_end: f.popup_end || null,
     category: f.category,
     market: f.market || null,
+    kind: f.category === "knowledge" ? f.kind || null : null,
+    topics: f.category === "knowledge" ? f.topics.trim() || null : null,
     published_at: f.published_at,
   };
 }

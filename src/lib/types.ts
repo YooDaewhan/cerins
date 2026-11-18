@@ -116,6 +116,9 @@ export interface Post {
   category?: string;
   // 시장 태그 (vn, ru, kz, …) / Thị trường. null = không gắn
   market?: string | null;
+  // Kiến Thức: loại bài (compare/guide/experience) + chủ đề (comma separated)
+  kind?: string | null;
+  topics?: string | null;
   published_at: string;
   created_at: string;
   updated_at: string;
@@ -165,6 +168,8 @@ export interface HeroSlide {
 
 export interface MenuNode extends Menu {
   label: string;
+  /** Short line under a group caption in the mega menu (menu_translations.description). */
+  description?: string | null;
   href: string;
   children: MenuNode[];
 }

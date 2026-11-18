@@ -14,6 +14,7 @@ import {
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
+import { splitCertLead } from "@/src/lib/certLead";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -66,6 +67,7 @@ export default async function InspectionDetailPage({ params }: Props) {
     listPagesByTemplate("inspection", code, page.page.id),
   ]);
   const sideNav = sideNavAll.filter((p) => p.page.slug !== "inspection");
+  const { lead, itemsTitle, rest } = splitCertLead(page.translation.content);
 
   return (
     <>
@@ -100,24 +102,21 @@ export default async function InspectionDetailPage({ params }: Props) {
               </nav>
             </div>
 
-            <div className="mt-4 border border-gray-100 rounded-lg p-4 bg-white">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">{t.enquiries}</p>
-              <p className="text-sm text-gray-600 mb-3">{t.inspectionEnquiry}</p>
-              <Link
-                href={buildLocalizedPath(code, "/contact")}
-                className="block text-center text-xs font-semibold text-white bg-(--brand) px-4 py-2 rounded hover:bg-[#0d2a5a] transition"
-              >
-                {t.contactUs}
-              </Link>
-            </div>
           </aside>
 
           <div className="flex-1 min-w-0">
+            {lead && (
+              <div
+                className="cert-lead bg-[#f6f5f1] border-l-4 border-[#E2014C] px-5 py-4 mb-8"
+                dangerouslySetInnerHTML={{ __html: lead }}
+              />
+            )}
+
             {children.length > 0 && (
               <div className="mb-10">
                 <div className="flex items-center gap-3 mb-5">
                   <div className="w-1 h-6 bg-[#c9a84c] rounded" />
-                  <h2 className="text-xl font-bold text-(--brand)">{t.detailItems}</h2>
+                  <h2 className="text-xl font-bold text-(--brand)">{itemsTitle ?? t.detailItems}</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {children.map((c) => (
@@ -159,8 +158,9 @@ export default async function InspectionDetailPage({ params }: Props) {
             )}
 
             <div
-              className="post-content text-gray-600"
-              dangerouslySetInnerHTML={{ __html: page.translation.content }}
+              className={`post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-600`}
+              lang={code}
+              dangerouslySetInnerHTML={{ __html: rest }}
             />
 
 

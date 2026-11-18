@@ -123,27 +123,12 @@ export default async function CertificationItemPage({ params }: Props) {
 
           <div className="flex-1 min-w-0">
             <div
-              className="post-content text-gray-600"
+              className={`post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-600`}
+              lang={code}
               dangerouslySetInnerHTML={{ __html: page.translation.content }}
             />
 
-            <div className="mt-12 bg-(--brand) rounded-lg p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div>
-                <p className="text-white font-semibold text-base mb-1">
-                  {t.needCertQuote}
-                </p>
-                <p className="text-gray-400 text-sm">
-                  {t.needCertQuoteDesc}
-                </p>
-              </div>
-              <Link
-                href={buildLocalizedPath(code, "/requests")}
-                className="flex-shrink-0 px-6 py-2.5 bg-[#c9a84c] text-(--brand) font-semibold text-sm rounded hover:bg-[#b8973b] transition"
-              >
-                {t.requestQuote}
-              </Link>
-            </div>
-
+            
           </div>
           <SidePhoto
             url={page.translation.side_image}

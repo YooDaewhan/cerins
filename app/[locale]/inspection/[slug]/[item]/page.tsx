@@ -119,7 +119,8 @@ export default async function InspectionItemPage({ params }: Props) {
 
           <div className="flex-1 min-w-0">
             <div
-              className="post-content text-gray-600"
+              className={`post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-600`}
+              lang={code}
               dangerouslySetInnerHTML={{ __html: page.translation.content }}
             />
 

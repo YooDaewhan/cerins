@@ -246,12 +246,24 @@ export async function listHeroTags(
 export async function getMenus(locale: LocaleCode): Promise<MenuNode[]> {
   const pool = getPool();
 
+  // menu_translations.description is added by db/migrations/2026-11-18-menu-description.sql;
+  // until that migration runs, fall back to labels only.
+  const transQuery = async () => {
+    try {
+      return await pool.query<RowDataPacket[]>(
+        "SELECT menu_id, locale, label, description FROM menu_translations WHERE locale IN (?)",
+        [[locale, DEFAULT_LOCALE]],
+      );
+    } catch {
+      return await pool.query<RowDataPacket[]>(
+        "SELECT menu_id, locale, label, NULL AS description FROM menu_translations WHERE locale IN (?)",
+        [[locale, DEFAULT_LOCALE]],
+      );
+    }
+  };
   const [[menuRows], [transRows], [pageRows]] = await Promise.all([
     pool.query<RowDataPacket[]>("SELECT * FROM menus WHERE is_visible = 1 ORDER BY sort_order"),
-    pool.query<RowDataPacket[]>(
-      "SELECT menu_id, locale, label FROM menu_translations WHERE locale IN (?)",
-      [[locale, DEFAULT_LOCALE]],
-    ),
+    transQuery(),
     pool.query<RowDataPacket[]>("SELECT id, slug, template, parent_id FROM pages"),
   ]);
 
@@ -264,15 +276,18 @@ export async function getMenus(locale: LocaleCode): Promise<MenuNode[]> {
 
   // Prefer requested locale; fall back to DEFAULT_LOCALE
   const labelMap = new Map<number, string>();
-  const transArr = transRows as unknown as Array<{ menu_id: number; locale: string; label: string }>;
+  const descMap = new Map<number, string | null>();
+  const transArr = transRows as unknown as Array<{ menu_id: number; locale: string; label: string; description: string | null }>;
   for (const t of transArr) {
     if (t.locale === DEFAULT_LOCALE && !labelMap.has(t.menu_id)) {
       labelMap.set(t.menu_id, t.label);
+      descMap.set(t.menu_id, t.description ?? null);
     }
   }
   for (const t of transArr) {
     if (t.locale === locale) {
       labelMap.set(t.menu_id, t.label);
+      descMap.set(t.menu_id, t.description ?? null);
     }
   }
 
@@ -300,6 +315,7 @@ export async function getMenus(locale: LocaleCode): Promise<MenuNode[]> {
     (byParent.get(parent) ?? []).map((m) => ({
       ...m,
       label: labelMap.get(m.id) ?? "",
+      description: descMap.get(m.id) ?? null,
       href: getHref(m),
       children: build(m.id),
     }));

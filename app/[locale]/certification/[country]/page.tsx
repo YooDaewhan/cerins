@@ -14,14 +14,7 @@ import {
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
-
-// 국가 페이지 본문 맨 앞의 <div class="cert-lead" data-items="…">…</div> 는
-// 상단 소개 박스에 표시 (없으면 공통 문구). data-items = 항목 제목 덮어쓰기(예: "Hạng Mục Tư Vấn").
-function splitCertLead(html: string): { lead: string | null; itemsTitle: string | null; rest: string } {
-  const m = (html || "").match(/^\s*<div class="cert-lead"(?:\s+data-items="([^"]*)")?>([\s\S]*?)<\/div>/);
-  if (!m) return { lead: null, itemsTitle: null, rest: html || "" };
-  return { lead: m[2], itemsTitle: m[1] || null, rest: html.slice(m[0].length) };
-}
+import { splitCertLead } from "@/src/lib/certLead";
 
 interface Props {
   params: Promise<{ locale: string; country: string }>;
@@ -193,19 +186,7 @@ export default async function CertificationDetailPage({ params }: Props) {
             />
 
 
-            <div className="mt-12 bg-(--brand) rounded-lg p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div>
-                <p className="text-white font-semibold text-base mb-1">{t.needCertQuote}</p>
-                <p className="text-gray-400 text-sm">{t.needCertQuoteDesc}</p>
-              </div>
-              <Link
-                href={buildLocalizedPath(code, "/requests")}
-                className="flex-shrink-0 px-6 py-2.5 bg-[#c9a84c] text-(--brand) font-semibold text-sm rounded hover:bg-[#b8973b] transition"
-              >
-                {t.requestQuote}
-              </Link>
-            </div>
-
+            
           </div>
           <SidePhoto
             url={page.translation.side_image}

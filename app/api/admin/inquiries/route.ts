@@ -9,10 +9,14 @@ export async function GET() {
   }
   try {
     const pool = getPool();
-    const [rows] = await pool.execute(
-      `SELECT id, category, name, company, department, country, email, website, phone, subject, message, created_at
-         FROM inquiries ORDER BY id DESC LIMIT 500`,
-    );
+    const cols = "id, category, name, company, department, country, email, website, phone, subject, message, created_at";
+    let rows: unknown;
+    try {
+      [rows] = await pool.execute(`SELECT ${cols}, attachments FROM inquiries ORDER BY id DESC LIMIT 500`);
+    } catch {
+      // attachments column not migrated yet
+      [rows] = await pool.execute(`SELECT ${cols} FROM inquiries ORDER BY id DESC LIMIT 500`);
+    }
     return NextResponse.json({ items: rows });
   } catch (err) {
     console.error("admin inquiries list error", err);

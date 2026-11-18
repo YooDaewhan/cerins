@@ -26,6 +26,7 @@ interface Row {
   phone?: string | null;
   subject?: string | null;
   message?: string | null;
+  attachments?: string | { name: string; size: number }[] | null;
   // review
   user_id?: number | null;
   login_id?: string | null;
@@ -141,6 +142,23 @@ export default function FeedbackAdminClient({ kind, endpoint }: Props) {
                   {r.website && (
                     <p className="text-xs text-gray-400 mt-2">웹사이트: {r.website}</p>
                   )}
+                  {(() => {
+                    const list = typeof r.attachments === "string" ? JSON.parse(r.attachments) : r.attachments;
+                    if (!Array.isArray(list) || list.length === 0) return null;
+                    return (
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {list.map((a: { name: string; size: number }, i: number) => (
+                          <a
+                            key={i}
+                            href={`/api/admin/inquiries/${r.id}/files/${i}`}
+                            className="text-xs rounded border border-gray-200 px-2 py-1 text-(--brand) hover:bg-gray-50"
+                          >
+                            📎 {a.name} ({Math.round(a.size / 1024).toLocaleString("en-US")} KB)
+                          </a>
+                        ))}
+                      </div>
+                    );
+                  })()}
                 </div>
               ) : (
                 <div>

@@ -13,6 +13,8 @@ interface PatchBody {
   sort_order?: number;
   is_visible?: boolean;
   translations?: Partial<Record<LocaleCode, string>>;
+  /** Mega menu description line per locale (needs migration 2026-11-18-menu-description.sql). */
+  descriptions?: Partial<Record<LocaleCode, string>>;
 }
 
 interface RouteContext {
@@ -138,6 +140,16 @@ export async function PATCH(req: Request, ctx: RouteContext) {
             [nextId, id, locale, text],
           );
         }
+      }
+    }
+
+    if (body.descriptions) {
+      for (const [locale, desc] of Object.entries(body.descriptions)) {
+        const text = (desc ?? "").trim();
+        await conn.execute(
+          "UPDATE menu_translations SET description = ? WHERE menu_id = ? AND locale = ?",
+          [text.length ? text.slice(0, 300) : null, id, locale],
+        );
       }
     }
 
