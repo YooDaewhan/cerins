@@ -14,6 +14,7 @@ import {
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
+import { splitCertLead } from "@/src/lib/certLead";
 
 interface Props {
   params: Promise<{ locale: string; slug: string; item: string }>;
@@ -77,6 +78,7 @@ export default async function InspectionItemPage({ params }: Props) {
     notFound();
 
   const siblings = await listPagesByTemplate("inspection", code, parent.page.id);
+  const { lead, rest } = splitCertLead(page.translation.content);
 
   return (
     <>
@@ -118,10 +120,16 @@ export default async function InspectionItemPage({ params }: Props) {
           </aside>
 
           <div className="flex-1 min-w-0">
+            {lead && (
+              <div
+                className="cert-lead bg-[#f6f5f1] border-l-4 border-[#E2014C] px-5 py-4 mb-8"
+                dangerouslySetInnerHTML={{ __html: lead }}
+              />
+            )}
             <div
               className={`post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-600`}
               lang={code}
-              dangerouslySetInnerHTML={{ __html: page.translation.content }}
+              dangerouslySetInnerHTML={{ __html: rest }}
             />
 
           </div>

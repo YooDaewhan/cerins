@@ -10,19 +10,11 @@ import {
 } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
+import { splitCertLead } from "@/src/lib/certLead";
 
 interface Props {
   params: Promise<{ locale: string }>;
 }
-
-// MVP: tag derived from slug. Future: add a `tag` column on pages.
-const SLUG_TAG: Record<string, string> = {
-  "pre-shipment-inspection": "PSI",
-  "india-voc": "VOC",
-  "ndt": "NDT",
-  "general-inspection": "QC",
-  "other-services": "OTHER",
-};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -50,6 +42,8 @@ export default async function InspectionIndexPage({ params }: Props) {
 
   const allInspect = await listPagesByTemplate("inspection", code, null);
   const items = allInspect.filter((p) => p.page.slug !== "inspection");
+  // Ô giới thiệu lấy từ nội dung trang gốc (.cert-lead), không còn câu cố định trong code
+  const { lead } = splitCertLead(root.translation.content);
 
   return (
     <>
@@ -60,11 +54,14 @@ export default async function InspectionIndexPage({ params }: Props) {
         image={root.translation.hero_image}
       />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <p className="text-gray-500 text-sm max-w-2xl mb-10">
-          CERINS deploys certified inspectors across Korea, China, Vietnam, India, and Turkey — ensuring product quality, regulatory conformity, and on-time delivery for every shipment.
-        </p>
+        {lead && (
+          <div
+            className="cert-lead bg-[#f6f5f1] border-l-4 border-[#E2014C] px-5 py-4 mb-10"
+            dangerouslySetInnerHTML={{ __html: lead }}
+          />
+        )}
         <div className="space-y-4">
-          {items.map((svc) => (
+          {items.map((svc, i) => (
             <Link
               key={svc.page.id}
               href={buildLocalizedPath(code, `/inspection/${svc.page.slug}`)}
@@ -72,7 +69,7 @@ export default async function InspectionIndexPage({ params }: Props) {
             >
               <div className="flex-shrink-0 w-14 h-14 bg-[#f0f4fa] rounded-lg flex items-center justify-center group-hover:bg-(--brand) transition-colors">
                 <span className="text-xs font-bold text-(--brand) group-hover:text-white transition-colors">
-                  {SLUG_TAG[svc.page.slug] ?? svc.page.slug.slice(0, 4).toUpperCase()}
+                  {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
               <div className="flex-1">

@@ -90,14 +90,14 @@ const ITEMS: Omit<BentoItem, "title" | "eyebrow" | "description">[] = [
   },
   {
     id: "inspection",
-    href: "/inspection/pre-shipment-inspection",
+    href: "/inspection/general-inspection/pre-shipment-inspection",
     className: "lg:col-span-1 lg:row-span-1",
     icon: search,
     image: IMAGES.inspection,
   },
   {
     id: "ndt",
-    href: "/inspection/ndt",
+    href: "/inspection/other-inspection/ndt",
     className: "lg:col-span-1 lg:row-span-1",
     icon: flask,
     image: IMAGES.ndt,
