@@ -416,7 +416,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                                     </span>
                                   )}
                                   {col.items.map((child) => (
-                                    <Link
+                                    <MenuLink
                                       key={child.id}
                                       href={child.href}
                                       onClick={() => setOpenMenu(null)}
@@ -424,7 +424,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                                       className="whitespace-nowrap border-l-2 border-transparent px-5 py-2.5 text-sm font-medium text-(--dd-fg) transition-colors duration-200 hover:border-(--brand) hover:bg-(--dd-hover) hover:text-(--brand)"
                                     >
                                       {child.label}
-                                    </Link>
+                                    </MenuLink>
                                   ))}
                                 </div>
                               ))}
@@ -544,15 +544,15 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                     {item.children.map((child) =>
                       child.children.length > 0 ? (
                         <div key={child.id} className="border-b border-(--hdr-border) last:border-0">
-                          <Link
+                          <MenuLink
                             href={child.href}
                             className="block pl-8 pr-5 pt-3 pb-1 text-[13px] font-bold text-(--brand)"
                             onClick={() => setMobileOpen(false)}
                           >
                             {child.label}
-                          </Link>
+                          </MenuLink>
                           {child.children.map((g) => (
-                            <Link
+                            <MenuLink
                               key={g.id}
                               href={g.href}
                               className="flex items-center gap-2.5 pl-10 pr-5 py-2 text-sm text-(--hdr-fg) hover:text-(--brand) transition-colors"
@@ -560,12 +560,12 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                             >
                               <span className="w-1 h-1 rounded-full bg-(--brand)" />
                               {g.label}
-                            </Link>
+                            </MenuLink>
                           ))}
                           <div className="h-2" />
                         </div>
                       ) : (
-                        <Link
+                        <MenuLink
                           key={child.id}
                           href={child.href}
                           className="flex items-center gap-2.5 pl-8 pr-5 py-3 text-sm text-(--hdr-fg) hover:text-(--brand) border-b border-(--hdr-border) last:border-0 transition-colors"
@@ -573,7 +573,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-(--brand)" />
                           {child.label}
-                        </Link>
+                        </MenuLink>
                       ),
                     )}
                   </div>
@@ -689,25 +689,46 @@ function MegaPanel({ item, locale, onNavigate }: { item: MenuNode; locale: Local
       <div className="grid gap-6 p-5" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(0, 1fr))` }}>
         {cols.map((g) => (
           <div key={g.id} className="flex min-w-0 flex-col">
-            <Link href={g.href} onClick={onNavigate} className="text-[14px] font-bold text-(--brand) hover:underline">
+            <MenuLink href={g.href} onClick={onNavigate} className="text-[14px] font-bold text-(--brand) hover:underline">
               {g.label}
-            </Link>
+            </MenuLink>
             {g.description && <p className="mt-1 mb-2 text-[12px] leading-snug opacity-60">{g.description}</p>}
             <div className="mt-1 flex flex-col">
               {g.children.map((c) => (
-                <Link
+                <MenuLink
                   key={c.id}
                   href={c.href}
                   onClick={onNavigate}
                   className="border-l-2 border-transparent py-1.5 pl-2 text-sm font-medium text-(--dd-fg) transition-colors hover:border-(--brand) hover:text-(--brand)"
                 >
                   {c.label}
-                </Link>
+                </MenuLink>
               ))}
             </div>
           </div>
         ))}
       </div>
     </div>
+  );
+}
+
+/** Mục menu chưa có trang (href "#") → hiện chữ mờ, không bấm được. */
+function MenuLink({
+  href,
+  className,
+  children,
+  ...rest
+}: React.ComponentProps<typeof Link> & { href: string }) {
+  if (!href || href === "#") {
+    return (
+      <span aria-disabled="true" className={`${className ?? ""} cursor-default opacity-45 pointer-events-none`}>
+        {children}
+      </span>
+    );
+  }
+  return (
+    <Link href={href} className={className} {...rest}>
+      {children}
+    </Link>
   );
 }
