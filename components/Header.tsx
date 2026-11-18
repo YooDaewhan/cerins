@@ -705,9 +705,6 @@ function MegaPanel({ item, locale, onNavigate }: { item: MenuNode; locale: Local
                 </Link>
               ))}
             </div>
-            <Link href={g.href} onClick={onNavigate} className="mt-2 text-[12px] font-semibold text-(--brand) hover:underline">
-              {g.children.length > 0 ? t.viewAll : t.viewDetail} →
-            </Link>
           </div>
         ))}
       </div>
