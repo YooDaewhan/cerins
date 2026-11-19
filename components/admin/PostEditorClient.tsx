@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { PopupCard } from "@/components/NewsPopup";
+import MediaInput from "./MediaInput";
 import type { Post, LocaleCode } from "@/src/lib/types";
 import { postsNotice } from "@/src/lib/adminMessages";
 
@@ -523,13 +524,12 @@ export default function PostEditorClient({
               </div>
             </div>
           )}
-          <Field label="썸네일 이미지 URL (선택)" className="sm:col-span-2">
-            <input
-              type="text"
-              value={form.thumbnail}
-              onChange={(e) => update({ thumbnail: e.target.value })}
-              placeholder="https://… (지금은 외부 URL만 지원)"
-              className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm font-mono"
+          <Field label="썸네일 이미지 (Ảnh đại diện)" className="sm:col-span-2">
+            <MediaInput
+              url={form.thumbnail}
+              onChange={(v) => update({ thumbnail: v })}
+              accept="image/*"
+              helpText="Tải ảnh lên hoặc dán link. Để trống: dùng ảnh đầu tiên trong nội dung bài."
             />
           </Field>
           <Field label="요약 (목록·SEO에 사용)" className="sm:col-span-2">
