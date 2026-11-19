@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LocaleCode } from "@/src/lib/types";
 import { buildLocalizedPath } from "@/src/lib/i18n";
 import { siteText } from "@/src/lib/siteText";
@@ -80,15 +79,6 @@ const ship = (
 
 const ITEMS: Omit<BentoItem, "title" | "eyebrow" | "description">[] = [
   {
-    id: "certification",
-    href: "/certification/russia",
-    className: "lg:col-span-2 lg:row-span-2",
-    icon: cert,
-    image: IMAGES.certification,
-    video: VIDEOS.certification,
-    big: true,
-  },
-  {
     id: "inspection",
     href: "/inspection/general-inspection/pre-shipment-inspection",
     className: "lg:col-span-1 lg:row-span-1",
@@ -103,11 +93,13 @@ const ITEMS: Omit<BentoItem, "title" | "eyebrow" | "description">[] = [
     image: IMAGES.ndt,
   },
   {
-    id: "documentation",
-    href: "/services/documentation",
-    className: "lg:col-span-1 lg:row-span-1",
-    icon: doc,
-    image: IMAGES.documentation,
+    id: "certification",
+    href: "/certification/russia",
+    className: "lg:col-span-2 lg:row-span-2",
+    icon: cert,
+    image: IMAGES.certification,
+    video: VIDEOS.certification,
+    big: true,
   },
   {
     id: "pm",
@@ -117,141 +109,113 @@ const ITEMS: Omit<BentoItem, "title" | "eyebrow" | "description">[] = [
     image: IMAGES.pm,
   },
   {
+    id: "documentation",
+    href: "/services/documentation",
+    className: "lg:col-span-1 lg:row-span-1",
+    icon: doc,
+    image: IMAGES.documentation,
+  },
+  {
     id: "customs",
-    href: "/services/project-management-custom-brokerage",
+    href: "/services/logistics-customs-brokerage",
     className: "lg:col-span-1 lg:row-span-1",
     icon: ship,
     image: IMAGES.customs,
   },
 ];
 
-function BigCard({ item, index, viewMore }: { item: BentoItem; index: number; viewMore: string }) {
+// Ảnh chạy theo hình chữ L: hàng dưới từ trái sang phải, tới góc thì đi lên theo cột phải.
+// Rê chuột vào khối thì dừng. Màn hình nhỏ / "giảm chuyển động": lưới tĩnh.
+function Tile({ item }: { item: BentoItem }) {
+  const [broken, setBroken] = useState(false);
+  const img = useRef<HTMLImageElement | null>(null);
+  useEffect(() => {
+    const i = img.current;
+    if (i && i.complete && i.naturalWidth === 0) setBroken(true);
+  }, []);
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, delay: index * 0.06, ease: [0.2, 0.7, 0.2, 1] }}
-      className={item.className}
-    >
-      <Link
-        href={item.href}
-        className="group relative h-full block overflow-hidden rounded-2xl border border-(--hairline) bg-[#0a1f44] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_70px_-25px_rgba(10,31,68,0.5)]"
-      >
-        <div className="absolute inset-0 overflow-hidden transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]">
-          {item.video ? (
-            <video
-              className="absolute inset-0 w-full h-full object-cover"
-              src={item.video}
-              poster={item.image}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              disableRemotePlayback
-            />
-          ) : (
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url('${item.image}')` }}
-            />
-          )}
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1f44]/95 via-[#0a1f44]/55 to-[#0a1f44]/10" />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--gold)/50 to-transparent"
-        />
-
-        <div className="relative h-full flex flex-col justify-between p-7 lg:p-8">
-          <div className="flex items-start justify-between">
-            <div className="inline-flex w-11 h-11 items-center justify-center rounded-lg bg-white/12 backdrop-blur-md text-white ring-1 ring-white/25">
-              {item.icon}
-            </div>
-            <span className="text-[10px] font-semibold tracking-[0.12em] text-white/65 uppercase">
-              {item.eyebrow}
-            </span>
-          </div>
-
-          <div>
-            <h3 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-white tracking-tight mb-3 leading-[1.1]">
-              {item.title}
-            </h3>
-            <p className="text-sm lg:text-base text-white/75 leading-snug max-w-md line-clamp-2">
-              {item.description}
-            </p>
-            <div className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-(--gold) group-hover:gap-3 transition-all">
-              <span className="tracking-wider uppercase">{viewMore}</span>
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </div>
-          </div>
-        </div>
-      </Link>
-    </motion.div>
+    <Link href={item.href} className="group block text-center">
+      <div className="relative overflow-hidden rounded-xl bg-[#1d3557] ring-1 ring-white/15 aspect-[16/10] transition-transform duration-300 group-hover:scale-[1.04]">
+        {!broken && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img ref={img} src={item.image} alt="" loading="lazy" onError={() => setBroken(true)} className="absolute inset-0 w-full h-full object-cover" />
+        )}
+        {broken && <div className="absolute inset-0 flex items-center justify-center text-white/70">{item.icon}</div>}
+        <span
+          className="absolute left-3.5 right-3.5 bottom-3 text-left text-white text-sm lg:text-[17px] font-bold leading-snug lg:whitespace-nowrap lg:overflow-hidden lg:text-ellipsis"
+          style={{ textShadow: "0 1px 3px rgba(0,0,0,.85), 0 0 12px rgba(0,0,0,.6)" }}
+        >
+          {item.title}
+        </span>
+      </div>
+    </Link>
   );
 }
 
-function SmallCard({ item, index }: { item: BentoItem; index: number }) {
+function Conveyor({ items }: { items: BentoItem[] }) {
+  const box = useRef<HTMLDivElement | null>(null);
+  const refs = useRef<(HTMLDivElement | null)[]>([]);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const G = 24;
+  // K chọn sao cho ảnh rẽ lên ở góc không đè ảnh phía sau; khoảng cách ngang = dọc.
+  // Nếu 6 ảnh không đủ phủ hết đường chạy thì một phần vòng chạy nằm ngoài khung (ẩn).
+  const tw = Math.round(Math.min(300, Math.max(220, size.w / 4.2)));
+  const th = Math.round(tw / 1.6);
+  const K = (-G + Math.sqrt(G * G + 4 * th * (tw + G))) / (2 * th);
+  const yb = size.h - th;
+  const L1 = size.w;
+  const VIS = L1 + Math.max(0, yb + th) * K;
+  const LEN = Math.max(VIS, items.length * (tw + K * th + G));
+  const n = size.w ? items.length : 0;
+  const list = Array.from({ length: n }, (_, i) => items[i % items.length]);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !n) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const GAP = LEN / n;
+    let off = 0, last = performance.now(), raf = 0, hover = false;
+    const enter = () => (hover = true), leave = () => (hover = false);
+    el.addEventListener("mouseenter", enter);
+    el.addEventListener("mouseleave", leave);
+    const tick = (t: number) => {
+      const dt = Math.min(64, t - last);
+      last = t;
+      if (!hover && !reduce && !document.hidden) off += dt * 0.04;
+      refs.current.forEach((node, i) => {
+        if (!node || i >= n) return;
+        const p = (((off + i * GAP) % LEN) + LEN) % LEN;
+        const up = p >= L1;
+        const x = p >= VIS ? -tw : up ? size.w - tw : -tw + p;
+        const y = p >= VIS ? yb : up ? yb - (p - L1) / K : yb;
+        const o = p >= VIS ? 0 : Math.min(1, p / 90, (VIS - p) / 90);
+        node.style.zIndex = up ? "2" : "1";
+        node.style.transform = `translate(${x}px, ${y}px)`;
+        node.style.opacity = String(o);
+      });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("mouseenter", enter);
+      el.removeEventListener("mouseleave", leave);
+    };
+  }, [n, LEN, VIS, L1, tw, yb, K, size.w]);
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, delay: index * 0.06, ease: [0.2, 0.7, 0.2, 1] }}
-      className={item.className}
-    >
-      <Link
-        href={item.href}
-        className="group relative h-full flex flex-col overflow-hidden rounded-2xl border border-(--hairline) bg-white transition-all duration-300 hover:-translate-y-1 hover:border-(--on-brand)/20 hover:shadow-[0_24px_60px_-24px_rgba(10,31,68,0.18)]"
-      >
-        <div className="relative overflow-hidden basis-[48%] flex-shrink-0 bg-(--surface-2)">
-          <div className="absolute inset-0 overflow-hidden transition-transform duration-[1.4s] ease-out group-hover:scale-[1.08]">
-            {item.video ? (
-              <video
-                className="absolute inset-0 w-full h-full object-cover"
-                src={item.video}
-                poster={item.image}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                disableRemotePlayback
-              />
-            ) : (
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: `url('${item.image}')` }}
-              />
-            )}
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-(--on-brand)/35 via-transparent to-transparent" />
-          <div className="absolute top-3 left-3 inline-flex w-9 h-9 items-center justify-center rounded-lg bg-white/85 backdrop-blur-sm text-(--brand) ring-1 ring-white/60">
-            {item.icon}
-          </div>
+    <div ref={box} className="absolute inset-x-0 top-0 bottom-6">
+      {list.map((it, i) => (
+        <div key={i} ref={(node) => { refs.current[i] = node; }} className="absolute left-0 top-0 will-change-transform" style={{ opacity: 0, width: tw }}>
+          <Tile item={it} />
         </div>
-
-        <div className="relative flex flex-col flex-1 p-5">
-          <span className="text-[10px] font-semibold tracking-[0.12em] text-(--brand) uppercase mb-2">
-            {item.eyebrow}
-          </span>
-          <h3 className="text-base lg:text-lg font-semibold text-(--on-brand) mb-1.5 tracking-tight leading-snug">
-            {item.title}
-          </h3>
-          <p className="text-xs text-(--ink-muted) leading-snug line-clamp-2">
-            {item.description}
-          </p>
-          <div className="mt-auto pt-3 inline-flex items-center text-(--brand) transition-transform group-hover:translate-x-1">
-            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </div>
-        </div>
-      </Link>
-    </motion.div>
+      ))}
+    </div>
   );
 }
 
@@ -275,37 +239,24 @@ export default function ServiceBento({ locale }: { locale: LocaleCode }) {
         disableRemotePlayback
       />
       <div aria-hidden className="absolute inset-0 bg-black/55" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--gold)/40 to-transparent"
-      />
-
       <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 flex flex-col">
-        <div className="mb-6 lg:mb-8">
+        <div className="lg:absolute lg:left-10 lg:top-14 lg:z-10 lg:max-w-[52%] mb-6 lg:mb-0">
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-px bg-white/60" />
-            <span className="text-[10px] font-bold tracking-[0.15em] text-white/70 uppercase">
-              {t.eyebrow}
-            </span>
+            <div className="w-10 h-px bg-(--gold)" />
+            <span className="text-[11px] font-bold tracking-[0.15em] text-(--gold) uppercase">{t.eyebrow}</span>
           </div>
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
-            <h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white">
-              {t.title.pre}<span className="text-(--gold)">{t.title.hi}</span>{t.title.post}
-            </h2>
-            <p className="text-sm lg:text-base text-white/65 max-w-md">
-              {t.intro}
-            </p>
-          </div>
+          <h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+            {t.title.pre}<span className="text-(--gold)">{t.title.hi}</span>{t.title.post}
+          </h2>
+          <p className="mt-4 text-sm lg:text-base text-white/70 max-w-lg">{t.intro}</p>
         </div>
-
-        <div className="grid flex-1 min-h-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-3 gap-3 lg:gap-4">
-          {items.map((item, i) =>
-            item.big ? (
-              <BigCard key={item.id} item={item} index={i} viewMore={t.viewMore} />
-            ) : (
-              <SmallCard key={item.id} item={item} index={i} />
-            ),
-          )}
+        <div className="hidden lg:block relative flex-1 min-h-0">
+          <Conveyor items={items} />
+        </div>
+        <div className="lg:hidden grid grid-cols-2 sm:grid-cols-3 gap-4">
+          {items.map((it) => (
+            <Tile key={it.id} item={it} />
+          ))}
         </div>
       </div>
     </section>
