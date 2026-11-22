@@ -126,16 +126,17 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
   // Dòng phụ dưới thẻ: tin → thị trường; kiến thức → loại bài
   const subLabel = (r: NewsListRow) =>
     r.category === "knowledge" ? kindLabel(r.kind, locale) || r.market : r.market;
-  const catOptions: { key: "all" | NewsListRow["category"]; label: string; count: number }[] = [
-    { key: "all", label: t.filterAll, count: rows.length },
-    { key: "company", label: t.catCompany, count: rows.filter((r) => r.category === "company").length },
-    { key: "regulation", label: t.catRegulation, count: rows.filter((r) => r.category === "regulation").length },
-    { key: "knowledge", label: u.catKnowledge, count: rows.filter((r) => r.category === "knowledge").length },
-    { key: "other", label: t.catOther, count: rows.filter((r) => r.category === "other").length },
+  const catOptions: { key: "all" | NewsListRow["category"]; label: string }[] = [
+    { key: "all", label: t.filterAll },
+    { key: "company", label: t.catCompany },
+    { key: "regulation", label: t.catRegulation },
+    { key: "knowledge", label: u.catKnowledge },
+    { key: "other", label: t.catOther },
   ];
   const resetPage = () => setPage(1);
 
   return (
+    <div className="bg-[#f1f2f5]">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       {isKnowledge && (
         <div className="mb-8 border-l-4 border-[#E2014C] pl-4">
@@ -143,42 +144,51 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
           <p className="mt-1 text-[15px] text-gray-600 text-justify">{u.knowledgeLead}</p>
         </div>
       )}
-      {/* 분류 필터 + 보기 전환 */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div className="grid grid-cols-2 gap-3 w-full sm:flex sm:flex-wrap sm:items-end sm:w-auto">
-          <FilterSelect label={u.type} value={cat} onChange={setCat}>
-            {catOptions.map((o) => (
-              <option key={o.key} value={o.key}>
-                {o.label} ({o.count})
-              </option>
-            ))}
-          </FilterSelect>
-          {isKnowledge && (
-            <FilterSelect label={u.kind} value={kind} onChange={(v) => { setKind(v); resetPage(); }}>
-              <option value="">{u.all}</option>
-              {KNOWLEDGE_KINDS.map((k) => (
-                <option key={k} value={k}>{kindLabel(k, locale)}</option>
-              ))}
-            </FilterSelect>
-          )}
-          {isKnowledge && topics.length > 0 && (
-            <FilterSelect label={u.topic} value={topic} onChange={(v) => { setTopic(v); resetPage(); }}>
-              <option value="">{u.all}</option>
-              {topics.map((x) => (
-                <option key={x} value={x}>{x}</option>
-              ))}
-            </FilterSelect>
-          )}
-          {!isKnowledge && markets.length > 0 && (
-            <FilterSelect label={u.market} value={market} onChange={(v) => { setMarket(v); resetPage(); }}>
-              <option value="">{u.all}</option>
-              {markets.map((x) => (
-                <option key={x} value={x}>{x}</option>
-              ))}
-            </FilterSelect>
-          )}
+      {/* Bộ lọc: loại tin (nút bo tròn) + thị trường / loại bài / chủ đề + chuyển lưới/danh sách */}
+      <div className="flex flex-wrap items-center gap-3 mb-8">
+        <div className="news-chips -mx-4 px-4 sm:mx-0 sm:px-0 w-[calc(100%+2rem)] sm:w-auto flex gap-2 overflow-x-auto sm:flex-wrap" role="tablist" aria-label={u.type}>
+          {catOptions.map((o) => (
+            <button
+              key={o.key}
+              type="button"
+              role="tab"
+              aria-selected={cat === o.key}
+              onClick={() => setCat(o.key)}
+              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                cat === o.key
+                  ? "border-[#13233f] bg-[#13233f] text-white"
+                  : "border-gray-300 bg-white text-[#13233f] hover:border-[#13233f]"
+              }`}
+            >
+              {o.label}
+            </button>
+          ))}
         </div>
-        <div className="news-view flex border border-gray-300" role="group" aria-label="view">
+        {isKnowledge && (
+          <PillSelect icon="kind" label={u.kind} value={kind} onChange={(v) => { setKind(v); resetPage(); }}>
+            <option value="">{u.kind}: {u.all}</option>
+            {KNOWLEDGE_KINDS.map((k) => (
+              <option key={k} value={k}>{kindLabel(k, locale)}</option>
+            ))}
+          </PillSelect>
+        )}
+        {isKnowledge && topics.length > 0 && (
+          <PillSelect icon="topic" label={u.topic} value={topic} onChange={(v) => { setTopic(v); resetPage(); }}>
+            <option value="">{u.topic}: {u.all}</option>
+            {topics.map((x) => (
+              <option key={x} value={x}>{x}</option>
+            ))}
+          </PillSelect>
+        )}
+        {!isKnowledge && markets.length > 0 && (
+          <PillSelect icon="world" label={u.market} value={market} onChange={(v) => { setMarket(v); resetPage(); }}>
+            <option value="">{u.market}: {u.all}</option>
+            {markets.map((x) => (
+              <option key={x} value={x}>{x}</option>
+            ))}
+          </PillSelect>
+        )}
+        <div className="news-view ml-auto flex overflow-hidden rounded-lg border border-gray-300 bg-white" role="group" aria-label="view">
           {(["grid", "list"] as View[]).map((v) => (
             <button
               key={v}
@@ -205,20 +215,17 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between mb-6">
-        <p className="text-sm text-gray-500">
-          {t.totalPre}<span className="font-semibold text-(--brand)">{filtered.length}</span>{t.totalPost}
-        </p>
-        <p className="text-sm text-gray-400">{t.pageOf(page, totalPages)}</p>
-      </div>
-
       {items.length === 0 && <p className="py-16 text-center text-gray-500">{u.empty}</p>}
 
       {items.length === 0 ? null : view === "grid" ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {items.map((item) => (
-            <Link key={item.id} href={localized(`/news/${item.slug}`, locale)} className="news-card group block">
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#4C4C3C]">
+            <Link
+              key={item.id}
+              href={localized(`/news/${item.slug}`, locale)}
+              className="news-card group flex flex-col overflow-hidden rounded-2xl border border-[#dde0e6] bg-white transition-shadow hover:shadow-[0_8px_24px_rgba(19,35,63,0.12)]"
+            >
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#4C4C3C]">
                 {item.images.length > 0 ? (
                   <CardImage src={item.images[0]} />
                 ) : (
@@ -229,20 +236,27 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
                   </div>
                 )}
               </div>
-              <div className={`news-cat mt-3 text-[12px] font-semibold uppercase tracking-wide ${catColor(item.category)}`}>
-                {catLabel(item.category)}
-                {subLabel(item) ? ` · ${subLabel(item)}` : ""}
+              <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
+                <div className={`news-cat text-[11px] font-semibold uppercase tracking-[0.08em] ${catColor(item.category)}`}>
+                  {catLabel(item.category)}
+                  {subLabel(item) ? ` · ${subLabel(item)}` : ""}
+                </div>
+                <h3 className="mt-1.5 text-base font-semibold leading-snug text-[#13233f] line-clamp-2 min-h-[2.75em]">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm text-gray-500 truncate">{item.summary}</p>
+                <div className="mt-auto pt-4 flex items-center justify-between">
+                  <span className="rounded-full border border-gray-300 bg-[#f6f7f9] px-4 py-1.5 text-sm font-medium text-[#13233f] transition-colors group-hover:border-[#13233f]">
+                    {u.details}
+                  </span>
+                  <span className="text-[13px] text-gray-400">{fmtDate(item.published_at, locale)}</span>
+                </div>
               </div>
-              <h3 className="mt-1 mb-1.5 text-base font-semibold leading-snug text-gray-900 line-clamp-2 transition-colors">
-                {item.title}
-              </h3>
-              <div className="text-[13px] text-gray-500 mb-1.5">{item.published_at}</div>
-              <p className="text-sm leading-relaxed text-gray-600 line-clamp-2 text-justify">{item.summary}</p>
             </Link>
           ))}
         </div>
       ) : (
-        <div className="border-t-2 border-[#4C4C3C]">
+        <div className="border-t-2 border-[#4C4C3C] bg-white">
           {items.map((item) => (
             <Link
               key={item.id}
@@ -266,10 +280,10 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
                 <span className="text-[13.5px] text-gray-500 mt-0.5 line-clamp-1">{item.summary}</span>
                 <span className="sm:hidden block text-xs text-gray-400 mt-1">
                   {catLabel(item.category)}
-                  {subLabel(item) ? ` · ${subLabel(item)}` : ""} · {item.published_at}
+                  {subLabel(item) ? ` · ${subLabel(item)}` : ""} · {fmtDate(item.published_at, locale)}
                 </span>
               </span>
-              <span className="hidden sm:block text-sm text-gray-500 text-right">{item.published_at}</span>
+              <span className="hidden sm:block text-sm text-gray-500 text-right">{fmtDate(item.published_at, locale)}</span>
             </Link>
           ))}
         </div>
@@ -284,30 +298,51 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
         }}
       />
     </div>
+    </div>
   );
 }
 
-function FilterSelect({
+function fmtDate(d: string, locale: LocaleCode): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || "");
+  if (!m) return d;
+  return locale === "ko" || locale === "zh" || locale === "ja" ? `${m[1]}.${m[2]}.${m[3]}` : `${m[3]}/${m[2]}/${m[1]}`;
+}
+
+const PILL_ICONS: Record<string, React.ReactNode> = {
+  world: <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />,
+  kind: <path d="M4 6h16M4 12h10M4 18h7" />,
+  topic: <path d="M7 7h.01M3 11.6V4a1 1 0 0 1 1-1h7.6a1 1 0 0 1 .7.3l8.4 8.4a1 1 0 0 1 0 1.4l-7.6 7.6a1 1 0 0 1-1.4 0L3.3 12.3a1 1 0 0 1-.3-.7Z" />,
+};
+
+function PillSelect({
+  icon,
   label,
   value,
   onChange,
   children,
 }: {
+  icon: keyof typeof PILL_ICONS;
   label: string;
   value: string;
   onChange: (v: string) => void;
   children: React.ReactNode;
 }) {
   return (
-    <label className="news-filter-select flex min-w-0 flex-col gap-1 text-xs font-semibold uppercase tracking-wide text-gray-500">
-      {label}
+    <label className="news-filter-select relative inline-flex items-center">
+      <span className="sr-only">{label}</span>
+      <svg className="pointer-events-none absolute left-3.5 w-4 h-4 text-[#E2014C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        {PILL_ICONS[icon]}
+      </svg>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full sm:w-auto sm:min-w-[170px] border border-gray-300 bg-white px-3 py-2 text-sm font-medium normal-case tracking-normal text-gray-800 focus:border-[#4C4C3C] focus:outline-none"
+        className="appearance-none rounded-full border border-gray-300 bg-white py-2 pl-10 pr-9 text-sm font-medium text-[#13233f] hover:border-[#13233f] focus:border-[#13233f] focus:outline-none cursor-pointer"
       >
         {children}
       </select>
+      <svg className="pointer-events-none absolute right-3.5 w-3.5 h-3.5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden>
+        <path d="m6 9 6 6 6-6" />
+      </svg>
     </label>
   );
 }
