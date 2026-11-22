@@ -30,6 +30,7 @@ export interface AdminPostTranslation {
   market: string | null;
   kind: string | null;
   topics: string | null;
+  cta: string | null;
   published_at: string;
 }
 
@@ -57,6 +58,7 @@ interface PostRow extends RowDataPacket {
   market?: string | null;
   kind?: string | null;
   topics?: string | null;
+  cta?: string | null;
   published_at: string;
 }
 
@@ -78,6 +80,7 @@ function rowToTranslation(row: PostRow): AdminPostTranslation {
     market: row.market ?? null,
     kind: row.kind ?? null,
     topics: row.topics ?? null,
+    cta: row.cta ?? null,
     published_at: row.published_at,
   };
 }
@@ -136,6 +139,8 @@ export interface PostTranslationInput {
   market?: string | null;
   kind?: string | null;
   topics?: string | null;
+  // Thanh "CERINS đồng hành" (chữ thường, theo từng ngôn ngữ). undefined = không đổi
+  cta?: string | null;
   published_at: string;
 }
 
@@ -155,6 +160,21 @@ export async function nextNumericSlug(boardCode: string): Promise<string> {
   );
   const next = (rows[0] as { next: number | string }).next;
   return String(next);
+}
+
+// Cột cta cần migration 2026-11-22-news-cta.sql; chưa chạy thì bỏ qua, không làm hỏng việc lưu bài
+async function saveCta(
+  conn: import("mysql2/promise").PoolConnection,
+  id: number,
+  cta: string | null | undefined,
+) {
+  if (cta === undefined) return;
+  const v = (cta ?? "").trim().slice(0, 4000) || null;
+  try {
+    await conn.execute("UPDATE posts SET cta = ? WHERE id = ?", [v, id]);
+  } catch (e) {
+    console.error("posts.cta missing? run db/migrations/2026-11-22-news-cta.sql", e);
+  }
 }
 
 export async function upsertPostGroup(
@@ -232,6 +252,7 @@ export async function upsertPostGroup(
           ],
         );
         updated.push(locale);
+        await saveCta(conn, existing.id, input.cta);
       } else {
         const [maxRow] = await conn.query<RowDataPacket[]>(
           "SELECT COALESCE(MAX(id), 0) + 1 AS next_id FROM posts",
@@ -260,6 +281,7 @@ export async function upsertPostGroup(
           ],
         );
         inserted.push(locale);
+        await saveCta(conn, nextId, input.cta);
       }
     }
 

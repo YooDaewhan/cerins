@@ -3,7 +3,7 @@ import { splitNewsMedia } from "@/src/lib/newsContent";
 import NewsGallery from "@/components/NewsGallery";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import PageHero from "@/components/PageHero";
+import ContactButton from "@/components/ContactButton";
 import {
   buildLocalizedPath,
   getPostBySlug,
@@ -13,7 +13,7 @@ import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
 import { marketLabel } from "@/src/lib/markets";
-import { NEWS_UI, kindLabel, parseTopics, readingMinutes } from "@/src/lib/knowledge";
+import { NEWS_UI, kindLabel, parseTopics, readingMinutes, fmtNewsDate } from "@/src/lib/knowledge";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +38,7 @@ export default async function NewsDetailPage({ params }: Props) {
   const { locale, id } = await params;
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
-  const t = siteText(code).common;
+  const common = siteText(code).common;
 
   const item =
     (await getPostBySlug("news", id, code)) ??
@@ -46,9 +46,6 @@ export default async function NewsDetailPage({ params }: Props) {
   if (!item) notFound();
 
   const allPosts = await getPosts("news", item.locale);
-  const idx = allPosts.findIndex((p) => p.id === item.id);
-  const prev = allPosts[idx + 1] ?? null;
-  const next = allPosts[idx - 1] ?? null;
   const nt = siteText(code).news;
   const u = NEWS_UI[code] ?? NEWS_UI.en;
   const isKnowledge = item.category === "knowledge";
@@ -81,38 +78,43 @@ export default async function NewsDetailPage({ params }: Props) {
   }
   const minutes = isKnowledge ? readingMinutes(item.content, code) : 0;
   const myTopics = parseTopics(item.topics);
-  const related = isKnowledge
-    ? allPosts
-        .filter((p) => p.id !== item.id && p.category === "knowledge")
-        .map((p) => ({
-          p,
-          score:
-            parseTopics(p.topics).filter((x) => myTopics.includes(x)).length * 2 + (p.kind && p.kind === item.kind ? 1 : 0),
-        }))
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 3)
-        .map((x) => x.p)
-    : [];
+  // Tin liên quan: Kiến Thức → cùng chủ đề / loại bài; tin khác → cùng thị trường, rồi cùng loại tin, rồi mới nhất
+  const others = allPosts.filter((p) => p.id !== item.id);
+  const related = (
+    isKnowledge
+      ? others
+          .filter((p) => p.category === "knowledge")
+          .map((p) => ({
+            p,
+            score:
+              parseTopics(p.topics).filter((x) => myTopics.includes(x)).length * 2 + (p.kind && p.kind === item.kind ? 1 : 0),
+          }))
+          .sort((a, b) => b.score - a.score)
+          .map((x) => x.p)
+      : others
+          .map((p, i) => ({
+            p,
+            score: (item.market && p.market === item.market ? 4 : 0) + (p.category === item.category ? 2 : 0) - i / 1000,
+          }))
+          .sort((a, b) => b.score - a.score)
+          .map((x) => x.p)
+  ).slice(0, 3);
+  const relCat = (c?: string) =>
+    c === "regulation" ? nt.catRegulation : c === "other" ? nt.catOther : c === "knowledge" ? u.catKnowledge : nt.catCompany;
+  const cta = (item.cta ?? "").trim();
 
   return (
-    <>
-      <PageHero
-        title="News Room"
-        subtitle={item.published_at}
-        breadcrumb="News"
-        image={item.thumbnail}
-      />
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <nav className="flex items-center gap-2 text-xs text-gray-400 mb-8">
-          <Link href={buildLocalizedPath(code, "/")} className="hover:text-(--brand) transition">Home</Link>
+    <div className="bg-[#f1f2f5]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
+        <nav className="flex items-center gap-2 text-xs text-gray-400 mb-6">
+          <Link href={buildLocalizedPath(code, "/")} className="hover:text-(--brand) transition">{u.home}</Link>
           <span>/</span>
-          <Link href={buildLocalizedPath(code, "/news")} className="hover:text-(--brand) transition">News</Link>
+          <Link href={buildLocalizedPath(code, "/news")} className="hover:text-(--brand) transition">{u.news}</Link>
           <span>/</span>
           <span className="text-gray-600 truncate max-w-xs">{item.title}</span>
         </nav>
 
-        <article className="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+        <article className="bg-white border border-[#dde0e6] rounded-2xl overflow-hidden">
           <div className="border-b border-gray-100 px-8 py-6">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span
@@ -140,7 +142,7 @@ export default async function NewsDetailPage({ params }: Props) {
                 <span className="text-xs font-semibold bg-[#4C4C3C] text-white px-2.5 py-0.5 rounded">{mkt}</span>
               )}
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-(--brand) leading-snug mb-4">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#13233f] leading-snug mb-4">
               {item.title}
             </h1>
             <div className="flex flex-wrap items-center gap-4 text-sm text-gray-400">
@@ -154,7 +156,7 @@ export default async function NewsDetailPage({ params }: Props) {
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
-                {item.published_at}
+                {fmtNewsDate(item.published_at, code)}
               </span>
               {minutes > 0 && (
                 <span className="flex items-center gap-1.5">
@@ -190,69 +192,69 @@ export default async function NewsDetailPage({ params }: Props) {
 
         {related.length > 0 && (
           <section className="mt-10">
-            <h2 className="text-lg font-bold text-gray-900 mb-4">{u.related}</h2>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-bold text-[#13233f]">{isKnowledge ? u.related : u.relatedNews}</h2>
+              <Link
+                href={buildLocalizedPath(code, isKnowledge ? "/news?cat=knowledge" : "/news")}
+                className="rounded-full border border-[#13233f] bg-white px-4 py-1.5 text-sm font-medium text-[#13233f] hover:bg-[#13233f] hover:text-white transition-colors"
+              >
+                {u.viewAll} ›
+              </Link>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {related.map((r) => (
-                <Link
-                  key={r.id}
-                  href={buildLocalizedPath(code, `/news/${r.slug}`)}
-                  className="block border border-gray-200 p-4 hover:border-[#4C4C3C] transition"
-                >
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-[#8a6d1f]">
-                    {kindLabel(r.kind, code) || u.catKnowledge}
-                  </span>
-                  <span className="mt-1 block text-sm font-semibold text-gray-900 line-clamp-3">{r.title}</span>
-                </Link>
-              ))}
+              {related.map((r) => {
+                const img = r.thumbnail || splitNewsMedia(r.content, r.title, r.thumbnail).media.find((m) => m.kind === "img")?.src;
+                const rm = marketLabel(r.market, code);
+                return (
+                  <Link
+                    key={r.id}
+                    href={buildLocalizedPath(code, `/news/${r.slug}`)}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-[#dde0e6] bg-white transition-shadow hover:shadow-[0_8px_24px_rgba(19,35,63,0.12)]"
+                  >
+                    <div className="relative aspect-[16/9] overflow-hidden bg-[#4C4C3C]">
+                      {img ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src="/cerins_logo.png" alt="" className="h-9 w-auto rounded-full bg-white px-2 py-1" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E2014C]">
+                        {isKnowledge ? kindLabel(r.kind, code) || u.catKnowledge : relCat(r.category)}
+                        {!isKnowledge && rm ? ` · ${rm}` : ""}
+                      </span>
+                      <span className="mt-1 text-sm font-semibold leading-snug text-[#13233f] line-clamp-2">{r.title}</span>
+                      <span className="mt-auto pt-2 text-xs text-gray-400">{fmtNewsDate(r.published_at, code)}</span>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         )}
-
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {prev ? (
-            <Link
-              href={buildLocalizedPath(code, `/news/${prev.slug}`)}
-              className="flex flex-col gap-1 border border-gray-200 rounded-lg p-4 hover:border-(--brand) hover:shadow-sm transition group"
-            >
-              <span className="text-xs text-gray-400 flex items-center gap-1">
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-                Previous Article
-              </span>
-              <span className="text-sm font-semibold text-(--brand) group-hover:text-[#c9a84c] transition-colors line-clamp-2">
-                {prev.title}
-              </span>
-            </Link>
-          ) : <div />}
-
-          {next ? (
-            <Link
-              href={buildLocalizedPath(code, `/news/${next.slug}`)}
-              className="flex flex-col gap-1 border border-gray-200 rounded-lg p-4 hover:border-(--brand) hover:shadow-sm transition group text-right ml-auto w-full"
-            >
-              <span className="text-xs text-gray-400 flex items-center gap-1 justify-end">
-                Next Article
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </span>
-              <span className="text-sm font-semibold text-(--brand) group-hover:text-[#c9a84c] transition-colors line-clamp-2">
-                {next.title}
-              </span>
-            </Link>
-          ) : <div />}
-        </div>
-
-        <div className="mt-6 text-center">
-          <Link
-            href={buildLocalizedPath(code, "/news")}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-(--brand) border border-(--brand) rounded px-5 py-2 hover:bg-(--brand) hover:text-white transition"
-          >
-            {t.viewAllNews}
-          </Link>
-        </div>
       </div>
-    </>
+
+      {cta && (
+        <section data-own-cta className="bg-(--cta-bg) text-white">
+          {/* Ẩn thanh chung ở footer khi bài có thanh "CERINS đồng hành" riêng */}
+          <style>{"footer .footer-cta{display:none}"}</style>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="max-w-3xl">
+              <div className="text-xs font-semibold text-white/60 mb-1">{siteText(code).footer.readyToStart}</div>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#c9a84c]">{u.ctaTitle}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/85 whitespace-pre-line text-justify">{cta}</p>
+            </div>
+            <ContactButton
+              label={common.getQuote}
+              className="shrink-0 self-start md:self-center whitespace-nowrap px-6 py-3 rounded-full bg-(--brand) text-white text-sm font-bold hover:opacity-90 transition-opacity"
+            />
+          </div>
+        </section>
+      )}
+    </div>
   );
 }

@@ -42,7 +42,7 @@ const Video = Node.create({
 });
 
 // HTML that the visual editor cannot hold (flowcharts, boxes) → edit as HTML code so nothing is lost
-const NEEDS_SOURCE = /<(div|figure|style|article)\b/i;
+const NEEDS_SOURCE = /<(div|figure|style|article)\b|<ol\b[^>]*class="[^"]*\bsteps\b/i;
 
 export default function TiptapEditor({ value, onChange, placeholder }: Props) {
   const [source, setSource] = useState(() => NEEDS_SOURCE.test(value || ""));

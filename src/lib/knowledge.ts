@@ -39,15 +39,16 @@ export const NEWS_UI: Record<
     catKnowledge: string; all: string; type: string; market: string; kind: string; topic: string;
     knowledgeTitle: string; knowledgeLead: string; minRead: (n: number) => string; author: string;
     toc: string; related: string; empty: string; details: string;
+    home: string; news: string; relatedNews: string; viewAll: string; ctaTitle: string;
   }
 > = {
-  vi: { catKnowledge: "Kiến Thức", all: "Tất Cả", type: "Loại tin", market: "Thị trường", kind: "Loại bài", topic: "Chủ đề", knowledgeTitle: "Kiến Thức", knowledgeLead: "So sánh kỹ thuật, hướng dẫn thủ tục và chia sẻ kinh nghiệm từ chuyên gia CERINS.", minRead: (n) => `${n} phút đọc`, author: "CERINS Teams", toc: "Mục Lục", related: "Bài Liên Quan", empty: "Chưa có bài viết.", details: "Chi Tiết" },
-  en: { catKnowledge: "Insights", all: "All", type: "Type", market: "Market", kind: "Article type", topic: "Topic", knowledgeTitle: "Insights", knowledgeLead: "Technical comparisons, procedure guides and field experience from CERINS experts.", minRead: (n) => `${n} min read`, author: "CERINS Teams", toc: "Contents", related: "Related Articles", empty: "No articles yet.", details: "Details" },
-  ko: { catKnowledge: "인사이트", all: "전체", type: "분류", market: "시장", kind: "글 유형", topic: "주제", knowledgeTitle: "인사이트", knowledgeLead: "CERINS 전문가의 기술 비교, 절차 안내, 경험 공유.", minRead: (n) => `${n}분 읽기`, author: "CERINS Teams", toc: "목차", related: "관련 글", empty: "아직 글이 없습니다.", details: "자세히" },
-  ru: { catKnowledge: "Экспертиза", all: "Все", type: "Тип", market: "Рынок", kind: "Тип статьи", topic: "Тема", knowledgeTitle: "Экспертиза", knowledgeLead: "Технические сравнения, порядок оформления и практический опыт экспертов CERINS.", minRead: (n) => `${n} мин чтения`, author: "CERINS Teams", toc: "Содержание", related: "Похожие статьи", empty: "Статей пока нет.", details: "Подробнее" },
-  kk: { catKnowledge: "Білім", all: "Барлығы", type: "Түрі", market: "Нарық", kind: "Мақала түрі", topic: "Тақырып", knowledgeTitle: "Білім", knowledgeLead: "CERINS сарапшыларының техникалық салыстырулары, рәсімдеу тәртібі және тәжірибесі.", minRead: (n) => `${n} мин оқу`, author: "CERINS Teams", toc: "Мазмұны", related: "Ұқсас мақалалар", empty: "Әзірге мақала жоқ.", details: "Толығырақ" },
-  zh: { catKnowledge: "专业知识", all: "全部", type: "类别", market: "市场", kind: "文章类型", topic: "主题", knowledgeTitle: "专业知识", knowledgeLead: "来自 CERINS 专家的技术对比、办理指南与经验分享。", minRead: (n) => `阅读约 ${n} 分钟`, author: "CERINS Teams", toc: "目录", related: "相关文章", empty: "暂无文章。", details: "详情" },
-  ja: { catKnowledge: "ナレッジ", all: "すべて", type: "種類", market: "市場", kind: "記事の種類", topic: "テーマ", knowledgeTitle: "ナレッジ", knowledgeLead: "CERINSの専門家による技術比較、手続きガイド、経験の共有。", minRead: (n) => `${n}分で読めます`, author: "CERINS Teams", toc: "目次", related: "関連記事", empty: "まだ記事はありません。", details: "詳細" },
+  vi: { catKnowledge: "Kiến Thức", all: "Tất Cả", type: "Loại tin", market: "Thị trường", kind: "Loại bài", topic: "Chủ đề", knowledgeTitle: "Kiến Thức", knowledgeLead: "So sánh kỹ thuật, hướng dẫn thủ tục và chia sẻ kinh nghiệm từ chuyên gia CERINS.", minRead: (n) => `${n} phút đọc`, author: "CERINS Teams", toc: "Mục Lục", related: "Bài Liên Quan", empty: "Chưa có bài viết.", details: "Chi Tiết", home: "Trang Chủ", news: "Tin Tức", relatedNews: "Tin Liên Quan", viewAll: "Xem Tất Cả", ctaTitle: "CERINS đồng hành cùng doanh nghiệp" },
+  en: { catKnowledge: "Insights", all: "All", type: "Type", market: "Market", kind: "Article type", topic: "Topic", knowledgeTitle: "Insights", knowledgeLead: "Technical comparisons, procedure guides and field experience from CERINS experts.", minRead: (n) => `${n} min read`, author: "CERINS Teams", toc: "Contents", related: "Related Articles", empty: "No articles yet.", details: "Details", home: "Home", news: "News", relatedNews: "Related News", viewAll: "View All", ctaTitle: "CERINS works alongside your business" },
+  ko: { catKnowledge: "인사이트", all: "전체", type: "분류", market: "시장", kind: "글 유형", topic: "주제", knowledgeTitle: "인사이트", knowledgeLead: "CERINS 전문가의 기술 비교, 절차 안내, 경험 공유.", minRead: (n) => `${n}분 읽기`, author: "CERINS Teams", toc: "목차", related: "관련 글", empty: "아직 글이 없습니다.", details: "자세히", home: "홈", news: "뉴스", relatedNews: "관련 뉴스", viewAll: "전체 보기", ctaTitle: "CERINS가 함께합니다" },
+  ru: { catKnowledge: "Экспертиза", all: "Все", type: "Тип", market: "Рынок", kind: "Тип статьи", topic: "Тема", knowledgeTitle: "Экспертиза", knowledgeLead: "Технические сравнения, порядок оформления и практический опыт экспертов CERINS.", minRead: (n) => `${n} мин чтения`, author: "CERINS Teams", toc: "Содержание", related: "Похожие статьи", empty: "Статей пока нет.", details: "Подробнее", home: "Главная", news: "Новости", relatedNews: "Похожие новости", viewAll: "Все новости", ctaTitle: "CERINS рядом с вашим бизнесом" },
+  kk: { catKnowledge: "Білім", all: "Барлығы", type: "Түрі", market: "Нарық", kind: "Мақала түрі", topic: "Тақырып", knowledgeTitle: "Білім", knowledgeLead: "CERINS сарапшыларының техникалық салыстырулары, рәсімдеу тәртібі және тәжірибесі.", minRead: (n) => `${n} мин оқу`, author: "CERINS Teams", toc: "Мазмұны", related: "Ұқсас мақалалар", empty: "Әзірге мақала жоқ.", details: "Толығырақ", home: "Басты бет", news: "Жаңалықтар", relatedNews: "Ұқсас жаңалықтар", viewAll: "Барлығын көру", ctaTitle: "CERINS бизнесіңізбен бірге" },
+  zh: { catKnowledge: "专业知识", all: "全部", type: "类别", market: "市场", kind: "文章类型", topic: "主题", knowledgeTitle: "专业知识", knowledgeLead: "来自 CERINS 专家的技术对比、办理指南与经验分享。", minRead: (n) => `阅读约 ${n} 分钟`, author: "CERINS Teams", toc: "目录", related: "相关文章", empty: "暂无文章。", details: "详情", home: "首页", news: "新闻", relatedNews: "相关新闻", viewAll: "查看全部", ctaTitle: "CERINS 与企业同行" },
+  ja: { catKnowledge: "ナレッジ", all: "すべて", type: "種類", market: "市場", kind: "記事の種類", topic: "テーマ", knowledgeTitle: "ナレッジ", knowledgeLead: "CERINSの専門家による技術比較、手続きガイド、経験の共有。", minRead: (n) => `${n}分で読めます`, author: "CERINS Teams", toc: "目次", related: "関連記事", empty: "まだ記事はありません。", details: "詳細", home: "ホーム", news: "ニュース", relatedNews: "関連ニュース", viewAll: "すべて見る", ctaTitle: "CERINSが企業に寄り添います" },
 };
 
 /** Reading time from HTML (about 200 words / 500 CJK characters per minute). */
@@ -55,4 +56,11 @@ export function readingMinutes(html: string, locale: LocaleCode): number {
   const text = (html || "").replace(/<[^>]+>/g, " ");
   if (locale === "zh" || locale === "ja") return Math.max(1, Math.round(text.replace(/\s/g, "").length / 500));
   return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 200));
+}
+
+/** Ngày đăng: dd/mm/yyyy (ko/zh/ja: yyyy.mm.dd) */
+export function fmtNewsDate(d: string, locale: LocaleCode): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || "");
+  if (!m) return d;
+  return locale === "ko" || locale === "zh" || locale === "ja" ? `${m[1]}.${m[2]}.${m[3]}` : `${m[3]}/${m[2]}/${m[1]}`;
 }

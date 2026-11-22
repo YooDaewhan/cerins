@@ -77,6 +77,7 @@ function validateTranslation(
       market: t.market === undefined ? undefined : isNewsMarket(t.market) ? t.market : null,
       kind: t.kind === undefined ? undefined : typeof t.kind === "string" && t.kind ? t.kind : null,
       topics: t.topics === undefined ? undefined : typeof t.topics === "string" ? t.topics : null,
+      cta: t.cta === undefined ? undefined : typeof t.cta === "string" ? t.cta : null,
       published_at,
     },
   };

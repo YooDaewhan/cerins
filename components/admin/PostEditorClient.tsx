@@ -28,6 +28,7 @@ interface FormState {
   market: string;
   kind: string;
   topics: string;
+  cta: string;
   published_at: string;
 }
 
@@ -47,6 +48,7 @@ function emptyForm(): FormState {
     market: "",
     kind: "",
     topics: "",
+    cta: "",
     published_at: todayIso(),
   };
 }
@@ -75,6 +77,7 @@ interface InitialTranslation {
   kind?: string | null;
   topics?: string | null;
   published_at: string;
+  cta?: string | null;
 }
 
 export interface PostEditorInitial {
@@ -128,6 +131,7 @@ export default function PostEditorClient({
         market: t.market ?? "",
         kind: t.kind ?? "",
         topics: t.topics ?? "",
+        cta: t.cta ?? "",
         published_at: t.published_at,
       };
     }
@@ -552,6 +556,22 @@ export default function PostEditorClient({
             placeholder="본문을 입력하세요…"
           />
         </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-gray-700 mb-1">
+            CERINS đồng hành (thanh cuối trang)
+          </label>
+          <textarea
+            value={form.cta}
+            onChange={(e) => update({ cta: e.target.value })}
+            rows={4}
+            placeholder="Ví dụ: CERINS hỗ trợ nhà sản xuất và doanh nghiệp xuất khẩu… Để trống: thanh cuối trang dùng câu chung."
+            className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
+          />
+          <p className="mt-1 text-[11px] text-gray-500">
+            Chữ thường, không cần HTML. Hiện ở thanh xanh cuối trang bài viết, kèm nút Yêu Cầu Báo Giá.
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -573,6 +593,7 @@ function serialize(f: FormState) {
     market: f.market || null,
     kind: f.category === "knowledge" ? f.kind || null : null,
     topics: f.category === "knowledge" ? f.topics.trim() || null : null,
+    cta: f.cta.trim() || null,
     published_at: f.published_at,
   };
 }

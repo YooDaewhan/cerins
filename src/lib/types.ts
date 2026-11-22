@@ -119,6 +119,8 @@ export interface Post {
   // Kiến Thức: loại bài (compare/guide/experience) + chủ đề (comma separated)
   kind?: string | null;
   topics?: string | null;
+  // Nội dung "CERINS đồng hành" cho thanh cuối trang (mỗi ngôn ngữ). null = câu chung
+  cta?: string | null;
   published_at: string;
   created_at: string;
   updated_at: string;
