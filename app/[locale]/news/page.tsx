@@ -5,12 +5,12 @@ import {
   getPageWithTranslation,
   getPosts,
 } from "@/src/lib/mockRepository";
-import { isLocale } from "@/src/lib/i18n";
-import PageHero from "@/components/PageHero";
+import { buildLocalizedPath, isLocale } from "@/src/lib/i18n";
+import Link from "next/link";
 import NewsListClient, { type NewsListRow } from "./NewsListClient";
 import type { LocaleCode } from "@/src/lib/types";
 import { marketLabel } from "@/src/lib/markets";
-import { isKnowledgeKind, parseTopics } from "@/src/lib/knowledge";
+import { NEWS_UI, isKnowledgeKind, parseTopics } from "@/src/lib/knowledge";
 import { Suspense } from "react";
 
 interface Props {
@@ -66,14 +66,21 @@ export default async function NewsListPage({ params }: Props) {
     ).slice(0, 5),
   }));
 
+  const u = NEWS_UI[code] ?? NEWS_UI.en;
+
   return (
     <>
-      <PageHero
-        title={root.translation.title}
-        subtitle={root.translation.subtitle}
-        breadcrumb="News"
-        image={root.translation.hero_image}
-      />
+      <div className="bg-[#f1f2f5]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+          <nav className="flex items-center gap-2 text-xs text-gray-400 mb-4">
+            <Link href={buildLocalizedPath(code, "/")} className="hover:text-(--brand) transition">{u.home}</Link>
+            <span>/</span>
+            <span className="text-gray-600">{u.news}</span>
+          </nav>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#13233f]">{root.translation.title}</h1>
+          {root.translation.subtitle && <p className="mt-2 text-sm text-gray-500">{root.translation.subtitle}</p>}
+        </div>
+      </div>
       <Suspense>
         <NewsListClient rows={rows} locale={code} />
       </Suspense>
