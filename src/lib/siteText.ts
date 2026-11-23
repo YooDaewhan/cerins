@@ -729,11 +729,11 @@ const vi: SiteText = {
 const DICTS: Partial<Record<LocaleCode, SiteText>> = { ko, en, vi };
 
 // 뉴스 분류 라벨은 ru/kk/zh/ja 도 현지어로 (나머지 문구는 아직 영어 사전 사용)
-const NEWS_LABELS: Partial<Record<LocaleCode, Pick<SiteText["news"], "filterAll" | "catCompany" | "catRegulation" | "catOther">>> = {
-  ru: { filterAll: "Все", catCompany: "Новости компании", catRegulation: "Новости рынка", catOther: "Другие новости" },
-  kk: { filterAll: "Барлығы", catCompany: "Компания жаңалықтары", catRegulation: "Нарық жаңалықтары", catOther: "Басқа жаңалықтар" },
-  zh: { filterAll: "全部", catCompany: "公司新闻", catRegulation: "市场动态", catOther: "其他资讯" },
-  ja: { filterAll: "すべて", catCompany: "会社ニュース", catRegulation: "市場ニュース", catOther: "その他のお知らせ" },
+const NEWS_LABELS: Partial<Record<LocaleCode, Pick<SiteText["news"], "filterAll" | "catCompany" | "catRegulation" | "catOther" | "colCategory" | "colTitle" | "colDate">>> = {
+  ru: { filterAll: "Все", catCompany: "Новости компании", catRegulation: "Новости рынка", catOther: "Другие новости", colCategory: "Категория", colTitle: "Заголовок", colDate: "Дата" },
+  kk: { filterAll: "Барлығы", catCompany: "Компания жаңалықтары", catRegulation: "Нарық жаңалықтары", catOther: "Басқа жаңалықтар", colCategory: "Санат", colTitle: "Тақырып", colDate: "Күні" },
+  zh: { filterAll: "全部", catCompany: "公司新闻", catRegulation: "市场动态", catOther: "其他资讯", colCategory: "类别", colTitle: "标题", colDate: "日期" },
+  ja: { filterAll: "すべて", catCompany: "会社ニュース", catRegulation: "市場ニュース", catOther: "その他のお知らせ", colCategory: "カテゴリー", colTitle: "タイトル", colDate: "日付" },
 };
 
 // Mega menu links for locales without their own dictionary.

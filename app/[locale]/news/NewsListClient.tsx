@@ -115,14 +115,6 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
     c === "regulation" ? t.catRegulation : c === "other" ? t.catOther : c === "knowledge" ? u.catKnowledge : t.catCompany;
   const catColor = (c: NewsListRow["category"]) =>
     c === "regulation" ? "text-[#E2014C]" : c === "other" ? "text-gray-500" : c === "knowledge" ? "text-[#8a6d1f]" : "text-[#4C4C3C]";
-  const tagColor = (c: NewsListRow["category"]) =>
-    c === "regulation"
-      ? "bg-[#fde6ee] text-[#E2014C]"
-      : c === "other"
-        ? "bg-gray-100 text-gray-500"
-        : c === "knowledge"
-          ? "bg-[#f6efdc] text-[#8a6d1f]"
-          : "bg-[#efeee8] text-[#4C4C3C]";
   // Dòng phụ dưới thẻ: tin → thị trường; kiến thức → loại bài
   const subLabel = (r: NewsListRow) =>
     r.category === "knowledge" ? kindLabel(r.kind, locale) || r.market : r.market;
@@ -256,18 +248,21 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
           ))}
         </div>
       ) : (
-        <div className="border-t-2 border-[#4C4C3C] bg-white">
+        <div className="border border-gray-200 rounded-lg overflow-hidden bg-white">
+          <div className="hidden sm:grid grid-cols-[150px_1fr_110px] gap-4 bg-(--brand) text-xs font-semibold text-gray-300 uppercase tracking-wider px-4 py-3">
+            <span>{t.colCategory}</span>
+            <span>{t.colTitle}</span>
+            <span className="text-right">{t.colDate}</span>
+          </div>
           {items.map((item) => (
             <Link
               key={item.id}
               href={localized(`/news/${item.slug}`, locale)}
-              className="news-row group grid grid-cols-1 sm:grid-cols-[150px_1fr_110px] gap-1 sm:gap-4 items-start px-1 py-3.5 border-b border-gray-200 hover:bg-[#faf9f6] transition-colors"
+              className="news-row group grid grid-cols-1 sm:grid-cols-[150px_1fr_110px] gap-1 sm:gap-4 items-center px-4 py-3.5 border-b border-gray-100 last:border-b-0 hover:bg-[#faf9f6] transition-colors"
             >
               <span className="hidden sm:block">
                 <span
-                  className={`news-tag inline-block text-xs font-semibold px-2 py-0.5 ${
-                    tagColor(item.category)
-                  }`}
+                  className={`news-tag inline-block text-xs font-semibold ${catColor(item.category)}`}
                 >
                   {catLabel(item.category)}
                 </span>
