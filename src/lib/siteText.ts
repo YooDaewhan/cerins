@@ -230,9 +230,9 @@ const ko: SiteText = {
     nextSlide: "다음 슬라이드",
   },
   bento: {
-    eyebrow: "CERINS Services",
+    eyebrow: "서비스",
     title: { pre: "글로벌 진출에 필요한 ", hi: "모든 것", post: "." },
-    intro: "검사, 비파괴 검사, 인증, 프로젝트 관리, 문서 작성, 통관 대행까지 하나의 창구로...",
+    intro: "6가지 서비스, 하나의 창구. 인증부터 통관까지 CERINS가 국경을 넘겨드립니다.",
     viewMore: "자세히 보기",
     items: {
       certification: {
@@ -421,9 +421,9 @@ const en: SiteText = {
     nextSlide: "Next slide",
   },
   bento: {
-    eyebrow: "CERINS Services",
+    eyebrow: "Services",
     title: { pre: "Everything you need to ", hi: "go global", post: "." },
-    intro: "One point of contact for inspection, non-destructive testing, certification, project management, documentation and customs brokerage...",
+    intro: "Six services, one point of contact. From certification to customs, CERINS takes you across borders.",
     viewMore: "View Details",
     items: {
       certification: {
@@ -612,9 +612,9 @@ const vi: SiteText = {
     nextSlide: "Slide tiếp theo",
   },
   bento: {
-    eyebrow: "CERINS Services",
+    eyebrow: "Dịch Vụ",
     title: { pre: "Mọi thứ bạn cần để ", hi: "vươn ra toàn cầu", post: "." },
-    intro: "Một đầu mối cho giám định, kiểm tra không phá hủy, chứng nhận, quản lý dự án, lập hồ sơ và đại lý hải quan...",
+    intro: "Sáu dịch vụ, một đầu mối. Từ chứng nhận đến thông quan, CERINS đồng hành cùng bạn qua mọi biên giới.",
     viewMore: "Xem Chi Tiết",
     items: {
       certification: {
@@ -744,29 +744,14 @@ const MENU_LABELS: Partial<Record<LocaleCode, { viewAll: string; viewDetail: str
   ja: { viewAll: "すべて見る", viewDetail: "詳しく見る" },
 };
 
-type BentoLabels = { title: SiteText["bento"]["title"]; intro: string; items: Record<keyof SiteText["bento"]["items"], string> };
-const BENTO_LABELS: Partial<Record<LocaleCode, BentoLabels>> = {
-  ru: { title: { pre: "Всё, что нужно, чтобы ", hi: "выйти на мировой рынок", post: "." }, intro: "Единое контактное лицо для инспекции, неразрушающего контроля, сертификации, управления проектами, подготовки документации и таможенного представительства...", items: { certification: "Сертификация", inspection: "Предотгрузочная Инспекция", ndt: "Неразрушающий Контроль (НК)", documentation: "Техническая документация", pm: "Управление проектами", customs: "Логистика и таможенное оформление" } },
-  kk: { title: { pre: "Әлемдік нарыққа ", hi: "шығуға қажеттінің бәрі", post: "." }, intro: "Инспекция, бұзбайтын бақылау, сертификаттау, жобаларды басқару, құжаттама дайындау және кеден өкілдігі үшін бір байланыс орталығы...", items: { certification: "Сертификаттау", inspection: "Тиеу Алдындағы Инспекция", ndt: "Бұзбайтын Бақылау (ББ)", documentation: "Техникалық құжаттама", pm: "Жобаларды басқару", customs: "Логистика және кедендік рәсімдеу" } },
-  zh: { title: { pre: "走向", hi: "全球市场", post: "所需的一切。" }, intro: "检验、无损检测、认证、项目管理、文件编制和报关代理，一个窗口全部对接……", items: { certification: "认证", inspection: "装运前检验", ndt: "无损检测（NDT）", documentation: "技术文件", pm: "项目管理", customs: "物流与报关" } },
-  ja: { title: { pre: "", hi: "グローバル展開", post: "に必要なすべてを。" }, intro: "検査、非破壊検査、認証、プロジェクト管理、書類作成、通関代理まで、ひとつの窓口で……", items: { certification: "認証", inspection: "船積前検査", ndt: "非破壊検査（NDT）", documentation: "技術文書作成", pm: "プロジェクト管理", customs: "物流・通関" } },
-};
-function bentoWith(b: SiteText["bento"], l: BentoLabels): SiteText["bento"] {
-  const items = { ...b.items };
-  for (const k of Object.keys(items) as (keyof typeof items)[]) items[k] = { ...items[k], title: l.items[k] };
-  return { ...b, title: l.title, intro: l.intro, items };
-}
-
 export function siteText(locale: LocaleCode): SiteText {
   const base = DICTS[locale] ?? en;
   if (DICTS[locale]) return base;
   const nl = NEWS_LABELS[locale];
   const ml = MENU_LABELS[locale];
-  const bl = BENTO_LABELS[locale];
   return {
     ...base,
     news: nl ? { ...base.news, ...nl } : base.news,
     header: ml ? { ...base.header, ...ml } : base.header,
-    bento: bl ? bentoWith(base.bento, bl) : base.bento,
   };
 }
