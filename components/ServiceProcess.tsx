@@ -195,7 +195,7 @@ export default function ServiceProcess({
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent transition-opacity duration-[1200ms]"
+        className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent transition-opacity duration-[1200ms]"
         style={{ opacity: current?.images?.length ? 1 : 0 }}
       />
       <div
@@ -203,28 +203,58 @@ export default function ServiceProcess({
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--gold)/40 to-transparent"
       />
 
-      <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-        {/* Bên trái chỉ giữ số thứ tự lớn; tên, mô tả đã có trong thẻ trắng. */}
-        <div className="hidden lg:block lg:col-span-5 [text-shadow:0_4px_24px_rgba(0,0,0,0.45)]">
-          <div className="flex items-center gap-3 mb-10">
-            <div className="w-10 h-px bg-white/80" />
-            <span className="text-[10px] font-bold tracking-[0.3em] text-white/90 uppercase">
-              {t.eyebrow}
-            </span>
-          </div>
+      {/* Chữ nằm trực tiếp trên ảnh (không còn box trắng). */}
+      <div className="relative h-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex items-center">
+        <div className="w-full max-w-2xl text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.5)] rounded-2xl bg-black/35 backdrop-blur-[3px] p-6 sm:p-8 lg:p-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.n}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
+              exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
-              className="font-bold leading-[0.85] tracking-tight text-[9rem] xl:text-[11rem] text-white"
             >
-              {current.n}
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-px bg-white/80" />
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wide uppercase text-[#f3c969]">
+                  {current.title}
+                </h3>
+              </div>
+              <p className="mt-5 text-base sm:text-lg lg:text-xl leading-relaxed text-white text-justify line-clamp-5">
+                {current.desc}
+              </p>
+
+              {current.certifications.length > 0 && (
+                <div className="mt-7">
+                  <div className="mb-3 text-sm lg:text-base font-bold tracking-[0.2em] uppercase text-white">
+                    {t.certItems}
+                  </div>
+                  <div className="flex flex-wrap gap-2 [text-shadow:none]">
+                    {current.certifications.map((c) =>
+                      c.href && c.href !== "#" ? (
+                        <Link
+                          key={`${current.n}-${c.title}`}
+                          href={c.href}
+                          className="inline-flex items-center rounded-md bg-(--brand) px-3.5 py-2 text-sm font-semibold tracking-wide text-white shadow-md transition-colors hover:bg-white hover:text-(--brand)"
+                        >
+                          {c.title}
+                        </Link>
+                      ) : (
+                        <span
+                          key={`${current.n}-${c.title}`}
+                          className="inline-flex items-center rounded-md bg-(--brand) px-3.5 py-2 text-sm font-semibold tracking-wide text-white shadow-md"
+                        >
+                          {c.title}
+                        </span>
+                      ),
+                    )}
+                  </div>
+                </div>
+              )}
             </motion.div>
           </AnimatePresence>
-          <div className="mt-14 flex items-center gap-1.5">
+
+          <div className="mt-10 flex items-center gap-1.5">
             {steps.map((s, i) => (
               <button
                 key={s.n}
@@ -237,79 +267,6 @@ export default function ServiceProcess({
                     : i < active
                       ? "w-8 bg-white/70"
                       : "w-8 bg-white/45"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-
-        <div className="lg:col-span-7 w-full">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.n}
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
-              className="relative w-full"
-            >
-              <div className="relative rounded-2xl border border-(--hairline) bg-white p-7 sm:p-9 lg:p-10 shadow-[0_24px_60px_-30px_rgba(10,31,68,0.18)]">
-                <div className="hidden lg:inline-flex absolute -top-3 left-8 items-center gap-2 rounded-full bg-white px-3 py-1 border border-gray-200">
-                  <span className="font-mono text-xs font-bold text-(--brand)">{current.n}</span>
-                  <span className="text-[10px] font-semibold tracking-[0.25em] text-(--ink-muted) uppercase">
-                    {current.tag}
-                  </span>
-                </div>
-
-                <h4 className="text-2xl lg:text-3xl font-semibold text-(--on-brand) tracking-tight">
-                  {current.title}
-                </h4>
-                <p className="mt-4 text-base text-(--ink-muted) leading-relaxed max-w-lg">
-                  {current.desc}
-                </p>
-
-                <div className="mt-6">
-                  <div className="mb-3 text-[10px] font-bold tracking-[0.25em] text-(--ink-muted) uppercase">
-                    {t.certItems}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {current.certifications.map((c) =>
-                      c.href && c.href !== "#" ? (
-                        <Link
-                          key={`${current.n}-${c.title}`}
-                          href={c.href}
-                          className="inline-flex items-center rounded border border-(--brand)/20 bg-(--brand)/5 px-3 py-1.5 text-xs font-semibold tracking-wide text-(--brand) transition-colors hover:bg-(--brand) hover:text-white hover:border-(--brand)"
-                        >
-                          {c.title}
-                        </Link>
-                      ) : (
-                        <span
-                          key={`${current.n}-${c.title}`}
-                          className="inline-flex items-center rounded border border-(--brand)/20 bg-(--brand)/5 px-3 py-1.5 text-xs font-semibold tracking-wide text-(--brand)"
-                        >
-                          {c.title}
-                        </span>
-                      ),
-                    )}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="lg:hidden mt-6 flex items-center gap-1.5">
-            {steps.map((s, i) => (
-              <button
-                key={s.n}
-                type="button"
-                onClick={() => setActive(i)}
-                aria-label={s.title}
-                className={`h-[2px] transition-all duration-500 ${
-                  i === active
-                    ? "w-10 bg-(--gold)"
-                    : i < active
-                      ? "w-6 bg-white/60"
-                      : "w-6 bg-white/40"
                 }`}
               />
             ))}

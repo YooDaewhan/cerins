@@ -269,7 +269,7 @@ const ko: SiteText = {
   },
   process: {
     eyebrow: "국가",
-    certItems: "인증 항목",
+    certItems: "서비스 범위",
     ariaLabel: "인증 서비스 국가",
     prevCountry: "이전 국가",
     nextCountry: "다음 국가",
@@ -460,7 +460,7 @@ const en: SiteText = {
   },
   process: {
     eyebrow: "Countries",
-    certItems: "Certification Items",
+    certItems: "Scope of Services",
     ariaLabel: "Certification countries",
     prevCountry: "Previous country",
     nextCountry: "Next country",
@@ -651,7 +651,7 @@ const vi: SiteText = {
   },
   process: {
     eyebrow: "Quốc Gia",
-    certItems: "Hạng Mục Chứng Nhận",
+    certItems: "Phạm Vi Dịch Vụ",
     ariaLabel: "Quốc gia chứng nhận",
     prevCountry: "Quốc gia trước",
     nextCountry: "Quốc gia tiếp theo",
@@ -751,6 +751,13 @@ const PROCESS_EYEBROW: Partial<Record<LocaleCode, string>> = {
   zh: "国家",
   ja: "国・地域",
 };
+// Nhãn "Phạm Vi Dịch Vụ" trên khung quốc gia trang chủ.
+const PROCESS_ITEMS: Partial<Record<LocaleCode, string>> = {
+  ru: "Сфера услуг",
+  kk: "Қызмет аясы",
+  zh: "服务范围",
+  ja: "サービス範囲",
+};
 
 export function siteText(locale: LocaleCode): SiteText {
   const base = DICTS[locale] ?? en;
@@ -761,6 +768,10 @@ export function siteText(locale: LocaleCode): SiteText {
     ...base,
     news: nl ? { ...base.news, ...nl } : base.news,
     header: ml ? { ...base.header, ...ml } : base.header,
-    process: PROCESS_EYEBROW[locale] ? { ...base.process, eyebrow: PROCESS_EYEBROW[locale]! } : base.process,
+    process: {
+      ...base.process,
+      ...(PROCESS_EYEBROW[locale] ? { eyebrow: PROCESS_EYEBROW[locale]! } : {}),
+      ...(PROCESS_ITEMS[locale] ? { certItems: PROCESS_ITEMS[locale]! } : {}),
+    },
   };
 }
