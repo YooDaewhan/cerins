@@ -268,7 +268,7 @@ const ko: SiteText = {
     },
   },
   process: {
-    eyebrow: "인증 서비스 국가",
+    eyebrow: "국가",
     certItems: "인증 항목",
     ariaLabel: "인증 서비스 국가",
     prevCountry: "이전 국가",
@@ -459,7 +459,7 @@ const en: SiteText = {
     },
   },
   process: {
-    eyebrow: "Certification Countries",
+    eyebrow: "Countries",
     certItems: "Certification Items",
     ariaLabel: "Certification countries",
     prevCountry: "Previous country",
@@ -650,7 +650,7 @@ const vi: SiteText = {
     },
   },
   process: {
-    eyebrow: "Quốc Gia Chứng Nhận",
+    eyebrow: "Quốc Gia",
     certItems: "Hạng Mục Chứng Nhận",
     ariaLabel: "Quốc gia chứng nhận",
     prevCountry: "Quốc gia trước",
@@ -744,6 +744,14 @@ const MENU_LABELS: Partial<Record<LocaleCode, { viewAll: string; viewDetail: str
   ja: { viewAll: "すべて見る", viewDetail: "詳しく見る" },
 };
 
+// Nhãn nhỏ trên số lớn ở khung quốc gia trang chủ.
+const PROCESS_EYEBROW: Partial<Record<LocaleCode, string>> = {
+  ru: "Страны",
+  kk: "Елдер",
+  zh: "国家",
+  ja: "国・地域",
+};
+
 export function siteText(locale: LocaleCode): SiteText {
   const base = DICTS[locale] ?? en;
   if (DICTS[locale]) return base;
@@ -753,5 +761,6 @@ export function siteText(locale: LocaleCode): SiteText {
     ...base,
     news: nl ? { ...base.news, ...nl } : base.news,
     header: ml ? { ...base.header, ...ml } : base.header,
+    process: PROCESS_EYEBROW[locale] ? { ...base.process, eyebrow: PROCESS_EYEBROW[locale]! } : base.process,
   };
 }

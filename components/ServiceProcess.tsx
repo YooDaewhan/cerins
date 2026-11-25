@@ -187,21 +187,31 @@ export default function ServiceProcess({
           </div>
         );
       })}
-      <div aria-hidden className="absolute inset-0 bg-black/55" />
+      {/* Lớp phủ: nước có ảnh nền thì gần như không phủ (chỉ tối nhẹ phía dưới cho thanh chuyển); video nền giữ phủ đều. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-black/55 transition-opacity duration-[1200ms]"
+        style={{ opacity: current?.images?.length ? 0 : 1 }}
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent transition-opacity duration-[1200ms]"
+        style={{ opacity: current?.images?.length ? 1 : 0 }}
+      />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--gold)/40 to-transparent"
       />
 
       <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-        <div className="hidden lg:block lg:col-span-5">
+        {/* Bên trái chỉ giữ số thứ tự lớn; tên, mô tả đã có trong thẻ trắng. */}
+        <div className="hidden lg:block lg:col-span-5 [text-shadow:0_4px_24px_rgba(0,0,0,0.45)]">
           <div className="flex items-center gap-3 mb-10">
-            <div className="w-10 h-px bg-white/60" />
-            <span className="text-[10px] font-bold tracking-[0.3em] text-white/70 uppercase">
+            <div className="w-10 h-px bg-white/80" />
+            <span className="text-[10px] font-bold tracking-[0.3em] text-white/90 uppercase">
               {t.eyebrow}
             </span>
           </div>
-
           <AnimatePresence mode="wait">
             <motion.div
               key={current.n}
@@ -209,22 +219,11 @@ export default function ServiceProcess({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14 }}
               transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
+              className="font-bold leading-[0.85] tracking-tight text-[9rem] xl:text-[11rem] text-white"
             >
-              <div className="font-bold leading-[0.85] tracking-tight text-[9rem] xl:text-[11rem] text-white">
-                {current.n}
-              </div>
-              <div className="mt-3 text-[10px] font-bold tracking-[0.3em] text-white/60 uppercase">
-                {current.tag}
-              </div>
-              <h3 className="mt-3 text-3xl xl:text-4xl font-semibold text-white tracking-tight max-w-md">
-                {current.title}
-              </h3>
-              <p className="mt-5 text-sm text-white/70 leading-relaxed max-w-xs">
-                {current.overview}
-              </p>
+              {current.n}
             </motion.div>
           </AnimatePresence>
-
           <div className="mt-14 flex items-center gap-1.5">
             {steps.map((s, i) => (
               <button
@@ -236,27 +235,15 @@ export default function ServiceProcess({
                   i === active
                     ? "w-14 bg-(--gold)"
                     : i < active
-                      ? "w-8 bg-white/40"
-                      : "w-8 bg-white/20"
+                      ? "w-8 bg-white/70"
+                      : "w-8 bg-white/45"
                 }`}
               />
             ))}
           </div>
-          <div className="mt-4 font-mono text-[10px] tracking-[0.25em] text-white/60 uppercase">
-            {String(active + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
-          </div>
         </div>
 
         <div className="lg:col-span-7 w-full">
-          <div className="lg:hidden mb-5 flex items-end justify-between">
-            <div className="font-bold text-6xl leading-none text-white">
-              {current.n}
-            </div>
-            <span className="text-[10px] font-bold tracking-[0.3em] text-white/70 uppercase">
-              {current.tag}
-            </span>
-          </div>
-
           <AnimatePresence mode="wait">
             <motion.div
               key={current.n}
@@ -321,8 +308,8 @@ export default function ServiceProcess({
                   i === active
                     ? "w-10 bg-(--gold)"
                     : i < active
-                      ? "w-6 bg-white/40"
-                      : "w-6 bg-white/20"
+                      ? "w-6 bg-white/60"
+                      : "w-6 bg-white/40"
                 }`}
               />
             ))}
