@@ -390,6 +390,23 @@ export async function getHeroVideo(): Promise<string> {
   return (await getSiteAssets()).hero_video;
 }
 
+// 메인 "인증 국가" 섹션 배경 사진 (site_assets 의 country_bg:<slug>, 1줄 1URL).
+export async function getCountryBackgrounds(): Promise<Record<string, string[]>> {
+  try {
+    const [rows] = await getPool().query<RowDataPacket[]>(
+      "SELECT `key`, `value` FROM site_assets WHERE `key` LIKE 'country_bg:%'",
+    );
+    const out: Record<string, string[]> = {};
+    for (const row of rows as unknown as Array<{ key: string; value: string }>) {
+      const urls = row.value.split(/\r?\n/).map((u) => u.trim()).filter(Boolean);
+      if (urls.length) out[row.key.slice("country_bg:".length)] = urls;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
 // ── Partners / hero slides ─────────────────────────────────────────────────
 
 export async function listPartners(): Promise<Partner[]> {

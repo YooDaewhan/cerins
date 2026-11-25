@@ -18,6 +18,8 @@ export interface Step {
   mapCountries?: string[];
   /** 인증 국가 페이지 slug — 지도 색상 고정에 사용 */
   slug?: string;
+  /** 메인 섹션 배경 사진 (site_assets country_bg:<slug>). 없으면 공통 배경 동영상. */
+  images?: string[];
 }
 
 /** STEPS 폴백 데모용: 실제 하위 페이지가 없을 때 표시되는 정적 항목 */
@@ -122,6 +124,27 @@ export default function ServiceProcess({
 
   const current = steps[active];
 
+  // 국가별 배경 사진: 그 국가로 돌아올 때마다 다음 사진. 본 적 있는 레이어만 이미지를 붙여 첫 로딩을 가볍게.
+  const visits = useRef<Record<number, number>>({});
+  const [bgPick, setBgPick] = useState<Record<number, number>>({});
+  const [seen, setSeen] = useState<Set<number>>(() => new Set([0]));
+  useEffect(() => {
+    const imgs = steps[active]?.images ?? [];
+    if (imgs.length) {
+      const v = visits.current[active] ?? -1;
+      visits.current[active] = v + 1;
+      setBgPick((b) => ({ ...b, [active]: (v + 1) % imgs.length }));
+    }
+    const nextIdx = (active + 1) % Math.max(steps.length, 1);
+    setSeen((prev) => {
+      if (prev.has(active) && prev.has(nextIdx)) return prev;
+      const n = new Set(prev);
+      n.add(active);
+      n.add(nextIdx);
+      return n;
+    });
+  }, [active, steps]);
+
   return (
     <section
       ref={sectionRef}
@@ -138,6 +161,32 @@ export default function ServiceProcess({
         preload="auto"
         disableRemotePlayback
       />
+      {steps.map((st, i) => {
+        const imgs = st.images ?? [];
+        if (!imgs.length) return null;
+        const on = i === active;
+        const src = imgs[bgPick[i] ?? 0];
+        return (
+          <div
+            key={st.slug ?? i}
+            aria-hidden
+            className="absolute inset-0 transition-opacity duration-[1200ms] ease-out"
+            style={{ opacity: on ? 1 : 0 }}
+          >
+            {seen.has(i) && (
+              <div
+                className="absolute inset-0 bg-cover bg-center transition-transform ease-linear"
+                style={{
+                  backgroundImage: `url('${src}')`,
+                  transform: on ? "scale(1.08)" : "scale(1)",
+                  transitionDuration: on ? `${AUTOPLAY_MS + 1500}ms` : "0ms",
+                  transitionDelay: on ? "0ms" : "1300ms",
+                }}
+              />
+            )}
+          </div>
+        );
+      })}
       <div aria-hidden className="absolute inset-0 bg-black/55" />
       <div
         aria-hidden

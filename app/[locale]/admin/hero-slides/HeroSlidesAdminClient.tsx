@@ -242,6 +242,7 @@ export default function HeroSlidesAdminClient({
       )}
 
       <HeroVideoCard onError={setError} />
+      <CountryBgCard onError={setError} />
 
       <ul className="space-y-2">
         {filtered.length === 0 && !creating && (
@@ -325,6 +326,164 @@ export default function HeroSlidesAdminClient({
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+// 메인 "인증 국가" 섹션 배경 사진. 국가 페이지(certification 최상위)별로 여러 장,
+// 전 언어 공통. site_assets 의 country_bg:<slug> 에 1줄 1URL 로 저장.
+function CountryBgCard({ onError }: { onError: (msg: string | null) => void }) {
+  const [countries, setCountries] = useState<string[]>([]);
+  const [bgs, setBgs] = useState<Record<string, string[]>>({});
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      const [pr, ar] = await Promise.all([
+        fetch("/api/admin/pages", { cache: "no-store" }).then((r) => r.json()),
+        fetch("/api/admin/site-assets", { cache: "no-store" }).then((r) => r.json()),
+      ]);
+      const pages = (pr.pages ?? []) as Array<{
+        slug: string;
+        template: string;
+        parent_id: number | null;
+        sort_order: number;
+        is_published: boolean;
+      }>;
+      setCountries(
+        pages
+          .filter(
+            (p) =>
+              p.template === "certification" &&
+              p.parent_id == null &&
+              p.slug !== "certification" &&
+              p.is_published,
+          )
+          .map((p) => p.slug),
+      );
+      const map: Record<string, string[]> = {};
+      for (const [k, v] of Object.entries((ar.assets ?? {}) as Record<string, string>)) {
+        if (k.startsWith("country_bg:"))
+          map[k.slice(11)] = v.split(/\r?\n/).map((u) => u.trim()).filter(Boolean);
+      }
+      setBgs(map);
+    } catch {
+      onError("Không tải được ảnh nền quốc gia.");
+    }
+  }, [onError]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  async function save(slug: string, urls: string[]) {
+    setSaving(slug);
+    onError(null);
+    try {
+      const res = await fetch("/api/admin/site-assets", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key: `country_bg:${slug}`, value: urls.join("\n") }),
+      });
+      const json = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !json.ok) {
+        onError(json.error ?? "Lưu thất bại.");
+        return;
+      }
+      setBgs((b) => ({ ...b, [slug]: urls }));
+      setDraft((d) => ({ ...d, [slug]: "" }));
+    } catch {
+      onError("Lỗi mạng.");
+    } finally {
+      setSaving(null);
+    }
+  }
+
+  return (
+    <div className="rounded-lg border border-gray-200 bg-white overflow-hidden">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="w-full flex items-center justify-between gap-3 p-3 text-left hover:bg-gray-50"
+      >
+        <div>
+          <p className="text-sm font-semibold text-gray-800">Ảnh Nền Quốc Gia (Trang Chủ)</p>
+          <p className="text-xs text-gray-500">
+            Khung &quot;Quốc Gia Chứng Nhận&quot; chạy tới nước nào thì hiện ảnh của nước đó. Nhiều ảnh thì mỗi vòng đổi một ảnh. Dùng chung mọi ngôn ngữ. Nước chưa có ảnh dùng video nền chung.
+          </p>
+        </div>
+        <span className="text-xs text-gray-400">{open ? "▲" : "▼"}</span>
+      </button>
+      {open && (
+        <ul className="divide-y divide-gray-100 border-t border-gray-100">
+          {countries.map((slug) => {
+            const urls = bgs[slug] ?? [];
+            return (
+              <li key={slug} className="p-3 space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-mono text-gray-600">{slug}</span>
+                  <span className="text-[11px] text-gray-400">{urls.length} ảnh</span>
+                  {saving === slug && <span className="text-[11px] text-gray-400">đang lưu…</span>}
+                </div>
+                {urls.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {urls.map((u, i) => (
+                      <div key={u + i} className="relative w-32 h-20 rounded border border-gray-200 overflow-hidden bg-gray-100">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={u} alt="" className="w-full h-full object-cover" />
+                        <div className="absolute top-1 right-1 flex gap-1">
+                          {i > 0 && (
+                            <button
+                              type="button"
+                              title="Lên trước"
+                              onClick={() => {
+                                const n = [...urls];
+                                [n[i - 1], n[i]] = [n[i], n[i - 1]];
+                                void save(slug, n);
+                              }}
+                              className="w-5 h-5 rounded bg-black/60 text-white text-[10px]"
+                            >
+                              ◀
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            title="Xóa"
+                            onClick={() => void save(slug, urls.filter((_, j) => j !== i))}
+                            className="w-5 h-5 rounded bg-black/60 text-white text-[10px]"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div className="flex items-start gap-2">
+                  <div className="flex-1">
+                    <MediaInput
+                      url={draft[slug] ?? ""}
+                      onChange={(v) => setDraft((d) => ({ ...d, [slug]: v }))}
+                      accept="image/*"
+                      helpText="Ảnh ngang khoảng 1920×1080, dưới 500 KB."
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    disabled={!draft[slug]?.trim() || saving === slug}
+                    onClick={() => void save(slug, [...urls, draft[slug].trim()])}
+                    className="rounded bg-(--brand) text-white px-3 py-1.5 text-xs font-semibold disabled:opacity-40"
+                  >
+                    Thêm
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }

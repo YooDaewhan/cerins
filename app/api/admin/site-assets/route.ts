@@ -13,6 +13,12 @@ function isAllowedKey(k: unknown): k is AllowedKey {
   return typeof k === "string" && (ALLOWED_KEYS as readonly string[]).includes(k);
 }
 
+// 메인 "인증 국가" 섹션 배경 사진: 국가 페이지 slug 별로 1줄 1URL.
+const COUNTRY_BG_RE = /^country_bg:[a-z0-9][a-z0-9-]{0,50}$/;
+function isCountryBgKey(k: unknown): k is string {
+  return typeof k === "string" && COUNTRY_BG_RE.test(k);
+}
+
 interface AssetRow extends RowDataPacket {
   key: string;
   value: string;
@@ -31,7 +37,7 @@ export async function GET() {
   const assets: Record<string, string> = {};
   for (const key of ALLOWED_KEYS) assets[key] = "";
   for (const row of rows) {
-    if (isAllowedKey(row.key)) assets[row.key] = row.value;
+    if (isAllowedKey(row.key) || isCountryBgKey(row.key)) assets[row.key] = row.value;
   }
   return NextResponse.json({ assets });
 }
@@ -54,10 +60,13 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "잘못된 요청 본문입니다." }, { status: 400 });
   }
 
-  if (!isAllowedKey(body.key)) {
+  if (!isAllowedKey(body.key) && !isCountryBgKey(body.key)) {
     return NextResponse.json({ error: "허용되지 않은 키입니다." }, { status: 400 });
   }
   const value = typeof body.value === "string" ? body.value.trim() : "";
+  if (value.length > 512) {
+    return NextResponse.json({ error: "값이 너무 깁니다 (512자 이내)." }, { status: 400 });
+  }
 
   try {
     const pool = getPool();

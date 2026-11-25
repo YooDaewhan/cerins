@@ -10,6 +10,7 @@ import NewsRoom from "@/components/NewsRoom";
 import {
   getAlternateUrls,
   getHeroVideo,
+  getCountryBackgrounds,
   getHomeSlides,
   getPageWithTranslation,
   getPosts,
@@ -48,7 +49,7 @@ export default async function HomePage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
 
-  const [slides, partners, posts, certCountries, heroTags, heroVideo, currentUser] =
+  const [slides, partners, posts, certCountries, heroTags, heroVideo, currentUser, countryBgs] =
     await Promise.all([
       getHomeSlides(code),
       listPartners(),
@@ -57,6 +58,7 @@ export default async function HomePage({ params }: Props) {
       listHeroTags(code, 20),
       getHeroVideo(),
       getCurrentUser(),
+      getCountryBackgrounds(),
     ]);
 
   const fixedCertSlugs = [
@@ -95,6 +97,7 @@ export default async function HomePage({ params }: Props) {
           certifications: c.certifications,
           mapCountries: mapCountriesForSlug(c.slug),
           slug: c.slug,
+          images: countryBgs[c.slug] ?? [],
         };
       })
     : undefined;
