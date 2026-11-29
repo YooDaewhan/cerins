@@ -174,85 +174,10 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
     <>
       <header
         ref={headerRef}
-        className={`fixed top-0 left-0 right-0 z-[100] bg-(--hdr-bg) text-(--hdr-fg) transition-shadow duration-300 ${
-          scrolled || openMenu ? "shadow-[0_2px_20px_rgba(10,31,68,0.12)]" : ""
-        } border-b border-(--hdr-border)`}
+        className={`fixed top-0 left-0 right-0 z-[100] text-(--hdr-fg) hdr-3d transition-shadow duration-300 ${
+          scrolled || openMenu ? "hdr-3d-raised" : ""
+        }`}
       >
-        {/* ── 유틸 바 (데스크톱): 왼쪽 연락처 · 가운데 SNS · 오른쪽 (로그인 사용자) 계정 · 언어 ── */}
-        <div className="relative hidden lg:flex items-center gap-4 h-10 px-4 sm:px-6 bg-(--ub-bg) text-(--ub-fg) text-xs">
-          <div className="flex items-center gap-5 mr-auto">
-            <a
-              href={`tel:${siteText(locale).header.contactPhone.replace(/\s/g, "")}`}
-              className="flex items-center gap-1.5 hover:text-(--ub-hover) transition-colors"
-            >
-              <svg className="w-3.5 h-3.5 text-(--ub-icon)" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
-                <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" />
-              </svg>
-              {siteText(locale).header.contactPhone}
-            </a>
-            <a
-              href={`mailto:${siteText(locale).header.contactEmail}`}
-              className="flex items-center gap-1.5 hover:text-(--ub-hover) transition-colors"
-            >
-              <svg className="w-3.5 h-3.5 text-(--ub-icon)" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
-                <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5z" />
-              </svg>
-              {siteText(locale).header.contactEmail}
-            </a>
-          </div>
-          {/* 가운데: 공식 SNS (링크가 있는 것만) */}
-          <SocialIcons className="absolute left-1/2 -translate-x-1/2" />
-          {/* 로그인한 사용자만 계정 메뉴 표시 (로그인 링크는 푸터로 이동) */}
-          {currentUser && (
-            <>
-              <UserMenu user={currentUser} locale={locale} />
-              <span className="w-px h-3.5 bg-current opacity-25" aria-hidden />
-            </>
-          )}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setLangOpen((v) => !v);
-              }}
-              className="flex items-center gap-1.5 font-bold hover:text-(--ub-hover) transition-colors"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
-              </svg>
-              {currentLocale?.code.toUpperCase() ?? locale.toUpperCase()}
-              <svg className="w-3 h-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-            {langOpen && (
-              <div
-                className="absolute right-0 mt-2 w-40 bg-(--dd-bg) text-(--dd-fg) border border-(--hdr-border) rounded-lg shadow-xl py-1"
-                style={{ zIndex: 200 }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                {enabledLocales.map((l) => {
-                  const href = buildLocalizedHref(l.code, pathname, enabledCodes);
-                  const isCurrent = l.code === locale;
-                  return (
-                    <Link
-                      key={l.code}
-                      href={href}
-                      onClick={() => setLangOpen(false)}
-                      className={`block w-full text-left px-4 py-2 text-sm ${
-                        isCurrent ? "font-semibold text-(--brand)" : "hover:bg-(--dd-hover)"
-                      }`}
-                    >
-                      {l.native_name}
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
-
         {/* 헤더는 max-w 제한 없이 화면 폭을 그대로 쓴다 (메뉴가 긴 로케일의 여유 확보) */}
         <div ref={rowRef} className="relative flex items-center gap-x-6 px-4 sm:px-6 min-h-20">
             {/* 로고 — 항상 맨 앞. 폭 경쟁에서 밀리지 않도록 shrink-0 */}
@@ -327,7 +252,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                           setOpenMenu(null);
                           openContact();
                         }}
-                        className="whitespace-nowrap rounded-md bg-(--brand) px-4 py-2 text-[14px] font-bold uppercase tracking-wide text-white hover:opacity-90"
+                        className="btn-3d whitespace-nowrap rounded-md bg-(--brand) px-4 py-2 text-[14px] font-bold uppercase tracking-wide text-white hover:opacity-90"
                       >
                         {item.label}
                       </button>
@@ -342,14 +267,14 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                       <Link
                         href={item.href}
                         onMouseEnter={() => setHovered(item.label)}
-                        className={`group relative flex items-center overflow-hidden whitespace-nowrap px-3.5 py-4 text-[15px] font-bold tracking-wide uppercase transition-colors duration-300 ${
+                        className={`group relative flex items-center overflow-hidden rounded-md whitespace-nowrap px-3.5 py-4 text-[15px] font-bold tracking-wide uppercase transition-colors duration-300 ${
                           filled ? "text-white" : "text-(--hdr-fg)"
                         }`}
                         onClick={() => setOpenMenu(null)}
                       >
                         {/* 왼쪽에서 오른쪽으로 채워지는 배경 */}
                         <span
-                          className={`pointer-events-none absolute inset-0 bg-(--menu-fill) origin-left transition-transform duration-300 ease-out ${
+                          className={`pointer-events-none absolute inset-0 bg-(--menu-fill) menu-fill-3d origin-left transition-transform duration-300 ease-out ${
                             filled ? "scale-x-100" : "scale-x-0"
                           }`}
                         />
@@ -376,13 +301,13 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                         setHovered(item.label);
                         if (openMenu) setOpenMenu(item.label);
                       }}
-                      className={`group relative flex items-center overflow-hidden whitespace-nowrap px-3.5 py-4 text-[15px] font-bold tracking-wide uppercase transition-colors duration-300 ${
+                      className={`group relative flex items-center overflow-hidden rounded-md whitespace-nowrap px-3.5 py-4 text-[15px] font-bold tracking-wide uppercase transition-colors duration-300 ${
                         filled ? "text-white" : "text-(--hdr-fg)"
                       }`}
                     >
                       {/* 왼쪽에서 오른쪽으로 채워지는 배경 */}
                       <span
-                        className={`pointer-events-none absolute inset-0 bg-(--menu-fill) origin-left transition-transform duration-300 ease-out ${
+                        className={`pointer-events-none absolute inset-0 bg-(--menu-fill) menu-fill-3d origin-left transition-transform duration-300 ease-out ${
                           filled ? "scale-x-100" : "scale-x-0"
                         }`}
                       />
@@ -400,7 +325,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                       <MegaPanel item={item} locale={locale} onNavigate={() => setOpenMenu(null)} />
                     )}
                     {isOpen && !item.children.some((c) => c.children.length > 0) && (
-                      <div className="absolute top-full left-0 z-[110] mt-2 w-max min-w-[240px] overflow-hidden rounded-xl border border-(--hdr-border) bg-(--dd-bg) py-2 shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]">
+                      <div className="absolute top-full left-0 z-[110] mt-2 w-max min-w-[240px] overflow-hidden rounded-xl border border-[rgba(10,31,68,0.10)] bg-(--dd-bg) text-(--dd-fg) py-2 shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]">
                         {/* 상단 브랜드 액센트 */}
                         <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />
                         {(() => {
@@ -480,6 +405,53 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                   </svg>
                 </button>
               )}
+            </div>
+
+            {/* Tài khoản + ngôn ngữ (trước nằm ở thanh trên cùng, nay gom vào thanh menu) */}
+            <div className="hidden lg:flex items-center gap-3 shrink-0 text-sm">
+              {currentUser && <UserMenu user={currentUser} locale={locale} />}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLangOpen((v) => !v);
+                }}
+                className="flex items-center gap-1.5 font-bold hover:text-(--ub-hover) transition-colors"
+              >
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
+                </svg>
+                {currentLocale?.code.toUpperCase() ?? locale.toUpperCase()}
+                <svg className="w-3 h-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              {langOpen && (
+                <div
+                  className="absolute right-0 mt-2 w-40 bg-(--dd-bg) text-(--dd-fg) border border-[rgba(10,31,68,0.10)] rounded-lg shadow-xl py-1"
+                  style={{ zIndex: 200 }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {enabledLocales.map((l) => {
+                    const href = buildLocalizedHref(l.code, pathname, enabledCodes);
+                    const isCurrent = l.code === locale;
+                    return (
+                      <Link
+                        key={l.code}
+                        href={href}
+                        onClick={() => setLangOpen(false)}
+                        className={`block w-full text-left px-4 py-2 text-sm ${
+                          isCurrent ? "font-semibold text-(--brand)" : "hover:bg-(--dd-hover)"
+                        }`}
+                      >
+                        {l.native_name}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
             </div>
 
             {/* 모바일 햄버거 */}
@@ -644,12 +616,35 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
         .animate-logo-veil {
           animation: logoVeil 2600ms ease-in-out forwards;
         }
+        /* Thanh menu nổi khối (3D nhẹ): nền chuyển sáng→nhạt, viền sáng phía trên, bóng đổ phía dưới, vạch đỏ thương hiệu */
+        /* Thanh menu nổi khối (3D nhẹ): nền chuyển sáng→nhạt, viền sáng phía trên, bóng đổ phía dưới, vạch đỏ thương hiệu */
+        .hdr-3d {
+          background: linear-gradient(180deg, var(--hdr-bg) 0%, color-mix(in srgb, var(--hdr-bg) 93%, #0a1f44) 100%);
+          border-bottom: 3px solid var(--brand);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 22px -12px rgba(10, 31, 68, 0.45);
+        }
+        .hdr-3d-raised {
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 16px 32px -12px rgba(10, 31, 68, 0.55);
+        }
+        .menu-fill-3d {
+          background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.14));
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+          border-radius: 6px;
+        }
+        .btn-3d {
+          box-shadow: 0 3px 0 color-mix(in srgb, var(--brand) 65%, #000), 0 6px 14px -6px rgba(0, 0, 0, 0.4);
+          transform: translateY(-1px);
+        }
+        .btn-3d:active {
+          box-shadow: 0 1px 0 color-mix(in srgb, var(--brand) 65%, #000);
+          transform: translateY(1px);
+        }
       `}</style>
     </>
   );
 }
 
-function SocialIcons({ className = "" }: { className?: string }) {
+export function SocialIcons({ className = "" }: { className?: string }) {
   const links = SOCIAL_LINKS.filter((l) => l.href);
   if (links.length === 0) return null;
   return (
@@ -682,7 +677,7 @@ function MegaPanel({ item, locale, onNavigate }: { item: MenuNode; locale: Local
   const cols = item.children;
   return (
     <div
-      className="absolute top-full left-1/2 -translate-x-1/2 z-[110] mt-2 overflow-hidden rounded-xl border border-(--hdr-border) bg-(--dd-bg) shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]"
+      className="absolute top-full left-1/2 -translate-x-1/2 z-[110] mt-2 overflow-hidden rounded-xl border border-[rgba(10,31,68,0.10)] bg-(--dd-bg) text-(--dd-fg) shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]"
       style={{ width: `min(${cols.length * 250 + 32}px, calc(100vw - 32px))` }}
     >
       <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />

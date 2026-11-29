@@ -215,7 +215,7 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
             <Link
               key={item.id}
               href={localized(`/news/${item.slug}`, locale)}
-              className="news-card group flex flex-col overflow-hidden rounded-2xl border border-[#dde0e6] bg-white transition-shadow hover:shadow-[0_8px_24px_rgba(19,35,63,0.12)]"
+              className="news-card group flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_10px_rgba(19,35,63,0.06)] transition-shadow hover:shadow-[0_10px_28px_rgba(19,35,63,0.14)]"
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-[#4C4C3C]">
                 {item.images.length > 0 ? (
@@ -228,21 +228,11 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
                   </div>
                 )}
               </div>
+              {/* Thẻ gọn: chỉ ảnh + tiêu đề */}
               <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
-                <div className={`news-cat text-[11px] font-semibold uppercase tracking-[0.08em] ${catColor(item.category)}`}>
-                  {catLabel(item.category)}
-                  {subLabel(item) ? ` · ${subLabel(item)}` : ""}
-                </div>
-                <h3 className="mt-1.5 text-base font-semibold leading-snug text-[#13233f] line-clamp-2 min-h-[2.75em]">
+                <h3 className="text-[17px] font-bold leading-snug text-[#111827] line-clamp-2 min-h-[2.8em] transition-colors group-hover:text-(--brand)">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-sm text-gray-500 truncate">{item.summary}</p>
-                <div className="mt-auto pt-4 flex items-center justify-between">
-                  <span className="rounded-full border border-gray-300 bg-[#f6f7f9] px-4 py-1.5 text-sm font-medium text-[#13233f] transition-colors group-hover:border-[#13233f]">
-                    {u.details}
-                  </span>
-                  <span className="text-[13px] text-gray-400">{fmtDate(item.published_at, locale)}</span>
-                </div>
               </div>
             </Link>
           ))}

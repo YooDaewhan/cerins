@@ -4,6 +4,7 @@ import { USER_LEVELS } from "@/src/lib/userTypes";
 import FeedbackButton, { type FeedbackUser } from "./FeedbackButton";
 import type { LocaleCode, MenuNode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
+import { SocialIcons } from "@/components/Header";
 
 interface FooterProps {
   menus: MenuNode[];
@@ -114,6 +115,8 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
                 <a href="mailto:inquiry@cerins.net" className="hover:text-(--brand)">inquiry@cerins.net</a>
               </p>
             </div>
+            {/* Facebook / LinkedIn: chuyển từ thanh trên cùng xuống chân trang */}
+            <SocialIcons className="mt-4 text-(--ft-head) [&_svg]:w-5 [&_svg]:h-5" />
           </div>
 
           {services && <Column title={services.label} items={serviceItems} />}
