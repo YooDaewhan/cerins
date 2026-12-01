@@ -71,7 +71,7 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
   ];
 
   return (
-    <footer className="snap-start snap-always relative bg-(--ft-bg) text-(--ft-fg)">
+    <footer className="snap-start snap-always relative bg-(--ft-bg) text-(--ft-fg) border-t border-(--ft-border)">
       {/* 1단: 견적 / 문의 */}
       <div className="footer-cta bg-(--cta-bg) text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-5">

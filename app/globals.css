@@ -26,12 +26,12 @@
   --dd-fg: #374151;
   --dd-hover: #f3f1ea;
   --menu-fill: #4C4C3C;
-  --ft-bg: #f6f5f1;
+  --ft-bg: #ffffff;
   --ft-fg: #5a5a4c;
   --ft-head: #4C4C3C;
   --ft-muted: #6b6b5c;
   --ft-border: #e3e0d7;
-  --ft-bot: #eceae3;
+  --ft-bot: #ffffff;
   --cta-bg: #0a1f44;
 }
 [data-mode="dark"] {

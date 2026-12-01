@@ -128,7 +128,7 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
   const resetPage = () => setPage(1);
 
   return (
-    <div className="bg-[#f1f2f5]">
+    <div className="bg-white">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
       {isKnowledge && (
         <div className="mb-8 border-l-4 border-[#E2014C] pl-4">
@@ -215,7 +215,7 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
             <Link
               key={item.id}
               href={localized(`/news/${item.slug}`, locale)}
-              className="news-card group flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_10px_rgba(19,35,63,0.06)] transition-shadow hover:shadow-[0_10px_28px_rgba(19,35,63,0.14)]"
+              className="news-card group flex flex-col overflow-hidden rounded-2xl border border-[#e6e8ec] bg-white shadow-[0_2px_10px_rgba(19,35,63,0.06)] transition-shadow hover:shadow-[0_10px_28px_rgba(19,35,63,0.14)]"
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-[#4C4C3C]">
                 {item.images.length > 0 ? (

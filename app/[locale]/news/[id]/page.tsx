@@ -104,7 +104,7 @@ export default async function NewsDetailPage({ params }: Props) {
   const cta = (item.cta ?? "").trim();
 
   return (
-    <div className="bg-[#f1f2f5]">
+    <div className="bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
         <nav className="flex items-center gap-2 text-xs text-gray-400 mb-6">
           <Link href={buildLocalizedPath(code, "/")} className="hover:text-(--brand) transition">{u.home}</Link>
