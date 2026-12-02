@@ -610,6 +610,49 @@ main .news-row:hover .news-title,
 [data-mode="dark"] .post-content .steps li { background: #0f2a57; border-color: #2a4170; }
 [data-mode="dark"] .post-content .steps b { color: #e6eaf2; }
 [data-mode="dark"] .post-content .steps small { color: #9aa5bd; }
+/* Step flow, style C: solid chevron arrows (<ol class="steps arrow">) */
+.post-content .steps.arrow { display: flex; gap: 0; }
+.post-content .steps.arrow li { flex: 1 1 0; min-width: 0; border: 0; border-radius: 0; background: #4C4C3C; color: #fff; text-align: left; padding: 14px 26px 14px 30px; margin-left: -10px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%); }
+.post-content .steps.arrow li:first-child { margin-left: 0; padding-left: 16px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); }
+.post-content .steps.arrow li:nth-child(2) { background: #5f5f4c; }
+.post-content .steps.arrow li:nth-child(3) { background: #75755f; }
+.post-content .steps.arrow li:nth-child(4) { background: #8a8a72; }
+.post-content .steps.arrow li:nth-child(5) { background: #9b9b84; }
+.post-content .steps.arrow li.hl { background: #E2014C; border: 0; }
+.post-content .steps.arrow li:after { display: none; }
+.post-content .steps.arrow .n { display: inline-flex; width: 22px; height: 22px; margin: 0 0 6px; font-size: 12px; background: #fff; color: #4C4C3C; }
+.post-content .steps.arrow li.hl .n { background: #fff; color: #E2014C; }
+.post-content .steps.arrow b { color: #fff; font-size: 13.5px; }
+.post-content .steps.arrow small { color: rgba(255,255,255,.88); text-align: left; }
+@media (max-width: 760px) {
+  .post-content .steps.arrow { flex-direction: column; }
+  .post-content .steps.arrow li, .post-content .steps.arrow li:first-child { margin: 0 0 4px; padding: 14px 16px 24px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 50% 100%, 0 calc(100% - 14px)); }
+  .post-content .steps.arrow li:last-child { margin-bottom: 0; padding-bottom: 14px; clip-path: none; }
+}
+/* Step flow, style A: yes/no decision list (<ol class="steps decide">); <small> = exit when the answer is "no" */
+.post-content .steps.decide { display: flex; flex-direction: column; gap: 22px; }
+.post-content .steps.decide li { display: grid; grid-template-columns: 30px minmax(0,1fr) minmax(0,.8fr); align-items: center; gap: 4px 12px; text-align: left; padding: 10px 14px; }
+.post-content .steps.decide .n { margin: 0; }
+.post-content .steps.decide b { margin: 0; }
+.post-content .steps.decide small { text-align: left; background: #EAF3DE; color: #27500A; border-radius: 8px; padding: 6px 10px; }
+.post-content .steps.decide li:not(:last-child):after { right: auto; left: 28px; top: auto; bottom: -17px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #E2014C; border-bottom: 0; }
+.post-content .steps.decide li.hl small { background: transparent; color: #2d2d24; padding: 0; }
+/* Step flow, style B: vertical timeline (<ol class="steps timeline">); <b> = date or milestone */
+.post-content .steps.timeline { display: block; border-left: 2px solid #E3DED7; margin-left: 10px; padding-left: 0; }
+.post-content .steps.timeline li { border: 0; border-radius: 0; background: transparent; text-align: left; padding: 0 0 18px 24px; }
+.post-content .steps.timeline li:after { display: none; }
+.post-content .steps.timeline .n { position: absolute; left: -11px; top: 0; width: 20px; height: 20px; margin: 0; font-size: 11px; }
+.post-content .steps.timeline li.hl .n { background: #E2014C; }
+.post-content .steps.timeline li.hl b { color: #E2014C; }
+.post-content .steps.timeline small { text-align: left; font-size: 13.5px; }
+@media (max-width: 760px) {
+  .post-content .steps.decide li { grid-template-columns: 30px minmax(0,1fr); }
+  .post-content .steps.decide small { grid-column: 2; }
+}
+[data-mode="dark"] .post-content .steps.timeline li { background: transparent; }
+[data-mode="dark"] .post-content .steps.arrow li { border: 0; }
+[data-mode="dark"] .post-content .steps.arrow b { color: #fff; }
+[data-mode="dark"] .post-content .steps.arrow small { color: rgba(255,255,255,.88); }
 
 /* News article: every text block justified (tables, quotes, captions too) — Latin scripts only */
 .news-body .ctb td, .news-body .ctb th { text-align: justify; }
