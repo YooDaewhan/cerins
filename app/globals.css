@@ -100,6 +100,10 @@ html:has(.snap-page) {
 }
 
 /* 서브페이지 상단 배너: 배경 천천히 줌아웃 + 글자 순차 페이드업. 한 번만 재생. */
+/* Sliding banner: photo strip moving right to left (components/HeroSlides.tsx) */
+@keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hero-marquee { animation: hero-marquee 70s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-marquee { animation: none; } }
 @keyframes hero-zoom {
   from { transform: scale(1.06); }
 }
