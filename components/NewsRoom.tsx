@@ -57,7 +57,7 @@ export default function NewsRoom({ posts, locale }: NewsRoomProps) {
               className="reveal flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-5 group"
             >
               <div>
-                <h3 className="text-base lg:text-lg font-semibold text-white [text-shadow:0_1px_6px_rgba(0,0,0,.6)] group-hover:text-white/80 group-hover:translate-x-1 transition duration-500 ease-out">
+                <h3 className="text-base lg:text-lg font-semibold text-[#f3c969] [text-shadow:0_1px_6px_rgba(0,0,0,.6)] group-hover:text-white group-hover:translate-x-1 transition duration-500 ease-out">
                   {item.title}
                 </h3>
                 <p className="text-sm lg:text-[15px] text-white/90 mt-1 [text-shadow:0_1px_6px_rgba(0,0,0,.6)]">{item.summary}</p>
