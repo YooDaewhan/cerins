@@ -115,7 +115,7 @@ const ITEMS: Omit<BentoItem, "title" | "eyebrow" | "description">[] = [
   },
 ];
 
-function BigCard({ item, index, viewMore }: { item: BentoItem; index: number; viewMore: string }) {
+function BigCard({ item, index }: { item: BentoItem; index: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -154,30 +154,11 @@ function BigCard({ item, index, viewMore }: { item: BentoItem; index: number; vi
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--gold)/50 to-transparent"
         />
 
-        <div className="relative h-full flex flex-col justify-between p-7 lg:p-8">
-          <div className="flex items-start justify-between">
-            <div className="inline-flex w-11 h-11 items-center justify-center rounded-lg bg-white/12 backdrop-blur-md text-white ring-1 ring-white/25">
-              {item.icon}
-            </div>
-            <span className="text-[10px] font-semibold tracking-[0.12em] text-white/65 uppercase">
-              {item.eyebrow}
-            </span>
-          </div>
-
-          <div>
-            <h3 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-white tracking-tight mb-3 leading-[1.1]">
-              {item.title}
-            </h3>
-            <p className="text-sm lg:text-base text-white/75 leading-snug max-w-md line-clamp-2">
-              {item.description}
-            </p>
-            <div className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-(--gold) group-hover:gap-3 transition-all">
-              <span className="tracking-wider uppercase">{viewMore}</span>
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </div>
-          </div>
+        {/* Thẻ lớn: chỉ hiện tên dịch vụ (Brian 03/12/2026). */}
+        <div className="relative h-full flex flex-col justify-end p-7 lg:p-8">
+          <h3 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-white tracking-tight leading-[1.1]">
+            {item.title}
+          </h3>
         </div>
       </Link>
     </motion.div>
@@ -285,7 +266,7 @@ export default function ServiceBento({ locale }: { locale: LocaleCode }) {
         <div className="grid flex-1 min-h-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-3 gap-3 lg:gap-4">
           {items.map((item, i) =>
             item.big ? (
-              <BigCard key={item.id} item={item} index={i} viewMore={t.viewMore} />
+              <BigCard key={item.id} item={item} index={i} />
             ) : (
               <SmallCard key={item.id} item={item} index={i} />
             ),
