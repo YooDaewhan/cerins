@@ -74,8 +74,6 @@ export default function ServiceValues({ locale }: { locale: LocaleCode }) {
 
   return (
     <section
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
       className="relative w-full h-full overflow-hidden"
       aria-label={t.eyebrow}
     >
@@ -161,7 +159,8 @@ export default function ServiceValues({ locale }: { locale: LocaleCode }) {
           </AnimatePresence>
         </div>
 
-        <div className="mt-6 lg:mt-10">
+        {/* Pause only while the pointer is on the 4 tabs (the section fills the screen, so pausing on it never let the slides move). */}
+        <div className="mt-6 lg:mt-10" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           <div className="grid grid-cols-4 gap-2 sm:gap-3">
             {VALUES.map((v, i) => {
               const state =
