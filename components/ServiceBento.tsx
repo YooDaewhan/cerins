@@ -7,13 +7,15 @@ import type { LocaleCode } from "@/src/lib/types";
 import { buildLocalizedPath } from "@/src/lib/i18n";
 import { siteText } from "@/src/lib/siteText";
 
-// Ảnh từng thẻ dịch vụ (public/images/services, Brian chọn 03/12/2026).
+// Ảnh từng thẻ dịch vụ (public/images/services, Brian chọn 03/12/2026). Lập Hồ Sơ và Quản Lý Dự Án giữ ảnh cũ.
 const IMAGES = {
   certification: "/images/services/certification.jpg",
   inspection: "/images/services/inspection.jpg",
   ndt: "/images/services/ndt.jpg",
-  documentation: "/images/services/documentation.jpg",
-  pm: "/images/services/pm.jpg",
+  documentation:
+    "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80",
+  pm:
+    "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
   customs: "/images/services/customs.jpg",
 };
 
