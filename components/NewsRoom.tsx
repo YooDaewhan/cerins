@@ -33,12 +33,9 @@ export default function NewsRoom({ posts, locale }: NewsRoomProps) {
       <div aria-hidden className="absolute inset-0 bg-black/55" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10 gap-4">
-          <div>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-8 h-0.5 bg-(--brand)" />
-              <span className="text-xs font-semibold tracking-widest text-white/70 uppercase">{t.eyebrow}</span>
-            </div>
-            <h2 className="text-3xl font-bold text-white">{t.title}</h2>
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-0.5 bg-(--brand)" />
+            <h2 className="text-3xl font-bold text-white">{t.latest}</h2>
           </div>
           <Link
             href={localized("/news", locale)}
