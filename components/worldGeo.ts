@@ -40,6 +40,8 @@ const CERT_SLUG_TO_MAP_COUNTRIES: Record<string, string[]> = {
   turkmenistan: ["Turkmenistan"],
   azerbaijan: ["Azerbaijan"],
   vietnam: ["Vietnam"],
+  india: ["India"],
+  indiacerti: ["India"],
   europe: EU_MAP_COUNTRIES,
 };
 

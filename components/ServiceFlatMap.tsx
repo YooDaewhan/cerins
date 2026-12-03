@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import type { LocaleCode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
 import Link from "next/link";
@@ -10,6 +11,8 @@ import { COUNTRY_TO_STEP, HOME, WEST_BOUND, loadWorldCountries } from "./worldGe
 
 const WIDTH = 820;
 const HEIGHT = 430;
+/** Time each country stays before the map moves to the next one */
+const AUTOPLAY_MS = 12000;
 
 // ponytail: EAFR/EU/AS/OC only — Americas + poles excluded per design.
 const REGION = {
@@ -71,9 +74,11 @@ export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; loca
     [pathGen],
   );
 
-  const [selected, setSelected] = useState<Step | null>(null);
-  const [selectedName, setSelectedName] = useState<string | null>(null);
-  const [hoverName, setHoverName] = useState<string | null>(null);
+  // Auto tour: the map highlights one country after another (no clicking), the panel follows.
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   // SVG 는 마운트 후에만 렌더 — geoCentroid 부동소수점 차이로 인한 하이드레이션 불일치 방지.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -86,14 +91,6 @@ export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; loca
   const markerGlowId = `flatmap-mglow-${rawId}`;
   const cardShadowId = `flatmap-cardshadow-${rawId}`;
 
-  const activeName = hoverName ?? selectedName;
-  const arcD = useMemo(() => {
-    const target = activeName ? nameToFeature[activeName] : null;
-    if (!target || !koreaCentroid) return "";
-    return (
-      pathGen({ type: "LineString", coordinates: [koreaCentroid, geoCentroid(target)] }) ?? ""
-    );
-  }, [activeName, koreaCentroid, nameToFeature, pathGen]);
 
   // 거래국 중앙에 찍을 고리 마커 — 국경/채색 대신 이것만 표시. 스텝(거래국)당 하나만.
   const markers = useMemo(() => {
@@ -127,18 +124,64 @@ export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; loca
       .filter((r) => r.d);
   }, [markers, koreaCentroid, nameToFeature, pathGen]);
 
-  const handleClick = (name: string) => {
-    const step = countryToStep[name];
-    if (!step) return;
-    setSelected(step);
-    setSelectedName(name === "South Korea" ? null : name);
-  };
+  // Countries in the tour = markers except Korea, in the order of the steps.
+  const tour = useMemo(() => {
+    const order = new Map((steps ?? []).map((st, i) => [st, i]));
+    return markers
+      .filter((m) => !m.isHome)
+      .sort((a, b) => (order.get(a.step) ?? 99) - (order.get(b.step) ?? 99));
+  }, [markers, steps]);
+  const cur = tour.length ? tour[active % tour.length] : null;
+  const selected = cur?.step ?? null;
+  const activeName = cur?.name ?? null;
+  const arcD = useMemo(() => {
+    const target = activeName ? nameToFeature[activeName] : null;
+    if (!target || !koreaCentroid) return "";
+    return (
+      pathGen({ type: "LineString", coordinates: [koreaCentroid, geoCentroid(target)] }) ?? ""
+    );
+  }, [activeName, koreaCentroid, nameToFeature, pathGen]);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting && e.intersectionRatio > 0.4), {
+      threshold: [0, 0.4, 1],
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || paused || tour.length < 2) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % tour.length), AUTOPLAY_MS);
+    return () => clearInterval(id);
+  }, [inView, paused, tour.length, active]);
+
+  // Photos of the countries (site_assets country_bg:<slug>); first one of each country.
+  const photos = useMemo(
+    () => tour.map((m) => ({ key: m.name, src: m.step.images?.[0] ?? null })),
+    [tour],
+  );
 
   return (
     <section
+      ref={sectionRef}
       className="relative h-full w-full overflow-hidden bg-(--on-brand)"
       aria-label={t.ariaLabel}
     >
+      {/* Photo of the country being shown, darkened so the map stays readable */}
+      {photos.map((ph, i) =>
+        ph.src ? (
+          <div
+            key={ph.key}
+            aria-hidden
+            className="absolute inset-0 bg-cover bg-center transition-opacity duration-[2500ms] ease-in-out"
+            style={{ backgroundImage: `url('${ph.src}')`, opacity: tour.length && i === active % tour.length ? 1 : 0 }}
+          />
+        ) : null,
+      )}
+      <div aria-hidden className="absolute inset-0 bg-(--on-brand)/70" />
       {mounted && (
       <svg
         viewBox={`${WIDTH * 0.05} ${-HEIGHT * 0.1} ${WIDTH} ${HEIGHT}`}
@@ -274,18 +317,13 @@ export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; loca
         )}
         {/* 거래국 중앙 고리 마커 — 호버/클릭 상호작용은 여기에. */}
         {markers.map((m) => {
-          const isSelected = selected != null && m.step === selected;
-          const color = m.isHome ? "rgba(228,140,155,0.8)" : "rgba(255,255,255,0.62)";
+          const isSelected = m.name === activeName;
+          const color = m.isHome ? "rgba(228,140,155,0.8)" : isSelected ? "#f3c969" : "rgba(255,255,255,0.62)";
           return (
             <g
               key={m.name}
               transform={`translate(${m.x} ${m.y})`}
-              onClick={() => handleClick(m.name)}
-              onPointerEnter={() => {
-                if (!m.isHome) setHoverName(m.name);
-              }}
-              onPointerLeave={() => setHoverName(null)}
-              className="cursor-pointer"
+              className="pointer-events-none"
               filter={`url(#${markerGlowId})`}
             >
               {/* 넓은 투명 히트박스 */}
@@ -309,101 +347,73 @@ export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; loca
             </g>
           );
         })}
-        {/* 호버 시 마커 위로 스윽 뜨는 카드 (좌측 클릭 패널과 동일 톤) */}
-        {hoverName &&
-          (() => {
-            const m = markers.find((mm) => mm.name === hoverName);
-            if (!m) return null;
-            const chars = Math.max(m.step.title.length, m.step.tag.length * 0.75);
-            const w = Math.max(96, chars * 8.4 + 22);
-            const h = 34;
-            const left = m.x - w / 2;
-            const top = m.y - 14 - h;
-            return (
-              <g
-                key={hoverName}
-                className="pointer-events-none"
-                filter={`url(#${cardShadowId})`}
-                style={{ animation: "flatmapCard 0.24s cubic-bezier(.2,.7,.2,1) both", transformOrigin: `${m.x}px ${m.y}px` }}
-              >
-                <rect
-                  x={left}
-                  y={top}
-                  width={w}
-                  height={h}
-                  rx={7}
-                  fill="rgba(16,40,80,0.72)"
-                  stroke="rgba(255,255,255,0.22)"
-                  strokeWidth={0.5}
-                />
-                {/* 좌측 골드 액센트 바 */}
-                <rect x={left + 6} y={top + 8} width={2} height={h - 16} rx={1} className="fill-(--gold)" opacity={0.85} />
-                <text x={left + 13} y={top + 14} fontSize={6.5} fontWeight={700} letterSpacing={0.6} className="fill-(--gold)" opacity={0.9}>
-                  {m.step.tag}
-                </text>
-                <text x={left + 13} y={top + 26} fontSize={11} fontWeight={600} fill="rgba(255,255,255,0.95)">
-                  {m.step.title}
-                </text>
-                {/* 아래 꼬리 (마커를 가리키는 삼각형) */}
-                <path d={`M${m.x - 4.5} ${top + h} L${m.x + 4.5} ${top + h} L${m.x} ${top + h + 5.5} Z`} fill="rgba(16,40,80,0.72)" />
-              </g>
-            );
-          })()}
       </svg>
       )}
 
       <div className="pointer-events-none relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center">
-        <div className="pointer-events-auto max-w-sm">
-          <div className="flex items-center gap-3 mb-8">
+        <div
+          className="pointer-events-auto w-full max-w-xl"
+          onPointerEnter={() => setPaused(true)}
+          onPointerLeave={() => setPaused(false)}
+        >
+          <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-px bg-white/60" />
-            <span className="text-[10px] font-bold tracking-[0.3em] text-white/70 uppercase">
-              {t.eyebrow}
-            </span>
+            <span className="text-[10px] font-bold tracking-[0.3em] text-white/70 uppercase">{t.eyebrow}</span>
           </div>
-          <h3 className="text-3xl xl:text-4xl font-semibold text-white tracking-tight drop-shadow-[0_2px_12px_rgba(10,31,68,0.8)]">
-            {t.title}
-          </h3>
-          <p className="mt-4 text-sm text-white/70 leading-relaxed drop-shadow-[0_2px_8px_rgba(10,31,68,0.8)]">
-            {t.intro}
-          </p>
 
-          <div className="mt-8 min-h-[220px]">
-            {selected ? (
-              <div className="rounded-2xl border border-white/15 bg-(--on-brand)/80 backdrop-blur-sm p-6">
-                <div className="text-[10px] font-bold tracking-[0.3em] text-(--gold) uppercase">
-                  {selected.tag}
-                </div>
-                <h4 className="mt-2 text-xl font-semibold text-white">{selected.title}</h4>
-                <p className="mt-3 text-sm text-white/70 leading-relaxed">{selected.desc}</p>
-                {selected.certifications.length > 0 && (
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {selected.certifications.map((c) =>
-                      c.href && c.href !== "#" ? (
-                        <Link
-                          key={c.title}
-                          href={c.href}
-                          className="inline-flex items-center rounded border border-(--gold)/30 bg-(--gold)/10 px-2.5 py-1 text-xs font-semibold text-(--gold) transition-colors hover:bg-(--gold) hover:text-(--on-brand)"
-                        >
-                          {c.title}
-                        </Link>
-                      ) : (
-                        <span
-                          key={c.title}
-                          className="inline-flex items-center rounded border border-(--gold)/30 bg-(--gold)/10 px-2.5 py-1 text-xs font-semibold text-(--gold)"
-                        >
-                          {c.title}
-                        </span>
-                      ),
-                    )}
+          {selected && (
+            <div className="mt-6 rounded-2xl bg-black/35 backdrop-blur-[3px] border border-white/10 p-6 sm:p-7 text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.5)]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeName}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-px bg-white/80" />
+                    <h4 className="text-2xl sm:text-3xl font-bold tracking-wide uppercase text-[#f3c969]">{selected.title}</h4>
                   </div>
-                )}
+                  {selected.desc && (
+                    <p className="mt-4 text-base leading-relaxed text-white/95 text-justify line-clamp-4">{selected.desc}</p>
+                  )}
+                  {selected.certifications.length > 0 && (
+                    <div className="mt-5 flex flex-wrap gap-2 [text-shadow:none]">
+                      {selected.certifications.map((c) =>
+                        c.href && c.href !== "#" ? (
+                          <Link
+                            key={c.title}
+                            href={c.href}
+                            className="inline-flex items-center rounded-md bg-(--brand) px-3 py-1.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-white hover:text-(--brand)"
+                          >
+                            {c.title}
+                          </Link>
+                        ) : (
+                          <span
+                            key={c.title}
+                            className="inline-flex items-center rounded-md bg-(--brand) px-3 py-1.5 text-sm font-semibold text-white shadow-md"
+                          >
+                            {c.title}
+                          </span>
+                        ),
+                      )}
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+              <div className="mt-6 flex items-center gap-1.5" aria-hidden>
+                {tour.map((m, i) => (
+                  <span
+                    key={m.name}
+                    className={`h-[2px] transition-all duration-500 ${
+                      i === active % tour.length ? "w-12 bg-(--gold)" : "w-7 bg-white/45"
+                    }`}
+                  />
+                ))}
               </div>
-            ) : (
-              <div className="rounded-2xl border border-dashed border-white/15 bg-(--on-brand)/60 backdrop-blur-sm p-6 text-sm text-white/50">
-                {t.hint}
-              </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

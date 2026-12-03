@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import HeroSlider from "@/components/HeroSlider";
 import ServiceBento from "@/components/ServiceBento";
-import ServiceProcess, { type Step } from "@/components/ServiceProcess";
+import { type Step } from "@/components/ServiceProcess";
 import ServiceFlatMap from "@/components/ServiceFlatMap";
 import ServiceValues from "@/components/ServiceValues";
 import PartnerSlider from "@/components/PartnerSlider";
@@ -19,6 +19,18 @@ import {
   listPartners,
 } from "@/src/lib/mockRepository";
 import { htmlToPlainText } from "@/src/lib/pageContent";
+import { splitCertLead } from "@/src/lib/certLead";
+
+/** Short text for the homepage map panel: the first two sentences of the page intro box,
+ *  or, when the page has no intro box, of its first paragraphs (headings and lists skipped). */
+function shortIntro(html: string): string {
+  const { lead } = splitCertLead(html);
+  const source =
+    lead ?? ((html.match(/<p[^>]*>[\s\S]*?<\/p>/gi) ?? []).slice(0, 3).join(" ") || html);
+  const text = htmlToPlainText(source).replace(/\s+/g, " ").trim();
+  const parts = text.match(/[^.!?。]+[.!?。]+/g) ?? [text];
+  return parts.slice(0, 2).join(" ").trim().slice(0, 320);
+}
 import { mapCountriesForSlug } from "@/components/worldGeo";
 import { isLocale } from "@/src/lib/i18n";
 import { getCurrentUser } from "@/src/lib/auth";
@@ -93,7 +105,7 @@ export default async function HomePage({ params }: Props) {
           tag: c.subtitle ?? c.title,
           title: c.title,
           overview: c.subtitle ?? text.slice(0, 120),
-          desc: text.slice(0, 240) || c.subtitle || "",
+          desc: shortIntro(c.content) || c.subtitle || "",
           certifications: c.certifications,
           mapCountries: mapCountriesForSlug(c.slug),
           slug: c.slug,
@@ -125,9 +137,6 @@ export default async function HomePage({ params }: Props) {
       </div>
       <div className={snapFull}>
         <ServiceBento locale={code} />
-      </div>
-      <div className={snapFull}>
-        <ServiceProcess steps={certSteps} locale={code} />
       </div>
       <div className={snapFull}>
         <ServiceFlatMap steps={certSteps} locale={code} />
