@@ -3,21 +3,14 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { LocaleCode } from "@/src/lib/types";
-import { CHAT_PHONE, CHAT_PHONE_DISPLAY } from "@/src/lib/social";
+import { CHAT_CONTACTS, type ChatContact, type ChatKind } from "@/src/lib/social";
 
-// Nút chat nổi góc phải dưới, có vòng sóng nhấp nháy.
-// vi → Zalo · zh → WeChat (hiện số để thêm bạn) · các ngôn ngữ khác → WhatsApp. Cùng một số.
-type Kind = "zalo" | "wechat" | "whatsapp";
+// Nút chat nổi góc phải dưới, có vòng sóng nhấp nháy. Chỉ biểu tượng, không có chữ.
+// vi → Zalo + WhatsApp · en → WhatsApp · zh → WeChat (bấm để hiện số) · ngôn ngữ khác → không có nút.
+const NAME: Record<ChatKind, string> = { zalo: "Zalo", whatsapp: "WhatsApp", wechat: "WeChat" };
+const COLOR: Record<ChatKind, string> = { zalo: "#0068FF", whatsapp: "#25D366", wechat: "#07C160" };
 
-const TIP: Record<Kind, Partial<Record<LocaleCode, string>> & { en: string }> = {
-  zalo: { en: "Chat on Zalo", vi: "Chat Zalo với CERINS" },
-  whatsapp: { en: "Chat on WhatsApp", ko: "WhatsApp 상담", ru: "Написать в WhatsApp", kk: "WhatsApp арқылы жазу", ja: "WhatsAppで相談" },
-  wechat: { en: "Add us on WeChat", zh: "添加微信咨询" },
-};
-
-const COLOR: Record<Kind, string> = { zalo: "#0068FF", whatsapp: "#25D366", wechat: "#07C160" };
-
-function Icon({ kind }: { kind: Kind }) {
+function Icon({ kind }: { kind: ChatKind }) {
   if (kind === "zalo") return <span className="text-[15px] font-bold tracking-tight">Zalo</span>;
   if (kind === "whatsapp")
     return (
@@ -32,15 +25,11 @@ function Icon({ kind }: { kind: Kind }) {
   );
 }
 
-export default function ChatFloat({ locale }: { locale: LocaleCode }) {
-  const pathname = usePathname() ?? "";
+function ChatButton({ contact }: { contact: ChatContact }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  if (/\/admin(\/|$)/.test(pathname)) return null;
-
-  const kind: Kind = locale === "vi" ? "zalo" : locale === "zh" ? "wechat" : "whatsapp";
-  const tip = TIP[kind][locale] ?? TIP[kind].en;
-  const href = kind === "zalo" ? `https://zalo.me/${CHAT_PHONE}` : kind === "whatsapp" ? `https://wa.me/${CHAT_PHONE}` : null;
+  const { kind, phone, display } = contact;
+  const href = kind === "zalo" ? `https://zalo.me/${phone}` : kind === "whatsapp" ? `https://wa.me/${phone}` : null;
 
   const button = (
     <span
@@ -52,18 +41,15 @@ export default function ChatFloat({ locale }: { locale: LocaleCode }) {
   );
 
   return (
-    <div className="chat-float fixed bottom-6 right-5 z-[90] flex items-center gap-3">
-      <span className="chat-float-tip hidden sm:block rounded-md border border-gray-200 bg-white px-3 py-1.5 text-[13px] text-gray-800 shadow-sm">
-        {tip}
-      </span>
+    <span className="relative h-14 w-14">
       {open && kind === "wechat" && (
         <div className="absolute bottom-16 right-0 w-56 rounded-lg border border-gray-200 bg-white p-4 text-sm text-gray-800 shadow-lg">
           <p className="font-semibold">WeChat</p>
-          <p className="mt-1 text-[15px]">{CHAT_PHONE_DISPLAY}</p>
+          <p className="mt-1 text-[15px]">{display}</p>
           <button
             type="button"
             onClick={() => {
-              navigator.clipboard?.writeText(CHAT_PHONE_DISPLAY).then(() => setCopied(true)).catch(() => {});
+              navigator.clipboard?.writeText(display).then(() => setCopied(true)).catch(() => {});
             }}
             className="mt-3 w-full rounded border border-gray-300 px-3 py-1.5 text-[13px] hover:border-[#07C160]"
           >
@@ -71,19 +57,31 @@ export default function ChatFloat({ locale }: { locale: LocaleCode }) {
           </button>
         </div>
       )}
-      <span className="relative h-14 w-14">
-        <span className="chat-float-ring absolute inset-0 rounded-full" style={{ background: COLOR[kind] }} />
-        <span className="chat-float-ring chat-float-ring2 absolute inset-0 rounded-full" style={{ background: COLOR[kind] }} />
-        {href ? (
-          <a href={href} target="_blank" rel="noopener noreferrer" aria-label={tip} title={tip}>
-            {button}
-          </a>
-        ) : (
-          <button type="button" aria-label={tip} title={tip} onClick={() => setOpen((v) => !v)}>
-            {button}
-          </button>
-        )}
-      </span>
+      <span className="chat-float-ring absolute inset-0 rounded-full" style={{ background: COLOR[kind] }} />
+      <span className="chat-float-ring chat-float-ring2 absolute inset-0 rounded-full" style={{ background: COLOR[kind] }} />
+      {href ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" aria-label={NAME[kind]}>
+          {button}
+        </a>
+      ) : (
+        <button type="button" aria-label={NAME[kind]} onClick={() => setOpen((v) => !v)}>
+          {button}
+        </button>
+      )}
+    </span>
+  );
+}
+
+export default function ChatFloat({ locale }: { locale: LocaleCode }) {
+  const pathname = usePathname() ?? "";
+  const contacts = CHAT_CONTACTS[locale] ?? [];
+  if (/\/admin(\/|$)/.test(pathname) || contacts.length === 0) return null;
+
+  return (
+    <div className="chat-float fixed bottom-6 right-5 z-[90] flex flex-col items-end gap-3">
+      {contacts.map((c) => (
+        <ChatButton key={c.kind} contact={c} />
+      ))}
     </div>
   );
 }

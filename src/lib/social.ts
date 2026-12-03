@@ -5,6 +5,13 @@ export const SOCIAL_LINKS: { key: "facebook" | "linkedin" | "youtube"; label: st
   { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/cerins/" },
 ];
 
-// Chat number for the floating chat button (Zalo / WhatsApp / WeChat).
-export const CHAT_PHONE = "84976355425";
-export const CHAT_PHONE_DISPLAY = "+84 976 355 425";
+// Floating chat buttons per language (icon only, no text).
+// vi → Zalo + WhatsApp (Vietnam number) · en → WhatsApp (India number) · zh → WeChat · other languages → none.
+export type ChatKind = "zalo" | "whatsapp" | "wechat";
+export type ChatContact = { kind: ChatKind; phone: string; display: string };
+const VN_PHONE = { phone: "84976355425", display: "+84 976 355 425" };
+export const CHAT_CONTACTS: Partial<Record<string, ChatContact[]>> = {
+  vi: [{ kind: "zalo", ...VN_PHONE }, { kind: "whatsapp", ...VN_PHONE }],
+  en: [{ kind: "whatsapp", phone: "919033790007", display: "+91 90337 90007" }],
+  zh: [{ kind: "wechat", phone: "8613661868430", display: "+86 136 6186 8430" }],
+};
