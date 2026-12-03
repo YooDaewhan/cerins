@@ -149,11 +149,14 @@ function ClientStrip({ partners, label }: { partners: Partner[]; label: string }
   const rowB = partners.slice(mid).length ? partners.slice(mid) : partners;
   const loop = (row: Partner[]) => Array.from({ length: 6 }, () => row).flat();
   const Row = ({ row, reverse }: { row: Partner[]; reverse?: boolean }) => (
-    <div className={`client-marquee ${reverse ? "client-marquee-rev" : ""} flex w-max items-center gap-10`}>
+    <div className={`client-marquee ${reverse ? "client-marquee-rev" : ""} flex w-max items-center gap-14`}>
       {loop(row).map((p, i) => (
-        <span key={`${p.id}-${i}`} className="flex flex-shrink-0 items-center gap-10 whitespace-nowrap" aria-hidden={i >= row.length}>
-          <span className="text-base lg:text-lg font-semibold tracking-wide text-white">{p.name}</span>
-          <span className="h-1 w-1 rounded-full bg-(--gold)/70" />
+        <span
+          key={`${p.id}-${i}`}
+          className="flex-shrink-0 whitespace-nowrap text-base lg:text-lg font-semibold tracking-wide text-white"
+          aria-hidden={i >= row.length}
+        >
+          {p.name}
         </span>
       ))}
     </div>
