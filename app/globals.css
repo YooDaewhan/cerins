@@ -678,3 +678,12 @@ main .news-row:hover .news-title,
 .chat-float-ring2 { animation-delay: .9s; }
 .chat-float-btn { animation: chatShake 3s infinite; }
 @media (prefers-reduced-motion: reduce) { .chat-float-ring, .chat-float-btn { animation: none; } }
+
+/* Small laptops (13–14" with Windows scaling 125–150% → about 1280×720 / 1366×768 CSS pixels):
+   shrink the whole UI a little (Tailwind sizes are in rem) so full-screen sections are not oversized or cut off. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  html { font-size: 14px; }
+}
+@media (min-width: 1024px) and (max-height: 690px) {
+  html { font-size: 13px; }
+}
