@@ -5,7 +5,6 @@ import ServiceBento from "@/components/ServiceBento";
 import { type Step } from "@/components/ServiceProcess";
 import ServiceFlatMap from "@/components/ServiceFlatMap";
 import ServiceValues from "@/components/ServiceValues";
-import PartnerSlider from "@/components/PartnerSlider";
 import NewsRoom from "@/components/NewsRoom";
 import {
   getAlternateUrls,
@@ -142,9 +141,8 @@ export default async function HomePage({ params }: Props) {
         <ServiceFlatMap steps={certSteps} locale={code} />
       </div>
       <div className={snapFull}>
-        <ServiceValues locale={code} />
+        <ServiceValues locale={code} partners={partners} />
       </div>
-      <PartnerSlider partners={partners} />
       <div className={snapFull}>
         <NewsRoom posts={posts} locale={code} />
       </div>

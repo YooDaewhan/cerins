@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import type { Partner } from "@/src/lib/types";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { LocaleCode } from "@/src/lib/types";
@@ -24,7 +25,14 @@ const VALUE_IDS = [
 
 const AUTO_MS = 5800;
 
-export default function ServiceValues({ locale }: { locale: LocaleCode }) {
+export default function ServiceValues({
+  locale,
+  partners = [],
+}: {
+  locale: LocaleCode;
+  /** Clients and projects (admin > Partners), shown as a logo strip at the bottom of this screen */
+  partners?: Partner[];
+}) {
   const t = siteText(locale).values;
   const VALUES: ValueSlide[] = VALUE_IDS.map(({ id, accent }) => {
     const v = t.slides[id];
@@ -44,37 +52,17 @@ export default function ServiceValues({ locale }: { locale: LocaleCode }) {
     };
   });
   const [active, setActive] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const rafRef = useRef<number | null>(null);
-
+  // Slides change on their own (the 1–4 tabs were removed, 03/12).
   useEffect(() => {
-    if (paused) return;
-    setProgress(0);
-    const startTs = performance.now();
-
-    const tick = (now: number) => {
-      const elapsed = now - startTs;
-      const pct = Math.min(elapsed / AUTO_MS, 1);
-      setProgress(pct);
-      if (pct >= 1) {
-        setActive((a) => (a + 1) % VALUE_IDS.length);
-        return;
-      }
-      rafRef.current = requestAnimationFrame(tick);
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [active, paused]);
+    const id = setTimeout(() => setActive((a) => (a + 1) % VALUE_IDS.length), AUTO_MS);
+    return () => clearTimeout(id);
+  }, [active]);
 
   const current = VALUES[active];
 
   return (
     <section
-      className="relative w-full h-full overflow-hidden"
+      className="relative w-full h-full overflow-hidden flex flex-col"
       aria-label={t.eyebrow}
     >
       <video
@@ -93,19 +81,7 @@ export default function ServiceValues({ locale }: { locale: LocaleCode }) {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--gold)/40 to-transparent"
       />
 
-      <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 flex flex-col">
-        <div className="flex items-center justify-between gap-4 mb-6 lg:mb-10">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-px bg-white/60" />
-            <span className="text-[10px] font-bold tracking-[0.3em] text-white/70 uppercase">
-              {t.eyebrow}
-            </span>
-          </div>
-          <div className="font-mono text-[10px] tracking-[0.25em] text-white/60 uppercase">
-            {current.accent} / {String(VALUES.length).padStart(2, "0")}
-          </div>
-        </div>
-
+      <div className="relative flex-1 min-h-0 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-8 lg:pt-10 pb-6 flex flex-col">
         <div className="relative flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <AnimatePresence mode="wait">
             <motion.div
@@ -117,23 +93,23 @@ export default function ServiceValues({ locale }: { locale: LocaleCode }) {
               className="lg:col-span-8 relative"
             >
               <div className="text-[10px] font-bold tracking-[0.3em] text-white/60 uppercase mb-5">
-                <span className="text-white">{current.eyebrow}</span>
+                {t.eyebrow}
                 <span className="mx-2 text-white/30">/</span>
-                {t.principles}
+                <span className="text-white">{current.eyebrow}</span>
               </div>
-              <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight leading-[1.04] text-white max-w-4xl">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.04] text-white max-w-4xl">
                 {current.title}
               </h2>
               <p className="mt-6 lg:mt-8 text-base lg:text-xl text-white/65 leading-relaxed max-w-2xl">
                 {current.desc}
               </p>
 
-              <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/15 backdrop-blur-sm px-4 py-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-(--gold)" />
-                <span className="text-xs font-semibold text-white tracking-wide">
-                  {current.metric}
-                </span>
-              </div>
+              {current.metric && (
+                <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/15 backdrop-blur-sm px-4 py-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-(--gold)" />
+                  <span className="text-xs font-semibold text-white tracking-wide">{current.metric}</span>
+                </div>
+              )}
             </motion.div>
           </AnimatePresence>
 
@@ -159,59 +135,40 @@ export default function ServiceValues({ locale }: { locale: LocaleCode }) {
           </AnimatePresence>
         </div>
 
-        {/* Pause only while the pointer is on the 4 tabs (the section fills the screen, so pausing on it never let the slides move). */}
-        <div className="mt-6 lg:mt-10" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          <div className="grid grid-cols-4 gap-2 sm:gap-3">
-            {VALUES.map((v, i) => {
-              const state =
-                i === active ? "current" : i < active ? "past" : "future";
-              const fill =
-                state === "current"
-                  ? `${progress * 100}%`
-                  : state === "past"
-                    ? "100%"
-                    : "0%";
-              return (
-                <button
-                  key={v.id}
-                  type="button"
-                  onClick={() => {
-                    setActive(i);
-                    setProgress(0);
-                  }}
-                  className="group text-left"
-                  aria-label={`View ${v.eyebrow}`}
-                >
-                  <div className="relative h-[2px] w-full bg-white/20 overflow-hidden">
-                    <span
-                      className="absolute inset-y-0 left-0 bg-(--brand) transition-[width] duration-100 linear"
-                      style={{ width: fill }}
-                    />
-                  </div>
-                  <div className="mt-2 flex items-baseline justify-between gap-2">
-                    <span
-                      className={`font-mono text-[10px] tracking-[0.25em] uppercase transition-colors ${
-                        i === active ? "text-white" : "text-white/50"
-                      }`}
-                    >
-                      {v.accent}
-                    </span>
-                    <span
-                      className={`text-xs font-semibold tracking-wide transition-colors ${
-                        i === active
-                          ? "text-white"
-                          : "text-white/50 group-hover:text-white"
-                      }`}
-                    >
-                      {v.eyebrow}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
       </div>
+      {partners.length > 0 && <ClientStrip partners={partners} label={t.clients} />}
     </section>
+  );
+}
+
+/** "Clients and projects": two rows of names running in opposite directions (first half / second half of
+ *  admin > Partners), moved here from the old black strip under this screen. */
+function ClientStrip({ partners, label }: { partners: Partner[]; label: string }) {
+  const mid = Math.ceil(partners.length / 2);
+  const rowA = partners.slice(0, mid);
+  const rowB = partners.slice(mid).length ? partners.slice(mid) : partners;
+  const loop = (row: Partner[]) => Array.from({ length: 6 }, () => row).flat();
+  const Row = ({ row, reverse }: { row: Partner[]; reverse?: boolean }) => (
+    <div className={`client-marquee ${reverse ? "client-marquee-rev" : ""} flex w-max items-center gap-10`}>
+      {loop(row).map((p, i) => (
+        <span key={`${p.id}-${i}`} className="flex flex-shrink-0 items-center gap-10 whitespace-nowrap" aria-hidden={i >= row.length}>
+          <span className="text-base lg:text-lg font-semibold tracking-wide text-white">{p.name}</span>
+          <span className="h-1 w-1 rounded-full bg-(--gold)/70" />
+        </span>
+      ))}
+    </div>
+  );
+  return (
+    // Solid dark-blue band across the whole width so the client names stand out from the photo above.
+    <div className="relative z-10 w-full bg-[#0b2457] border-t-2 border-(--gold)/60 py-3 lg:py-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 mb-2 flex items-center gap-3">
+        <div className="w-10 h-px bg-(--gold)" />
+        <span className="text-[10px] font-bold tracking-[0.3em] text-(--gold) uppercase">{label}</span>
+      </div>
+      <div className="relative space-y-2 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+        <Row row={rowA} />
+        <Row row={rowB} reverse />
+      </div>
+    </div>
   );
 }

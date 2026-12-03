@@ -115,6 +115,7 @@ export interface SiteText {
   values: {
     eyebrow: string;
     principles: string;
+    clients: string;
     slides: Record<
       "speed" | "coverage" | "compliance" | "trust",
       { eyebrow: string; title: Highlight; desc: string; metric: string }
@@ -284,30 +285,31 @@ const ko: SiteText = {
   values: {
     eyebrow: "CERINS를 선택하는 이유",
     principles: "운영 원칙",
+    clients: "고객사 및 프로젝트",
     slides: {
       speed: {
         eyebrow: "신속성",
-        title: { pre: "시장 출시 기간을 ", hi: "몇 달", post: " 단축하세요." },
+        title: { pre: "시장 출시 ", hi: "기간을 단축", post: "하세요." },
         desc: "인증·시험·서류를 병렬로 진행 — 품질 타협 없이 기간을 압축합니다.",
-        metric: "EAC + GOST-R 평균 6~8주 처리",
+        metric: "",
       },
       coverage: {
         eyebrow: "커버리지",
-        title: { pre: "하나의 창구. ", hi: "러시아부터 베트남까지.", post: "" },
-        desc: "서울·모스크바·호치민 직영 사무소 — CIS·EU·걸프·남아시아 공인 파트너 네트워크.",
-        metric: "30개국 이상 · 직영 사무소 3개",
+        title: { pre: "모든 서비스를 ", hi: "하나의 창구로.", post: "" },
+        desc: "한국·러시아·카자흐스탄·우즈베키스탄·중국·인도·베트남 사무소 — 인증, 검사, 기술문서, 통관을 하나의 창구에서 진행합니다.",
+        metric: "7개국 7개 사무소",
       },
       compliance: {
         eyebrow: "컴플라이언스",
-        title: { pre: "감사 수준의 ", hi: "모든 인증서.", post: "" },
-        desc: "TR CU·GOST-R·CE·BIS 인증기관 직접 계약. 재판매 없이, 통관에서 놀랄 일 없습니다.",
-        metric: "2024년 통관 거절 0건",
+        title: { pre: "정확한 서류, ", hi: "원활한 통관.", post: "" },
+        desc: "러시아·카자흐스탄·우즈베키스탄의 CERINS 공인 인증기관과 시험소가 처음부터 요구사항에 맞는 서류를 준비하여 통관 리스크를 줄입니다.",
+        metric: "",
       },
       trust: {
         eyebrow: "신뢰",
-        title: { pre: "15년. ", hi: "1,000건 이상의 프로젝트.", post: "" },
-        desc: "현대급 OEM 수출부터 첫 수출 중소기업까지 — 2009년부터 동일한 전문 팀이 함께합니다.",
-        metric: "2009년 설립 · 서울 본사",
+        title: { pre: "20년. ", hi: "주요 프로젝트와 대형 고객사.", post: "" },
+        desc: "2006년부터 현대중공업, 삼성, 두산, 린데, TechnipFMC 등과 함께 러시아·중앙아시아의 석유·가스, 석유화학, 에너지 프로젝트를 수행해 왔습니다.",
+        metric: "2006년 설립 · 서울 본사",
       },
     },
   },
@@ -475,30 +477,31 @@ const en: SiteText = {
   values: {
     eyebrow: "Why CERINS",
     principles: "Operating Principles",
+    clients: "Clients & Projects",
     slides: {
       speed: {
         eyebrow: "Speed",
-        title: { pre: "Cut ", hi: "months", post: " from your time to market." },
+        title: { pre: "Cut your ", hi: "time", post: " to market." },
         desc: "Certification, testing and documents run in parallel — shorter timelines without compromising quality.",
-        metric: "EAC + GOST-R in 6–8 weeks on average",
+        metric: "",
       },
       coverage: {
         eyebrow: "Coverage",
-        title: { pre: "One point of contact. ", hi: "From Russia to Vietnam.", post: "" },
-        desc: "Own offices in Seoul, Moscow and Ho Chi Minh City — an accredited partner network across CIS, EU, the Gulf and South Asia.",
-        metric: "30+ countries · 3 own offices",
+        title: { pre: "One point of contact ", hi: "for every service.", post: "" },
+        desc: "Offices in Korea, Russia, Kazakhstan, Uzbekistan, China, India and Vietnam — certification, inspection, technical documentation and customs clearance through a single point of contact.",
+        metric: "7 offices in 7 countries",
       },
       compliance: {
         eyebrow: "Compliance",
-        title: { pre: "Every certificate, ", hi: "audit-ready.", post: "" },
-        desc: "Direct contracts with TR CU, GOST-R, CE and BIS certification bodies. No resellers, no surprises at customs.",
-        metric: "Zero customs rejections in 2024",
+        title: { pre: "Documents done right, ", hi: "smooth customs clearance.", post: "" },
+        desc: "CERINS's own accredited certification bodies and testing laboratory in Russia, Kazakhstan and Uzbekistan get your documents right from the start and reduce the risk at customs.",
+        metric: "",
       },
       trust: {
         eyebrow: "Trust",
-        title: { pre: "15 years. ", hi: "1,000+ projects.", post: "" },
-        desc: "From large OEM exporters to first-time SME exporters — the same expert team since 2009.",
-        metric: "Founded 2009 · Headquartered in Seoul",
+        title: { pre: "20 years. ", hi: "Major projects and clients.", post: "" },
+        desc: "Since 2006, CERINS has worked with Hyundai Heavy Industries, Samsung, Doosan, Linde, TechnipFMC and others on oil and gas, petrochemical and energy projects in Russia and Central Asia.",
+        metric: "Founded 2006 · Headquartered in Seoul",
       },
     },
   },
@@ -666,30 +669,31 @@ const vi: SiteText = {
   values: {
     eyebrow: "Vì Sao Chọn CERINS",
     principles: "Nguyên Tắc Hoạt Động",
+    clients: "Khách Hàng Và Dự Án",
     slides: {
       speed: {
         eyebrow: "Tốc Độ",
-        title: { pre: "Rút ngắn ", hi: "nhiều tháng", post: " để đưa sản phẩm ra thị trường." },
+        title: { pre: "Rút ngắn ", hi: "thời gian", post: " đưa sản phẩm ra thị trường." },
         desc: "Chứng nhận, thử nghiệm và hồ sơ được triển khai song song — rút ngắn thời gian mà không đánh đổi chất lượng.",
-        metric: "EAC + GOST-R trung bình 6–8 tuần",
+        metric: "",
       },
       coverage: {
         eyebrow: "Phạm Vi",
-        title: { pre: "Một đầu mối. ", hi: "Từ Nga đến Việt Nam.", post: "" },
-        desc: "Văn phòng trực tiếp tại Seoul, Moscow và TP. Hồ Chí Minh — mạng lưới đối tác được công nhận tại CIS, EU, vùng Vịnh và Nam Á.",
-        metric: "Hơn 30 quốc gia · 3 văn phòng trực tiếp",
+        title: { pre: "Một đầu mối ", hi: "cho tất cả dịch vụ.", post: "" },
+        desc: "Văn phòng tại Hàn Quốc, Nga, Kazakhstan, Uzbekistan, Trung Quốc, Ấn Độ và Việt Nam — chứng nhận, giám định, hồ sơ kỹ thuật và thông quan qua một đầu mối duy nhất.",
+        metric: "7 văn phòng tại 7 quốc gia",
       },
       compliance: {
         eyebrow: "Tuân Thủ",
-        title: { pre: "Mọi chứng chỉ ", hi: "đều sẵn sàng cho đánh giá.", post: "" },
-        desc: "Hợp đồng trực tiếp với các tổ chức chứng nhận TR CU, GOST-R, CE và BIS. Không qua trung gian, không bất ngờ khi thông quan.",
-        metric: "Không lô hàng nào bị từ chối thông quan năm 2024",
+        title: { pre: "Hồ sơ đúng chuẩn, ", hi: "thông quan suôn sẻ.", post: "" },
+        desc: "Tổ chức chứng nhận và phòng thử nghiệm được công nhận của CERINS tại Nga, Kazakhstan và Uzbekistan giúp hồ sơ đúng yêu cầu ngay từ đầu, hạn chế rủi ro khi thông quan.",
+        metric: "",
       },
       trust: {
         eyebrow: "Uy Tín",
-        title: { pre: "15 năm. ", hi: "Hơn 1,000 dự án.", post: "" },
-        desc: "Từ các nhà xuất khẩu OEM lớn đến doanh nghiệp nhỏ và vừa lần đầu xuất khẩu — cùng một đội ngũ chuyên gia từ năm 2009.",
-        metric: "Thành lập năm 2009 · Trụ sở tại Seoul",
+        title: { pre: "20 năm. ", hi: "Nhiều dự án và khách hàng lớn.", post: "" },
+        desc: "Từ năm 2006, CERINS đồng hành cùng Hyundai Heavy Industries, Samsung, Doosan, Linde, TechnipFMC… trong các dự án dầu khí, hóa dầu và năng lượng tại Nga và Trung Á.",
+        metric: "Thành lập năm 2006 · Trụ sở tại Seoul",
       },
     },
   },
