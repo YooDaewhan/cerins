@@ -7,30 +7,18 @@ import type { LocaleCode } from "@/src/lib/types";
 import { buildLocalizedPath } from "@/src/lib/i18n";
 import { siteText } from "@/src/lib/siteText";
 
-// Swap any of these for your own photo URLs.
-// Unsplash format: https://images.unsplash.com/{id}?auto=format&fit=crop&w={width}&q=80
+// Ảnh từng thẻ dịch vụ (public/images/services, Brian chọn 03/12/2026).
 const IMAGES = {
-  certification:
-    "https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1600&q=80",
-  inspection:
-    "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80",
-  ndt:
-    "https://images.unsplash.com/photo-1581093458791-9d2b11a0c7e0?auto=format&fit=crop&w=1200&q=80",
-  documentation:
-    "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80",
-  pm:
-    "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
-  customs:
-    "https://images.unsplash.com/photo-1605745341112-85968b19335b?auto=format&fit=crop&w=1200&q=80",
+  certification: "/images/services/certification.jpg",
+  inspection: "/images/services/inspection.jpg",
+  ndt: "/images/services/ndt.jpg",
+  documentation: "/images/services/documentation.jpg",
+  pm: "/images/services/pm.jpg",
+  customs: "/images/services/customs.jpg",
 };
 
-// Optional mp4 URLs per card. If set, the card autoplays the video (muted, looped)
-// with the matching IMAGES entry used as a poster + fallback.
-// Replace with your own /public/videos/*.mp4 paths once uploaded.
-const VIDEOS: Partial<Record<keyof typeof IMAGES, string>> = {
-  certification:
-    "https://videos.pexels.com/video-files/4488879/4488879-uhd_2560_1440_25fps.mp4",
-};
+// Optional mp4 URLs per card (muted loop, IMAGES entry as poster). None for now: every card shows its photo.
+const VIDEOS: Partial<Record<keyof typeof IMAGES, string>> = {};
 
 type BentoId = "certification" | "inspection" | "ndt" | "documentation" | "pm" | "customs";
 
