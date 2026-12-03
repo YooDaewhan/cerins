@@ -235,7 +235,7 @@ const ko: SiteText = {
   bento: {
     eyebrow: "서비스",
     title: { pre: "글로벌 진출에 필요한 ", hi: "모든 것", post: "." },
-    intro: "6가지 서비스, 하나의 창구. 인증부터 통관까지 CERINS가 국경을 넘겨드립니다.",
+    intro: "검사, 시험, 인증, 기술 지원, 규제 준수 컨설팅부터 통관 지원까지, 다양한 서비스를 하나의 창구에서 제공합니다.",
     viewMore: "자세히 보기",
     items: {
       certification: {
@@ -427,8 +427,8 @@ const en: SiteText = {
   },
   bento: {
     eyebrow: "Services",
-    title: { pre: "Everything you need to ", hi: "go global", post: "." },
-    intro: "Six services, one point of contact. From certification to customs, CERINS takes you across borders.",
+    title: { pre: "All-In ", hi: "Bundle", post: "" },
+    intro: "One point of contact for inspection, testing, certification, technical support, compliance consulting and customs clearance support.",
     viewMore: "View Details",
     items: {
       certification: {
@@ -621,7 +621,7 @@ const vi: SiteText = {
   bento: {
     eyebrow: "Dịch Vụ",
     title: { pre: "Mọi thứ bạn cần để ", hi: "vươn ra toàn cầu", post: "." },
-    intro: "Sáu dịch vụ, một đầu mối. Từ chứng nhận đến thông quan, CERINS đồng hành cùng bạn qua mọi biên giới.",
+    intro: "Một đầu mối cho nhiều loại dịch vụ từ giám định, thử nghiệm, chứng nhận, hỗ trợ kỹ thuật, tư vấn tuân thủ, đến hỗ trợ thủ tục hải quan.",
     viewMore: "Xem Chi Tiết",
     items: {
       certification: {
@@ -822,7 +822,7 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
   ru: {
     eyebrow: "Услуги",
     title: { pre: "Всё, что нужно для ", hi: "выхода на мировой рынок", post: "." },
-    intro: "Шесть услуг — единое окно. От сертификации до таможни CERINS поможет вам выйти за границы.",
+    intro: "Единое окно для широкого спектра услуг: от инспекции, испытаний и сертификации до технической поддержки, консультаций по соответствию требованиям и содействия в таможенном оформлении.",
     viewMore: "Подробнее",
     items: {
       certification: { title: "Сертификация", eyebrow: "Доступ на рынок", description: "Сертификация EAC, ГОСТ Р, CE и BIS по принципу единого окна для России, СНГ, Европы и Азии." },
@@ -836,7 +836,7 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
   kk: {
     eyebrow: "Қызметтер",
     title: { pre: "Әлемдік нарыққа шығуға ", hi: "қажеттің бәрі", post: "." },
-    intro: "Алты қызмет — бір терезе. Сертификаттаудан кеденге дейін CERINS шекарадан өтуге көмектеседі.",
+    intro: "Инспекция, сынақ, сертификаттау, техникалық қолдау, сәйкестік бойынша кеңес беруден бастап кедендік рәсімдеуге көмектесуге дейінгі көптеген қызметтерге бір терезе.",
     viewMore: "Толығырақ",
     items: {
       certification: { title: "Сертификаттау", eyebrow: "Нарыққа шығу", description: "Ресей, ТМД, Еуропа және Азия үшін EAC, ГОСТ Р, CE және BIS сертификаттауы бір терезе қағидатымен." },
@@ -850,7 +850,7 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
   zh: {
     eyebrow: "服务",
     title: { pre: "走向", hi: "全球", post: "所需的一切。" },
-    intro: "六项服务，一个窗口。从认证到清关，CERINS 助您跨越国界。",
+    intro: "一个窗口，多项服务：从检验、测试、认证、技术支持、合规咨询到清关协助。",
     viewMore: "查看详情",
     items: {
       certification: { title: "认证", eyebrow: "市场准入", description: "面向俄罗斯、独联体、欧洲和亚洲的 EAC、GOST-R、CE 和 BIS 一站式认证。" },
@@ -864,7 +864,7 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
   ja: {
     eyebrow: "サービス",
     title: { pre: "グローバル展開に", hi: "必要なすべて", post: "。" },
-    intro: "6つのサービスを、ひとつの窓口で。認証から通関まで、CERINSが国境を越えるお手伝いをします。",
+    intro: "検査、試験、認証、技術サポート、コンプライアンス・コンサルティングから通関手続きのサポートまで、多様なサービスをひとつの窓口で。",
     viewMore: "詳しく見る",
     items: {
       certification: { title: "認証", eyebrow: "市場参入", description: "ロシア、CIS、欧州、アジア向けのEAC、GOST-R、CE、BIS認証をワンストップで。" },

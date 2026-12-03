@@ -281,18 +281,12 @@ export default function ServiceBento({ locale }: { locale: LocaleCode }) {
       />
 
       <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 flex flex-col">
-        <div className="mb-6 lg:mb-8">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-px bg-white/60" />
-            <span className="text-[10px] font-bold tracking-[0.15em] text-white/70 uppercase">
-              {t.eyebrow}
-            </span>
-          </div>
+        <div className="pt-7 mb-6 lg:mb-8">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
             <h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white">
               {t.title.pre}<span className="text-(--gold)">{t.title.hi}</span>{t.title.post}
             </h2>
-            <p className="text-sm lg:text-base text-white/65 max-w-md">
+            <p className="text-sm lg:text-base text-white/65 max-w-xl">
               {t.intro}
             </p>
           </div>
