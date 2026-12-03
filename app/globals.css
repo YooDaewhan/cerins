@@ -687,3 +687,6 @@ main .news-row:hover .news-title,
 @media (min-width: 1024px) and (max-height: 690px) {
   html { font-size: 13px; }
 }
+
+/* Home page only: hide the footer quote band (it repeats the contact calls above). .snap-page exists only on the home page. */
+html:has(.snap-page) .footer-cta { display: none; }
