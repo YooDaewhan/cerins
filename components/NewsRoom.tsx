@@ -22,7 +22,8 @@ export default function NewsRoom({ posts, locale }: NewsRoomProps) {
     <section className="relative py-20 overflow-hidden">
       <video
         className="absolute inset-0 w-full h-full object-cover"
-        src="/uploads/trade_bg_7s.mp4"
+        src="/videos/news-bg.mp4"
+        poster="/videos/news-bg.jpg"
         autoPlay
         muted
         loop
@@ -30,7 +31,7 @@ export default function NewsRoom({ posts, locale }: NewsRoomProps) {
         preload="auto"
         disableRemotePlayback
       />
-      <div aria-hidden className="absolute inset-0 bg-black/55" />
+      <div aria-hidden className="absolute inset-0 bg-black/30" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10 gap-4">
           <div className="flex items-center gap-3">
