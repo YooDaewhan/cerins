@@ -816,6 +816,66 @@ const VALUES_TEXT: Partial<Record<LocaleCode, SiteText["values"]>> = {
     },
   },
 };
+
+// "Services" screen (homepage page 2) for locales without their own dictionary.
+const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
+  ru: {
+    eyebrow: "Услуги",
+    title: { pre: "Всё, что нужно для ", hi: "выхода на мировой рынок", post: "." },
+    intro: "Шесть услуг — единое окно. От сертификации до таможни CERINS поможет вам выйти за границы.",
+    viewMore: "Подробнее",
+    items: {
+      certification: { title: "Сертификация", eyebrow: "Доступ на рынок", description: "Сертификация EAC, ГОСТ Р, CE и BIS по принципу единого окна для России, СНГ, Европы и Азии." },
+      inspection: { title: "Предотгрузочная инспекция", eyebrow: "Качество", description: "Инспекция качества на месте и предотгрузочная инспекция аккредитованными инспекторами в более чем 30 странах." },
+      ndt: { title: "НК и лабораторные испытания", eyebrow: "Инжиниринг", description: "Ультразвуковой, радиографический и магнитный контроль — разрушающие и неразрушающие испытания." },
+      documentation: { title: "Документация", eyebrow: "Соответствие", description: "Подготовка, перевод и нотариальное заверение документов по требованиям страны назначения." },
+      pm: { title: "Управление проектами", eyebrow: "Координация", description: "Комплексное управление торговыми проектами с участием нескольких стран и поставщиков." },
+      customs: { title: "Таможенное оформление", eyebrow: "Таможня", description: "Собственные лицензированные таможенные брокеры в России, СНГ, Вьетнаме и Корее." },
+    },
+  },
+  kk: {
+    eyebrow: "Қызметтер",
+    title: { pre: "Әлемдік нарыққа шығуға ", hi: "қажеттің бәрі", post: "." },
+    intro: "Алты қызмет — бір терезе. Сертификаттаудан кеденге дейін CERINS шекарадан өтуге көмектеседі.",
+    viewMore: "Толығырақ",
+    items: {
+      certification: { title: "Сертификаттау", eyebrow: "Нарыққа шығу", description: "Ресей, ТМД, Еуропа және Азия үшін EAC, ГОСТ Р, CE және BIS сертификаттауы бір терезе қағидатымен." },
+      inspection: { title: "Тиеу алдындағы инспекция", eyebrow: "Сапа", description: "30-дан астам елде аккредиттелген инспекторлардың орнындағы сапа инспекциясы және тиеу алдындағы инспекция." },
+      ndt: { title: "БЕБ және зертханалық сынақтар", eyebrow: "Инжиниринг", description: "Ультрадыбыстық, радиографиялық және магниттік — бұзатын және бұзбайтын сынақтар." },
+      documentation: { title: "Құжаттама", eyebrow: "Сәйкестік", description: "Баратын ел талаптарына сай құжаттарды дайындау, аудару және нотариаттық куәландыру." },
+      pm: { title: "Жобаларды басқару", eyebrow: "Үйлестіру", description: "Бірнеше ел мен жеткізушіні қамтитын сауда жобаларын толық басқару." },
+      customs: { title: "Кедендік рәсімдеу", eyebrow: "Кеден", description: "Ресей, ТМД, Вьетнам және Кореядағы өз лицензиясы бар кеден брокерлері." },
+    },
+  },
+  zh: {
+    eyebrow: "服务",
+    title: { pre: "走向", hi: "全球", post: "所需的一切。" },
+    intro: "六项服务，一个窗口。从认证到清关，CERINS 助您跨越国界。",
+    viewMore: "查看详情",
+    items: {
+      certification: { title: "认证", eyebrow: "市场准入", description: "面向俄罗斯、独联体、欧洲和亚洲的 EAC、GOST-R、CE 和 BIS 一站式认证。" },
+      inspection: { title: "装运前检验", eyebrow: "质量", description: "在30多个国家由认可检验员进行现场质量检验和装运前检验。" },
+      ndt: { title: "无损检测与实验室测试", eyebrow: "工程", description: "超声、射线与磁粉检测——破坏性与非破坏性测试。" },
+      documentation: { title: "文件编制", eyebrow: "合规", description: "按目的国规定编制、翻译和公证文件。" },
+      pm: { title: "项目管理", eyebrow: "协调", description: "多国家、多供应商贸易项目的全流程管理。" },
+      customs: { title: "报关代理", eyebrow: "清关", description: "在俄罗斯、独联体、越南和韩国拥有自有持证报关员。" },
+    },
+  },
+  ja: {
+    eyebrow: "サービス",
+    title: { pre: "グローバル展開に", hi: "必要なすべて", post: "。" },
+    intro: "6つのサービスを、ひとつの窓口で。認証から通関まで、CERINSが国境を越えるお手伝いをします。",
+    viewMore: "詳しく見る",
+    items: {
+      certification: { title: "認証", eyebrow: "市場参入", description: "ロシア、CIS、欧州、アジア向けのEAC、GOST-R、CE、BIS認証をワンストップで。" },
+      inspection: { title: "船積前検査", eyebrow: "品質", description: "30カ国以上で認定検査員による現地品質検査と船積前検査。" },
+      ndt: { title: "非破壊検査・試験", eyebrow: "エンジニアリング", description: "超音波・放射線・磁気による破壊試験および非破壊検査。" },
+      documentation: { title: "書類作成", eyebrow: "コンプライアンス", description: "仕向国の規則に合わせた書類作成・翻訳・公証。" },
+      pm: { title: "プロジェクト管理", eyebrow: "調整", description: "複数国・複数サプライヤーにまたがる貿易プロジェクトを一括管理。" },
+      customs: { title: "通関代理", eyebrow: "通関", description: "ロシア、CIS、ベトナム、韓国に自社の認可通関士を配置。" },
+    },
+  },
+};
 const MAP_EYEBROW: Partial<Record<LocaleCode, string>> = {
   ru: "Сфера услуг",
   kk: "Қызмет аясы",
@@ -833,6 +893,7 @@ export function siteText(locale: LocaleCode): SiteText {
     news: nl ? { ...base.news, ...nl } : base.news,
     header: ml ? { ...base.header, ...ml } : base.header,
     values: VALUES_TEXT[locale] ?? base.values,
+    bento: BENTO_TEXT[locale] ?? base.bento,
     map: MAP_EYEBROW[locale] ? { ...base.map, eyebrow: MAP_EYEBROW[locale]! } : base.map,
     process: {
       ...base.process,
