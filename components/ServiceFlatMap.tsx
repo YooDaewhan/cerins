@@ -11,6 +11,8 @@ import { COUNTRY_TO_STEP, HOME, WEST_BOUND, loadWorldCountries } from "./worldGe
 
 const WIDTH = 820;
 const HEIGHT = 430;
+/** Order of the automatic tour, by certification page slug (grouped by region) */
+const TOUR_ORDER = ["europe", "russia", "belarus", "kazakhstan", "uzbekistan", "turkmenistan", "indiacerti", "india", "china", "vietnam"];
 /** Time each country stays before the map moves to the next one */
 const AUTOPLAY_MS = 5800; // same pace as the "Why CERINS" slides (ServiceValues AUTO_MS)
 
@@ -125,12 +127,15 @@ export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; loca
   }, [markers, koreaCentroid, nameToFeature, pathGen]);
 
   // Countries in the tour = markers except Korea, in the order of the steps.
+  // Tour goes region by region (west → east): Europe → Russia → Central Asia → South Asia → East / South-East Asia.
+  // Countries not in TOUR_ORDER follow, ordered by their position on the map (west → east).
   const tour = useMemo(() => {
-    const order = new Map((steps ?? []).map((st, i) => [st, i]));
-    return markers
-      .filter((m) => !m.isHome)
-      .sort((a, b) => (order.get(a.step) ?? 99) - (order.get(b.step) ?? 99));
-  }, [markers, steps]);
+    const rank = (m: (typeof markers)[number]) => {
+      const i = TOUR_ORDER.indexOf(m.step.slug ?? "");
+      return i >= 0 ? i : TOUR_ORDER.length + m.x / 1000;
+    };
+    return markers.filter((m) => !m.isHome).sort((a, b) => rank(a) - rank(b));
+  }, [markers]);
   const cur = tour.length ? tour[active % tour.length] : null;
   const selected = cur?.step ?? null;
   const activeName = cur?.name ?? null;
