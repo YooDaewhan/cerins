@@ -152,7 +152,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
       <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-(--brand) via-[#d6325a] to-(--brand) z-[3]" />
 
       <div className="relative z-[5] h-full flex items-center">
-        <div className="max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-12">
+        <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-10 lg:px-12">
           <div className="lg:grid lg:grid-cols-[minmax(460px,1fr)_minmax(0,auto)] lg:gap-14 lg:items-center">
             <div className="max-w-2xl" key={`text-${displayIdx}`}>
             <div
