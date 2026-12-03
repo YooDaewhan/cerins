@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { siteText } from "@/src/lib/siteText";
 import type { HeroSlide, HeroTag, LocaleCode } from "@/src/lib/types";
 import { isVideoUrl } from "@/src/lib/media";
-import FeedbackButton, { type FeedbackUser } from "@/components/FeedbackButton";
+import { type FeedbackUser } from "@/components/FeedbackButton";
 
 const INTERVAL = 5500;
 const DEFAULT_LOCALE: LocaleCode = "ko";
@@ -29,7 +29,7 @@ function localized(path: string, locale: LocaleCode): string {
   return "/" + locale + path;
 }
 
-export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [], countries = [], feedbackUser = null, heroVideo = "" }: HeroSliderProps) {
+export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [], countries = [], heroVideo = "" }: HeroSliderProps) {
   const t = siteText(locale).hero;
   const total = slides.length;
 
@@ -197,11 +197,6 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
               >
                 {t.ourServices}
               </a>
-              <FeedbackButton
-                currentUser={feedbackUser}
-                contactHref={localized("/contact", locale)}
-                label={siteText(locale).common.contactUs}
-              />
             </div>
             </div>
 
@@ -244,7 +239,6 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
               <div
                 className="relative w-full min-w-[360px] ml-auto aspect-video rounded-xl bg-black border border-white/15 overflow-hidden"
                 style={{
-                  transform: "translateX(30%)",
                   animation: "tagFloat 0.6s cubic-bezier(.2,.7,.2,1) 0.4s both",
                 }}
               >
