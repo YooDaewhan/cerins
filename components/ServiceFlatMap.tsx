@@ -12,7 +12,7 @@ import { COUNTRY_TO_STEP, HOME, WEST_BOUND, loadWorldCountries } from "./worldGe
 const WIDTH = 820;
 const HEIGHT = 430;
 /** Time each country stays before the map moves to the next one */
-const AUTOPLAY_MS = 12000;
+const AUTOPLAY_MS = 8000;
 
 // ponytail: EAFR/EU/AS/OC only — Americas + poles excluded per design.
 const REGION = {
@@ -176,7 +176,7 @@ export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; loca
           <div
             key={ph.key}
             aria-hidden
-            className="absolute inset-0 bg-cover bg-center transition-opacity duration-[2500ms] ease-in-out"
+            className="absolute inset-0 bg-cover bg-center transition-opacity duration-[1600ms] ease-in-out"
             style={{ backgroundImage: `url('${ph.src}')`, opacity: tour.length && i === active % tour.length ? 1 : 0 }}
           />
         ) : null,
@@ -369,7 +369,7 @@ export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; loca
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
+                  transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
                 >
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-px bg-white/80" />
