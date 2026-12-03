@@ -246,7 +246,7 @@ const ko: SiteText = {
       inspection: {
         title: "선적 전 검사",
         eyebrow: "품질",
-        description: "30개국 이상 공인 검사원의 현장 품질검사 및 선적전 검사.",
+        description: "공인 검사원의 현장 품질검사 및 선적전 검사.",
       },
       ndt: {
         title: "NDT & 실험실 시험",
@@ -439,7 +439,7 @@ const en: SiteText = {
       inspection: {
         title: "Pre-Shipment Inspection",
         eyebrow: "Quality",
-        description: "On-site quality and pre-shipment inspection by accredited inspectors in 30+ countries.",
+        description: "On-site quality and pre-shipment inspection by accredited inspectors.",
       },
       ndt: {
         title: "NDT & Laboratory Testing",
@@ -632,7 +632,7 @@ const vi: SiteText = {
       inspection: {
         title: "Giám Định Trước Khi Xếp Hàng",
         eyebrow: "Chất Lượng",
-        description: "Giám định chất lượng tại hiện trường và trước khi xếp hàng bởi giám định viên tại hơn 30 quốc gia.",
+        description: "Giám định chất lượng tại hiện trường và trước khi xếp hàng bởi giám định viên.",
       },
       ndt: {
         title: "Kiểm Tra Không Phá Hủy",
@@ -826,7 +826,7 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
     viewMore: "Подробнее",
     items: {
       certification: { title: "Сертификация", eyebrow: "Доступ на рынок", description: "Сертификация EAC, ГОСТ Р, CE и BIS по принципу единого окна для России, СНГ, Европы и Азии." },
-      inspection: { title: "Предотгрузочная инспекция", eyebrow: "Качество", description: "Инспекция качества на месте и предотгрузочная инспекция аккредитованными инспекторами в более чем 30 странах." },
+      inspection: { title: "Предотгрузочная инспекция", eyebrow: "Качество", description: "Инспекция качества на месте и предотгрузочная инспекция аккредитованными инспекторами." },
       ndt: { title: "НК и лабораторные испытания", eyebrow: "Инжиниринг", description: "Ультразвуковой, радиографический и магнитный контроль — разрушающие и неразрушающие испытания." },
       documentation: { title: "Документация", eyebrow: "Соответствие", description: "Подготовка, перевод и нотариальное заверение документов по требованиям страны назначения." },
       pm: { title: "Управление проектами", eyebrow: "Координация", description: "Комплексное управление торговыми проектами с участием нескольких стран и поставщиков." },
@@ -840,7 +840,7 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
     viewMore: "Толығырақ",
     items: {
       certification: { title: "Сертификаттау", eyebrow: "Нарыққа шығу", description: "Ресей, ТМД, Еуропа және Азия үшін EAC, ГОСТ Р, CE және BIS сертификаттауы бір терезе қағидатымен." },
-      inspection: { title: "Тиеу алдындағы инспекция", eyebrow: "Сапа", description: "30-дан астам елде аккредиттелген инспекторлардың орнындағы сапа инспекциясы және тиеу алдындағы инспекция." },
+      inspection: { title: "Тиеу алдындағы инспекция", eyebrow: "Сапа", description: "Аккредиттелген инспекторлардың орнындағы сапа инспекциясы және тиеу алдындағы инспекция." },
       ndt: { title: "БЕБ және зертханалық сынақтар", eyebrow: "Инжиниринг", description: "Ультрадыбыстық, радиографиялық және магниттік — бұзатын және бұзбайтын сынақтар." },
       documentation: { title: "Құжаттама", eyebrow: "Сәйкестік", description: "Баратын ел талаптарына сай құжаттарды дайындау, аудару және нотариаттық куәландыру." },
       pm: { title: "Жобаларды басқару", eyebrow: "Үйлестіру", description: "Бірнеше ел мен жеткізушіні қамтитын сауда жобаларын толық басқару." },
@@ -854,7 +854,7 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
     viewMore: "查看详情",
     items: {
       certification: { title: "认证", eyebrow: "市场准入", description: "面向俄罗斯、独联体、欧洲和亚洲的 EAC、GOST-R、CE 和 BIS 一站式认证。" },
-      inspection: { title: "装运前检验", eyebrow: "质量", description: "在30多个国家由认可检验员进行现场质量检验和装运前检验。" },
+      inspection: { title: "装运前检验", eyebrow: "质量", description: "由认可检验员进行现场质量检验和装运前检验。" },
       ndt: { title: "无损检测与实验室测试", eyebrow: "工程", description: "超声、射线与磁粉检测——破坏性与非破坏性测试。" },
       documentation: { title: "文件编制", eyebrow: "合规", description: "按目的国规定编制、翻译和公证文件。" },
       pm: { title: "项目管理", eyebrow: "协调", description: "多国家、多供应商贸易项目的全流程管理。" },
@@ -868,7 +868,7 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
     viewMore: "詳しく見る",
     items: {
       certification: { title: "認証", eyebrow: "市場参入", description: "ロシア、CIS、欧州、アジア向けのEAC、GOST-R、CE、BIS認証をワンストップで。" },
-      inspection: { title: "船積前検査", eyebrow: "品質", description: "30カ国以上で認定検査員による現地品質検査と船積前検査。" },
+      inspection: { title: "船積前検査", eyebrow: "品質", description: "認定検査員による現地品質検査と船積前検査。" },
       ndt: { title: "非破壊検査・試験", eyebrow: "エンジニアリング", description: "超音波・放射線・磁気による破壊試験および非破壊検査。" },
       documentation: { title: "書類作成", eyebrow: "コンプライアンス", description: "仕向国の規則に合わせた書類作成・翻訳・公証。" },
       pm: { title: "プロジェクト管理", eyebrow: "調整", description: "複数国・複数サプライヤーにまたがる貿易プロジェクトを一括管理。" },
