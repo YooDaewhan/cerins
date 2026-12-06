@@ -7,6 +7,7 @@ import type { LocaleCode, MenuNode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
 import { SocialIcons } from "@/components/Header";
 import { SOCIAL_CONNECT_LABEL } from "@/src/lib/social";
+import { libraryText } from "@/src/lib/libraryText";
 
 interface FooterProps {
   menus: MenuNode[];
@@ -71,6 +72,7 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
   const supportItems: LinkItem[] = [
     ...(support?.children ?? []),
     { id: "news", label: news?.label ?? t.news, href: news?.href ?? newsHref },
+    { id: "careers", label: libraryText(locale).careers, href: localized("/careers", locale) },
   ];
 
   return (

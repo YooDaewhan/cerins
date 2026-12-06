@@ -3,11 +3,11 @@ import type { LocaleCode } from "@/src/lib/types";
 import {
   ABOUT_IMAGES,
   ACCR_CARDS,
-  BROCHURES,
   COMPLIANCE_EMAIL,
   COMPLIANCE_HOTLINE,
   aboutContent,
 } from "@/src/lib/aboutContent";
+import { buildLocalizedPath } from "@/src/lib/i18n";
 
 /* ── Small icons (stroke, currentColor) ── */
 const P = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -45,19 +45,15 @@ function Icon({ name }: { name: string }) {
   );
 }
 
-/** Company profile downloads, shown under the About side menu. */
+/** Hồ sơ năng lực: catalog nằm ở tab Tài Liệu của trang Thư Viện (0087) – ở đây chỉ còn link. */
 export function AboutDocsBox({ locale }: { locale: LocaleCode }) {
   const t = aboutContent(locale);
-  const list = [...BROCHURES].sort((a, b) => Number(b.code === locale) - Number(a.code === locale));
   return (
     <div className="ab-docs">
-      <div className="ab-docs-t">{t.docsTitle}</div>
-      {list.map((b) => (
-        <a key={b.code} href={b.file} download className="ab-docs-a">
-          <span>{b.label}</span>
-          <span aria-hidden>↓</span>
-        </a>
-      ))}
+      <a href={buildLocalizedPath(locale, "/library") + "?tab=docs"} className="ab-docs-a ab-docs-link">
+        <span>{t.docsTitle}</span>
+        <span aria-hidden>›</span>
+      </a>
     </div>
   );
 }

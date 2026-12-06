@@ -7,9 +7,9 @@ import type { LocaleCode } from "@/src/lib/types";
 const COVER = "/brochures/cover.jpg"; // ponytail: 3개 언어 공통 표지 한 장
 
 const BROCHURES = [
-  { lang: "English", file: "/brochures/cerins-2026-en.pdf" },
-  { lang: "中文", file: "/brochures/cerins-2026-zh.pdf" },
-  { lang: "Tiếng Việt", file: "/brochures/cerins-2026-vi.pdf" },
+  { lang: "English", code: "en", file: "/brochures/cerins-2026-en.pdf" },
+  { lang: "中文", code: "zh", file: "/brochures/cerins-2026-zh.pdf" },
+  { lang: "Tiếng Việt", code: "vi", file: "/brochures/cerins-2026-vi.pdf" },
 ] as const;
 
 const T: Record<LocaleCode, { heading: string; sub: string; view: string; download: string; loading: string }> = {
@@ -60,7 +60,7 @@ export default function BrochureFlipbook({ locale }: { locale: LocaleCode }) {
       <p className="mt-1 text-sm text-gray-500">{t.sub}</p>
 
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-5">
-        {BROCHURES.map((b) => (
+        {[...BROCHURES].sort((a, b) => Number(b.code === locale) - Number(a.code === locale)).map((b) => (
           <button
             key={b.file}
             type="button"

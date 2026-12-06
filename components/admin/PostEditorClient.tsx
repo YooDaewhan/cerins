@@ -94,6 +94,9 @@ interface Props {
   apiBase?: string;
   listSlug?: string;
   noun?: string;
+  // Ô ảnh đại diện nhận loại file nào (Thư Viện: video).
+  thumbAccept?: string;
+  thumbLabel?: string;
 }
 
 export default function PostEditorClient({
@@ -104,6 +107,8 @@ export default function PostEditorClient({
   apiBase = "/api/admin/posts",
   listSlug = "posts",
   noun = "뉴스",
+  thumbAccept = "image/*",
+  thumbLabel = "썸네일 이미지 (Ảnh đại diện)",
 }: Props) {
   const router = useRouter();
 
@@ -528,11 +533,11 @@ export default function PostEditorClient({
               </div>
             </div>
           )}
-          <Field label="썸네일 이미지 (Ảnh đại diện)" className="sm:col-span-2">
+          <Field label={thumbLabel} className="sm:col-span-2">
             <MediaInput
               url={form.thumbnail}
               onChange={(v) => update({ thumbnail: v })}
-              accept="image/*"
+              accept={thumbAccept}
               helpText="Tải ảnh lên hoặc dán link. Để trống: dùng ảnh đầu tiên trong nội dung bài."
             />
           </Field>

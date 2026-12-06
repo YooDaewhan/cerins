@@ -31,6 +31,8 @@ export default async function AdminLayout({ children, params }: Props) {
     { href: `${base}/pages`, label: t.tabPages },
     { href: `${base}/posts`, label: t.tabPosts },
     { href: `${base}/faqs`, label: t.tabFaqs },
+    { href: `${base}/media`, label: t.tabMedia },
+    { href: `${base}/jobs`, label: t.tabJobs },
     { href: `${base}/hero-slides`, label: t.tabHero },
   ];
   // 파트너는 전역(언어 무관) 데이터라 한국어(기본) 관리자 전용이지만,

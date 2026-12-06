@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { siteText } from "@/src/lib/siteText";
+import { libraryText } from "@/src/lib/libraryText";
 import type { HeroSlide, HeroTag, LocaleCode } from "@/src/lib/types";
 import { isVideoUrl } from "@/src/lib/media";
 import { type FeedbackUser } from "@/components/FeedbackButton";
@@ -29,7 +30,7 @@ function localized(path: string, locale: LocaleCode): string {
   return "/" + locale + path;
 }
 
-export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [], countries = [], heroVideo = "" }: HeroSliderProps) {
+export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [], countries = [] }: HeroSliderProps) {
   const t = siteText(locale).hero;
   const total = slides.length;
 
@@ -37,11 +38,6 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
   // 우측 하위요소(인증/검사 항목)를 마운트 후 클라이언트에서만 섞어 하이드레이션 불일치 방지.
   const [shownTags, setShownTags] = useState<HeroTag[]>(tags);
   const [progress, setProgress] = useState(0);
-  // 우하단 소개 동영상 클릭 시 확대 재생(소리 켜짐). 좌하단 버튼으로 음소거 토글.
-  const [expanded, setExpanded] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [smallPaused, setSmallPaused] = useState(false);
   const rafRef = useRef<number | null>(null);
   const startRef = useRef<number>(0);
 
@@ -84,14 +80,12 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") return setExpanded(false);
-      if (expanded) return;
       if (e.key === "ArrowLeft") prev();
       if (e.key === "ArrowRight") next();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [prev, next, expanded]);
+  }, [prev, next]);
 
   useEffect(() => {
     const a = [...tags];
@@ -191,11 +185,17 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
                 animation: "slideUp 0.8s cubic-bezier(.2,.7,.2,1) 0.28s both",
               }}
             >
+              {/* 0087: nút "Dịch Vụ Của Chúng Tôi" thay bằng nút xem video giới thiệu (video ở trang Thư Viện). */}
               <a
-                href={localized("/certification", locale)}
-                className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/50 text-white text-sm font-semibold rounded-full hover:bg-white hover:text-(--brand) hover:border-white transition-all duration-300"
+                href={localized("/library", locale)}
+                className="inline-flex items-center gap-2.5 pl-1.5 pr-5 py-1.5 border border-white/35 bg-white/10 text-white text-sm font-semibold rounded-full hover:bg-white hover:text-(--brand) transition-all duration-300"
               >
-                {t.ourServices}
+                <span className="w-9 h-9 rounded-full bg-(--brand) flex items-center justify-center">
+                  <svg className="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+                {libraryText(locale).watchVideo}
               </a>
             </div>
             </div>
@@ -233,53 +233,6 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
                     </a>
                   ))}
                 </div>
-              </div>
-
-              {/* 상시 소개 동영상 — 우측. 관리자에서 링크/업로드로 관리. 없으면 검은 자리표시자. */}
-              <div
-                className="relative w-full min-w-[360px] ml-auto aspect-video rounded-xl bg-black border border-white/15 overflow-hidden"
-                style={{
-                  animation: "tagFloat 0.6s cubic-bezier(.2,.7,.2,1) 0.4s both",
-                }}
-              >
-                {heroVideo && (
-                  <>
-                    {/* 영상 클릭 = 일시정지/재생, 우상단 버튼 = 크게 보기 */}
-                    <video
-                      src={heroVideo}
-                      className="absolute inset-0 w-full h-full object-cover cursor-pointer"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="auto"
-                      onPlay={() => setSmallPaused(false)}
-                      onPause={() => setSmallPaused(true)}
-                      onClick={(e) => {
-                        const v = e.currentTarget;
-                        if (v.paused) v.play();
-                        else v.pause();
-                      }}
-                    />
-                    {smallPaused && (
-                      <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/30">
-                        <svg className="w-14 h-14 text-white/90" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => (setMuted(false), setPaused(false), setExpanded(true))}
-                      aria-label={t.playVideo}
-                      className="absolute top-2.5 right-2.5 w-9 h-9 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/75 transition"
-                    >
-                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-                      </svg>
-                    </button>
-                  </>
-                )}
               </div>
             </div>
           </div>
@@ -367,59 +320,6 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
         Scroll
       </div>
 
-      {expanded && heroVideo && (
-        <div
-          className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center"
-          onClick={() => setExpanded(false)}
-        >
-          <video
-            src={heroVideo}
-            className="max-w-[92vw] max-h-[88vh]"
-            autoPlay
-            loop
-            playsInline
-            muted={muted}
-            onPlay={() => setPaused(false)}
-            onPause={() => setPaused(true)}
-            onClick={(e) => {
-              e.stopPropagation();
-              const v = e.currentTarget;
-              if (v.paused) v.play();
-              else v.pause();
-            }}
-          />
-          {paused && (
-            <svg className="pointer-events-none absolute w-20 h-20 text-white/90" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          )}
-          <button
-            type="button"
-            onClick={(e) => (e.stopPropagation(), setMuted((m) => !m))}
-            aria-label={muted ? t.soundOn : t.mute}
-            className="absolute bottom-6 left-6 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition"
-          >
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M4 9v6h4l5 5V4L8 9H4z" />
-              {muted ? (
-                <path d="M16 8l5 5m0-5l-5 5" stroke="currentColor" strokeWidth={2} strokeLinecap="round" fill="none" />
-              ) : (
-                <path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" strokeWidth={2} strokeLinecap="round" fill="none" />
-              )}
-            </svg>
-          </button>
-          <button
-            type="button"
-            onClick={() => setExpanded(false)}
-            aria-label={t.close}
-            className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition"
-          >
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
-        </div>
-      )}
 
       <style>{`
         @keyframes slideUp {

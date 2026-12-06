@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { buildLocalizedPath, getEnabledLocales, getPosts } from "@/src/lib/mockRepository";
+import { isLocale } from "@/src/lib/i18n";
+import type { LocaleCode } from "@/src/lib/types";
+import { CAREERS_EMAIL, libraryText } from "@/src/lib/libraryText";
+import { sanitizePostHtml } from "@/src/lib/sanitizeHtml";
+
+interface Props {
+  params: Promise<{ locale: string }>;
+}
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const t = libraryText(locale as LocaleCode);
+  const locales = await getEnabledLocales();
+  return {
+    title: `${t.careers} | CERINS`,
+    alternates: { languages: Object.fromEntries(locales.map((l) => [l.code, buildLocalizedPath(l.code, "/careers")])) },
+  };
+}
+
+// Tin tuyển dụng = bài trong mục "Tuyển Dụng" của admin (board jobs), theo từng ngôn ngữ:
+// tin của văn phòng Việt Nam chỉ đăng bản tiếng Việt thì chỉ hiện ở trang tiếng Việt.
+export default async function CareersPage({ params }: Props) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const code = locale as LocaleCode;
+  const t = libraryText(code);
+  const jobs = await getPosts("jobs", code).catch(() => []);
+  const mail = (subject?: string) => `mailto:${CAREERS_EMAIL}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
+
+  return (
+    <div className="cr" lang={code}>
+      <section className="lb-hero cr-hero">
+        <div className="lb-w">
+          <h1>{t.careers}</h1>
+        </div>
+      </section>
+      <section className="lb-sec">
+        <div className="lb-w">
+          {jobs.length === 0 ? (
+            <div className="cr-empty">
+              <b>{t.noJobsTitle}</b>
+              <p>{t.noJobsText}</p>
+              <a className="cr-mail" href={mail()}>
+                ✉ {CAREERS_EMAIL}
+              </a>
+            </div>
+          ) : (
+            <>
+              <p className="cr-intro">
+                {t.jobsIntro}{" "}
+                <a href={mail()}>{CAREERS_EMAIL}</a>
+              </p>
+              <div className="cr-list">
+                {jobs.map((j) => (
+                  <details key={j.slug} className="cr-job">
+                    <summary>
+                      <span>
+                        <b>{j.title}</b>
+                        {j.summary && <small>{j.summary}</small>}
+                      </span>
+                      <i aria-hidden>›</i>
+                    </summary>
+                    <div className="cr-body post-content" dangerouslySetInnerHTML={{ __html: sanitizePostHtml(j.content ?? "") }} />
+                    <a className="cr-mail" href={mail(j.title)}>
+                      ✉ {t.apply}
+                    </a>
+                  </details>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
