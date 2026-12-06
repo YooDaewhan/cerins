@@ -11,7 +11,7 @@ import { SOCIAL_CONNECT_LABEL } from "@/src/lib/social";
 import { buildLocalizedPath } from "@/src/lib/i18n";
 import { openContact } from "@/components/ContactModal";
 import UserMenu, { type HeaderUser } from "@/components/UserMenu";
-import { SocialIcons } from "@/components/Header";
+import { SocialIcons, certMenuParts } from "@/components/Header";
 
 const Ico = ({ d }: { d: React.ReactNode }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -90,31 +90,37 @@ export default function MobileNav({
   const groupBody = (item: MenuNode) => {
     const isCert = item === cert && item.children.some((c) => c.children.length > 0);
     if (isCert) {
+      // Giống menu máy tính: Chứng Nhận Sản Phẩm (các nước, không chia khu vực) + khối Hệ Thống Quản Lý.
       const types = item.children.filter((c) => CERT_TYPE_HREF.test(c.href));
       const regions = item.children.filter((c) => !types.includes(c));
-      const chips = regions.flatMap((g) => (g.children.length ? g.children : [g]));
+      const { product, systems, countries, isos } = certMenuParts(regions, types);
       return (
         <>
-          {types.length > 0 && <div className="mn-sub">{t.byRegion}</div>}
+          {product && (
+            <div className="mn-sub mn-sub-row">
+              <span>{product.label}</span>
+              <SheetLink href={product.href} className="mn-all" onGo={go}>
+                {t.viewAll} ›
+              </SheetLink>
+            </div>
+          )}
           <div className="mn-chips">
-            {chips.map((c) => (
+            {countries.map((c) => (
               <SheetLink key={c.id} href={c.href} className="mn-chip" onGo={go}>
                 {c.label}
               </SheetLink>
             ))}
           </div>
-          {types.length > 0 && (
-            <>
-              <div className="mn-sub">{t.byType}</div>
-              <div className="mn-chips one">
-                {types.map((g) => (
-                  <SheetLink key={g.id} href={g.href} className="mn-chip mn-card" onGo={go}>
-                    <b>{g.label}</b>
-                    {g.children.length > 0 && <small>{g.children.map((c) => c.label.split(" – ")[0]).join(", ")}</small>}
-                  </SheetLink>
-                ))}
-              </div>
-            </>
+          {systems && (
+            <div className="mn-iso">
+              <div className="mn-iso-h">{systems.label.split(" – ")[0]}</div>
+              {isos.map((c) => (
+                <SheetLink key={c.id} href={c.href} className="mn-iso-i" onGo={go}>
+                  <b>{c.code}</b>
+                  {c.name && <span>{c.name}</span>}
+                </SheetLink>
+              ))}
+            </div>
           )}
         </>
       );

@@ -1020,15 +1020,15 @@ export function inspectionText(locale: LocaleCode): InspectionText {
 }
 
 // Thanh menu dưới (điện thoại, máy tính bảng) + nhóm menu Chứng Nhận.
-export type MobileNavText = { home: string; menu: string; search: string; byRegion: string; byType: string };
+export type MobileNavText = { home: string; menu: string; search: string; byRegion: string; byType: string; pickMarket: string; isoLine: string; viewAll: string };
 const MOBILE_NAV_TEXT: Record<string, MobileNavText> = {
-  vi: { home: "Trang Chủ", menu: "Menu", search: "Tìm Kiếm", byRegion: "Theo Khu Vực", byType: "Theo Loại Dịch Vụ" },
-  en: { home: "Home", menu: "Menu", search: "Search", byRegion: "By Region", byType: "By Service Type" },
-  ko: { home: "홈", menu: "메뉴", search: "검색", byRegion: "지역별", byType: "서비스 유형별" },
-  zh: { home: "首页", menu: "菜单", search: "搜索", byRegion: "按地区", byType: "按服务类型" },
-  ru: { home: "Главная", menu: "Меню", search: "Поиск", byRegion: "По регионам", byType: "По видам услуг" },
-  kk: { home: "Басты бет", menu: "Мәзір", search: "Іздеу", byRegion: "Аймақ бойынша", byType: "Қызмет түрі бойынша" },
-  ja: { home: "ホーム", menu: "メニュー", search: "検索", byRegion: "地域別", byType: "サービス別" },
+  vi: { home: "Trang Chủ", menu: "Menu", search: "Tìm Kiếm", byRegion: "Theo Khu Vực", byType: "Theo Loại Dịch Vụ", pickMarket: "Chọn thị trường xuất khẩu", isoLine: "Tư vấn áp dụng ISO", viewAll: "Xem Tất Cả" },
+  en: { home: "Home", menu: "Menu", search: "Search", byRegion: "By Region", byType: "By Service Type", pickMarket: "Choose your export market", isoLine: "ISO implementation consulting", viewAll: "View All" },
+  ko: { home: "홈", menu: "메뉴", search: "검색", byRegion: "지역별", byType: "서비스 유형별", pickMarket: "수출 시장을 선택하세요", isoLine: "ISO 도입 컨설팅", viewAll: "전체 보기" },
+  zh: { home: "首页", menu: "菜单", search: "搜索", byRegion: "按地区", byType: "按服务类型", pickMarket: "选择出口市场", isoLine: "ISO体系建立咨询", viewAll: "查看全部" },
+  ru: { home: "Главная", menu: "Меню", search: "Поиск", byRegion: "По регионам", byType: "По видам услуг", pickMarket: "Выберите рынок экспорта", isoLine: "Консалтинг по внедрению ISO", viewAll: "Смотреть все" },
+  kk: { home: "Басты бет", menu: "Мәзір", search: "Іздеу", byRegion: "Аймақ бойынша", byType: "Қызмет түрі бойынша", pickMarket: "Экспорт нарығын таңдаңыз", isoLine: "ISO енгізу бойынша кеңес", viewAll: "Барлығын көру" },
+  ja: { home: "ホーム", menu: "メニュー", search: "検索", byRegion: "地域別", byType: "サービス別", pickMarket: "輸出先の市場を選択", isoLine: "ISO導入コンサルティング", viewAll: "すべて見る" },
 };
 export function mobileNavText(locale: LocaleCode): MobileNavText {
   return MOBILE_NAV_TEXT[locale] ?? MOBILE_NAV_TEXT.en;

@@ -552,30 +552,87 @@ function MegaPanel({ item, locale, onNavigate }: { item: MenuNode; locale: Local
     </div>
   );
   const split = types.length > 0 && regions.length > 0;
+  if (split) return <CertPanel regions={regions} types={types} nt={nt} onNavigate={onNavigate} />;
   return (
     <div
       className="absolute top-full left-1/2 -translate-x-1/2 z-[110] mt-2 overflow-hidden rounded-xl border border-[rgba(10,31,68,0.10)] bg-(--dd-bg) text-(--dd-fg) shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]"
-      // Bản tách 2 nhóm rộng hơn → căn giữa màn hình thay vì giữa nút, khỏi tràn mép trái.
-      style={{
-        width: `min(${cols.length * (split ? 215 : 250) + (split ? 72 : 32)}px, calc(100vw - 32px))`,
-        ...(split ? { position: "fixed", top: "calc(var(--header-h, 80px) + 2px)" } : {}),
-      }}
+      style={{ width: `min(${cols.length * 250 + 32}px, calc(100vw - 32px))` }}
     >
       <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />
-      {split ? (
-        <div className="grid p-5" style={{ gridTemplateColumns: `${regions.length}fr ${types.length}fr` }}>
-          <div className="min-w-0 pr-6">
-            <div className="mb-3 text-[11px] font-extrabold uppercase tracking-[.08em] opacity-50">{nt.byRegion}</div>
-            {grid(regions)}
+      <div className="p-5">{grid(cols)}</div>
+    </div>
+  );
+}
+
+// Menu Chứng Nhận: 2 khối. Trái (nền trắng) = Chứng Nhận Sản Phẩm, liệt kê thẳng các nước (bỏ nhóm khu vực);
+// phải (nền xanh đậm) = Hệ Thống Quản Lý (ISO). Không có đường kẻ đỏ ở đầu khung.
+export function certMenuParts(regions: MenuNode[], types: MenuNode[]) {
+  const product = types.find((g) => /product-certification/.test(g.href)) ?? null;
+  const systems = types.find((g) => g !== product) ?? null;
+  const countries = regions.flatMap((g) => (g.children.length ? g.children : [g]));
+  const isos = (systems?.children ?? []).map((c) => {
+    const [code, ...rest] = c.label.split(" – ");
+    return { id: c.id, href: c.href, code, name: rest.join(" – ") };
+  });
+  return { product, systems, countries, isos };
+}
+
+function CertPanel({
+  regions,
+  types,
+  nt,
+  onNavigate,
+}: {
+  regions: MenuNode[];
+  types: MenuNode[];
+  nt: ReturnType<typeof mobileNavText>;
+  onNavigate: () => void;
+}) {
+  const { product, systems, countries, isos } = certMenuParts(regions, types);
+  return (
+    <div
+      className="cm fixed left-1/2 -translate-x-1/2 z-[110] overflow-hidden rounded-xl border border-[rgba(10,31,68,0.10)] bg-(--dd-bg) text-(--dd-fg) shadow-[0_16px_40px_rgba(10,31,68,0.18)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]"
+      style={{ top: "calc(var(--header-h, 80px) + 2px)", width: "min(760px, calc(100vw - 32px))" }}
+    >
+      <div className="grid grid-cols-[1.1fr_1fr]">
+        <div className="cm-l">
+          <div className="cm-h">
+            <span>{product?.label}</span>
+            {product && (
+              <MenuLink href={product.href} onClick={onNavigate} className="cm-all">
+                {nt.viewAll} ›
+              </MenuLink>
+            )}
           </div>
-          <div className="min-w-0 border-l border-[rgba(10,31,68,0.10)] pl-6">
-            <div className="mb-3 text-[11px] font-extrabold uppercase tracking-[.08em] opacity-50">{nt.byType}</div>
-            {grid(types)}
+          <p className="cm-sub">{nt.pickMarket}</p>
+          <div className="cm-grid">
+            {countries.map((c) => (
+              <MenuLink key={c.id} href={c.href} onClick={onNavigate} className="cm-c">
+                <i />
+                {c.label}
+              </MenuLink>
+            ))}
           </div>
         </div>
-      ) : (
-        <div className="p-5">{grid(cols)}</div>
-      )}
+        {systems && (
+          <div className="cm-r">
+            <div className="cm-h">
+              <MenuLink href={systems.href} onClick={onNavigate} className="cm-ht">
+                {systems.label.split(" – ")[0]}
+              </MenuLink>
+            </div>
+            <p className="cm-sub">{nt.isoLine}</p>
+            <div className="cm-iso">
+              {isos.map((c) => (
+                <MenuLink key={c.id} href={c.href} onClick={onNavigate} className="cm-i">
+                  <b>{c.code}</b>
+                  {c.name && <span>{c.name}</span>}
+                </MenuLink>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

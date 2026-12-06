@@ -1258,3 +1258,33 @@ html:not(:has(.chat-float)) .cl-float { right: 20px; }
   .gd-block .steps { grid-auto-flow: row; grid-auto-columns: auto; }
   .gd-block .steps li:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -12px; transform: translateX(-50%); border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 8px solid var(--a, #e8a33d); border-bottom: 0; }
 }
+
+/* ── Menu Chứng Nhận 2 khối (máy tính: .cm, điện thoại: .mn-iso) ── */
+.cm-l, .cm-r { padding: 24px 26px; }
+.cm-r { background: #0a1f44; color: #fff; }
+.cm-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 17px; font-weight: 800; color: #0a1f44; }
+.cm-r .cm-h, .cm-ht { color: #fff; }
+.cm-all { font-size: 12px; font-weight: 700; color: var(--brand); white-space: nowrap; }
+.cm-all:hover { text-decoration: underline; }
+.cm-sub { margin: 4px 0 14px; font-size: 12.5px; opacity: .6; }
+.cm-r .cm-sub { opacity: .7; }
+.cm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.cm-c { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(10,31,68,.05); font-size: 14px; font-weight: 600; color: #1d2a44; transition: color .2s, background .2s; }
+.cm-c i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); flex-shrink: 0; }
+.cm-c:hover { color: var(--brand); background: rgba(200,16,46,.07); }
+.cm-iso { display: flex; flex-direction: column; gap: 8px; }
+.cm-i { display: block; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.08); border-left: 3px solid var(--brand); color: #fff; }
+.cm-i b { display: block; font-size: 14px; }
+.cm-i span { font-size: 12.5px; opacity: .75; }
+a.cm-i:hover { background: rgba(255,255,255,.14); }
+[data-mode="dark"] .cm-h, [data-mode="dark"] .cm-c { color: #e6eaf2; }
+@media (max-width: 1023px) {
+  .mn-sub-row { display: flex; align-items: center; justify-content: space-between; opacity: 1; }
+  .mn-sub-row > span { opacity: .55; }
+  .mn-all { font-size: 12px; font-weight: 700; color: var(--brand); text-transform: none; letter-spacing: 0; }
+  .mn-iso { margin-top: 10px; padding: 14px; border-radius: 12px; background: #0a1f44; color: #fff; display: grid; gap: 8px; }
+  .mn-iso-h { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+  .mn-iso-i { display: block; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.08); border-left: 3px solid var(--brand); }
+  .mn-iso-i b { display: block; font-size: 14px; }
+  .mn-iso-i span { font-size: 12px; opacity: .75; }
+}
