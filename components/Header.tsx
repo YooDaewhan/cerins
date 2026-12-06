@@ -263,7 +263,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                       <Link
                         href={item.href}
                         onMouseEnter={() => setHovered(item.label)}
-                        className={`flex items-center whitespace-nowrap px-3.5 py-4 text-[16px] font-medium transition-colors duration-200 ${
+                        className={`flex items-center whitespace-nowrap px-2.5 2xl:px-3.5 py-4 text-[16px] font-medium transition-colors duration-200 ${
                           filled ? "text-(--brand)" : "text-(--hdr-fg)"
                         }`}
                         onClick={() => setOpenMenu(null)}
@@ -284,7 +284,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                         setHovered(item.label);
                         if (openMenu) setOpenMenu(item.label);
                       }}
-                      className={`flex items-center gap-1.5 whitespace-nowrap px-3.5 py-4 text-[16px] font-medium transition-colors duration-200 ${
+                      className={`flex items-center gap-1.5 whitespace-nowrap px-2.5 2xl:px-3.5 py-4 text-[16px] font-medium transition-colors duration-200 ${
                         filled ? "text-(--brand)" : "text-(--hdr-fg)"
                       }`}
                     >
