@@ -8,12 +8,43 @@ interface PageHeroProps {
   image?: string | null;
   /** Show the title in capitals (certification country pages) */
   upper?: boolean;
+  /** Banner lớn, chữ căn giữa (trang nước dạng landing) */
+  large?: boolean;
 }
 
-export default async function PageHero({ title, subtitle, breadcrumb, image, upper }: PageHeroProps) {
+export default async function PageHero({ title, subtitle, breadcrumb, image, upper, large }: PageHeroProps) {
   const bg = image && image.length > 0 ? image : await getDefaultHeroImage();
   // Several images separated by "|" (or new lines) = sliding banner.
   const slides = bg.split(/\s*\|\s*|\n+/).map((s) => s.trim()).filter(Boolean);
+
+  if (large) {
+    return (
+      <div className="cl-hero relative flex items-center justify-center overflow-hidden text-center">
+        {slides.length > 1 ? (
+          <HeroSlides images={slides} />
+        ) : (
+          <div
+            className="hero-zoom absolute inset-0 bg-cover"
+            style={{ backgroundImage: `url('${slides[0] ?? bg}')`, backgroundPosition: "center 55%" }}
+          />
+        )}
+        <div className="absolute inset-0 bg-[#0a1f44]/50" />
+        <div className="relative z-10 px-4">
+          <h1
+            className={`rise-in text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-white${upper ? " uppercase tracking-wide" : ""}`}
+            style={{ animationDelay: "0.15s", textShadow: "0 2px 12px rgba(0,0,0,.35)" }}
+          >
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="rise-in mt-3 text-base sm:text-xl text-white/95" style={{ animationDelay: "0.3s" }}>
+              {subtitle}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

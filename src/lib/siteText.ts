@@ -902,3 +902,14 @@ export function siteText(locale: LocaleCode): SiteText {
     },
   };
 }
+
+/** Trang nước dạng landing (vd. Chứng Nhận › Việt Nam): thanh "Trên trang này" + nút tư vấn. */
+const LANDING_TEXT: Partial<Record<LocaleCode, { onThisPage: string; needAdvice: string }>> = {
+  vi: { onThisPage: "Trên trang này:", needAdvice: "Cần Tư Vấn?" },
+  en: { onThisPage: "On this page:", needAdvice: "Need Advice?" },
+  ko: { onThisPage: "이 페이지:", needAdvice: "상담 문의" },
+};
+
+export function landingText(locale: LocaleCode): { onThisPage: string; needAdvice: string } {
+  return LANDING_TEXT[locale] ?? LANDING_TEXT.en!;
+}

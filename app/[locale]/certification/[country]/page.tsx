@@ -13,14 +13,20 @@ import {
 } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
-import { siteText } from "@/src/lib/siteText";
-import { splitCertLead } from "@/src/lib/certLead";
+import { landingText, siteText } from "@/src/lib/siteText";
+import { isLanding, prepareLanding, splitCertLead } from "@/src/lib/certLead";
+import CountryLandingBar from "@/components/CountryLandingBar";
 
 interface Props {
   params: Promise<{ locale: string; country: string }>;
 }
 
 // ponytail: 인증 항목 slug → 인증 마크. 마크 있는 항목만 등록하면 된다.
+// Số điện thoại trên thẻ dưới banner (trang nước dạng landing)
+const LANDING_PHONE: Record<string, string> = {
+  vietnam: "+84 28 3620 2526",
+};
+
 const CERT_MARKS: Record<string, string> = {
   "russia-trcu": "/marks/eac.jpg",
   "russia-trcu-ex": "/marks/eac.jpg",
@@ -75,6 +81,31 @@ export default async function CertificationDetailPage({ params }: Props) {
   ]);
   const sideNav = sideNavAll.filter((p) => p.page.slug !== "certification");
   const { lead, itemsTitle, rest } = splitCertLead(page.translation.content);
+
+  // Nội dung chia dải (cl-sec) → bố cục landing toàn chiều ngang, không có menu nước bên trái.
+  if (isLanding(rest)) {
+    const { html, sections } = prepareLanding(rest);
+    const lt = landingText(code);
+    return (
+      <>
+        <PageHero
+          title={page.translation.title}
+          subtitle={page.translation.subtitle}
+          image={page.translation.hero_image}
+          upper
+          large
+        />
+        <CountryLandingBar
+          sections={sections}
+          phone={LANDING_PHONE[country]}
+          quoteLabel={t.requestQuote}
+          onThisPage={lt.onThisPage}
+          needAdvice={lt.needAdvice}
+        />
+        <div className={`cl${code === "zh" || code === "ja" ? " cjk" : ""}`} lang={code} dangerouslySetInnerHTML={{ __html: html }} />
+      </>
+    );
+  }
 
   return (
     <>
