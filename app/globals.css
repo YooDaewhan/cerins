@@ -1346,3 +1346,16 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
   .fm-chips::-webkit-scrollbar { display: none; }
   .fm-arr { width: 36px; height: 36px; }
 }
+
+/* ── 0089: catalog đọc ngay trong Thư Viện ── */
+.lb-docs .fb-inline { background: #eef1f5; border-radius: 14px; padding: 18px 16px 16px; display: flex; flex-direction: column; align-items: center; }
+.fb-inline .fb-head { color: #0a1f44; font-weight: 700; font-size: 17px; }
+.fb-inline .fb-dl { padding: 6px 14px; border-radius: 999px; background: #c8102e; color: #fff; font-weight: 600; font-size: 13.5px; }
+.fb-inline .fb-dl:hover { background: #a50d26; }
+.fb-row { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+.fb-arr { flex: none; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #fff; color: #0a1f44; border: 1px solid #d5dbe5; box-shadow: 0 2px 8px rgba(10,31,68,.08); }
+.fb-arr:hover:not(:disabled) { background: #c8102e; color: #fff; border-color: #c8102e; }
+.fb-arr:disabled { opacity: .35; cursor: default; }
+.fb-arr svg { width: 18px; height: 18px; }
+.fb-inline .fb-count { color: #5a6478; }
+@media (max-width: 767px) { .fb-row { gap: 6px; } .fb-arr { width: 34px; height: 34px; } .lb-docs .fb-inline { padding: 14px 8px; } }

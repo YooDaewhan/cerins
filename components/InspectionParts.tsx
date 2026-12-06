@@ -25,7 +25,7 @@ type Tab = { label: string; href: string; on: boolean };
 type Crumb = { label: string; href?: string };
 
 /** Banner trang Giám Định: chữ bên trái trên nền xanh dầu, ảnh bên phải có góc viền cam.
- *  hero_image có 2 link cách nhau bằng "|" → 2 ảnh đổi qua lại (mờ dần, mỗi ảnh khoảng 6 giây).
+ *  hero_image có nhiều link cách nhau bằng "|" → các ảnh lần lượt đổi qua lại (mờ dần, mỗi ảnh khoảng 6 giây; tối đa 6 ảnh).
  *  Bên dưới: thanh mục (tabs) hoặc dải đường dẫn (crumbs). */
 export async function InspectionHero({
   title,
@@ -43,7 +43,15 @@ export async function InspectionHero({
   crumbs?: Crumb[];
 }) {
   const list = allImages(image);
-  const imgs = list.length ? list.slice(0, 2) : [firstImage(await getDefaultHeroImage())];
+  const imgs = list.length ? list.slice(0, 6) : [firstImage(await getDefaultHeroImage())];
+  // 2 ảnh: giữ kiểu cũ (gd-fade). 3–6 ảnh (0089): ảnh 1 nằm dưới, các ảnh sau lần lượt hiện lên rồi mờ đi.
+  const n = imgs.length;
+  const T = n * 6;
+  const pct = (sec: number) => `${((sec / T) * 100).toFixed(2)}%`;
+  const multi =
+    n > 2
+      ? `@keyframes gdFade${n}{0%,${pct(6)}{opacity:0}${pct(7.5)},${pct(12)}{opacity:1}${pct(13.5)},100%{opacity:0}}`
+      : "";
   return (
     <>
       <section className="gd-hero">
@@ -53,11 +61,17 @@ export async function InspectionHero({
           {lead && <div className="gd-hero-lead" dangerouslySetInnerHTML={{ __html: lead }} />}
         </div>
         <div className="gd-hero-im">
+          {multi && <style>{multi}</style>}
           {imgs.map((src, k) => (
             <span
               key={src + k}
-              className={k > 0 ? "gd-fade" : undefined}
-              style={{ backgroundImage: `url('${src}')` }}
+              className={k > 0 && n === 2 ? "gd-fade" : undefined}
+              style={{
+                backgroundImage: `url('${src}')`,
+                ...(k > 0 && n > 2
+                  ? { opacity: 0, animation: `gdFade${n} ${T}s ease-in-out ${(k - 1) * 6}s infinite` }
+                  : {}),
+              }}
             />
           ))}
           <i />

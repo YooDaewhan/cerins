@@ -5,7 +5,7 @@
 import { useRef, useState } from "react";
 import type { LocaleCode } from "@/src/lib/types";
 import type { LibraryText } from "@/src/lib/libraryText";
-import BrochureFlipbook from "@/components/BrochureFlipbook";
+import { BrochureInline } from "@/components/BrochureFlipbook";
 
 export interface LibraryVideo {
   id: string;
@@ -114,7 +114,7 @@ export default function LibraryClient({
             </div>
           ) : (
             <div className="lb-docs">
-              <BrochureFlipbook locale={locale} />
+              <BrochureInline locale={locale} />
             </div>
           )}
         </div>

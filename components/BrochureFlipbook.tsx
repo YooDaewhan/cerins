@@ -95,17 +95,36 @@ type Spread = { left: string | null; right: string | null };
 
 const FLIP_MS = 620;
 
+/** 0089: catalog đọc ngay trong trang (Thư Viện › Tài Liệu), theo ngôn ngữ web: vi → tiếng Việt, zh → tiếng Trung, còn lại → tiếng Anh. */
+export function BrochureInline({ locale }: { locale: LocaleCode }) {
+  const t = T[locale];
+  const b = BROCHURES.find((x) => x.code === locale) ?? BROCHURES.find((x) => x.code === "en")!;
+  return <Viewer file={b.file} title={t.heading} t={t} onClose={() => {}} inline />;
+}
+
 function Viewer({
   file,
   title,
   t,
   onClose,
+  inline = false,
 }: {
   file: string;
   title: string;
   t: (typeof T)[LocaleCode];
   onClose: () => void;
+  inline?: boolean;
 }) {
+  // Màn hình hẹp (điện thoại): mỗi lần 1 trang cho dễ đọc.
+  const [single, setSingle] = useState(false);
+  useEffect(() => {
+    if (!inline) return;
+    const mq = window.matchMedia("(max-width: 767px)");
+    const on = () => setSingle(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, [inline]);
   const docRef = useRef<PDFDocumentProxy | null>(null);
   const taskRef = useRef<PDFDocumentLoadingTask | null>(null);
   const cache = useRef(new Map<number, string>());
@@ -162,8 +181,17 @@ function Viewer({
     async (dir: "next" | "prev") => {
       const doc = docRef.current;
       if (!doc || busy.current || !base) return;
-      const target = dir === "next" ? start + 2 : start - 2;
+      const step = single ? 1 : 2;
+      const target = dir === "next" ? start + step : start - step;
       if (target < 1 || target > doc.numPages) return;
+      if (single) {
+        busy.current = true;
+        setBase(await spreadOf(target));
+        setStart(target);
+        busy.current = false;
+        void pageImage(dir === "next" ? target + 1 : target - 1).catch(() => {});
+        return;
+      }
       busy.current = true;
       const next = await spreadOf(target);
       setStart(target);
@@ -183,56 +211,80 @@ function Viewer({
       }, FLIP_MS);
       void spreadOf(dir === "next" ? target + 2 : target - 2).catch(() => {});
     },
-    [base, start, spreadOf],
+    [base, start, spreadOf, single, pageImage],
   );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape" && !inline) onClose();
       if (e.key === "ArrowRight") void go("next");
       if (e.key === "ArrowLeft") void go("prev");
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [go, onClose]);
+  }, [go, onClose, inline]);
 
   const pageCls = "absolute inset-0 w-full h-full object-contain bg-white";
   // 슬라이드가 16:9라 펼치면 32:9 — 비율 고정이라 폭/높이 상한이 곧 책 크기다.
-  const bookWidth = `min(99vw, 2400px, calc(94vh * ${(aspect * 2).toFixed(3)}))`;
+  const pages = single ? 1 : 2;
+  const bookWidth = inline
+    ? `min(100%, calc(70vh * ${(aspect * pages).toFixed(3)}))`
+    : `min(99vw, 2400px, calc(94vh * ${(aspect * 2).toFixed(3)}))`;
   const canPrev = start > 1;
-  const canNext = total > 0 && start + 2 <= total;
+  const canNext = total > 0 && start + pages <= total;
+  const arrow = (dir: "prev" | "next", ok: boolean) => (
+    <button
+      type="button"
+      onClick={() => void go(dir)}
+      disabled={!ok}
+      aria-label={dir}
+      className="fb-arr"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d={dir === "prev" ? "M15 19l-7-7 7-7" : "M9 5l7 7-7 7"} />
+      </svg>
+    </button>
+  );
 
   return (
-    <div className="fixed inset-0 z-[120] bg-black/80 flex flex-col items-center justify-center p-2" onClick={onClose}>
+    <div
+      className={inline ? "fb-inline" : "fixed inset-0 z-[120] bg-black/80 flex flex-col items-center justify-center p-2"}
+      onClick={inline ? undefined : onClose}
+    >
       <style>{`
         @keyframes cerins-page-next { from { transform: rotateY(0deg) } to { transform: rotateY(-180deg) } }
         @keyframes cerins-page-prev { from { transform: rotateY(-180deg) } to { transform: rotateY(0deg) } }
       `}</style>
 
       <div
-        className="w-full flex items-center justify-between text-white/80 text-sm mb-3"
+        className={`w-full flex items-center justify-between text-sm mb-3 ${inline ? "fb-head" : "text-white/80"}`}
         style={{ maxWidth: bookWidth }}
         onClick={(e) => e.stopPropagation()}
       >
         <span className="truncate">{title}</span>
         <div className="flex items-center gap-4 shrink-0">
-          <a href={file} download className="hover:text-white underline underline-offset-4">
+          <a href={file} download className={inline ? "fb-dl" : "hover:text-white underline underline-offset-4"}>
             {t.download}
+            {inline && " ↓"}
           </a>
-          <button type="button" onClick={onClose} aria-label="close" className="hover:text-white">
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+          {!inline && (
+            <button type="button" onClick={onClose} aria-label="close" className="hover:text-white">
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          )}
         </div>
       </div>
 
+      <div className={inline ? "fb-row" : "contents"}>
+      {inline && arrow("prev", canPrev)}
       <div
         className="relative w-full"
         onClick={(e) => e.stopPropagation()}
         style={{ perspective: 3000, maxWidth: bookWidth }}
       >
-        <div className="relative bg-white shadow-2xl" style={{ aspectRatio: aspect * 2 }}>
+        <div className="relative bg-white shadow-2xl" style={{ aspectRatio: aspect * pages }}>
           {base ? (
             <>
               {/* 쪽을 직접 눌러 넘긴다 — 왼쪽 쪽은 이전, 오른쪽 쪽은 다음 */}
@@ -240,8 +292,8 @@ function Viewer({
                 role="button"
                 tabIndex={-1}
                 aria-label="prev"
-                onClick={() => void go("prev")}
-                className={`absolute left-0 top-0 h-full w-1/2 overflow-hidden bg-white ${
+                onClick={() => void go(single ? "next" : "prev")}
+                className={`absolute left-0 top-0 h-full ${single ? "w-full" : "w-1/2"} overflow-hidden bg-white ${
                   canPrev ? "cursor-pointer" : "cursor-default"
                 }`}
               >
@@ -250,6 +302,7 @@ function Viewer({
                   <img src={base.left} alt={`page ${start}`} className={pageCls} />
                 )}
               </div>
+              {!single && (
               <div
                 role="button"
                 tabIndex={-1}
@@ -264,8 +317,11 @@ function Viewer({
                   <img src={base.right} alt={`page ${start + 1}`} className={pageCls} />
                 )}
               </div>
+              )}
               {/* 책등 그림자 */}
-              <div className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 bg-gradient-to-r from-black/0 via-black/20 to-black/0" />
+              {!single && (
+                <div className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 bg-gradient-to-r from-black/0 via-black/20 to-black/0" />
+              )}
             </>
           ) : (
             <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm">{t.loading}</div>
@@ -298,9 +354,11 @@ function Viewer({
         </div>
 
       </div>
+      {inline && arrow("next", canNext)}
+      </div>
 
-      <div className="mt-3 text-white/70 text-sm tabular-nums" onClick={(e) => e.stopPropagation()}>
-        {start}–{Math.min(start + 1, total || start + 1)} / {total || "…"}
+      <div className={`mt-3 text-sm tabular-nums ${inline ? "fb-count" : "text-white/70"}`} onClick={(e) => e.stopPropagation()}>
+        {single ? start : `${start}–${Math.min(start + 1, total || start + 1)}`} / {total || "…"}
       </div>
     </div>
   );
