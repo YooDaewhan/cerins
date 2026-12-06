@@ -1018,3 +1018,21 @@ const INSPECTION_TEXT: Record<LocaleCode, InspectionText> = {
 export function inspectionText(locale: LocaleCode): InspectionText {
   return INSPECTION_TEXT[locale] ?? INSPECTION_TEXT.en;
 }
+
+// Thanh menu dưới (điện thoại, máy tính bảng) + nhóm menu Chứng Nhận.
+export type MobileNavText = { home: string; menu: string; search: string; byRegion: string; byType: string };
+const MOBILE_NAV_TEXT: Record<string, MobileNavText> = {
+  vi: { home: "Trang Chủ", menu: "Menu", search: "Tìm Kiếm", byRegion: "Theo Khu Vực", byType: "Theo Loại Dịch Vụ" },
+  en: { home: "Home", menu: "Menu", search: "Search", byRegion: "By Region", byType: "By Service Type" },
+  ko: { home: "홈", menu: "메뉴", search: "검색", byRegion: "지역별", byType: "서비스 유형별" },
+  zh: { home: "首页", menu: "菜单", search: "搜索", byRegion: "按地区", byType: "按服务类型" },
+  ru: { home: "Главная", menu: "Меню", search: "Поиск", byRegion: "По регионам", byType: "По видам услуг" },
+  kk: { home: "Басты бет", menu: "Мәзір", search: "Іздеу", byRegion: "Аймақ бойынша", byType: "Қызмет түрі бойынша" },
+  ja: { home: "ホーム", menu: "メニュー", search: "検索", byRegion: "地域別", byType: "サービス別" },
+};
+export function mobileNavText(locale: LocaleCode): MobileNavText {
+  return MOBILE_NAV_TEXT[locale] ?? MOBILE_NAV_TEXT.en;
+}
+
+/** Nhóm "Theo Loại Dịch Vụ" trong menu Chứng Nhận: nhóm có link chứa product-certification hoặc management-systems (chưa có trang thì link "#management-systems" = chữ mờ). */
+export const CERT_TYPE_HREF = /(product-certification|management-systems)/;

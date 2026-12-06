@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { siteText } from "@/src/lib/siteText";
+import { siteText, mobileNavText, CERT_TYPE_HREF } from "@/src/lib/siteText";
+import MobileNav from "@/components/MobileNav";
 import { useState, useRef, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { Locale, LocaleCode, MenuNode } from "@/src/lib/types";
 import UserMenu, { type HeaderUser } from "@/components/UserMenu";
 import { buildLocalizedPath } from "@/src/lib/i18n";
-import { SOCIAL_LINKS, SOCIAL_CONNECT_LABEL } from "@/src/lib/social";
+import { SOCIAL_LINKS } from "@/src/lib/social";
 import { openContact } from "@/components/ContactModal";
 
 interface HeaderProps {
@@ -68,8 +69,6 @@ function dropdownColumns(
 export default function Header({ menus, locale, enabledLocales, currentUser }: HeaderProps) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [langOpen, setLangOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [query, setQuery] = useState("");
@@ -140,8 +139,6 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
 
   useEffect(() => {
     setOpenMenu(null);
-    setMobileOpen(false);
-    setMobileExpanded(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -179,7 +176,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
         }`}
       >
         {/* 헤더는 max-w 제한 없이 화면 폭을 그대로 쓴다 (메뉴가 긴 로케일의 여유 확보) */}
-        <div ref={rowRef} className="relative flex items-center gap-x-6 px-4 sm:px-6 min-h-20">
+        <div ref={rowRef} className="relative flex items-center gap-x-3 lg:gap-x-6 px-4 sm:px-6 min-h-20">
             {/* 로고 — 항상 맨 앞. 폭 경쟁에서 밀리지 않도록 shrink-0 */}
             <Link
               href={locale === DEFAULT_LOCALE ? "/" : `/${locale}`}
@@ -387,9 +384,23 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
               )}
             </div>
 
-            {/* Tài khoản + ngôn ngữ (trước nằm ở thanh trên cùng, nay gom vào thanh menu) */}
-            <div className="hidden lg:flex items-center gap-3 shrink-0 text-sm">
-              {currentUser && <UserMenu user={currentUser} locale={locale} />}
+            {/* Điện thoại, máy tính bảng: ô tìm kiếm lớn giữa logo và nút ngôn ngữ */}
+            <form onSubmit={handleSearch} className="mn-search lg:hidden" role="search">
+              <svg className="w-[18px] h-[18px] shrink-0 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={mobileNavText(locale).search}
+                aria-label={siteText(locale).header.searchLabel}
+              />
+            </form>
+
+            {/* Tài khoản + ngôn ngữ. Điện thoại, máy tính bảng: chỉ nút ngôn ngữ ở góc phải (tài khoản nằm trong bảng menu dưới). */}
+            <div className="flex items-center gap-3 shrink-0 text-sm">
+              {currentUser && <span className="hidden lg:contents"><UserMenu user={currentUser} locale={locale} /></span>}
             <div className="relative">
               <button
                 type="button"
@@ -397,7 +408,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                   e.stopPropagation();
                   setLangOpen((v) => !v);
                 }}
-                className="flex items-center gap-1.5 font-bold hover:text-(--ub-hover) transition-colors"
+                className="mn-lang flex items-center gap-1.5 font-bold hover:text-(--ub-hover) transition-colors"
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
@@ -434,136 +445,11 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
             </div>
             </div>
 
-            {/* 모바일 햄버거 */}
-            <button
-              type="button"
-              className="lg:hidden ml-auto relative w-9 h-9 flex items-center justify-center hover:text-(--brand) transition-colors"
-              aria-label={siteText(locale).header.toggleMenu}
-              onClick={() => setMobileOpen((v) => !v)}
-            >
-              <span className={`absolute block h-0.5 w-5 bg-current transition-all duration-300 ${mobileOpen ? "rotate-45 translate-y-0" : "-translate-y-1.5"}`} />
-              <span className={`absolute block h-0.5 w-5 bg-current transition-all duration-300 ${mobileOpen ? "opacity-0" : "opacity-100"}`} />
-              <span className={`absolute block h-0.5 w-5 bg-current transition-all duration-300 ${mobileOpen ? "-rotate-45 translate-y-0" : "translate-y-1.5"}`} />
-            </button>
           </div>
 
-        {/* ── 모바일 메뉴 ── */}
-        <div className={`lg:hidden overflow-hidden transition-all duration-300 ${mobileOpen ? "max-h-[80vh]" : "max-h-0"}`}>
-          <div className="border-t border-(--hdr-border) bg-(--hdr-bg) shadow-xl overflow-y-auto max-h-[80vh]">
-            {menus.map((item) => (
-              <div key={item.id} className="border-b border-(--hdr-border)">
-                <div className="flex items-center">
-                  {item.children.length > 0 ? (
-                    <button
-                      type="button"
-                      className={`flex-1 text-left px-5 py-4 text-sm font-bold uppercase tracking-wider transition-colors ${
-                        mobileExpanded === item.label ? "text-(--brand)" : "text-(--brand)"
-                      }`}
-                      onClick={() => setMobileExpanded((v) => (v === item.label ? null : item.label))}
-                    >
-                      {item.label}
-                    </button>
-                  ) : /\/contact\/?$/.test(item.href) ? (
-                    <button
-                      type="button"
-                      className="flex-1 text-left px-5 py-4 text-sm font-bold uppercase tracking-wider text-(--brand)"
-                      onClick={() => {
-                        setMobileOpen(false);
-                        openContact();
-                      }}
-                    >
-                      {item.label}
-                    </button>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      className={`flex-1 px-5 py-4 text-sm font-bold uppercase tracking-wider transition-colors ${
-                        isActive(item.href) ? "text-(--brand)" : "text-(--brand)"
-                      }`}
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      {item.label}
-                    </Link>
-                  )}
-                  {item.children.length > 0 && (
-                    <svg className={`w-4 h-4 mr-5 text-gray-400 transition-transform duration-300 ${mobileExpanded === item.label ? "rotate-180 text-(--brand)" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  )}
-                </div>
-                {item.children.length > 0 && (
-                  <div className={`bg-(--ub-bg) border-t border-(--hdr-border) overflow-hidden transition-all duration-300 ${mobileExpanded === item.label ? "max-h-[1200px]" : "max-h-0"}`}>
-                    {item.children.map((child) =>
-                      child.children.length > 0 ? (
-                        <div key={child.id} className="border-b border-(--hdr-border) last:border-0">
-                          <MenuLink
-                            href={child.href}
-                            className="block pl-8 pr-5 pt-3 pb-1 text-[13px] font-bold text-(--brand)"
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            {child.label}
-                          </MenuLink>
-                          {child.children.map((g) => (
-                            <MenuLink
-                              key={g.id}
-                              href={g.href}
-                              className="flex items-center gap-2.5 pl-10 pr-5 py-2 text-sm text-(--hdr-fg) hover:text-(--brand) transition-colors"
-                              onClick={() => setMobileOpen(false)}
-                            >
-                              <span className="w-1 h-1 rounded-full bg-(--brand)" />
-                              {g.label}
-                            </MenuLink>
-                          ))}
-                          <div className="h-2" />
-                        </div>
-                      ) : (
-                        <MenuLink
-                          key={child.id}
-                          href={child.href}
-                          className="flex items-center gap-2.5 pl-8 pr-5 py-3 text-sm text-(--hdr-fg) hover:text-(--brand) border-b border-(--hdr-border) last:border-0 transition-colors"
-                          onClick={() => setMobileOpen(false)}
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-(--brand)" />
-                          {child.label}
-                        </MenuLink>
-                      ),
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
-            <div className="px-5 py-4 flex items-center justify-between gap-3 bg-(--ub-bg) border-t border-(--hdr-border)">
-              {SOCIAL_CONNECT_LABEL[locale] ? <SocialIcons /> : <span />}
-              {/* 언어: 드롭다운 (모든 코드를 나열하지 않음) */}
-              <label className="flex items-center gap-1.5 text-sm">
-                <svg className="w-4 h-4 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
-                </svg>
-                <select
-                  aria-label="Language"
-                  value={locale}
-                  onChange={(e) => {
-                    setMobileOpen(false);
-                    router.push(buildLocalizedHref(e.target.value as LocaleCode, pathname, enabledCodes));
-                  }}
-                  className="rounded-md border border-(--hdr-border) bg-(--hdr-bg) px-2 py-1.5 text-sm font-semibold"
-                >
-                  {enabledLocales.map((l) => (
-                    <option key={l.code} value={l.code}>
-                      {l.native_name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            {currentUser && (
-              <div className="px-5 py-4 bg-(--ub-bg) border-t border-(--hdr-border)">
-                <UserMenu user={currentUser} locale={locale} variant="mobile" />
-              </div>
-            )}
-          </div>
-        </div>
       </header>
+
+      <MobileNav menus={menus} locale={locale} homeHref={locale === DEFAULT_LOCALE ? "/" : `/${locale}`} currentUser={currentUser} />
 
       {/* 드롭다운 바깥 클릭 시 닫기 (투명) */}
       {openMenu && (
@@ -635,48 +521,73 @@ export function SocialIcons({ className = "" }: { className?: string }) {
 // 메가 메뉴: 하위 메뉴가 그룹(손자 메뉴 보유)일 때 그룹마다 1열 — 빨간 제목 · 한 줄 설명 · 항목 · "모두 보기".
 // 손자가 없는 하위 메뉴(예: NDT)는 제목 + 설명 + "자세히 보기" 만 있는 열이 된다.
 function MegaPanel({ item, locale, onNavigate }: { item: MenuNode; locale: LocaleCode; onNavigate: () => void }) {
-  const t = siteText(locale).header;
   const cols = item.children;
-  return (
-    <div
-      className="absolute top-full left-1/2 -translate-x-1/2 z-[110] mt-2 overflow-hidden rounded-xl border border-[rgba(10,31,68,0.10)] bg-(--dd-bg) text-(--dd-fg) shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]"
-      style={{ width: `min(${cols.length * 250 + 32}px, calc(100vw - 32px))` }}
-    >
-      <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />
-      <div className="grid gap-6 p-5" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(0, 1fr))` }}>
-        {cols.map((g) => (
-          <div key={g.id} className="flex min-w-0 flex-col">
-            <MenuLink href={g.href} onClick={onNavigate} className="text-[14px] font-bold text-(--brand) hover:underline">
-              {g.label}
-            </MenuLink>
-            {g.description && <p className="mt-1 mb-2 text-[12px] leading-snug opacity-60">{g.description}</p>}
-            <div className="mt-1 flex flex-col">
-              {g.children.map((c) => (
-                <MenuLink
-                  key={c.id}
-                  href={c.href}
-                  onClick={onNavigate}
-                  className="border-l-2 border-transparent py-1.5 pl-2 text-sm font-medium text-(--dd-fg) transition-colors hover:border-(--brand) hover:text-(--brand)"
-                >
-                  {c.label}
-                </MenuLink>
-              ))}
-            </div>
-          </div>
+  // Menu Chứng Nhận: tách nhóm "Theo Khu Vực" (CIS, Châu Âu, Châu Á) và "Theo Loại Dịch Vụ" (Chứng Nhận Sản Phẩm, Hệ Thống Quản Lý).
+  const types = cols.filter((g) => CERT_TYPE_HREF.test(g.href));
+  const regions = cols.filter((g) => !types.includes(g));
+  const nt = mobileNavText(locale);
+  const column = (g: MenuNode) => (
+    <div key={g.id} className="flex min-w-0 flex-col">
+      <MenuLink href={g.href} onClick={onNavigate} className="text-[14px] font-bold text-(--brand) hover:underline">
+        {g.label}
+      </MenuLink>
+      {g.description && <p className="mt-1 mb-2 text-[12px] leading-snug opacity-60">{g.description}</p>}
+      <div className="mt-1 flex flex-col">
+        {g.children.map((c) => (
+          <MenuLink
+            key={c.id}
+            href={c.href}
+            onClick={onNavigate}
+            className="border-l-2 border-transparent py-1.5 pl-2 text-sm font-medium text-(--dd-fg) transition-colors hover:border-(--brand) hover:text-(--brand)"
+          >
+            {c.label}
+          </MenuLink>
         ))}
       </div>
     </div>
   );
+  const grid = (gs: MenuNode[]) => (
+    <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(${gs.length}, minmax(0, 1fr))` }}>
+      {gs.map(column)}
+    </div>
+  );
+  const split = types.length > 0 && regions.length > 0;
+  return (
+    <div
+      className="absolute top-full left-1/2 -translate-x-1/2 z-[110] mt-2 overflow-hidden rounded-xl border border-[rgba(10,31,68,0.10)] bg-(--dd-bg) text-(--dd-fg) shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]"
+      // Bản tách 2 nhóm rộng hơn → căn giữa màn hình thay vì giữa nút, khỏi tràn mép trái.
+      style={{
+        width: `min(${cols.length * (split ? 215 : 250) + (split ? 72 : 32)}px, calc(100vw - 32px))`,
+        ...(split ? { position: "fixed", top: "calc(var(--header-h, 80px) + 2px)" } : {}),
+      }}
+    >
+      <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />
+      {split ? (
+        <div className="grid p-5" style={{ gridTemplateColumns: `${regions.length}fr ${types.length}fr` }}>
+          <div className="min-w-0 pr-6">
+            <div className="mb-3 text-[11px] font-extrabold uppercase tracking-[.08em] opacity-50">{nt.byRegion}</div>
+            {grid(regions)}
+          </div>
+          <div className="min-w-0 border-l border-[rgba(10,31,68,0.10)] pl-6">
+            <div className="mb-3 text-[11px] font-extrabold uppercase tracking-[.08em] opacity-50">{nt.byType}</div>
+            {grid(types)}
+          </div>
+        </div>
+      ) : (
+        <div className="p-5">{grid(cols)}</div>
+      )}
+    </div>
+  );
 }
 
-/** Mục menu chưa có trang (href "#") → hiện chữ mờ, không bấm được. */
+/** Mục menu chưa có trang (href "#…") → hiện chữ mờ, không bấm được. */
 function MenuLink({
   href,
   className,
   children,
   ...rest
 }: React.ComponentProps<typeof Link> & { href: string }) {
-  if (!href || href === "#") {
+  if (!href || href.startsWith("#")) {
     return (
       <span aria-disabled="true" className={`${className ?? ""} cursor-default opacity-45 pointer-events-none`}>
         {children}
