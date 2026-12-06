@@ -8,6 +8,7 @@ import {
   aboutContent,
 } from "@/src/lib/aboutContent";
 import { buildLocalizedPath } from "@/src/lib/i18n";
+import { TIMELINE, timelineText } from "@/src/lib/companyTimeline";
 
 /* ── Small icons (stroke, currentColor) ── */
 const P = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -65,7 +66,32 @@ export function AboutIntro({ locale }: { locale: LocaleCode }) {
       {t.intro.map((p, i) => (
         <p key={i} dangerouslySetInnerHTML={{ __html: p }} />
       ))}
+      <CompanyTimeline locale={locale} />
     </div>
+  );
+}
+
+/** 0094: dòng thời gian các mốc thành lập (vòng tròn vàng / xanh đậm nối bằng mũi tên). */
+function CompanyTimeline({ locale }: { locale: LocaleCode }) {
+  const t = timelineText(locale);
+  return (
+    <section className="ctl" aria-label={t.title}>
+      <h2 className="ab-h2">{t.title}</h2>
+      <ol className="ctl-list">
+        {TIMELINE.map((m, i) => (
+          <li key={m.key} className={i % 2 ? "ctl-b" : "ctl-a"}>
+            <div className="ctl-ring">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/flags/${m.flag}.svg`} alt="" width={60} height={40} />
+            </div>
+            <div className="ctl-tx">
+              <b className="ctl-year">{m.year}</b>
+              <span className="ctl-name">{t.names[m.key]}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
