@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import PageHero from "@/components/PageHero";
-import SidePhoto from "@/components/SidePhoto";
+import { InspectionHero, splitBlocks } from "@/components/InspectionParts";
 import {
   buildLocalizedPath,
   getAlternateUrls,
@@ -77,68 +76,55 @@ export default async function InspectionItemPage({ params }: Props) {
   )
     notFound();
 
-  const siblings = await listPagesByTemplate("inspection", code, parent.page.id);
+  const [siblings, root] = await Promise.all([
+    listPagesByTemplate("inspection", code, parent.page.id),
+    getPageWithTranslation("inspection", code),
+  ]);
   const { lead, rest } = splitCertLead(page.translation.content);
+  const blocks = splitBlocks(rest);
+  const parentHref = buildLocalizedPath(code, `/inspection/${slug}`);
 
   return (
-    <>
-      <PageHero
+    <div className="gd">
+      <InspectionHero
         title={page.translation.title}
         subtitle={page.translation.subtitle}
-        breadcrumb={`Inspection · ${parent.translation.title}`}
-        image={page.translation.hero_image ?? parent.translation.hero_image}
+        lead={lead}
+        image={page.translation.hero_image || parent.translation.hero_image}
+        crumbs={[
+          { label: root?.translation.title ?? t.inspection, href: buildLocalizedPath(code, "/inspection") },
+          { label: parent.translation.title, href: parentHref },
+          { label: page.translation.title },
+        ]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="flex flex-col lg:flex-row gap-10">
-          <aside className="lg:w-56 flex-shrink-0">
-            <div className="bg-white border border-gray-300 rounded-md overflow-hidden">
-              <div className="px-4 py-3 bg-[#4C4C3C]">
-                <span className="text-xs font-bold text-white uppercase tracking-wider">
-                  {parent.translation.title}
-                </span>
-              </div>
-              <nav>
-                {siblings.map((s) => (
-                  <Link
-                    key={s.page.id}
-                    href={buildLocalizedPath(
-                      code,
-                      `/inspection/${slug}/${s.page.slug}`,
-                    )}
-                    className={`block px-4 py-3 text-[15px] border-b border-[#eceef1] last:border-b-0 transition-colors ${
-                      s.page.slug === item
-                        ? "text-(--brand) font-bold bg-[#fdf2f5]"
-                        : "text-gray-800 font-medium hover:text-(--brand) hover:bg-[#fdf2f5]"
-                    }`}
-                  >
-                    {s.translation.title}
-                  </Link>
-                ))}
-              </nav>
-            </div>
+      <section className="gd-sec alt">
+        <div className="gd-w gd-item">
+          <aside className="gd-side">
+            <h4>
+              <Link href={parentHref}>{parent.translation.title}</Link>
+            </h4>
+            <nav>
+              {siblings.map((s) => (
+                <Link
+                  key={s.page.id}
+                  href={buildLocalizedPath(code, `/inspection/${slug}/${s.page.slug}`)}
+                  className={s.page.slug === item ? "on" : undefined}
+                  aria-current={s.page.slug === item ? "page" : undefined}
+                >
+                  {s.translation.title}
+                </Link>
+              ))}
+            </nav>
           </aside>
 
-          <div className="flex-1 min-w-0">
-            {lead && (
-              <div
-                className="cert-lead bg-white border border-gray-200 rounded-lg px-5 py-4 mb-8"
-                dangerouslySetInnerHTML={{ __html: lead }}
-              />
-            )}
-            <div
-              className={`post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-600`}
-              lang={code}
-              dangerouslySetInnerHTML={{ __html: rest }}
-            />
-
+          <div className={`gd-blocks${code === "zh" || code === "ja" ? " cjk" : ""}`} lang={code}>
+            {blocks.map((b, k) => (
+              <section key={k} className="gd-block" dangerouslySetInnerHTML={{ __html: b }} />
+            ))}
           </div>
-          <SidePhoto
-            url={page.translation.side_image}
-            alt={page.translation.title}
-          />
         </div>
-      </div>
-    </>
+      </section>
+    </div>
   );
 }

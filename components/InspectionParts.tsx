@@ -3,34 +3,47 @@ import { getDefaultHeroImage } from "@/src/lib/mockRepository";
 import { inspectionText } from "@/src/lib/siteText";
 import type { LocaleCode } from "@/src/lib/types";
 
-/** Ảnh dự phòng cho thẻ loại giám định khi trang con chưa có ảnh (hero_image). */
+/** Ảnh dự phòng cho thẻ loại giám định khi trang con chưa có ảnh riêng (side_image). */
 export const INSPECTION_CARD_IMAGES: Record<string, string> = {
   "general-inspection": "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=900&q=80&auto=format&fit=crop",
-  "mandatory-inspection": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=900&q=80&auto=format&fit=crop",
+  "mandatory-inspection": "/images/hero/inspection-catlai-port.jpg",
   "other-inspection": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=80&auto=format&fit=crop",
 };
 
+export function allImages(raw?: string | null): string[] {
+  return (raw || "")
+    .split(/\s*\|\s*|\n+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 export function firstImage(raw?: string | null): string {
-  return (raw || "").split(/\s*\|\s*|\n+/).map((s) => s.trim()).filter(Boolean)[0] ?? "";
+  return allImages(raw)[0] ?? "";
 }
 
 type Tab = { label: string; href: string; on: boolean };
+type Crumb = { label: string; href?: string };
 
-/** Banner trang Giám Định: chữ bên trái trên nền xanh dầu, ảnh bên phải có góc viền cam; thanh mục bên dưới. */
+/** Banner trang Giám Định: chữ bên trái trên nền xanh dầu, ảnh bên phải có góc viền cam.
+ *  hero_image có 2 link cách nhau bằng "|" → 2 ảnh đổi qua lại (mờ dần, mỗi ảnh khoảng 6 giây).
+ *  Bên dưới: thanh mục (tabs) hoặc dải đường dẫn (crumbs). */
 export async function InspectionHero({
   title,
   subtitle,
   lead,
   image,
   tabs,
+  crumbs,
 }: {
   title: string;
   subtitle?: string;
   lead?: string | null;
   image?: string | null;
-  tabs: Tab[];
+  tabs?: Tab[];
+  crumbs?: Crumb[];
 }) {
-  const bg = firstImage(image) || firstImage(await getDefaultHeroImage());
+  const list = allImages(image);
+  const imgs = list.length ? list.slice(0, 2) : [firstImage(await getDefaultHeroImage())];
   return (
     <>
       <section className="gd-hero">
@@ -39,17 +52,38 @@ export async function InspectionHero({
           {subtitle && <p className="gd-hero-sub">{subtitle}</p>}
           {lead && <div className="gd-hero-lead" dangerouslySetInnerHTML={{ __html: lead }} />}
         </div>
-        <div className="gd-hero-im" style={{ backgroundImage: `url('${bg}')` }}>
+        <div className="gd-hero-im">
+          {imgs.map((src, k) => (
+            <span
+              key={src + k}
+              className={k > 0 ? "gd-fade" : undefined}
+              style={{ backgroundImage: `url('${src}')` }}
+            />
+          ))}
           <i />
         </div>
       </section>
-      <nav className="gd-tabs" aria-label={title}>
-        {tabs.map((t) => (
-          <Link key={t.href} href={t.href} className={t.on ? "on" : undefined} aria-current={t.on ? "page" : undefined}>
-            {t.label}
-          </Link>
-        ))}
-      </nav>
+      {tabs && (
+        <nav className="gd-tabs" aria-label={title}>
+          {tabs.map((t) => (
+            <Link key={t.href} href={t.href} className={t.on ? "on" : undefined} aria-current={t.on ? "page" : undefined}>
+              {t.label}
+            </Link>
+          ))}
+        </nav>
+      )}
+      {crumbs && (
+        <nav className="gd-crumb" aria-label="Breadcrumb">
+          <div className="gd-w">
+            {crumbs.map((c, k) => (
+              <span key={k}>
+                {k > 0 && <i>›</i>}
+                {c.href ? <Link href={c.href}>{c.label}</Link> : <b>{c.label}</b>}
+              </span>
+            ))}
+          </div>
+        </nav>
+      )}
     </>
   );
 }
@@ -76,4 +110,15 @@ export function InspectionProcess({ locale }: { locale: LocaleCode }) {
       </div>
     </section>
   );
+}
+
+/** Nội dung trang chi tiết: mỗi <h2> cùng phần theo sau thành một thẻ có số thứ tự 01, 02… */
+export function splitBlocks(html: string): string[] {
+  const parts = (html || "").split(/(?=<h2[\s>])/).filter((p) => p.replace(/<[^>]+>/g, "").trim());
+  let n = 0;
+  return parts.map((p) => {
+    if (!/^<h2[\s>]/.test(p)) return p;
+    n += 1;
+    return p.replace(/^<h2([^>]*)>/, `<h2$1><span class="gd-num">${String(n).padStart(2, "0")}</span>`);
+  });
 }
