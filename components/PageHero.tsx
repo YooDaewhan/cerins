@@ -10,9 +10,13 @@ interface PageHeroProps {
   upper?: boolean;
   /** Banner lớn, chữ căn giữa (trang nước dạng landing) */
   large?: boolean;
+  /** Chỉ hiện tiêu đề: bỏ chữ nhỏ phía trên và dòng phụ (trang Giới Thiệu, 0097) */
+  plain?: boolean;
 }
 
-export default async function PageHero({ title, subtitle, breadcrumb, image, upper, large }: PageHeroProps) {
+export default async function PageHero({ title, subtitle: sub, breadcrumb: crumb, image, upper, large, plain }: PageHeroProps) {
+  const subtitle = plain ? undefined : sub;
+  const breadcrumb = plain ? undefined : crumb;
   const bg = image && image.length > 0 ? image : await getDefaultHeroImage();
   // Several images separated by "|" (or new lines) = sliding banner.
   const slides = bg.split(/\s*\|\s*|\n+/).map((s) => s.trim()).filter(Boolean);
@@ -63,10 +67,8 @@ export default async function PageHero({ title, subtitle, breadcrumb, image, upp
         // Sliding photos: soft dark shadow on the left only, so the photos keep their own colours.
         <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/15 to-transparent" />
       ) : (
-        <>
-          <div className="absolute inset-0 bg-gradient-to-r from-(--brand)/95 via-(--brand)/60 to-(--brand)/15" />
-          <div className="absolute left-0 top-0 bottom-0 w-1 bg-(--brand)" />
-        </>
+        // 0097: lớp phủ xanh navy thay cho màu hồng thương hiệu.
+        <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(10,31,68,.88), rgba(10,31,68,.55) 45%, rgba(10,31,68,.12))" }} />
       )}
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">

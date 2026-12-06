@@ -47,6 +47,7 @@ export default async function AboutIndexPage({ params }: Props) {
   return (
     <>
       <PageHero
+        plain
         title={root.translation.title}
         subtitle={root.translation.subtitle}
         breadcrumb="About"

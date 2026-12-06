@@ -73,6 +73,7 @@ export default async function AboutDetailPage({ params }: Props) {
   return (
     <>
       <PageHero
+        plain
         title={page.translation.title}
         subtitle={page.translation.subtitle}
         breadcrumb={chrome.about}

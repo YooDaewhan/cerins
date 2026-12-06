@@ -207,11 +207,18 @@ export function AboutEthics({ locale }: { locale: LocaleCode }) {
   );
 }
 
+// Biểu tượng tạm cho ô chưa có logo (0097) – thay bằng ảnh khi có.
+const ACCR_ICON: Record<string, React.ReactNode> = {
+  "GOST UZ": <><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>,
+  LAB: <><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3" /><path d="M7 15h10" /></>,
+  ISE: <><path d="M4 18h16M6 18v-2a6 6 0 0 1 12 0v2" /><path d="M10 10V6h4v4" /></>,
+};
+
 export function AboutAccreditation({ locale }: { locale: LocaleCode }) {
   const a = aboutContent(locale).accr;
   const cards = ACCR_CARDS.map((c, i) => ({ ...c, i }));
   const group = (g: "cert" | "insp") => (
-    <div className="ab-grid2">
+    <div className={`ab-grid2 acc-sec-${g}`}>
       {cards
         .filter((c) => c.group === g)
         .map((c) => {
@@ -223,7 +230,12 @@ export function AboutAccreditation({ locale }: { locale: LocaleCode }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={c.logo} alt="" loading="lazy" />
                 ) : (
-                  <span>{c.badge}</span>
+                  <>
+                    {c.badge && ACCR_ICON[c.badge] && (
+                      <svg viewBox="0 0 24 24" aria-hidden>{ACCR_ICON[c.badge]}</svg>
+                    )}
+                    <span>{c.badge}</span>
+                  </>
                 );
                 return c.site ? (
                   <a href={c.site} target="_blank" rel="noopener noreferrer" className="ab-logo">{inner}</a>
@@ -259,11 +271,11 @@ export function AboutAccreditation({ locale }: { locale: LocaleCode }) {
     </div>
   );
   return (
-    <div className="ab-txt">
+    <div className="ab-txt acc">
       <p>{a.intro}</p>
-      <h2 className="ab-h2">{a.certTitle}</h2>
+      <h2 className="ab-h2 acc-sec-cert">{a.certTitle}</h2>
       {group("cert")}
-      <h2 className="ab-h2">{a.inspTitle}</h2>
+      <h2 className="ab-h2 acc-sec-insp">{a.inspTitle}</h2>
       {group("insp")}
       <div className="ab-commit">{a.commitment}</div>
     </div>
