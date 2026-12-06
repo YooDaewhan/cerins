@@ -5,6 +5,7 @@ import FeedbackButton, { type FeedbackUser } from "./FeedbackButton";
 import type { LocaleCode, MenuNode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
 import { SocialIcons } from "@/components/Header";
+import { SOCIAL_CONNECT_LABEL } from "@/src/lib/social";
 
 interface FooterProps {
   menus: MenuNode[];
@@ -50,6 +51,7 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
   const officesHref = localized("/about/location", locale);
   const all = siteText(locale);
   const t = all.footer;
+  const connect = SOCIAL_CONNECT_LABEL[locale];
 
   // 서비스 / 고객지원 열은 관리자 메뉴에서 그대로 가져온다 (메뉴를 고치면 푸터도 바뀜).
   const services = menus[3];
@@ -94,6 +96,9 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
         </div>
       </div>
 
+      {/* Vạch đỏ mảnh phía trên phần thông tin */}
+      <div className="ft-redline" />
+
       {/* 2단: 회사 · 서비스 · 고객지원 · 사무소 */}
       <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-9">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] gap-x-7 gap-y-9">
@@ -115,8 +120,13 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
                 <a href="mailto:inquiry@cerins.net" className="hover:text-(--brand)">inquiry@cerins.net</a>
               </p>
             </div>
-            {/* Facebook / LinkedIn: chuyển từ thanh trên cùng xuống chân trang */}
-            <SocialIcons className="mt-4 text-(--ft-head) [&_svg]:w-5 [&_svg]:h-5" />
+            {/* Kết Nối Cùng CERINS: Facebook / LinkedIn (ẩn ở zh, ru) */}
+            {connect && (
+              <>
+                <h4 className="mt-5 mb-2.5 text-[13.5px] font-bold text-(--ft-head)">{connect}</h4>
+                <SocialIcons className="ft-soc !gap-2.5 text-(--ft-head) [&_svg]:w-[18px] [&_svg]:h-[18px]" />
+              </>
+            )}
           </div>
 
           {services && <Column title={services.label} items={serviceItems} />}

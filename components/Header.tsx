@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import type { Locale, LocaleCode, MenuNode } from "@/src/lib/types";
 import UserMenu, { type HeaderUser } from "@/components/UserMenu";
 import { buildLocalizedPath } from "@/src/lib/i18n";
-import { SOCIAL_LINKS } from "@/src/lib/social";
+import { SOCIAL_LINKS, SOCIAL_CONNECT_LABEL } from "@/src/lib/social";
 import { openContact } from "@/components/ContactModal";
 
 interface HeaderProps {
@@ -533,7 +533,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
               </div>
             ))}
             <div className="px-5 py-4 flex items-center justify-between gap-3 bg-(--ub-bg) border-t border-(--hdr-border)">
-              <SocialIcons />
+              {SOCIAL_CONNECT_LABEL[locale] ? <SocialIcons /> : <span />}
               {/* 언어: 드롭다운 (모든 코드를 나열하지 않음) */}
               <label className="flex items-center gap-1.5 text-sm">
                 <svg className="w-4 h-4 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
