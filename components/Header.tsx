@@ -232,15 +232,12 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                   openMenu ? "" : "overflow-hidden"
                 }`}
               >
-              {menus.map((item, idx) => {
+              {menus.map((item) => {
                 const isOpen = openMenu === item.label;
                 const active = isActive(item.href);
-                // 채움 우선순위: 호버 > 열린 드롭다운 > 현재 페이지 → 배경은 항상 한 개.
-                // 드롭다운이 열려 있으면 현재 페이지 채움을 잠시 감춘다 (배경 두 개로 보인다는 컴플레인).
+                // Màu đỏ: rê chuột > menu đang mở > trang hiện tại → chỉ một mục đỏ.
+                // Khi menu con đang mở, mục của trang hiện tại tạm về màu thường.
                 const filled = hovered ? hovered === item.label : openMenu ? isOpen : active;
-                const divider = idx > 0 ? (
-                  <span key={`divider-${item.id}`} className="w-px h-5 bg-current opacity-30" aria-hidden />
-                ) : null;
 
                 if (item.children.length === 0 && /\/contact\/?$/.test(item.href)) {
                   // "Liên Hệ": nút đỏ mở popup liên hệ
@@ -252,7 +249,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                           setOpenMenu(null);
                           openContact();
                         }}
-                        className="btn-3d whitespace-nowrap rounded-md bg-(--brand) px-4 py-2 text-[14px] font-bold uppercase tracking-wide text-white hover:opacity-90"
+                        className="whitespace-nowrap rounded-md bg-(--brand) px-[18px] py-2 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
                       >
                         {item.label}
                       </button>
@@ -263,28 +260,15 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                 if (item.children.length === 0) {
                   return (
                     <div key={item.id} className="flex items-center">
-                      {divider}
                       <Link
                         href={item.href}
                         onMouseEnter={() => setHovered(item.label)}
-                        className={`group relative flex items-center overflow-hidden rounded-md whitespace-nowrap px-3.5 py-4 text-[15px] font-bold tracking-wide uppercase transition-colors duration-300 ${
-                          filled ? "text-white" : "text-(--hdr-fg)"
+                        className={`flex items-center whitespace-nowrap px-3.5 py-4 text-[16px] font-medium transition-colors duration-200 ${
+                          filled ? "text-(--brand)" : "text-(--hdr-fg)"
                         }`}
                         onClick={() => setOpenMenu(null)}
                       >
-                        {/* 왼쪽에서 오른쪽으로 채워지는 배경 */}
-                        <span
-                          className={`pointer-events-none absolute inset-0 bg-(--menu-fill) menu-fill-3d origin-left transition-transform duration-300 ease-out ${
-                            filled ? "scale-x-100" : "scale-x-0"
-                          }`}
-                        />
-                        <span className="relative z-10">{item.label}</span>
-                        {/* 활성 상태 흰색 밑줄 */}
-                        <span
-                          className={`pointer-events-none absolute left-3 right-3 bottom-3 z-10 h-0.5 bg-white origin-left transition-transform duration-300 ${
-                            active ? "scale-x-100" : "scale-x-0"
-                          }`}
-                        />
+                        {item.label}
                       </Link>
                     </div>
                   );
@@ -292,7 +276,6 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
 
                 return (
                   <div key={item.id} className="relative flex items-center">
-                    {divider}
                     <button
                       type="button"
                       aria-expanded={isOpen}
@@ -301,23 +284,20 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                         setHovered(item.label);
                         if (openMenu) setOpenMenu(item.label);
                       }}
-                      className={`group relative flex items-center overflow-hidden rounded-md whitespace-nowrap px-3.5 py-4 text-[15px] font-bold tracking-wide uppercase transition-colors duration-300 ${
-                        filled ? "text-white" : "text-(--hdr-fg)"
+                      className={`flex items-center gap-1.5 whitespace-nowrap px-3.5 py-4 text-[16px] font-medium transition-colors duration-200 ${
+                        filled ? "text-(--brand)" : "text-(--hdr-fg)"
                       }`}
                     >
-                      {/* 왼쪽에서 오른쪽으로 채워지는 배경 */}
-                      <span
-                        className={`pointer-events-none absolute inset-0 bg-(--menu-fill) menu-fill-3d origin-left transition-transform duration-300 ease-out ${
-                          filled ? "scale-x-100" : "scale-x-0"
-                        }`}
-                      />
-                      <span className="relative z-10">{item.label}</span>
-                      {/* 활성 상태 흰색 밑줄 */}
-                      <span
-                        className={`pointer-events-none absolute left-3 right-3 bottom-3 z-10 h-0.5 bg-white origin-left transition-transform duration-300 ${
-                          isOpen || active ? "scale-x-100" : "scale-x-0"
-                        }`}
-                      />
+                      {item.label}
+                      <svg
+                        className={`h-3.5 w-3.5 opacity-70 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        aria-hidden
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d="M6 9l6 6 6-6" />
+                      </svg>
                     </button>
 
                     {/* 드롭다운 — 세로 목록. 항목이 많으면 2열(인증은 지역별 그룹). */}
@@ -616,28 +596,10 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
         .animate-logo-veil {
           animation: logoVeil 2600ms ease-in-out forwards;
         }
-        /* Thanh menu nổi khối (3D nhẹ): nền chuyển sáng→nhạt, viền sáng phía trên, bóng đổ phía dưới, vạch đỏ thương hiệu */
-        /* Thanh menu nổi khối (3D nhẹ): nền chuyển sáng→nhạt, viền sáng phía trên, bóng đổ phía dưới, vạch đỏ thương hiệu */
+        /* Thanh menu phẳng: nền trắng 100% (khớp nền logo), viền mảnh phía dưới */
         .hdr-3d {
-          background: linear-gradient(180deg, var(--hdr-bg) 0%, color-mix(in srgb, var(--hdr-bg) 93%, #0a1f44) 100%);
-          border-bottom: 3px solid var(--brand);
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 22px -12px rgba(10, 31, 68, 0.45);
-        }
-        .hdr-3d-raised {
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 16px 32px -12px rgba(10, 31, 68, 0.55);
-        }
-        .menu-fill-3d {
-          background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.14));
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
-          border-radius: 6px;
-        }
-        .btn-3d {
-          box-shadow: 0 3px 0 color-mix(in srgb, var(--brand) 65%, #000), 0 6px 14px -6px rgba(0, 0, 0, 0.4);
-          transform: translateY(-1px);
-        }
-        .btn-3d:active {
-          box-shadow: 0 1px 0 color-mix(in srgb, var(--brand) 65%, #000);
-          transform: translateY(1px);
+          background: var(--hdr-bg);
+          border-bottom: 1px solid var(--hdr-border);
         }
       `}</style>
     </>

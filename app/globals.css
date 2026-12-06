@@ -16,7 +16,7 @@
 /* ── Light / dark mode for header & footer (data-mode on <html>) ── */
 :root {
   --hdr-bg: #ffffff;
-  --hdr-fg: #1f2937;
+  --hdr-fg: #0a1f44;
   --hdr-border: rgba(10, 31, 68, 0.10);
   --ub-bg: #4C4C3C;
   --ub-fg: #ffffff;
