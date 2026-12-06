@@ -903,16 +903,17 @@ export function siteText(locale: LocaleCode): SiteText {
   };
 }
 
-/** Trang nước dạng landing (vd. Chứng Nhận › Việt Nam): nút tư vấn trên thanh bám + nhãn nút báo giá (khi chưa có trong từ điển chung). */
-type LandingText = { needAdvice: string; quote?: string };
+/** Trang nước dạng landing (Chứng Nhận › Việt Nam, Châu Âu…): nút tư vấn nổi + nhãn nút báo giá và dải "Sẵn sàng bắt đầu?" dưới banner
+ *  khi từ điển chung chưa có bản dịch (ru/kk/zh/ja). tagline luôn được nối thêm chữ CERINS phía sau. */
+type LandingText = { needAdvice: string; quote?: string; ready?: string; tagline?: string };
 const LANDING_TEXT: Partial<Record<LocaleCode, LandingText>> = {
   vi: { needAdvice: "Cần Tư Vấn?" },
   en: { needAdvice: "Need Advice?" },
   ko: { needAdvice: "상담 문의" },
-  ru: { needAdvice: "Нужна консультация?", quote: "Запросить цену" },
-  kk: { needAdvice: "Кеңес керек пе?", quote: "Баға сұрау" },
-  zh: { needAdvice: "需要咨询？", quote: "申请报价" },
-  ja: { needAdvice: "ご相談はこちら", quote: "見積依頼" },
+  ru: { needAdvice: "Нужна консультация?", quote: "Запросить цену", ready: "Готовы начать?", tagline: "Выведите вашу продукцию на мировые рынки вместе с" },
+  kk: { needAdvice: "Кеңес керек пе?", quote: "Баға сұрау", ready: "Бастауға дайынсыз ба?", tagline: "Өніміңізді әлемдік нарықтарға шығаратын серіктесіңіз —" },
+  zh: { needAdvice: "需要咨询？", quote: "申请报价", ready: "准备好开始了吗？", tagline: "助您的产品走向全球市场 ——" },
+  ja: { needAdvice: "ご相談はこちら", quote: "見積依頼", ready: "始める準備はできましたか？", tagline: "貴社製品を世界市場へ導くパートナー ——" },
 };
 
 export function landingText(locale: LocaleCode): LandingText {

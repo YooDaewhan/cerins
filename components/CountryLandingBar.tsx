@@ -8,23 +8,33 @@ interface Props {
   quoteLabel: string;
   title: string;
   needAdvice: string;
+  ready: string;
+  tagline: string;
 }
 
-/** Dưới banner trang nước dạng landing: thẻ điện thoại / báo giá + thanh bám khi cuộn (tên nước + các mục). */
-export default function CountryLandingBar({ sections, phone, quoteLabel, title, needAdvice }: Props) {
+/** Trang nước dạng landing: dải đỏ "Sẵn sàng bắt đầu?" ngay dưới banner (thay dải cuối trang),
+ *  thanh bám khi cuộn (tên nước + các mục) và nút "Cần Tư Vấn?" nổi cạnh Zalo/WhatsApp. */
+export default function CountryLandingBar({ sections, phone, quoteLabel, title, needAdvice, ready, tagline }: Props) {
   return (
     <>
-      <div className="cl-tabbar">
-        <div className="cl-tab">
-          {phone && (
-            <>
-              <a href={`tel:${phone.replace(/\s+/g, "")}`}>☎ {phone}</a>
-              <span aria-hidden>|</span>
-            </>
-          )}
-          <button type="button" onClick={() => openContact()}>
-            ✉ {quoteLabel}
-          </button>
+      <div className="cl-cta">
+        <div className="cl-cta-in">
+          <div>
+            <span className="k">{ready}</span>
+            <b>
+              {tagline} <span>CERINS</span>
+            </b>
+          </div>
+          <div className="cl-cta-act">
+            {phone && (
+              <a className="cl-cta-tel" href={`tel:${phone.replace(/\s+/g, "")}`}>
+                ☎ {phone}
+              </a>
+            )}
+            <button type="button" className="cl-cta-q" onClick={() => openContact()}>
+              {quoteLabel}
+            </button>
+          </div>
         </div>
       </div>
       <nav className="cl-otp" aria-label={title}>
@@ -37,11 +47,14 @@ export default function CountryLandingBar({ sections, phone, quoteLabel, title, 
               </a>
             ))}
           </div>
-          <button type="button" className="cl-otp-cta" onClick={() => openContact()}>
-            {needAdvice}
-          </button>
         </div>
       </nav>
+      <button type="button" className="cl-float" onClick={() => openContact()}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+        </svg>
+        {needAdvice}
+      </button>
     </>
   );
 }

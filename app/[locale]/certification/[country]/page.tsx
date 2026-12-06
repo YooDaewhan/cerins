@@ -101,6 +101,8 @@ export default async function CertificationDetailPage({ params }: Props) {
           quoteLabel={lt.quote ?? t.requestQuote}
           title={page.translation.title}
           needAdvice={lt.needAdvice}
+          ready={lt.ready ?? siteText(code).footer.readyToStart}
+          tagline={lt.tagline ?? siteText(code).footer.tagline}
         />
         <div className={`cl${code === "zh" || code === "ja" ? " cjk" : ""}`} lang={code} dangerouslySetInnerHTML={{ __html: html }} />
       </>
