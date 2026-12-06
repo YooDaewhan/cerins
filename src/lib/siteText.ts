@@ -919,3 +919,102 @@ const LANDING_TEXT: Partial<Record<LocaleCode, LandingText>> = {
 export function landingText(locale: LocaleCode): LandingText {
   return LANDING_TEXT[locale] ?? LANDING_TEXT.en!;
 }
+
+/** Trang Giám Định (bố cục xanh dầu – cam): nhãn thanh mục, tiêu đề các phần, bảng tra cứu và lưu đồ 4 bước. */
+export type InspectionText = {
+  overview: string;
+  services: string;
+  chooseType: string;
+  process: string;
+  processTitle: string;
+  lookup: string;
+  byCountry: string;
+  colCountry: string;
+  colItem: string;
+  colGoods: string;
+  viewDetail: string;
+  steps: { title: string; desc: string }[];
+};
+const INSPECTION_TEXT: Record<LocaleCode, InspectionText> = {
+  vi: {
+    overview: "Tổng Quan", services: "Dịch Vụ", chooseType: "Chọn Loại Giám Định", process: "Quy Trình",
+    processTitle: "Giám Định Diễn Ra Thế Nào", lookup: "Tra Cứu", byCountry: "Hạng Mục Giám Định Theo Nước",
+    colCountry: "Nước Nhập Khẩu", colItem: "Hạng Mục", colGoods: "Hàng Hóa", viewDetail: "Xem Chi Tiết ›",
+    steps: [
+      { title: "Đăng Ký Giám Định", desc: "Thống nhất phạm vi giám định theo hợp đồng dịch vụ ký với CERINS." },
+      { title: "Kiểm Tra Tại Hiện Trường", desc: "Kiểm tra số lượng, chất lượng, đóng gói và ký mã hiệu của lô hàng tại nhà máy, kho hoặc cảng." },
+      { title: "Lấy Mẫu Và Thử Nghiệm", desc: "Lấy mẫu đại diện, niêm phong và gửi phòng thử nghiệm theo hợp đồng hoặc tiêu chuẩn." },
+      { title: "Báo Cáo Hoặc Chứng Thư", desc: "Báo cáo hoặc chứng thư giám định theo yêu cầu của nhà xuất khẩu, nhà nhập khẩu, bằng ngôn ngữ theo yêu cầu của khách hàng." },
+    ],
+  },
+  en: {
+    overview: "Overview", services: "Services", chooseType: "Choose An Inspection Type", process: "Process",
+    processTitle: "How Inspection Works", lookup: "Lookup", byCountry: "Inspection Items By Country",
+    colCountry: "Importing Country", colItem: "Item", colGoods: "Goods", viewDetail: "View Details ›",
+    steps: [
+      { title: "Inspection Booking", desc: "Agree the inspection scope under the service contract signed with CERINS." },
+      { title: "On-Site Inspection", desc: "Check the quantity, quality, packing and marking of the shipment at the factory, warehouse or port." },
+      { title: "Sampling And Testing", desc: "Take representative samples, seal them and send them to the laboratory as per the contract or standard." },
+      { title: "Report Or Certificate", desc: "Inspection report or certificate as required by the exporter or importer, in the language requested by the customer." },
+    ],
+  },
+  ko: {
+    overview: "개요", services: "서비스", chooseType: "검사 유형 선택", process: "절차",
+    processTitle: "검사 진행 방식", lookup: "조회", byCountry: "국가별 검사 항목",
+    colCountry: "수입국", colItem: "항목", colGoods: "대상 품목", viewDetail: "자세히 보기 ›",
+    steps: [
+      { title: "검사 신청", desc: "CERINS와 체결한 서비스 계약에 따라 검사 범위를 확정합니다." },
+      { title: "현장 검사", desc: "공장, 창고 또는 항만에서 화물의 수량, 품질, 포장 및 화인을 검사합니다." },
+      { title: "샘플링 및 시험", desc: "대표 샘플을 채취·봉인하여 계약 또는 표준에 따라 시험소로 보냅니다." },
+      { title: "보고서 또는 증명서", desc: "수출자·수입자의 요청에 따라 고객이 요청한 언어로 검사 보고서 또는 증명서를 발행합니다." },
+    ],
+  },
+  zh: {
+    overview: "概览", services: "服务", chooseType: "选择检验类型", process: "流程",
+    processTitle: "检验如何进行", lookup: "查询", byCountry: "按国家查询检验项目",
+    colCountry: "进口国", colItem: "项目", colGoods: "货物", viewDetail: "查看详情 ›",
+    steps: [
+      { title: "申请检验", desc: "按照与CERINS签订的服务合同确定检验范围。" },
+      { title: "现场检验", desc: "在工厂、仓库或港口检查货物的数量、质量、包装和唛头。" },
+      { title: "抽样与测试", desc: "抽取代表性样品，封样后按合同或标准送实验室测试。" },
+      { title: "报告或证书", desc: "按出口商、进口商的要求，以客户要求的语言出具检验报告或证书。" },
+    ],
+  },
+  ru: {
+    overview: "Обзор", services: "Услуги", chooseType: "Выберите вид инспекции", process: "Процесс",
+    processTitle: "Как проходит инспекция", lookup: "Справочник", byCountry: "Виды инспекции по странам",
+    colCountry: "Страна импорта", colItem: "Вид", colGoods: "Товары", viewDetail: "Подробнее ›",
+    steps: [
+      { title: "Заявка на инспекцию", desc: "Согласование объёма инспекции по договору оказания услуг с CERINS." },
+      { title: "Инспекция на месте", desc: "Проверка количества, качества, упаковки и маркировки партии на заводе, складе или в порту." },
+      { title: "Отбор проб и испытания", desc: "Отбор представительных проб, опломбирование и направление в лабораторию согласно договору или стандарту." },
+      { title: "Отчёт или сертификат", desc: "Отчёт или сертификат инспекции по требованию экспортёра, импортёра на языке по выбору клиента." },
+    ],
+  },
+  kk: {
+    overview: "Шолу", services: "Қызметтер", chooseType: "Инспекция түрін таңдаңыз", process: "Процесс",
+    processTitle: "Инспекция қалай жүргізіледі", lookup: "Анықтама", byCountry: "Елдер бойынша инспекция түрлері",
+    colCountry: "Импорттаушы ел", colItem: "Түрі", colGoods: "Тауарлар", viewDetail: "Толығырақ ›",
+    steps: [
+      { title: "Инспекцияға өтінім", desc: "CERINS-пен жасалған қызмет көрсету шарты бойынша инспекция көлемін келісу." },
+      { title: "Орнында инспекция", desc: "Зауытта, қоймада немесе портта партияның саны, сапасы, қаптамасы мен таңбалануын тексеру." },
+      { title: "Сынама алу және сынақ", desc: "Өкілді сынамаларды алу, пломбалау және шартқа не стандартқа сәйкес зертханаға жіберу." },
+      { title: "Есеп немесе сертификат", desc: "Экспорттаушының, импорттаушының талабы бойынша, клиент сұраған тілде инспекция есебі немесе сертификаты." },
+    ],
+  },
+  ja: {
+    overview: "概要", services: "サービス", chooseType: "検査の種類を選ぶ", process: "プロセス",
+    processTitle: "検査の流れ", lookup: "一覧", byCountry: "国別の検査項目",
+    colCountry: "輸入国", colItem: "項目", colGoods: "対象貨物", viewDetail: "詳しく見る ›",
+    steps: [
+      { title: "検査の申込", desc: "CERINSと締結したサービス契約に基づき検査範囲を確定します。" },
+      { title: "現地検査", desc: "工場、倉庫または港で貨物の数量、品質、梱包、荷印を検査します。" },
+      { title: "サンプリングと試験", desc: "代表サンプルを採取・封印し、契約または規格に従って試験所へ送ります。" },
+      { title: "報告書または証明書", desc: "輸出者・輸入者の要請に応じ、お客様指定の言語で検査報告書または証明書を発行します。" },
+    ],
+  },
+};
+
+export function inspectionText(locale: LocaleCode): InspectionText {
+  return INSPECTION_TEXT[locale] ?? INSPECTION_TEXT.en;
+}

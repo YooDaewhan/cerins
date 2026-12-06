@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import PageHero from "@/components/PageHero";
+import { InspectionHero, InspectionProcess, INSPECTION_CARD_IMAGES, firstImage } from "@/components/InspectionParts";
 import {
   buildLocalizedPath,
   getAlternateUrls,
@@ -11,6 +11,7 @@ import {
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { splitCertLead } from "@/src/lib/certLead";
+import { inspectionText } from "@/src/lib/siteText";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -42,53 +43,58 @@ export default async function InspectionIndexPage({ params }: Props) {
 
   const allInspect = await listPagesByTemplate("inspection", code, null);
   const items = allInspect.filter((p) => p.page.slug !== "inspection");
+  const children = await Promise.all(items.map((p) => listPagesByTemplate("inspection", code, p.page.id)));
   // Ô giới thiệu lấy từ nội dung trang gốc (.cert-lead), không còn câu cố định trong code
   const { lead } = splitCertLead(root.translation.content);
+  const t = inspectionText(code);
+  const tabs = [
+    { label: t.overview, href: buildLocalizedPath(code, "/inspection"), on: true },
+    ...items.map((p) => ({ label: p.translation.title, href: buildLocalizedPath(code, `/inspection/${p.page.slug}`), on: false })),
+  ];
 
   return (
-    <>
-      <PageHero
+    <div className="gd">
+      <InspectionHero
         title={root.translation.title}
         subtitle={root.translation.subtitle}
-        breadcrumb="Inspection"
+        lead={lead}
         image={root.translation.hero_image}
+        tabs={tabs}
       />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {lead && (
-          <div
-            className="cert-lead bg-white border border-gray-200 rounded-lg px-5 py-4 mb-10"
-            dangerouslySetInnerHTML={{ __html: lead }}
-          />
-        )}
-        <div className="space-y-4">
-          {items.map((svc, i) => (
-            <Link
-              key={svc.page.id}
-              href={buildLocalizedPath(code, `/inspection/${svc.page.slug}`)}
-              className="group flex items-start gap-5 border border-gray-200 rounded-lg p-6 hover:border-(--brand) hover:shadow-md transition-all"
-            >
-              <div className="flex-shrink-0 w-14 h-14 bg-[#f0f4fa] rounded-lg flex items-center justify-center group-hover:bg-(--brand) transition-colors">
-                <span className="text-xs font-bold text-(--brand) group-hover:text-white transition-colors">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </div>
-              <div className="flex-1">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h2 className="text-base font-bold text-(--brand) mb-1 group-hover:text-(--brand) transition-colors">
-                      {svc.translation.title}
-                    </h2>
-                    <p className="text-sm text-gray-500 leading-relaxed">{svc.translation.meta_description}</p>
+      <section className="gd-sec alt">
+        <div className="gd-w">
+          <span className="gd-eb">{t.services}</span>
+          <h2 className="gd-h2">{t.chooseType}</h2>
+          <div className="gd-types">
+            {items.map((svc, i) => {
+              const href = buildLocalizedPath(code, `/inspection/${svc.page.slug}`);
+              const img = firstImage(svc.translation.side_image) || INSPECTION_CARD_IMAGES[svc.page.slug] || firstImage(root.translation.hero_image);
+              return (
+                <div key={svc.page.id} className="gd-type">
+                  <Link href={href} className="ph" style={{ backgroundImage: `url('${img}')` }} aria-label={svc.translation.title}>
+                    <b>{String(i + 1).padStart(2, "0")}</b>
+                  </Link>
+                  <div className="bd">
+                    <h3><Link href={href}>{svc.translation.title}</Link></h3>
+                    {svc.translation.meta_description && <p>{svc.translation.meta_description}</p>}
+                    {children[i].length > 0 && (
+                      <ul>
+                        {children[i].slice(0, 5).map((c) => (
+                          <li key={c.page.id}>
+                            <Link href={buildLocalizedPath(code, `/inspection/${svc.page.slug}/${c.page.slug}`)}>{c.translation.title}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <Link href={href} className="go">{t.viewDetail}</Link>
                   </div>
-                  <svg className="w-5 h-5 text-gray-300 flex-shrink-0 mt-0.5 group-hover:text-(--brand) transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
                 </div>
-              </div>
-            </Link>
-          ))}
+              );
+            })}
+          </div>
         </div>
-      </div>
-    </>
+      </section>
+      <InspectionProcess locale={code} />
+    </div>
   );
 }

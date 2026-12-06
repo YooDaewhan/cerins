@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import PageHero from "@/components/PageHero";
-import SidePhoto from "@/components/SidePhoto";
+import { InspectionHero, InspectionProcess } from "@/components/InspectionParts";
 import {
   buildLocalizedPath,
   getAlternateUrls,
@@ -13,7 +12,7 @@ import {
 } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
-import { siteText } from "@/src/lib/siteText";
+import { siteText, inspectionText } from "@/src/lib/siteText";
 import { splitCertLead } from "@/src/lib/certLead";
 
 interface Props {
@@ -68,108 +67,90 @@ export default async function InspectionDetailPage({ params }: Props) {
   ]);
   const sideNav = sideNavAll.filter((p) => p.page.slug !== "inspection");
   const { lead, itemsTitle, rest } = splitCertLead(page.translation.content);
+  const it = inspectionText(code);
+  const tabs = [
+    { label: it.overview, href: buildLocalizedPath(code, "/inspection"), on: false },
+    ...sideNav.map((p) => ({
+      label: p.translation.title,
+      href: buildLocalizedPath(code, `/inspection/${p.page.slug}`),
+      on: p.page.slug === slug,
+    })),
+  ];
+  // Giám Định Bắt Buộc: tiêu đề con dạng "Nước – Hạng Mục" → bảng tra cứu theo nước.
+  const rows = children.map((c) => {
+    const m = c.translation.title.match(/^(.+?)\s+[–-]\s+(.+)$/);
+    return { c, country: m?.[1] ?? "", item: m?.[2] ?? c.translation.title };
+  });
+  const asTable = slug === "mandatory-inspection" && rows.length > 0 && rows.every((r) => r.country);
+  const hasRest = rest.replace(/<[^>]+>/g, "").trim().length > 0;
 
   return (
-    <>
-      <PageHero
+    <div className="gd">
+      <InspectionHero
         title={page.translation.title}
         subtitle={page.translation.subtitle}
-        breadcrumb="Inspection"
+        lead={lead}
         image={page.translation.hero_image}
+        tabs={tabs}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="flex flex-col lg:flex-row gap-10">
-          <aside className="lg:w-56 flex-shrink-0">
-            <div className="bg-white border border-gray-300 rounded-md overflow-hidden">
-              <div className="px-4 py-3 bg-[#4C4C3C]">
-                <span className="text-xs font-bold text-white uppercase tracking-wider">{t.inspection}</span>
-              </div>
-              <nav>
-                {sideNav.map((item) => (
-                  <Link
-                    key={item.page.id}
-                    href={buildLocalizedPath(code, `/inspection/${item.page.slug}`)}
-                    className={`block px-4 py-3 text-[15px] border-b border-[#eceef1] last:border-b-0 transition-colors ${
-                      item.page.slug === slug
-                        ? "text-(--brand) font-bold bg-[#fdf2f5]"
-                        : "text-gray-800 font-medium hover:text-(--brand) hover:bg-[#fdf2f5]"
-                    }`}
-                  >
-                    {item.translation.title}
-                  </Link>
-                ))}
-              </nav>
-            </div>
-
-          </aside>
-
-          <div className="flex-1 min-w-0">
-            {lead && (
-              <div
-                className="cert-lead bg-white border border-gray-200 rounded-lg px-5 py-4 mb-8"
-                dangerouslySetInnerHTML={{ __html: lead }}
-              />
-            )}
-
+      {(children.length > 0 || hasRest) && (
+        <section className="gd-sec alt">
+          <div className="gd-w">
             {children.length > 0 && (
-              <div className="mb-10">
-                <div className="flex items-center gap-3 mb-5">
-                  <h2 className="text-xl font-bold text-(--brand)">{itemsTitle ?? t.detailItems}</h2>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {children.map((c) => (
-                    <Link
-                      key={c.page.id}
-                      href={buildLocalizedPath(
-                        code,
-                        `/inspection/${slug}/${c.page.slug}`,
-                      )}
-                      className="group flex items-start justify-between gap-3 border border-gray-200 rounded-lg p-4 hover:border-(--brand) hover:shadow-sm transition-all"
-                    >
-                      <div className="min-w-0">
-                        <h3 className="text-sm font-bold text-(--brand) mb-1 truncate">
-                          {c.translation.title}
-                        </h3>
-                        {c.translation.meta_description && (
-                          <p className="text-xs text-gray-500 leading-relaxed line-clamp-2">
-                            {c.translation.meta_description}
-                          </p>
-                        )}
-                      </div>
-                      <svg
-                        className="w-4 h-4 text-gray-300 flex-shrink-0 mt-1 group-hover:text-(--brand) transition-colors"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 5l7 7-7 7"
-                        />
-                      </svg>
+              <>
+                <span className="gd-eb">{asTable ? it.lookup : it.services}</span>
+                <h2 className="gd-h2">{asTable ? it.byCountry : itemsTitle ?? t.detailItems}</h2>
+              </>
+            )}
+            {asTable ? (
+              <div className="gd-tbl-wrap">
+                <table className="gd-tbl">
+                  <thead>
+                    <tr>
+                      <th>{it.colCountry}</th>
+                      <th>{it.colItem}</th>
+                      <th>{it.colGoods}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map(({ c, country, item }) => (
+                      <tr key={c.page.id}>
+                        <td className="ct"><span />{country}</td>
+                        <td>
+                          <Link href={buildLocalizedPath(code, `/inspection/${slug}/${c.page.slug}`)}>{item}</Link>
+                        </td>
+                        <td>{c.translation.meta_description}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              children.length > 0 && (
+                <div className="gd-items">
+                  {children.map((c, i) => (
+                    <Link key={c.page.id} href={buildLocalizedPath(code, `/inspection/${slug}/${c.page.slug}`)}>
+                      <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                      <b>{c.translation.title}</b>
+                      {c.translation.meta_description && <small>{c.translation.meta_description}</small>}
                     </Link>
                   ))}
                 </div>
-              </div>
+              )
             )}
-
-            <div
-              className={`post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-600`}
-              lang={code}
-              dangerouslySetInnerHTML={{ __html: rest }}
-            />
-
-
+            {hasRest && (
+              <div
+                className={`gd-rest${asTable ? " note" : ""} post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}`}
+                lang={code}
+                dangerouslySetInnerHTML={{ __html: rest }}
+              />
+            )}
           </div>
-          <SidePhoto
-            url={page.translation.side_image}
-            alt={page.translation.title}
-          />
-        </div>
-      </div>
-    </>
+        </section>
+      )}
+
+      <InspectionProcess locale={code} />
+    </div>
   );
 }
