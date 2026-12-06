@@ -249,9 +249,9 @@ const ko: SiteText = {
         description: "공인 검사원의 현장 품질검사 및 선적전 검사.",
       },
       ndt: {
-        title: "NDT & 실험실 시험",
+        title: "비파괴 검사(NDT)",
         eyebrow: "엔지니어링",
-        description: "초음파·방사선·자기 — 파괴 및 비파괴 검사.",
+        description: "ISO 9712 자격 기술자가 수행하는 용접부·소재 초음파 검사(UT) 및 두께 측정.",
       },
       documentation: {
         title: "서류 작성",
@@ -442,9 +442,9 @@ const en: SiteText = {
         description: "On-site quality and pre-shipment inspection by accredited inspectors.",
       },
       ndt: {
-        title: "NDT & Laboratory Testing",
+        title: "Non-Destructive Testing",
         eyebrow: "Engineering",
-        description: "Ultrasonic, radiographic and magnetic — destructive and non-destructive testing.",
+        description: "Ultrasonic testing (UT) of welds and materials and thickness measurement by ISO 9712 certified technicians.",
       },
       documentation: {
         title: "Documentation",
@@ -637,7 +637,7 @@ const vi: SiteText = {
       ndt: {
         title: "Kiểm Tra Không Phá Hủy",
         eyebrow: "Kỹ Thuật",
-        description: "Siêu âm, chụp ảnh phóng xạ, từ tính — thử nghiệm phá hủy và không phá hủy tại phòng thí nghiệm.",
+        description: "Kiểm tra siêu âm (UT) mối hàn, vật liệu và đo chiều dày bởi kỹ thuật viên chứng chỉ ISO 9712.",
       },
       documentation: {
         title: "Lập Hồ Sơ",
@@ -827,7 +827,7 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
     items: {
       certification: { title: "Сертификация", eyebrow: "Доступ на рынок", description: "Сертификация EAC, ГОСТ Р, CE и BIS по принципу единого окна для России, СНГ, Европы и Азии." },
       inspection: { title: "Инспекция", eyebrow: "Качество", description: "Инспекция качества на месте и предотгрузочная инспекция аккредитованными инспекторами." },
-      ndt: { title: "НК и лабораторные испытания", eyebrow: "Инжиниринг", description: "Ультразвуковой, радиографический и магнитный контроль — разрушающие и неразрушающие испытания." },
+      ndt: { title: "Неразрушающий контроль", eyebrow: "Инжиниринг", description: "Ультразвуковой контроль (УЗК) сварных швов и материалов и толщинометрия специалистами, сертифицированными по ISO 9712." },
       documentation: { title: "Документация", eyebrow: "Соответствие", description: "Подготовка, перевод и нотариальное заверение документов по требованиям страны назначения." },
       pm: { title: "Управление проектами", eyebrow: "Координация", description: "Комплексное управление торговыми проектами с участием нескольких стран и поставщиков." },
       customs: { title: "Таможенное оформление", eyebrow: "Таможня", description: "Собственные лицензированные таможенные брокеры в России, СНГ, Вьетнаме и Корее." },
@@ -841,7 +841,7 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
     items: {
       certification: { title: "Сертификаттау", eyebrow: "Нарыққа шығу", description: "Ресей, ТМД, Еуропа және Азия үшін EAC, ГОСТ Р, CE және BIS сертификаттауы бір терезе қағидатымен." },
       inspection: { title: "Инспекция", eyebrow: "Сапа", description: "Аккредиттелген инспекторлардың орнындағы сапа инспекциясы және тиеу алдындағы инспекция." },
-      ndt: { title: "БЕБ және зертханалық сынақтар", eyebrow: "Инжиниринг", description: "Ультрадыбыстық, радиографиялық және магниттік — бұзатын және бұзбайтын сынақтар." },
+      ndt: { title: "Бұзбайтын бақылау", eyebrow: "Инжиниринг", description: "ISO 9712 бойынша сертификатталған мамандардың дәнекерлеу жіктері мен материалдарды ультрадыбыстық бақылауы (UT) және қалыңдықты өлшеуі." },
       documentation: { title: "Құжаттама", eyebrow: "Сәйкестік", description: "Баратын ел талаптарына сай құжаттарды дайындау, аудару және нотариаттық куәландыру." },
       pm: { title: "Жобаларды басқару", eyebrow: "Үйлестіру", description: "Бірнеше ел мен жеткізушіні қамтитын сауда жобаларын толық басқару." },
       customs: { title: "Кедендік рәсімдеу", eyebrow: "Кеден", description: "Ресей, ТМД, Вьетнам және Кореядағы өз лицензиясы бар кеден брокерлері." },
@@ -855,7 +855,7 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
     items: {
       certification: { title: "认证", eyebrow: "市场准入", description: "面向俄罗斯、独联体、欧洲和亚洲的 EAC、GOST-R、CE 和 BIS 一站式认证。" },
       inspection: { title: "检验", eyebrow: "质量", description: "由认可检验员进行现场质量检验和装运前检验。" },
-      ndt: { title: "无损检测与实验室测试", eyebrow: "工程", description: "超声、射线与磁粉检测——破坏性与非破坏性测试。" },
+      ndt: { title: "无损检测", eyebrow: "工程", description: "由ISO 9712认证人员进行焊缝和材料超声检测（UT）及测厚。" },
       documentation: { title: "文件编制", eyebrow: "合规", description: "按目的国规定编制、翻译和公证文件。" },
       pm: { title: "项目管理", eyebrow: "协调", description: "多国家、多供应商贸易项目的全流程管理。" },
       customs: { title: "报关代理", eyebrow: "清关", description: "在俄罗斯、独联体、越南和韩国拥有自有持证报关员。" },
@@ -869,7 +869,7 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
     items: {
       certification: { title: "認証", eyebrow: "市場参入", description: "ロシア、CIS、欧州、アジア向けのEAC、GOST-R、CE、BIS認証をワンストップで。" },
       inspection: { title: "検査", eyebrow: "品質", description: "認定検査員による現地品質検査と船積前検査。" },
-      ndt: { title: "非破壊検査・試験", eyebrow: "エンジニアリング", description: "超音波・放射線・磁気による破壊試験および非破壊検査。" },
+      ndt: { title: "非破壊検査", eyebrow: "エンジニアリング", description: "ISO 9712認証技術者による溶接部・材料の超音波探傷検査（UT）と板厚測定。" },
       documentation: { title: "書類作成", eyebrow: "コンプライアンス", description: "仕向国の規則に合わせた書類作成・翻訳・公証。" },
       pm: { title: "プロジェクト管理", eyebrow: "調整", description: "複数国・複数サプライヤーにまたがる貿易プロジェクトを一括管理。" },
       customs: { title: "通関代理", eyebrow: "通関", description: "ロシア、CIS、ベトナム、韓国に自社の認可通関士を配置。" },
