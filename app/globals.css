@@ -1359,3 +1359,14 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 .fb-arr svg { width: 18px; height: 18px; }
 .fb-inline .fb-count { color: #5a6478; }
 @media (max-width: 767px) { .fb-row { gap: 6px; } .fb-arr { width: 34px; height: 34px; } .lb-docs .fb-inline { padding: 14px 8px; } }
+
+/* ── 0090: chữ banner trang Giám Định căn đều 2 bên (máy tính, máy tính bảng) ── */
+@media (min-width: 640px) { .gd-hero-lead, .gd-hero-lead p { text-align: justify; } }
+
+/* ── 0090: video chúc mừng ở trang chủ 1 ── */
+.hero-greet { background: radial-gradient(ellipse at center, #2a2f6b, #0b1230); }
+.hero-greet video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .hero-greet video { object-fit: contain; } }
+.hero-greet-sound { position: absolute; top: 18px; right: 22px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,.4); backdrop-filter: blur(3px); }
+.hero-greet-sound:hover { background: rgba(0,0,0,.65); }
+.hero-greet-sound svg { width: 16px; height: 16px; }

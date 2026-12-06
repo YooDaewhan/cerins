@@ -67,7 +67,9 @@ export async function InspectionHero({
               key={src + k}
               className={k > 0 && n === 2 ? "gd-fade" : undefined}
               style={{
-                backgroundImage: `url('${src}')`,
+                // Link ảnh kết thúc bằng "#top": giữ phần trên ảnh khi khung rộng (không cắt mất đầu người).
+                backgroundImage: `url('${src.replace(/#top$/, "")}')`,
+                ...(src.endsWith("#top") ? { backgroundPosition: "center top" } : {}),
                 ...(k > 0 && n > 2
                   ? { opacity: 0, animation: `gdFade${n} ${T}s ease-in-out ${(k - 1) * 6}s infinite` }
                   : {}),

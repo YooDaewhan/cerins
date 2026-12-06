@@ -742,3 +742,23 @@ export async function getParentSlug(parentId: number | null): Promise<string | n
   );
   return (rs[0] as { slug?: string } | undefined)?.slug ?? null;
 }
+
+// 0090: video chúc mừng (admin › Video chúc mừng, board "greeting") đang trong khoảng ngày hiện.
+// Ưu tiên bài của ngôn ngữ đang xem; không có thì lấy bài của ngôn ngữ khác (video dùng chung).
+export async function getActiveGreeting(locale: LocaleCode): Promise<{ src: string; title: string } | null> {
+  try {
+    const [rows] = await getPool().query<RowDataPacket[]>(
+      `SELECT title, thumbnail FROM posts
+        WHERE board_code = 'greeting' AND is_published = 1 AND thumbnail IS NOT NULL AND thumbnail <> ''
+          AND popup_start IS NOT NULL AND popup_end IS NOT NULL
+          AND CURDATE() BETWEEN popup_start AND popup_end
+        ORDER BY (locale = ?) DESC, popup_start DESC, id DESC
+        LIMIT 1`,
+      [locale],
+    );
+    const r = rows[0];
+    return r ? { src: String(r.thumbnail), title: String(r.title) } : null;
+  } catch {
+    return null;
+  }
+}

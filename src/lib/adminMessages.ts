@@ -205,6 +205,7 @@ export type AdminChrome = {
   tabFaqs: string;
   tabMedia: string;
   tabJobs: string;
+  tabGreetings: string;
   tabHero: string;
   tabPartners: string;
   tabRequests: string;
@@ -223,7 +224,7 @@ const chromeMap: Record<LocaleCode, AdminChrome> = {
     hintPrimary: "구조(메뉴·페이지·글) 생성/삭제 + 한국어 콘텐츠",
     hintOther: "이 언어의 번역만 편집합니다.",
     groupContent: "콘텐츠", groupOps: "업무",
-    tabMenus: "메뉴", tabPages: "페이지", tabPosts: "뉴스", tabFaqs: "FAQ", tabMedia: "자료실", tabJobs: "채용",
+    tabMenus: "메뉴", tabPages: "페이지", tabPosts: "뉴스", tabFaqs: "FAQ", tabMedia: "자료실", tabJobs: "채용", tabGreetings: "축하 영상",
     tabHero: "히어로 슬라이드", tabPartners: "파트너", tabRequests: "의뢰 관리",
     tabMembers: "회원", tabEmail: "메일 발송", tabInquiries: "문의",
     tabSatisfaction: "고객만족도", tabStaffEval: "직원평가",
@@ -235,7 +236,7 @@ const chromeMap: Record<LocaleCode, AdminChrome> = {
     hintPrimary: "Create/delete structure (menus·pages·posts) + Korean content",
     hintOther: "You edit only this language's translations.",
     groupContent: "Content", groupOps: "Operations",
-    tabMenus: "Menus", tabPages: "Pages", tabPosts: "News", tabFaqs: "FAQ", tabMedia: "Library", tabJobs: "Careers",
+    tabMenus: "Menus", tabPages: "Pages", tabPosts: "News", tabFaqs: "FAQ", tabMedia: "Library", tabJobs: "Careers", tabGreetings: "Greeting Videos",
     tabHero: "Hero slides", tabPartners: "Partners", tabRequests: "Requests",
     tabMembers: "Members", tabEmail: "Email", tabInquiries: "Inquiries",
     tabSatisfaction: "Satisfaction", tabStaffEval: "Staff reviews",
@@ -247,7 +248,7 @@ const chromeMap: Record<LocaleCode, AdminChrome> = {
     hintPrimary: "構造（メニュー・ページ・記事）の作成/削除 + 韓国語コンテンツ",
     hintOther: "この言語の翻訳のみを編集します。",
     groupContent: "コンテンツ", groupOps: "業務",
-    tabMenus: "メニュー", tabPages: "ページ", tabPosts: "ニュース", tabFaqs: "FAQ", tabMedia: "ライブラリー", tabJobs: "採用",
+    tabMenus: "メニュー", tabPages: "ページ", tabPosts: "ニュース", tabFaqs: "FAQ", tabMedia: "ライブラリー", tabJobs: "採用", tabGreetings: "お祝い動画",
     tabHero: "ヒーロースライド", tabPartners: "パートナー", tabRequests: "依頼管理",
     tabMembers: "会員", tabEmail: "メール送信", tabInquiries: "お問い合わせ",
     tabSatisfaction: "顧客満足度", tabStaffEval: "職員評価",
@@ -259,7 +260,7 @@ const chromeMap: Record<LocaleCode, AdminChrome> = {
     hintPrimary: "结构（菜单·页面·文章）的创建/删除 + 韩语内容",
     hintOther: "仅编辑该语言的翻译。",
     groupContent: "内容", groupOps: "业务",
-    tabMenus: "菜单", tabPages: "页面", tabPosts: "新闻", tabFaqs: "FAQ", tabMedia: "资料库", tabJobs: "招聘",
+    tabMenus: "菜单", tabPages: "页面", tabPosts: "新闻", tabFaqs: "FAQ", tabMedia: "资料库", tabJobs: "招聘", tabGreetings: "节日视频",
     tabHero: "主页轮播", tabPartners: "合作伙伴", tabRequests: "委托管理",
     tabMembers: "会员", tabEmail: "邮件发送", tabInquiries: "咨询",
     tabSatisfaction: "客户满意度", tabStaffEval: "员工评价",
@@ -271,7 +272,7 @@ const chromeMap: Record<LocaleCode, AdminChrome> = {
     hintPrimary: "Создание/удаление структуры (меню·страницы·статьи) + корейский контент",
     hintOther: "Вы редактируете только переводы этого языка.",
     groupContent: "Контент", groupOps: "Операции",
-    tabMenus: "Меню", tabPages: "Страницы", tabPosts: "Новости", tabFaqs: "FAQ", tabMedia: "Медиатека", tabJobs: "Вакансии",
+    tabMenus: "Меню", tabPages: "Страницы", tabPosts: "Новости", tabFaqs: "FAQ", tabMedia: "Медиатека", tabJobs: "Вакансии", tabGreetings: "Поздравления",
     tabHero: "Слайды героя", tabPartners: "Партнёры", tabRequests: "Заявки",
     tabMembers: "Пользователи", tabEmail: "Рассылка", tabInquiries: "Обращения",
     tabSatisfaction: "Удовлетворённость", tabStaffEval: "Оценка персонала",
@@ -283,7 +284,7 @@ const chromeMap: Record<LocaleCode, AdminChrome> = {
     hintPrimary: "Құрылымды (мәзір·бет·мақала) жасау/жою + корей мазмұны",
     hintOther: "Тек осы тілдің аудармасын өңдейсіз.",
     groupContent: "Мазмұн", groupOps: "Жұмыс",
-    tabMenus: "Мәзір", tabPages: "Беттер", tabPosts: "Жаңалықтар", tabFaqs: "FAQ", tabMedia: "Медиатека", tabJobs: "Вакансиялар",
+    tabMenus: "Мәзір", tabPages: "Беттер", tabPosts: "Жаңалықтар", tabFaqs: "FAQ", tabMedia: "Медиатека", tabJobs: "Вакансиялар", tabGreetings: "Құттықтау бейнелері",
     tabHero: "Басты слайдтар", tabPartners: "Серіктестер", tabRequests: "Өтінімдер",
     tabMembers: "Мүшелер", tabEmail: "Пошта жіберу", tabInquiries: "Сұраулар",
     tabSatisfaction: "Қанағаттану", tabStaffEval: "Қызметкерді бағалау",
@@ -295,7 +296,7 @@ const chromeMap: Record<LocaleCode, AdminChrome> = {
     hintPrimary: "Tạo/xóa cấu trúc (menu·trang·bài viết) + nội dung tiếng Hàn",
     hintOther: "Bạn chỉ chỉnh sửa bản dịch của ngôn ngữ này.",
     groupContent: "Nội dung", groupOps: "Nghiệp vụ",
-    tabMenus: "Menu", tabPages: "Trang", tabPosts: "Tin tức", tabFaqs: "FAQ", tabMedia: "Thư viện", tabJobs: "Tuyển dụng",
+    tabMenus: "Menu", tabPages: "Trang", tabPosts: "Tin tức", tabFaqs: "FAQ", tabMedia: "Thư viện", tabJobs: "Tuyển dụng", tabGreetings: "Video chúc mừng",
     tabHero: "Trình chiếu Hero", tabPartners: "Đối tác", tabRequests: "Yêu cầu",
     tabMembers: "Thành viên", tabEmail: "Gửi email", tabInquiries: "Liên hệ",
     tabSatisfaction: "Mức hài lòng", tabStaffEval: "Đánh giá nhân viên",

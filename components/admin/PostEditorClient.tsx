@@ -97,6 +97,8 @@ interface Props {
   // Ô ảnh đại diện nhận loại file nào (Thư Viện: video).
   thumbAccept?: string;
   thumbLabel?: string;
+  // Video chúc mừng (0090): ô ngày bắt đầu / kết thúc hiện trên trang chủ (lưu vào popup_start / popup_end).
+  showDates?: boolean;
 }
 
 export default function PostEditorClient({
@@ -109,6 +111,7 @@ export default function PostEditorClient({
   noun = "뉴스",
   thumbAccept = "image/*",
   thumbLabel = "썸네일 이미지 (Ảnh đại diện)",
+  showDates = false,
 }: Props) {
   const router = useRouter();
 
@@ -532,6 +535,28 @@ export default function PostEditorClient({
                 />
               </div>
             </div>
+          )}
+          {showDates && (
+            <Field label="Hiện trên trang chủ từ ngày – đến ngày" className="sm:col-span-2">
+              <div className="flex flex-wrap items-center gap-2 text-sm pt-1">
+                <input
+                  type="date"
+                  value={form.popup_start}
+                  max={form.popup_end || undefined}
+                  onChange={(e) => update({ popup_start: e.target.value })}
+                  className="rounded border border-gray-300 px-2 py-1 text-sm"
+                />
+                <span className="text-gray-400">~</span>
+                <input
+                  type="date"
+                  value={form.popup_end}
+                  min={form.popup_start || undefined}
+                  onChange={(e) => update({ popup_end: e.target.value })}
+                  className="rounded border border-gray-300 px-2 py-1 text-sm"
+                />
+              </div>
+              <p className="text-[11px] text-gray-400 mt-1">Video chỉ cần nhập ở 1 ngôn ngữ – trang chủ mọi ngôn ngữ đều hiện.</p>
+            </Field>
           )}
           <Field label={thumbLabel} className="sm:col-span-2">
             <MediaInput

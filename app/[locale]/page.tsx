@@ -10,6 +10,7 @@ import NewsRoom from "@/components/NewsRoom";
 import {
   getAlternateUrls,
   getCountryBackgrounds,
+  getActiveGreeting,
   getHomeSlides,
   getPageWithTranslation,
   getPosts,
@@ -58,13 +59,14 @@ export default async function HomePage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
 
-  const [slides, partners, posts, certCountries, countryBgs] =
+  const [slides, partners, posts, certCountries, countryBgs, greeting] =
     await Promise.all([
       getHomeSlides(code),
       listPartners(),
       getPosts("news", code),
       listCertificationCountries(code),
       getCountryBackgrounds(),
+      getActiveGreeting(code),
     ]);
 
   const certSteps: Step[] | undefined = certCountries.length
@@ -92,7 +94,7 @@ export default async function HomePage({ params }: Props) {
       {/* 0088: trang 1 = ảnh trượt (gồm các ý của phần "Vì Sao Chọn CERINS" cũ) + dải Khách Hàng Và Dự Án. */}
       <div className={snapFull.replace("justify-center", "justify-start")}>
         <div className="flex-1 min-h-0">
-          <HeroSlider slides={slides} locale={code} />
+          <HeroSlider slides={slides} locale={code} greeting={greeting} />
         </div>
         {partners.length > 0 && <ClientStrip partners={partners} label={siteText(code).values.clients} />}
       </div>
