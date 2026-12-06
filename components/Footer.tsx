@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ContactButton from "@/components/ContactButton";
+import FooterTagline from "@/components/FooterTagline";
 import { USER_LEVELS } from "@/src/lib/userTypes";
 import FeedbackButton, { type FeedbackUser } from "./FeedbackButton";
 import type { LocaleCode, MenuNode } from "@/src/lib/types";
@@ -79,9 +80,7 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="text-center md:text-left">
             <div className="text-xs font-semibold text-white/60 mb-1">{t.readyToStart}</div>
-            <h3 className="text-xl sm:text-2xl font-bold">
-              {t.tagline} <span className="text-[#ff5a7a]">CERINS</span>
-            </h3>
+            <FooterTagline locale={locale} tagline={t.tagline} />
           </div>
           <div className="flex items-center gap-3 shrink-0">
             {/* 견적·문의: 모두 문의 팝업 (직원은 기존 평가 팝업 유지) */}
