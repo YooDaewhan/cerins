@@ -56,7 +56,7 @@ export default async function InspectionIndexPage({ params }: Props) {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {lead && (
           <div
-            className="cert-lead bg-[#f6f5f1] border-l-4 border-[#E2014C] px-5 py-4 mb-10"
+            className="cert-lead bg-white border border-gray-200 rounded-lg px-5 py-4 mb-10"
             dangerouslySetInnerHTML={{ __html: lead }}
           />
         )}

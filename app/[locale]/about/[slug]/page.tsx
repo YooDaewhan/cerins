@@ -82,19 +82,19 @@ export default async function AboutDetailPage({ params }: Props) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="flex flex-col lg:flex-row gap-10">
           <aside className="lg:w-56 flex-shrink-0">
-            <div className="bg-[#f8f9fc] border border-gray-100 rounded-lg overflow-hidden">
+            <div className="bg-white border border-gray-300 rounded-md overflow-hidden">
               <div className="px-4 py-3 bg-[#4C4C3C]">
                 <span className="text-xs font-bold text-white uppercase tracking-wider">{chrome.about}</span>
               </div>
-              <nav className="py-2">
+              <nav>
                 {sideNav.map((item) => (
                   <Link
                     key={item.page.id}
                     href={buildLocalizedPath(code, `/about/${item.page.slug}`)}
-                    className={`block px-4 py-2.5 text-sm transition-colors border-l-2 ${
+                    className={`block px-4 py-3 text-[15px] border-b border-[#eceef1] last:border-b-0 transition-colors ${
                       item.page.slug === slug
-                        ? "border-[#c9a84c] text-(--brand) font-semibold bg-white"
-                        : "border-transparent text-gray-500 hover:text-(--brand) hover:bg-white"
+                        ? "text-(--brand) font-bold bg-[#fdf2f5]"
+                        : "text-gray-800 font-medium hover:text-(--brand) hover:bg-[#fdf2f5]"
                     }`}
                   >
                     {item.translation.title}

@@ -91,7 +91,6 @@ export default function LocationMap({ locale }: { locale: LocaleCode }) {
       {locations.map((loc, i) => (
         <div key={i}>
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-1 h-6 bg-[#c9a84c] rounded" />
             <h2 className="text-xl font-bold text-(--brand)">
               {city[loc.key] ?? loc.label}
               {loc.key === "kr" && (

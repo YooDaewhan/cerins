@@ -88,19 +88,19 @@ export default async function CertificationDetailPage({ params }: Props) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="flex flex-col lg:flex-row gap-10">
           <aside className="lg:w-56 flex-shrink-0">
-            <div className="bg-[#f8f9fc] border border-gray-100 rounded-lg overflow-hidden">
+            <div className="bg-white border border-gray-300 rounded-md overflow-hidden">
               <div className="px-4 py-3 bg-[#4C4C3C]">
                 <span className="text-xs font-bold text-white uppercase tracking-wider">{t.certification}</span>
               </div>
-              <nav className="py-2">
+              <nav>
                 {sideNav.map((item) => (
                   <Link
                     key={item.page.id}
                     href={buildLocalizedPath(code, `/certification/${item.page.slug}`)}
-                    className={`block px-4 py-2.5 text-sm transition-colors border-l-2 ${
+                    className={`block px-4 py-3 text-[15px] border-b border-[#eceef1] last:border-b-0 transition-colors ${
                       item.page.slug === country
-                        ? "border-[#c9a84c] text-(--brand) font-semibold bg-white"
-                        : "border-transparent text-gray-500 hover:text-(--brand) hover:bg-white"
+                        ? "text-(--brand) font-bold bg-[#fdf2f5]"
+                        : "text-gray-800 font-medium hover:text-(--brand) hover:bg-[#fdf2f5]"
                     }`}
                   >
                     {item.translation.title}
@@ -113,11 +113,11 @@ export default async function CertificationDetailPage({ params }: Props) {
           <div className="flex-1 min-w-0">
             {lead ? (
               <div
-                className="cert-lead bg-[#f6f5f1] border-l-4 border-[#E2014C] px-5 py-4 mb-8"
+                className="cert-lead bg-white border border-gray-200 rounded-lg px-5 py-4 mb-8"
                 dangerouslySetInnerHTML={{ __html: lead }}
               />
             ) : (
-              <div className="bg-[#f0f4fa] border-l-4 border-[#c9a84c] rounded-r-lg px-5 py-4 mb-8">
+              <div className="bg-white border border-gray-200 rounded-lg px-5 py-4 mb-8">
                 <p className="text-sm text-(--brand) font-medium">
                   {t.certIntro.pre}<strong>{page.translation.title}</strong>{t.certIntro.post}
                 </p>
@@ -127,7 +127,6 @@ export default async function CertificationDetailPage({ params }: Props) {
             {children.length > 0 && (
               <div className="mb-10">
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="w-1 h-6 bg-[#c9a84c] rounded" />
                   <h2 className="text-xl font-bold text-(--brand)">{itemsTitle ?? t.certItems}</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

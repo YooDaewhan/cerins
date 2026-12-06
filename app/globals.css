@@ -308,7 +308,7 @@ body {
 }
 .tiptap-prose th,
 .post-content th {
-  background: #f4f4f6;
+  background: #ffffff;
   font-weight: 700;
 }
 /* 편집 중 셀 선택 하이라이트 */
@@ -348,6 +348,7 @@ body {
 [data-mode="dark"] main .bg-\[\#f8f9fc\],
 [data-mode="dark"] main .bg-\[\#faf9f6\],
 [data-mode="dark"] main .bg-\[\#f6f5f1\] { background-color: #0d2248; }
+[data-mode="dark"] main .bg-\[\#fdf2f5\],
 [data-mode="dark"] main .bg-gray-100,
 [data-mode="dark"] main .bg-\[\#f3f1ea\] { background-color: #132c5a; }
 [data-mode="dark"] main .bg-gray-200 { background-color: #1a3566; }

@@ -172,7 +172,7 @@ export default async function NewsDetailPage({ params }: Props) {
           <div className="px-8 py-8">
             <NewsGallery media={gallery.media} title={item.title} placeholder={catText} />
             {toc.length >= 2 && (
-              <nav className="mb-8 border border-gray-200 bg-[#faf9f6] px-5 py-4">
+              <nav className="mb-8 border border-gray-200 bg-white px-5 py-4">
                 <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">{u.toc}</div>
                 <ol className="list-decimal pl-5 space-y-1 text-[15px]">
                   {toc.map((h) => (
