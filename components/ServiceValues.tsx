@@ -143,7 +143,7 @@ export default function ServiceValues({
 
 /** "Clients and projects": two rows of names running in opposite directions (first half / second half of
  *  admin > Partners), moved here from the old black strip under this screen. */
-function ClientStrip({ partners, label }: { partners: Partner[]; label: string }) {
+export function ClientStrip({ partners, label }: { partners: Partner[]; label: string }) {
   const mid = Math.ceil(partners.length / 2);
   const rowA = partners.slice(0, mid);
   const rowB = partners.slice(mid).length ? partners.slice(mid) : partners;

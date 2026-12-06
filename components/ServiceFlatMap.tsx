@@ -14,7 +14,21 @@ const HEIGHT = 430;
 /** Order of the automatic tour, by certification page slug (grouped by region) */
 const TOUR_ORDER = ["europe", "russia", "belarus", "kazakhstan", "uzbekistan", "turkmenistan", "indiacerti", "india", "china", "vietnam"];
 /** Time each country stays before the map moves to the next one */
-const AUTOPLAY_MS = 5800; // same pace as the "Why CERINS" slides (ServiceValues AUTO_MS)
+const AUTOPLAY_MS = 5800;
+/** Tên ngắn trên nút chọn khu vực: tên nước theo ngôn ngữ (Intl), Châu Âu dùng tiêu đề trang. */
+const SLUG_REGION: Record<string, string> = {
+  russia: "RU", belarus: "BY", kazakhstan: "KZ", uzbekistan: "UZ", turkmenistan: "TM",
+  indiacerti: "IN", india: "IN", china: "CN", vietnam: "VN",
+};
+function shortName(locale: string, slug: string | undefined, title: string): string {
+  const code = slug ? SLUG_REGION[slug] : undefined;
+  if (!code) return title;
+  try {
+    return new Intl.DisplayNames([locale], { type: "region" }).of(code) ?? title;
+  } catch {
+    return title;
+  }
+} // same pace as the "Why CERINS" slides (ServiceValues AUTO_MS)
 
 // ponytail: EAFR/EU/AS/OC only — Americas + poles excluded per design.
 const REGION = {
@@ -30,6 +44,8 @@ const REGION = {
 
 export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; locale: LocaleCode }) {
   const t = siteText(locale).map;
+  const nav = siteText(locale).hero;
+  const chipsRef = useRef<HTMLDivElement>(null);
   const allCountries = useMemo(() => loadWorldCountries(), []);
 
   const countryToStep = useMemo(() => {
@@ -79,6 +95,8 @@ export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; loca
   // Auto tour: the map highlights one country after another (no clicking), the panel follows.
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  // 0088: người xem bấm ‹ › hoặc tên khu vực → dừng tự chạy.
+  const [manual, setManual] = useState(false);
   const [inView, setInView] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   // SVG 는 마운트 후에만 렌더 — geoCentroid 부동소수점 차이로 인한 하이드레이션 불일치 방지.
@@ -158,10 +176,21 @@ export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; loca
   }, []);
 
   useEffect(() => {
-    if (!inView || paused || tour.length < 2) return;
+    if (!inView || paused || manual || tour.length < 2) return;
     const id = setInterval(() => setActive((a) => (a + 1) % tour.length), AUTOPLAY_MS);
     return () => clearInterval(id);
-  }, [inView, paused, tour.length, active]);
+  }, [inView, paused, manual, tour.length, active]);
+  // Điện thoại: hàng tên khu vực cuộn ngang, giữ ô đang chọn trong khung (chỉ cuộn ngang, không kéo trang).
+  useEffect(() => {
+    const box = chipsRef.current;
+    const on = box?.querySelector<HTMLElement>(".on");
+    if (!box || !on || box.scrollWidth <= box.clientWidth) return;
+    box.scrollTo({ left: on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2, behavior: "smooth" });
+  }, [active]);
+  const pick = (i: number) => {
+    setManual(true);
+    setActive(((i % tour.length) + tour.length) % tour.length);
+  };
 
   // Photos of the countries (site_assets country_bg:<slug>); first one of each country.
   const photos = useMemo(
@@ -407,20 +436,41 @@ export default function ServiceFlatMap({ steps, locale }: { steps?: Step[]; loca
                   )}
                 </motion.div>
               </AnimatePresence>
-              <div className="mt-6 flex items-center gap-1.5" aria-hidden>
-                {tour.map((m, i) => (
-                  <span
-                    key={m.name}
-                    className={`h-[2px] transition-all duration-500 ${
-                      i === active % tour.length ? "w-12 bg-(--gold)" : "w-7 bg-white/45"
-                    }`}
-                  />
-                ))}
-              </div>
             </div>
           )}
         </div>
       </div>
+      {tour.length > 1 && (
+        <div className="fm-nav">
+            <button type="button" onClick={() => pick(active - 1)} aria-label={nav.prevSlide} className="fm-arr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <div className="fm-chips" role="tablist" ref={chipsRef}>
+            {tour.map((m, i) => {
+              const on = i === active % tour.length;
+              return (
+                <button
+                  key={m.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={on}
+                  className={on ? "on" : ""}
+                  onClick={() => pick(i)}
+                >
+                  {shortName(locale, m.step.slug, m.step.title)}
+                </button>
+              );
+            })}
+          </div>
+            <button type="button" onClick={() => pick(active + 1)} aria-label={nav.nextSlide} className="fm-arr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+        </div>
+      )}
     </section>
   );
 }

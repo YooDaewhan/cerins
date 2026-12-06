@@ -3,26 +3,15 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { siteText } from "@/src/lib/siteText";
 import { libraryText } from "@/src/lib/libraryText";
-import type { HeroSlide, HeroTag, LocaleCode } from "@/src/lib/types";
+import type { HeroSlide, LocaleCode } from "@/src/lib/types";
 import { isVideoUrl } from "@/src/lib/media";
-import { type FeedbackUser } from "@/components/FeedbackButton";
 
 const INTERVAL = 5500;
 const DEFAULT_LOCALE: LocaleCode = "ko";
 
-// 왼쪽 큰 글씨 5개는 서버(page.tsx)에서 슬러그별 제목을 채워 fixedCerts prop 으로 전달.
-
 interface HeroSliderProps {
   slides: HeroSlide[];
   locale: LocaleCode;
-  tags?: HeroTag[];
-  // 왼쪽 큰 글씨 5개 — 언어판 제목 + 슬러그. 서버에서 채워 전달.
-  fixedCerts?: { title: string; slug: string }[];
-  // 오른쪽 줄 — certification 국가 목록. 서버에서 채워 전달.
-  countries?: { title: string; slug: string }[];
-  feedbackUser?: FeedbackUser | null;
-  // 우하단 상시 노출 소개 동영상(관리자에서 관리). 비어 있으면 자리표시자만 표시.
-  heroVideo?: string;
 }
 
 function localized(path: string, locale: LocaleCode): string {
@@ -30,13 +19,26 @@ function localized(path: string, locale: LocaleCode): string {
   return "/" + locale + path;
 }
 
-export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [], countries = [] }: HeroSliderProps) {
+export default function HeroSlider({ slides, locale }: HeroSliderProps) {
   const t = siteText(locale).hero;
-  const total = slides.length;
+  // 0088: 4 cảnh cố định. Cảnh 1 = chữ ảnh trượt đầu tiên trong admin (không câu phụ);
+  // cảnh 2–4 = Phạm Vi, Tốc Độ, Uy Tín (chữ của phần "Vì Sao Chọn CERINS" cũ). Ảnh nền vẫn lấy từ admin theo thứ tự.
+  const v = siteText(locale).values.slides;
+  const scenes: { eyebrow: string; pre: string; hi: string; post: string; desc: string; metric: string }[] = slides.length
+    ? [
+        { eyebrow: slides[0].eyebrow, pre: slides[0].headline, hi: "", post: "", desc: "", metric: "" },
+        ...(["coverage", "speed", "trust"] as const).map((k) => ({
+          eyebrow: v[k].eyebrow,
+          ...v[k].title,
+          desc: v[k].desc,
+          metric: v[k].metric,
+        })),
+      ]
+    : [];
+  const bgs = scenes.map((_, i) => slides[i % slides.length]);
+  const total = scenes.length;
 
   const [current, setCurrent] = useState(0);
-  // 우측 하위요소(인증/검사 항목)를 마운트 후 클라이언트에서만 섞어 하이드레이션 불일치 방지.
-  const [shownTags, setShownTags] = useState<HeroTag[]>(tags);
   const [progress, setProgress] = useState(0);
   const rafRef = useRef<number | null>(null);
   const startRef = useRef<number>(0);
@@ -87,14 +89,6 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
     return () => window.removeEventListener("keydown", onKey);
   }, [prev, next]);
 
-  useEffect(() => {
-    const a = [...tags];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    setShownTags(a);
-  }, [tags]);
 
   if (total === 0) {
     return (
@@ -102,16 +96,16 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
     );
   }
 
-  const textSlide = slides[displayIdx];
+  const scene = scenes[displayIdx];
 
   return (
     <section className="relative w-full h-full overflow-hidden select-none">
-      {slides.map((s, i) => {
+      {bgs.map((s, i) => {
         const active = i === current;
         const isVideo = isVideoUrl(s.image);
         return (
           <div
-            key={s.id}
+            key={i}
             className="absolute inset-0 transition-opacity duration-[1200ms] ease-out"
             style={{
               opacity: active ? 1 : 0,
@@ -147,7 +141,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
 
       <div className="relative z-[5] h-full flex items-center">
         <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-10 lg:px-12">
-          <div className="lg:grid lg:grid-cols-[minmax(460px,1fr)_minmax(0,auto)] lg:gap-14 lg:items-center">
+          <div>
             <div className="max-w-2xl" key={`text-${displayIdx}`}>
             <div
               className="flex items-center gap-3 mb-6"
@@ -157,7 +151,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
             >
               <div className="w-10 h-px bg-(--brand)" />
               <span className="text-xs font-bold tracking-[0.15em] text-(--gold) uppercase whitespace-nowrap">
-                {textSlide.eyebrow}
+                {scene.eyebrow}
               </span>
             </div>
 
@@ -167,17 +161,22 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
                 animation: "slideUp 0.8s cubic-bezier(.2,.7,.2,1) 0.08s both",
               }}
             >
-              {textSlide.headline}
+              {scene.pre}
+              {scene.hi && <span className="text-(--gold)">{scene.hi}</span>}
+              {scene.post}
             </h1>
 
-            <p
-              className="text-gray-200/90 text-base sm:text-lg leading-relaxed mb-9 max-w-xl"
-              style={{
-                animation: "slideUp 0.8s cubic-bezier(.2,.7,.2,1) 0.18s both",
-              }}
-            >
-              {textSlide.sub}
-            </p>
+            {(scene.desc || scene.metric) && (
+              <div
+                className="mb-9 max-w-xl"
+                style={{
+                  animation: "slideUp 0.8s cubic-bezier(.2,.7,.2,1) 0.18s both",
+                }}
+              >
+                {scene.desc && <p className="text-gray-200/90 text-base sm:text-lg leading-relaxed">{scene.desc}</p>}
+                {scene.metric && <p className="mt-3 text-sm font-bold tracking-wide text-(--gold)">{scene.metric}</p>}
+              </div>
+            )}
 
             <div
               className="flex flex-wrap gap-3"
@@ -199,90 +198,23 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
               </a>
             </div>
             </div>
-
-            <div className="hidden lg:flex flex-col gap-7 content-center justify-center lg:mt-28">
-              <div className="grid grid-cols-2 gap-x-16 justify-items-end text-right">
-                {/* 왼쪽 줄: 큰 글씨 5개는 고정 슬러그, 작은 줄(좌→우 가로)은 새로고침마다 랜덤. */}
-                <div className="flex flex-col items-end gap-4">
-                  {fixedCerts.map((c, i) => (
-                    <a
-                      key={c.slug}
-                      href={localized(`/certification/russia/${c.slug}`, locale)}
-                      className="text-lg font-semibold text-white/90 leading-snug max-w-[240px] hover:text-white transition-colors"
-                      style={{
-                        animation: `tagFloat 0.6s cubic-bezier(.2,.7,.2,1) ${0.28 + i * 0.04}s both`,
-                      }}
-                    >
-                      {c.title}
-                    </a>
-                  ))}
-                </div>
-
-                {/* 오른쪽 줄: certification 국가 목록 — 각각 /certification/{slug} 로 이동. */}
-                <div className="flex flex-col items-end gap-4">
-                  {countries.map((c, i) => (
-                    <a
-                      key={c.slug}
-                      href={localized(`/certification/${c.slug}`, locale)}
-                      className="text-lg font-semibold text-white/90 leading-snug max-w-[240px] hover:text-white transition-colors"
-                      style={{
-                        animation: `tagFloat 0.6s cubic-bezier(.2,.7,.2,1) ${0.32 + i * 0.04}s both`,
-                      }}
-                    >
-                      {c.title}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={prev}
-        className="group absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-[10] w-12 h-12 hidden sm:flex items-center justify-center rounded-full border border-white/30 text-white bg-white/5 backdrop-blur-sm hover:bg-white hover:text-(--brand) hover:border-white transition-all duration-300 hover:scale-110"
-        aria-label={t.prevSlide}
-      >
-        <svg
-          className="w-5 h-5 transition-transform duration-300 group-hover:-translate-x-0.5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
+      {/* 0088: nút ‹ › nằm cạnh vạch chuyển ảnh (không còn đè lên chữ tiêu đề ở laptop 1280×720). */}
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-[10] flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          onClick={prev}
+          aria-label={t.prevSlide}
+          className="mx-1 w-10 h-10 hidden sm:flex items-center justify-center rounded-full border border-white/30 text-white bg-white/5 backdrop-blur-sm hover:bg-white hover:text-(--brand) hover:border-white transition-all duration-300"
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M15 19l-7-7 7-7"
-          />
-        </svg>
-      </button>
-
-      <button
-        type="button"
-        onClick={next}
-        className="group absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-[10] w-12 h-12 hidden sm:flex items-center justify-center rounded-full border border-white/30 text-white bg-white/5 backdrop-blur-sm hover:bg-white hover:text-(--brand) hover:border-white transition-all duration-300 hover:scale-110"
-        aria-label={t.nextSlide}
-      >
-        <svg
-          className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M9 5l7 7-7 7"
-          />
-        </svg>
-      </button>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-[10] flex items-center gap-2 sm:gap-3">
-        {slides.map((_, i) => {
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        {scenes.map((_, i) => {
           const isCurrent = i === current;
           return (
             <button
@@ -305,9 +237,19 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
             </button>
           );
         })}
+        <button
+          type="button"
+          onClick={next}
+          aria-label={t.nextSlide}
+          className="mx-1 w-10 h-10 hidden sm:flex items-center justify-center rounded-full border border-white/30 text-white bg-white/5 backdrop-blur-sm hover:bg-white hover:text-(--brand) hover:border-white transition-all duration-300"
+        >
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
 
-      <div className="absolute bottom-8 right-8 z-[10] text-white/60 text-xs font-mono select-none">
+      <div className="absolute bottom-9 right-8 z-[10] text-white/60 text-xs font-mono select-none">
         <span className="text-white font-semibold">
           {String(current + 1).padStart(2, "0")}
         </span>
@@ -315,7 +257,7 @@ export default function HeroSlider({ slides, locale, tags = [], fixedCerts = [],
         {String(total).padStart(2, "0")}
       </div>
 
-      <div className="hidden sm:flex absolute bottom-8 left-8 z-[10] items-center gap-2 text-white/40 text-[10px] tracking-[0.3em] uppercase">
+      <div className="hidden sm:flex absolute bottom-9 left-8 z-[10] items-center gap-2 text-white/40 text-[10px] tracking-[0.3em] uppercase">
         <div className="w-px h-6 bg-white/30 animate-[scrollHint_1.8s_ease-in-out_infinite]" />
         Scroll
       </div>

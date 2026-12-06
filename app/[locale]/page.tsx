@@ -4,17 +4,16 @@ import HeroSlider from "@/components/HeroSlider";
 import ServiceBento from "@/components/ServiceBento";
 import { type Step } from "@/components/ServiceProcess";
 import ServiceFlatMap from "@/components/ServiceFlatMap";
-import ServiceValues from "@/components/ServiceValues";
+import { ClientStrip } from "@/components/ServiceValues";
+import { siteText } from "@/src/lib/siteText";
 import NewsRoom from "@/components/NewsRoom";
 import {
   getAlternateUrls,
-  getHeroVideo,
   getCountryBackgrounds,
   getHomeSlides,
   getPageWithTranslation,
   getPosts,
   listCertificationCountries,
-  listHeroTags,
   listPartners,
 } from "@/src/lib/mockRepository";
 import { htmlToPlainText } from "@/src/lib/pageContent";
@@ -32,7 +31,6 @@ function shortIntro(html: string): string {
 }
 import { mapCountriesForSlug } from "@/components/worldGeo";
 import { isLocale } from "@/src/lib/i18n";
-import { getCurrentUser } from "@/src/lib/auth";
 import type { LocaleCode } from "@/src/lib/types";
 
 interface Props {
@@ -60,41 +58,14 @@ export default async function HomePage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
 
-  const [slides, partners, posts, certCountries, heroTags, heroVideo, currentUser, countryBgs] =
+  const [slides, partners, posts, certCountries, countryBgs] =
     await Promise.all([
       getHomeSlides(code),
       listPartners(),
       getPosts("news", code),
       listCertificationCountries(code),
-      listHeroTags(code, 20),
-      getHeroVideo(),
-      getCurrentUser(),
       getCountryBackgrounds(),
     ]);
-
-  const fixedCertSlugs = [
-    "russia-trcu",
-    "russia-gost-r",
-    "russia-metrology",
-    "russia-trcu-ex",
-    "russia-fire-safety",
-  ];
-  const fixedCerts = await Promise.all(
-    fixedCertSlugs.map(async (slug) => {
-      const p = await getPageWithTranslation(slug, code);
-      return { slug, title: p?.translation.title ?? slug };
-    }),
-  );
-
-  const feedbackUser = currentUser
-    ? {
-        login_id: currentUser.login_id,
-        email: currentUser.email,
-        user_level: currentUser.user_level,
-        company: currentUser.company,
-        job_title: currentUser.job_title,
-      }
-    : null;
 
   const certSteps: Step[] | undefined = certCountries.length
     ? certCountries.map((c, i) => {
@@ -118,30 +89,18 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <div className={snapFull}>
-        <HeroSlider
-          slides={slides}
-          locale={code}
-          tags={heroTags}
-          fixedCerts={fixedCerts}
-          // ponytail: 왼쪽 줄(5개)과 높이를 맞추려고 5개까지만.
-          countries={certCountries.slice(0, 5).map((c) => ({
-            // ponytail: 국가명만 남기려고 꼬리의 "인증/Certification"만 제거. 다른 언어는 제목 그대로.
-            title: c.title.replace(/\s*(인증|certification)\s*$/i, ""),
-            slug: c.slug,
-          }))}
-          feedbackUser={feedbackUser}
-          heroVideo={heroVideo}
-        />
+      {/* 0088: trang 1 = ảnh trượt (gồm các ý của phần "Vì Sao Chọn CERINS" cũ) + dải Khách Hàng Và Dự Án. */}
+      <div className={snapFull.replace("justify-center", "justify-start")}>
+        <div className="flex-1 min-h-0">
+          <HeroSlider slides={slides} locale={code} />
+        </div>
+        {partners.length > 0 && <ClientStrip partners={partners} label={siteText(code).values.clients} />}
       </div>
       <div className={snapFull}>
         <ServiceBento locale={code} />
       </div>
       <div className={snapFull}>
         <ServiceFlatMap steps={certSteps} locale={code} />
-      </div>
-      <div className={snapFull}>
-        <ServiceValues locale={code} partners={partners} />
       </div>
       <div className={snapFull}>
         <NewsRoom posts={posts} locale={code} />
