@@ -60,7 +60,7 @@ export default function CookieConsent({ locale }: { locale: LocaleCode }) {
 
   if (!show) return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[250] border-t border-gray-200 bg-white/97 shadow-[0_-6px_24px_rgba(0,0,0,0.08)]">
+    <div className="cookie-bar fixed inset-x-0 bottom-0 z-[250] border-t border-gray-200 bg-white/97 shadow-[0_-6px_24px_rgba(0,0,0,0.08)]">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 px-4 py-3 sm:flex-row sm:justify-between">
         <p className="text-sm text-gray-600">{t.text}</p>
         <div className="flex shrink-0 gap-2">

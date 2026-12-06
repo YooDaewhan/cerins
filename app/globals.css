@@ -1147,7 +1147,7 @@ html:not(:has(.chat-float)) .cl-float { right: 20px; }
 /* ── Điện thoại + máy tính bảng (< 1024px): thanh trên = logo · ô tìm kiếm · ngôn ngữ; thanh menu dưới + bảng menu trượt lên ── */
 .mn-search { display: none; }
 @media (max-width: 1023px) {
-  .mn-search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; margin-left: auto; border-radius: 999px; border: 1px solid var(--hdr-border); background: var(--ub-bg); }
+  .mn-search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; margin-left: auto; border-radius: 999px; border: 1px solid var(--hdr-border); background: rgba(10,31,68,.05); }
   .mn-search:focus-within { border-color: var(--brand); }
   .mn-search input { flex: 1; min-width: 0; background: transparent; font-size: 15px; color: var(--hdr-fg); outline: none; }
   .mn-search input::placeholder { opacity: .6; }
@@ -1157,6 +1157,7 @@ html:not(:has(.chat-float)) .cl-float { right: 20px; }
   .snap-page { height: calc(100dvh - 4rem - 64px - env(safe-area-inset-bottom)) !important; }
   .chat-float { bottom: calc(80px + env(safe-area-inset-bottom)) !important; }
   .cl-float { bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
+  .cookie-bar { bottom: calc(64px + env(safe-area-inset-bottom)) !important; }
   html.mn-lock { overflow: hidden; }
   html.mn-lock .chat-float, html.mn-lock .cl-float { display: none; }
 
@@ -1179,7 +1180,7 @@ html:not(:has(.chat-float)) .cl-float { right: 20px; }
   .mn-sub { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .55; padding: 4px 2px 8px; }
   .mn-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-bottom: 6px; }
   .mn-chips.one { grid-template-columns: 1fr; }
-  .mn-chip { display: block; background: var(--ub-bg); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 500; }
+  .mn-chip { display: block; background: rgba(10,31,68,.05); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 500; }
   .mn-chip:active { color: var(--brand); }
   .mn-card { display: flex; flex-direction: column; gap: 2px; border-left: 3px solid var(--brand); }
   .mn-card small { font-size: 12px; font-weight: 400; opacity: .65; }
@@ -1196,6 +1197,7 @@ html:not(:has(.chat-float)) .cl-float { right: 20px; }
   .snap-page { height: calc(100dvh - 4rem - 96px) !important; }
   .chat-float { bottom: 100px !important; }
   .cl-float { bottom: 102px !important; }
+  .cookie-bar { bottom: 90px !important; }
 }
 @keyframes mnFade { from { opacity: 0; } }
 
@@ -1241,4 +1243,18 @@ html:not(:has(.chat-float)) .cl-float { right: 20px; }
   .pc-hero h1 { font-size: 30px; }
   .pc-legend { display: none; }
   .pc-filter .pc-w { overflow-x: auto; }
+}
+
+/* Lưu đồ ngang (ol.steps) trong thẻ nội dung trang Giám Định – màu xanh ngọc / hổ phách */
+.gd-block .steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; margin: 6px 0 16px; padding: 0; list-style: none; }
+.gd-block .steps li { position: relative; margin: 0; padding: 14px 10px 12px; text-align: center; background: #fff; border: 1.5px solid #d6e3e5; border-radius: 12px; }
+.gd-block .steps li:not(:last-child)::after { content: ""; position: absolute; right: -11px; top: 26px; z-index: 1; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 8px solid var(--a, #e8a33d); }
+.gd-block .steps .n { width: 30px; height: 30px; margin: 0 auto 8px; border-radius: 50%; background: var(--t, #0f5257); color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.gd-block .steps li.hl { border: 2px solid var(--a, #e8a33d); }
+.gd-block .steps li.hl .n { background: var(--a, #e8a33d); }
+.gd-block .steps b { display: block; margin-bottom: 4px; font-size: 14px; line-height: 1.35; color: #14313a; }
+.gd-block .steps small { display: block; font-size: 12.5px; line-height: 1.4; color: #5d6c70; }
+@media (max-width: 767px) {
+  .gd-block .steps { grid-auto-flow: row; grid-auto-columns: auto; }
+  .gd-block .steps li:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -12px; transform: translateX(-50%); border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 8px solid var(--a, #e8a33d); border-bottom: 0; }
 }
