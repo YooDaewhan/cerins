@@ -98,8 +98,8 @@ export default async function CertificationDetailPage({ params }: Props) {
         <CountryLandingBar
           sections={sections}
           phone={LANDING_PHONE[country]}
-          quoteLabel={t.requestQuote}
-          onThisPage={lt.onThisPage}
+          quoteLabel={lt.quote ?? t.requestQuote}
+          title={page.translation.title}
           needAdvice={lt.needAdvice}
         />
         <div className={`cl${code === "zh" || code === "ja" ? " cjk" : ""}`} lang={code} dangerouslySetInnerHTML={{ __html: html }} />

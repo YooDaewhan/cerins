@@ -6,12 +6,12 @@ interface Props {
   sections: { id: string; label: string }[];
   phone?: string;
   quoteLabel: string;
-  onThisPage: string;
+  title: string;
   needAdvice: string;
 }
 
-/** Dưới banner trang nước dạng landing: thẻ điện thoại / báo giá + thanh "Trên trang này" bám khi cuộn. */
-export default function CountryLandingBar({ sections, phone, quoteLabel, onThisPage, needAdvice }: Props) {
+/** Dưới banner trang nước dạng landing: thẻ điện thoại / báo giá + thanh bám khi cuộn (tên nước + các mục). */
+export default function CountryLandingBar({ sections, phone, quoteLabel, title, needAdvice }: Props) {
   return (
     <>
       <div className="cl-tabbar">
@@ -27,9 +27,9 @@ export default function CountryLandingBar({ sections, phone, quoteLabel, onThisP
           </button>
         </div>
       </div>
-      <nav className="cl-otp" aria-label={onThisPage}>
+      <nav className="cl-otp" aria-label={title}>
         <div className="cl-otp-in">
-          <span className="cl-otp-label">{onThisPage}</span>
+          <span className="cl-otp-label">{title}</span>
           <div className="cl-otp-links">
             {sections.map((s) => (
               <a key={s.id} href={`#${s.id}`}>

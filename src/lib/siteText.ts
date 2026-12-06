@@ -903,13 +903,18 @@ export function siteText(locale: LocaleCode): SiteText {
   };
 }
 
-/** Trang nước dạng landing (vd. Chứng Nhận › Việt Nam): thanh "Trên trang này" + nút tư vấn. */
-const LANDING_TEXT: Partial<Record<LocaleCode, { onThisPage: string; needAdvice: string }>> = {
-  vi: { onThisPage: "Trên trang này:", needAdvice: "Cần Tư Vấn?" },
-  en: { onThisPage: "On this page:", needAdvice: "Need Advice?" },
-  ko: { onThisPage: "이 페이지:", needAdvice: "상담 문의" },
+/** Trang nước dạng landing (vd. Chứng Nhận › Việt Nam): nút tư vấn trên thanh bám + nhãn nút báo giá (khi chưa có trong từ điển chung). */
+type LandingText = { needAdvice: string; quote?: string };
+const LANDING_TEXT: Partial<Record<LocaleCode, LandingText>> = {
+  vi: { needAdvice: "Cần Tư Vấn?" },
+  en: { needAdvice: "Need Advice?" },
+  ko: { needAdvice: "상담 문의" },
+  ru: { needAdvice: "Нужна консультация?", quote: "Запросить цену" },
+  kk: { needAdvice: "Кеңес керек пе?", quote: "Баға сұрау" },
+  zh: { needAdvice: "需要咨询？", quote: "申请报价" },
+  ja: { needAdvice: "ご相談はこちら", quote: "見積依頼" },
 };
 
-export function landingText(locale: LocaleCode): { onThisPage: string; needAdvice: string } {
+export function landingText(locale: LocaleCode): LandingText {
   return LANDING_TEXT[locale] ?? LANDING_TEXT.en!;
 }

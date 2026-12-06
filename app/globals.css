@@ -700,7 +700,7 @@ html:has(.snap-page) .footer-cta { display: none; }
 .cl-tab a:hover, .cl-tab button:hover { text-decoration: underline; }
 .cl-otp { position: sticky; top: var(--header-h, 80px); z-index: 40; background: #f6f7f9; border-bottom: 1px solid #e5e7eb; }
 .cl-otp-in { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 22px; font-size: 15px; color: #0a1f44; }
-.cl-otp-label { flex-shrink: 0; }
+.cl-otp-label { flex-shrink: 0; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #0a1f44; padding-right: 18px; border-right: 1px solid #d5d9e0; }
 .cl-otp-links { display: flex; gap: 22px; flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 .cl-otp-links a { text-decoration: underline; text-underline-offset: 3px; }
 .cl-otp-links a:hover { color: var(--brand); }
@@ -736,10 +736,12 @@ html:has(.snap-page) .footer-cta { display: none; }
 .cl-ico { display: inline-block; width: 64px; height: 64px; background: #f3c969; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
 .cl-ico-shield { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 6l20 8v16c0 13-9 23-20 28C21 53 12 43 12 30V14z'/%3E%3Cpath d='M23 32l7 7 12-14'/%3E%3C/svg%3E"); }
 .cl-ico-doc { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='14' y='8' width='36' height='48' rx='3'/%3E%3Cpath d='M22 20h20M22 28h20M22 36h12'/%3E%3Ccircle cx='42' cy='46' r='6'/%3E%3C/svg%3E"); }
-.cl-ico-mark { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='24'/%3E%3Cpath d='M38 24a9 9 0 1 0 0 16'/%3E%3C/svg%3E"); }
+.cl-ico-mark { --i: url("/marks/cr-mask.png"); }
 .cl-ico-gov { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 26L32 10l24 16'/%3E%3Cpath d='M14 26v22M26 26v22M38 26v22M50 26v22M8 54h48'/%3E%3C/svg%3E"); }
 .cl-ico-ship { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 42h52l-6 12H12z'/%3E%3Crect x='16' y='26' width='12' height='16'/%3E%3Crect x='30' y='20' width='12' height='22'/%3E%3Cpath d='M48 42V16'/%3E%3C/svg%3E"); }
 .cl-ico-chart { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 54V30M24 54V20M38 54V36M52 54V12'/%3E%3Cpath d='M6 56h52'/%3E%3C/svg%3E"); }
+.cl-ico-train { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 24L32 12l28 12-28 12z'/%3E%3Cpath d='M16 30v13c0 4 7 8 16 8s16-4 16-8V30'/%3E%3Cpath d='M60 24v16'/%3E%3C/svg%3E"); }
+.cl-legal .cl-more { color: var(--brand); font-weight: 600; }
 
 /* Quy trình chứng nhận: tiêu đề bên trái, các bước bên phải nối bằng đường cách điệu */
 .cl-steps .cl-w { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: start; }
@@ -789,6 +791,6 @@ html:has(.snap-page) .footer-cta { display: none; }
   .cl-svc-grid, .cl-risk, .cl-flow { grid-template-columns: 1fr; }
   .cl-chain { flex-direction: column; }
   .cl-chain li:not(:last-child)::after { content: "⌄"; right: 50%; top: auto; bottom: -14px; transform: translateX(50%); }
-  .cl-otp-label { display: none; }
+  .cl-otp-label { padding-right: 12px; font-size: 13px; }
   .cl-tab { font-size: 13px; padding: 9px 26px; gap: 10px; }
 }
