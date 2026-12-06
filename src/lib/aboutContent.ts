@@ -84,7 +84,7 @@ export const BROCHURES: { code: LocaleCode; label: string; file: string }[] = [
 /** Image slots — replace the files to change the pictures. */
 export const ABOUT_IMAGES = {
   vision: "/about/vision.jpg",
-  principles: ["/about/principle-integrity.jpg", "/about/principle-confidentiality.jpg", "/about/principle-accountability.jpg"],
+  principles: ["/about/principle-integrity-2.jpg", "/about/principle-confidentiality-2.jpg", "/about/principle-accountability-2.jpg"],
   ethics: "/about/ethics.jpg",
 };
 
