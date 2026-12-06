@@ -100,7 +100,7 @@ export function AboutVision({ locale }: { locale: LocaleCode }) {
   const mIcons = ["star", "lock", "clock", "scale"];
   return (
     <div className="ab-txt">
-      <div className="ab-band" style={{ backgroundImage: `linear-gradient(90deg,rgba(40,40,30,.88),rgba(40,40,30,.45)),url(${ABOUT_IMAGES.vision})` }}>
+      <div className="ab-band">
         <div className="ab-band-label">{v.visionLabel}</div>
         <p className="ab-band-text">{v.vision}</p>
       </div>
@@ -156,7 +156,7 @@ export function AboutEthics({ locale }: { locale: LocaleCode }) {
   const icons = ["shield", "swap", "lock", "ban", "mega", "helmet"];
   return (
     <div className="ab-txt">
-      <div className="ab-band ab-band-quote" style={{ backgroundImage: `linear-gradient(90deg,rgba(40,40,30,.92),rgba(40,40,30,.6)),url(${ABOUT_IMAGES.ethics})` }}>
+      <div className="ab-band ab-band-quote">
         <p className="ab-band-text">{e.quote}</p>
       </div>
 
