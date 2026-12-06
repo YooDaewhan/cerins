@@ -1458,3 +1458,11 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 .ab-band-label { color:#f3c969; }
 .ab-txt p.ab-band-text { position:relative; z-index:1; font-size:21px; line-height:1.55; font-weight:700; text-align:justify; hyphens:auto; }
 @media (max-width:767px){ .ab-band { padding:64px 22px 26px; } .ab-band::before { left:20px; top:6px; font-size:72px; } .ab-txt p.ab-band-text { font-size:17.5px; } }
+
+/* ── 0099: bảng trong bài/trang chứng nhận – cột theo độ dài chữ (không chia đều), bỏ độ rộng cột kéo tay trong trình soạn thảo ── */
+.post-content table { table-layout: auto; min-width: 0 !important; }
+.post-content col { width: auto !important; min-width: 0 !important; }
+.post-content td, .post-content th { overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  .news-body td, .news-body th, .news-body td p, .news-body th p { text-align: left !important; hyphens: auto; }
+}

@@ -53,7 +53,8 @@ export default async function PageHero({ title, subtitle: sub, breadcrumb: crumb
   return (
     <div
       className="relative flex items-center overflow-hidden"
-      style={{ height: "20vh", minHeight: "140px" }}
+      // 0099: trang Giới Thiệu (plain) cao hơn để ảnh banner rõ hơn.
+      style={plain ? { height: "clamp(220px, 34vh, 340px)" } : { height: "20vh", minHeight: "140px" }}
     >
       {slides.length > 1 ? (
         <HeroSlides images={slides} />
