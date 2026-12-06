@@ -592,9 +592,10 @@ function CertPanel({
   return (
     <div
       className="cm fixed left-1/2 -translate-x-1/2 z-[110] overflow-hidden rounded-xl border border-[rgba(10,31,68,0.10)] bg-(--dd-bg) text-(--dd-fg) shadow-[0_16px_40px_rgba(10,31,68,0.18)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]"
-      style={{ top: "calc(var(--header-h, 80px) + 2px)", width: "min(760px, calc(100vw - 32px))" }}
+      style={{ top: "calc(var(--header-h, 80px) + 2px)", width: systems ? "min(760px, calc(100vw - 32px))" : "min(420px, calc(100vw - 32px))" }}
     >
-      <div className="grid grid-cols-[1.1fr_1fr]">
+      {/* 0093: khối Hệ Thống Quản Lý ẩn trong admin → khung chỉ còn 1 cột Chứng Nhận Sản Phẩm */}
+      <div className={systems ? "grid grid-cols-[1.1fr_1fr]" : "grid"}>
         <div className="cm-l">
           <div className="cm-h">
             <span>{product?.label}</span>
