@@ -1013,12 +1013,10 @@ html:not(:has(.chat-float)) .cl-float { right: 20px; }
 .gd-tbl tr:nth-child(even) td { background: #f7fafa; }
 .gd-tbl .ct { font-weight: 800; color: var(--t); white-space: nowrap; }
 .gd-tbl .ct span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--a); margin-right: 8px; }
-.gd-tbl a { color: var(--t); font-weight: 700; border-bottom: 2px solid var(--a); }
+.gd-tbl a { color: var(--t); font-weight: 700; }
+.gd-tbl a:hover { color: var(--a); }
 .gd-rest { margin-top: 36px; }
 .gd-rest h2 { color: var(--t); }
-.gd-rest.note { background: #fff7ea; border: 1px solid #f6d7a3; border-radius: 6px; padding: 18px 22px; }
-.gd-rest.note h2 { font-size: 16px; margin: 0 0 6px; }
-.gd-rest.note p { margin: 0; font-size: 14.5px; }
 .gd-flow { list-style: none; margin: 0; padding: 0; position: relative; max-width: 860px; }
 .gd-flow::before { content: ""; position: absolute; left: 31px; top: 10px; bottom: 10px; width: 3px; background: repeating-linear-gradient(var(--t) 0 10px, transparent 10px 16px); }
 .gd-flow li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 24px; margin-bottom: 22px; }

@@ -82,7 +82,8 @@ export default async function InspectionDetailPage({ params }: Props) {
     return { c, country: m?.[1] ?? "", item: m?.[2] ?? c.translation.title };
   });
   const asTable = slug === "mandatory-inspection" && rows.length > 0 && rows.every((r) => r.country);
-  const hasRest = rest.replace(/<[^>]+>/g, "").trim().length > 0;
+  // Trang có bảng tra cứu (Giám Định Bắt Buộc) không hiện phần ghi chú phía dưới (Brian yêu cầu bỏ ô "Lưu Ý").
+  const hasRest = !asTable && rest.replace(/<[^>]+>/g, "").trim().length > 0;
 
   return (
     <div className="gd">
@@ -141,7 +142,7 @@ export default async function InspectionDetailPage({ params }: Props) {
             )}
             {hasRest && (
               <div
-                className={`gd-rest${asTable ? " note" : ""} post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}`}
+                className={`gd-rest post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}`}
                 lang={code}
                 dangerouslySetInnerHTML={{ __html: rest }}
               />
