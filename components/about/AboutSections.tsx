@@ -246,6 +246,11 @@ export function AboutAccreditation({ locale }: { locale: LocaleCode }) {
               <div>
                 <h3 className="ab-h3">{a.names[c.i]}</h3>
                 {std && <div className="ab-std">{std}</div>}
+                {c.numbers?.map((n) => (
+                  <div key={n.no} className="ab-no">
+                    {a.accrNo}: <b>{n.no}</b> ({a.countries[n.k]})
+                  </div>
+                ))}
                 <p>{a.scopes[c.i]}</p>
                 {c.countries.length > 0 && (
                   <div className="ab-tags">

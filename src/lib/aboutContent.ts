@@ -47,6 +47,8 @@ export interface AboutContent {
     scopes: string[];
     /** Localized standard text where it differs (index → text) */
     stds: Record<number, string>;
+    /** Label before an accreditation number */
+    accrNo: string;
     countries: Record<"ru" | "kz" | "uz" | "kr" | "cn" | "vn" | "in" | "all", string>;
   };
 }
@@ -65,14 +67,16 @@ export const ACCR_CARDS: {
   site?: string;
   /** Text shown for the link when `site` is a deep link (default: domain of `site`) */
   siteLabel?: string;
+  /** Accreditation numbers (from the company profile, Canva "Company Intro_CERINS") */
+  numbers?: { k: CountryKey; no: string }[];
 }[] = [
-  { group: "cert", logo: "/accreditation/eac.png", std: "GOST / ISO/IEC 17065", countries: ["ru", "kz"] },
-  { group: "cert", badge: "GOST UZ", std: "GOST", countries: ["uz"] },
-  { group: "cert", badge: "LAB", std: "GOST / ISO/IEC 17025", countries: ["kz", "uz"] },
-  { group: "cert", badge: "ISE", countries: ["kz"] },
-  { group: "insp", logo: "/accreditation/anab.png", std: "ANAB – ISO/IEC 17020:2012", countries: ["kr", "cn", "vn"], site: "https://search.anab.org/public/organization_files/CERINS-Co-Ltd-Cert-and-Scope-File-08-05-2026_1785963654.pdf", siteLabel: "anab.ansi.org" },
+  { group: "cert", logo: "/accreditation/eac-2.png", std: "GOST / ISO/IEC 17065", countries: ["ru", "kz"], numbers: [{ k: "kz", no: "KZ.O.02.0329" }] },
+  { group: "cert", logo: "/accreditation/gost-uz.png", badge: "GOST UZ", std: "GOST", countries: ["uz"] },
+  { group: "cert", badge: "LAB", std: "GOST / ISO/IEC 17025", countries: ["kz", "uz"], numbers: [{ k: "kz", no: "KZ.T.02.1865" }] },
+  { group: "cert", badge: "ISE", countries: ["kz"], numbers: [{ k: "kz", no: "KZ67VEK00011845" }] },
+  { group: "insp", logo: "/accreditation/anab-2.png", std: "ANAB – ISO/IEC 17020:2012", countries: ["kr", "cn", "vn"], site: "https://search.anab.org/public/organization_files/CERINS-Co-Ltd-Cert-and-Scope-File-08-05-2026_1785963654.pdf", siteLabel: "anab.ansi.org" },
   { group: "insp", logo: "/accreditation/tic-council.png", std: "TIC Council", countries: ["all"], site: "https://www.tic-council.org/membership/members-directory", siteLabel: "tic-council.org" },
-  { group: "insp", logo: "/accreditation/dgft.png", countries: ["vn", "ru", "cn", "in"], site: "https://www.dgft.gov.in/CP/?opt=psia", siteLabel: "dgft.gov.in" },
+  { group: "insp", logo: "/accreditation/dgft-2.png", countries: ["vn", "ru", "cn", "in"], site: "https://www.dgft.gov.in/CP/?opt=psia", siteLabel: "dgft.gov.in" },
   { group: "insp", logo: "/accreditation/iei.png", countries: ["kr"], site: "https://www.ieindia.org" },
 ];
 
@@ -167,6 +171,7 @@ const vi: AboutContent = {
     names: ["Tổ Chức Chứng Nhận Sản Phẩm", "Tổ Chức Chứng Nhận Sản Phẩm", "Phòng Thử Nghiệm", "Thẩm Định An Toàn Công Nghiệp", "Tổ Chức Giám Định", "Thành Viên TIC Council", "Tổ Chức Giám Định Được DGFT Công Nhận", "Chứng Thư Kỹ Sư (CEC)"],
     scopes: ["EAC / TR CU", "GOST UZ", "EAC / TR CU / GOST UZ", "An toàn công nghiệp", "Giám định theo phạm vi được công nhận", "Giám định, thử nghiệm và chứng nhận độc lập", "Giám định trước xếp hàng phục vụ nhập khẩu vào Ấn Độ", "Chứng thư kỹ sư cho thủ tục hải quan Ấn Độ"],
     stds: { 6: "DGFT (Ấn Độ)", 7: "Viện Kỹ sư Ấn Độ (IEI)" },
+    accrNo: "Số công nhận",
     countries: { ru: "Nga", kz: "Kazakhstan", uz: "Uzbekistan", kr: "Hàn Quốc", cn: "Trung Quốc", vn: "Việt Nam", in: "Ấn Độ", all: "Toàn hệ thống CERINS" },
   },
 };
@@ -245,6 +250,7 @@ const en: AboutContent = {
     names: ["Product Certification Body", "Product Certification Body", "Testing Laboratory", "Industrial Safety Expertise", "Inspection Body", "TIC Council Member", "DGFT-Recognized Inspection Agency", "Chartered Engineer Certificate (CEC)"],
     scopes: ["EAC / TR CU", "GOST UZ", "EAC / TR CU / GOST UZ", "Industrial safety", "Inspection within the accredited scope", "Independent testing, inspection and certification", "Pre-shipment inspection for imports into India", "Chartered engineer certificates for Indian customs"],
     stds: { 6: "DGFT (India)", 7: "Institution of Engineers (India) – IEI" },
+    accrNo: "Accreditation No.",
     countries: { ru: "Russia", kz: "Kazakhstan", uz: "Uzbekistan", kr: "Korea", cn: "China", vn: "Vietnam", in: "India", all: "All CERINS offices" },
   },
 };
@@ -323,6 +329,7 @@ const ko: AboutContent = {
     names: ["제품 인증기관", "제품 인증기관", "시험소", "산업안전 심사", "검사기관", "TIC Council 회원사", "DGFT 인정 검사기관", "공인기술사 증명서 (CEC)"],
     scopes: ["EAC / TR CU", "GOST UZ", "EAC / TR CU / GOST UZ", "산업안전", "인정 범위 내 검사", "독립적인 시험·검사·인증", "인도 수입을 위한 선적 전 검사", "인도 통관용 공인기술사 증명서"],
     stds: { 6: "DGFT (인도)", 7: "인도 기술사협회 (IEI)" },
+    accrNo: "인정 번호",
     countries: { ru: "러시아", kz: "카자흐스탄", uz: "우즈베키스탄", kr: "한국", cn: "중국", vn: "베트남", in: "인도", all: "CERINS 전체" },
   },
 };
@@ -401,6 +408,7 @@ const ru: AboutContent = {
     names: ["Орган по сертификации продукции", "Орган по сертификации продукции", "Испытательная лаборатория", "Экспертиза промышленной безопасности", "Инспекционный орган", "Член TIC Council", "Инспекционная организация, признанная DGFT", "Сертификат инженера (CEC)"],
     scopes: ["EAC / ТР ТС", "GOST UZ", "EAC / ТР ТС / GOST UZ", "Промышленная безопасность", "Инспекция в рамках области аккредитации", "Независимые испытания, инспекция и сертификация", "Предотгрузочная инспекция для импорта в Индию", "Сертификаты инженера для таможни Индии"],
     stds: { 6: "DGFT (Индия)", 7: "Институт инженеров Индии (IEI)" },
+    accrNo: "Аттестат аккредитации №",
     countries: { ru: "Россия", kz: "Казахстан", uz: "Узбекистан", kr: "Корея", cn: "Китай", vn: "Вьетнам", in: "Индия", all: "Вся группа CERINS" },
   },
 };
@@ -479,6 +487,7 @@ const kk: AboutContent = {
     names: ["Өнімді сертификаттау органы", "Өнімді сертификаттау органы", "Сынақ зертханасы", "Өнеркәсіптік қауіпсіздік сараптамасы", "Инспекция органы", "TIC Council мүшесі", "DGFT таныған инспекция ұйымы", "Инженер сертификаты (CEC)"],
     scopes: ["EAC / КО ТР", "GOST UZ", "EAC / КО ТР / GOST UZ", "Өнеркәсіптік қауіпсіздік", "Аккредиттеу саласы шегіндегі инспекция", "Тәуелсіз сынақ, инспекция және сертификаттау", "Үндістанға импорт үшін тиеу алдындағы инспекция", "Үндістан кедені үшін инженер сертификаттары"],
     stds: { 6: "DGFT (Үндістан)", 7: "Үндістан инженерлер институты (IEI)" },
+    accrNo: "Аккредиттеу аттестаты №",
     countries: { ru: "Ресей", kz: "Қазақстан", uz: "Өзбекстан", kr: "Корея", cn: "Қытай", vn: "Вьетнам", in: "Үндістан", all: "CERINS тобы толығымен" },
   },
 };
@@ -557,6 +566,7 @@ const zh: AboutContent = {
     names: ["产品认证机构", "产品认证机构", "测试实验室", "工业安全鉴定", "检验机构", "TIC Council成员", "DGFT认可检验机构", "特许工程师证书（CEC）"],
     scopes: ["EAC / TR CU", "GOST UZ", "EAC / TR CU / GOST UZ", "工业安全", "认可范围内的检验", "独立的测试、检验和认证", "出口至印度的装运前检验", "用于印度海关的特许工程师证书"],
     stds: { 6: "DGFT（印度）", 7: "印度工程师学会（IEI）" },
+    accrNo: "认可编号",
     countries: { ru: "俄罗斯", kz: "哈萨克斯坦", uz: "乌兹别克斯坦", kr: "韩国", cn: "中国", vn: "越南", in: "印度", all: "CERINS全体" },
   },
 };
@@ -635,6 +645,7 @@ const ja: AboutContent = {
     names: ["製品認証機関", "製品認証機関", "試験所", "産業安全審査", "検査機関", "TIC Council 会員", "DGFT認定検査機関", "公認技術者証明書（CEC）"],
     scopes: ["EAC / TR CU", "GOST UZ", "EAC / TR CU / GOST UZ", "産業安全", "認定範囲内の検査", "独立した試験・検査・認証", "インド向け輸入の船積前検査", "インド通関用の公認技術者証明書"],
     stds: { 6: "DGFT（インド）", 7: "インド技術者協会（IEI）" },
+    accrNo: "認定番号",
     countries: { ru: "ロシア", kz: "カザフスタン", uz: "ウズベキスタン", kr: "韓国", cn: "中国", vn: "ベトナム", in: "インド", all: "CERINSグループ全体" },
   },
 };
