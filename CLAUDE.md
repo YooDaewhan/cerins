@@ -40,6 +40,7 @@ GitHub (`v3`) ở `d7c1743` = **0116** (server đã cài đến 0116, kiểm tra
 
 | Bản | Nội dung | Trạng thái |
 |---|---|---|
+| 0119 | Bài Hàng Rủi Ro: ô "CERINS hỗ trợ" + thanh CTA cuối bài = chuẩn bị hồ sơ, phối hợp tổ chức chứng nhận được chỉ định (**CERINS VN chưa được chỉ định, chỉ hỗ trợ** – Brian xác nhận 07/12); liên kết sang bài từ trang Chứng Nhận › Việt Nam (dưới 3 ô mức rủi ro) và trang Dấu CR; ô cuối trang Dấu CR bỏ "thực hiện chứng nhận hợp quy". 7 ngôn ngữ, migration `2026-12-07-rui-ro-lien-ket.sql` (sao lưu `bk_0119_*`), CSS `.cl-legal .cl-risk + p`. Tag `truoc-0119`. Mockup `D:\cerins-web-mockup	9-rui-ro-lien-ket\` | Brian duyệt 07/12 – chờ cài |
 | 0118 | Bài Kiến Thức "Hàng rủi ro trung bình và rủi ro cao từ 01/07/2026" 7 ngôn ngữ (loại Hướng Dẫn Thủ Tục, thị trường vn), slug `hang-rui-ro-trung-binh-rui-ro-cao-2026`. Kiểu mới `.rk-*` (đèn rủi ro, làn lô hàng, nồi cơm điện vs lò vi sóng, danh mục 7 bộ, 4 bước, 5 điểm hay bỏ sót, 2 điện thoại tra cứu tông CERINS, ô CERINS hỗ trợ navy/đỏ đô). Đã đối chiếu NĐ 37/2026, TT 36/2026 và TT của 6 bộ khác (BNV: nồi hơi, cần trục, xe nâng = trung bình; BCT không có hàng rủi ro cao). Liên kết sang 4 trang Chứng Nhận Việt Nam + bài đồ chơi. Nguồn `D:\cerins-web-tintuc\hang-rui-ro\`; mockup `D:\cerins-web-mockup\0118-bai-hang-rui-ro\`; tag `truoc-0118`; hoàn tác = xóa bài | Đã cài, đã kiểm tra 07/12 (7 ngôn ngữ) |
 | 0117 | Câu Hỏi Đáp chưa dịch sang ngôn ngữ đang xem → quay về danh sách Hỏi Đáp (không hiện tiếng Hàn); admin Hỏi Đáp có ô Lĩnh vực (cr/eac/ce/general); `<html lang>` đúng ngôn ngữ (proxy.ts gửi `x-locale`). Commit `811d8cd`; tag `truoc-0117` | Đã cài 07/12 (FAQ chuyển hướng, html lang đã kiểm tra) |
 | 0116 | Bản dịch còn thiếu: Tra Cứu RU/KK/ZH/JA (trước hiện tiếng Hàn – chưa có dòng page_translations, đã chép dòng KO rồi dịch), email Tra Cứu KO/RU/KK/ZH/JA = inquiry@cerins.net; Hỏi Đáp: tiêu đề trang "test" → tên thật + mô tả 7 ngôn ngữ, EN câu 2, RU tách 11 câu hợp quy; mô tả Google ~40 trang; mô tả Giới Thiệu 2006/1994 (bỏ "15+ năm"). Bản đồ bài đồ chơi thêm 2 chấm Hoàng Sa, Trường Sa. Commit `a5028e0`, `d7c1743`, `68cc59e`; tag `truoc-0116b`; sao lưu `bk_0116_*` | Đã cài, đã kiểm tra 07/12 |
@@ -117,7 +118,6 @@ GitHub (`v3`) ở `d7c1743` = **0116** (server đã cài đến 0116, kiểm tra
 
 ## 5. Việc còn chờ
 
-**Bài hàng rủi ro (0118) – chờ Brian trả lời:** CERINS VN có được chỉ định QCVN 4 không (ô CERINS hỗ trợ đang ghi chung); có thêm liên kết từ trang Chứng Nhận Việt Nam / Dấu CR sang bài không; admin kiểm tra ô Lĩnh vực Hỏi Đáp (0117).
 
 **Nhật ký 06/12/2026 – mai làm tiếp:**
 - [x] 0098 + 0099 đã cài, đã kiểm tra 06/12 (bảng không còn tràn ở 390px). Nếu Brian báo bảng nào còn xấu thì xem: dải Tầm Nhìn/Đạo Đức; bảng ở `/certification/{russia,kazakhstan,vietnam,europe,china,indiacerti}`, `russia-gost-r`, `kazakhstan-gost-k`, `uzbekistan-gust-uz`, `vietnm-cr-methods`, `europe/cemark`, tin tức có bảng (máy tính + điện thoại 390px); banner Giới Thiệu cao hơn.
