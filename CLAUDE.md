@@ -125,6 +125,7 @@ GitHub (`v3`) ở `d7c1743` = **0116** (server đã cài đến 0116, kiểm tra
 - [ ] **Số công nhận CERINS Nga:** Brian tra rồi gửi → thêm vào thẻ EAC (`numbers` trong `ACCR_CARDS`, `k: "ru"`), có thể ghi CERINS cấp chứng nhận tại Nga ở trang TR CU / GOST-R (hiện mockup chỉ ghi "hỗ trợ").
 - [ ] 0123 viết lại TR CU / GOST-R / GOST-K theo văn bản gốc (mockup VI `D:\cerins-web-mockup
 3-ho-so-thi-truong\moi-*-vi.png`, nguồn `noi-dung/*-vi.html`). Brian đã chốt: bỏ "Thời gian thực hiện 1–2 tuần" (không căn cứ); trang GOST-K ghi thử nghiệm + cấp chứng nhận do CERINS Kazakhstan (KZ.T.02.1865, KZ.O.02.0329) là đúng; GOST R CERINS vẫn làm.
+- [ ] **Lưu đồ 3 trang TR CU / GOST-R / GOST-K (kiểu `steps arrow`, `steps`, `steps timeline`): Brian thấy "quê" – làm tạm, 08/12 làm lại kiểu lưu đồ đẹp hơn (tham khảo mẫu Canva như 0106/0107), gửi mockup trước.**
 - [ ] 0123 trang CE: sửa nội dung (bỏ GPSR, PPE loại II–III, "máy chưa hoàn chỉnh", "hài hòa", 2019/1020, đào tạo bỏ "2–3 giờ"), dịch đủ RU/KK/JA; banner = `D:\Hinh website\EU.jpg` (mockup `banner-ce-eu.png`) – chờ duyệt.
 - [ ] Bỏ dòng "Certification · <nước>" trên banner: chỉ CE hay mọi trang con Chứng Nhận – chờ Brian.
 - [ ] 0124 tiêu đề 3 bài Kiến Thức có tên nước/khu vực (mockup `D:\cerins-web-mockup
