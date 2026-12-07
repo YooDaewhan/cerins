@@ -28,9 +28,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     (await getPostBySlug("news", id, locale as LocaleCode)) ??
     (await getPostBySlug("news", id, "ko"));
   if (!post) return {};
+  // Ảnh xem trước khi chia sẻ (Facebook, LinkedIn, Zalo): ảnh đại diện bài, không có thì ảnh đầu tiên trong bài
+  const image =
+    post.thumbnail ||
+    splitNewsMedia(post.content, post.title, post.thumbnail).media.find((m) => m.kind === "img")?.src;
   return {
     title: `${post.title} — CERINS News`,
     description: post.summary,
+    openGraph: {
+      siteName: "CERINS",
+      type: "article",
+      title: post.title,
+      description: post.summary ?? undefined,
+      ...(image ? { images: image } : { images: "/cerins_logo.png" }),
+    },
   };
 }
 
