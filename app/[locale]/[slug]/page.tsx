@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
+import CountryLandingBar from "@/components/CountryLandingBar";
 import SidePhoto from "@/components/SidePhoto";
 import {
   getAlternateUrls,
@@ -8,7 +9,8 @@ import {
   getPageWithTranslation,
   listPagesByTemplateRaw,
 } from "@/src/lib/mockRepository";
-import { splitCertLead } from "@/src/lib/certLead";
+import { isLanding, prepareLanding, splitCertLead } from "@/src/lib/certLead";
+import { landingText, siteText } from "@/src/lib/siteText";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 
@@ -51,6 +53,31 @@ export default async function StandalonePage({ params }: Props) {
   const page = await getPageWithTranslation(slug, code);
   if (!page || page.page.template !== "simple") notFound();
   const { lead, rest } = splitCertLead(page.translation.content);
+
+  // Nội dung chia dải (cl-sec) → bố cục landing toàn chiều ngang (như trang Dịch Vụ, Chứng Nhận theo nước).
+  if (isLanding(rest)) {
+    const { html, sections } = prepareLanding(rest);
+    const lt = landingText(code);
+    const st = siteText(code);
+    return (
+      <>
+        <PageHero
+          title={page.translation.title}
+          subtitle={page.translation.subtitle}
+          image={page.translation.hero_image}
+        />
+        <CountryLandingBar
+          sections={sections}
+          quoteLabel={lt.quote ?? st.common.requestQuote}
+          title={page.translation.title}
+          needAdvice={lt.needAdvice}
+          ready={lt.ready ?? st.footer.readyToStart}
+          tagline={lt.tagline ?? st.footer.tagline}
+        />
+        <div className={`cl${code === "zh" || code === "ja" ? " cjk" : ""}`} lang={code} dangerouslySetInnerHTML={{ __html: html }} />
+      </>
+    );
+  }
 
   return (
     <>
