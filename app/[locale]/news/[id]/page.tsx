@@ -225,7 +225,7 @@ export default async function NewsDetailPage({ params }: Props) {
           ) : (
             <div />
           )}
-          <div className="kn-main">
+          <div className="kn-main" lang={item.locale}>
             {toc.length >= 2 && (
               <details className="kn-mtoc">
                 <summary>{u.toc}</summary>

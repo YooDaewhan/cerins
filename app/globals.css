@@ -1962,3 +1962,16 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 @media (max-width: 760px) {
   .kn-main .post-content .steps li:not(:last-child):after { border-top-color: var(--kt); border-left-color: transparent; }
 }
+/* Điện thoại: bảng so sánh CE – EAC thành thẻ xếp dọc (tiếng Nga, Kazakh từ dài làm bảng tràn khung) */
+.kn-wrap > * { min-width: 0; }
+@media (max-width: 760px) {
+  .kn-main .post-content .kt-cmp, .kn-main .post-content .kt-cmp tbody, .kn-main .post-content .kt-cmp tr, .kn-main .post-content .kt-cmp td { display: block; width: auto; }
+  .kn-main .post-content .kt-cmp thead { display: none; }
+  .kn-main .post-content .kt-cmp tr { margin: 0 0 12px; border-radius: 14px; overflow: hidden; background: #f7f6f3; }
+  .kn-main .post-content .kt-cmp td { border: 0; padding: 8px 12px; }
+  .kn-main .post-content .kt-cmp td:first-child { width: auto; background: var(--ink); color: #fff; }
+  .kn-main .post-content .kt-cmp td:nth-child(2)::before, .kn-main .post-content .kt-cmp td:nth-child(3)::before { display: block; font-size: 11px; font-weight: 700; letter-spacing: .04em; margin-bottom: 2px; }
+  .kn-main .post-content .kt-cmp td:nth-child(2)::before { content: "CE"; color: var(--kt); }
+  .kn-main .post-content .kt-cmp td:nth-child(3)::before { content: "EAC"; color: var(--kc); }
+}
+@media (max-width: 760px) { .kn-main .post-content { -webkit-hyphens: auto; hyphens: auto; } }
