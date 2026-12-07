@@ -887,21 +887,14 @@ html:not(:has(.chat-float)) .cl-float { right: 20px; }
 .cl-steps.full h2 b { display: inline; }
 .cl-steps.full h2::after { margin-left: auto; margin-right: auto; }
 
-/* Lưu đồ lục giác so le (trang Nga) */
-.cl-hex { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
-.cl-hex::before { content: ""; position: absolute; left: 0; right: 0; top: 182px; height: 16px; border-radius: 8px; background: rgba(255,255,255,.12); }
-.cl-hex li { --c: #e9eef6; --t: #0a1f44; display: grid; grid-template-rows: 140px 100px 140px; justify-items: center; text-align: center; }
-.cl-hex li:nth-child(2) { --c: #7fa6d9; } .cl-hex li:nth-child(3) { --c: #3f6fd8; --t: #fff; } .cl-hex li:nth-child(4) { --c: #e07a50; --t: #fff; } .cl-hex li:nth-child(5) { --c: #e0244f; --t: #fff; }
-.cl-hex .cl-ico { grid-row: 2; position: relative; display: block; width: 112px; height: 100px; background: var(--c); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); -webkit-mask: none; mask: none; }
-.cl-hex .cl-ico::after { content: ""; position: absolute; inset: 27px 33px; background: var(--t); -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
-.cl-hex li:nth-child(2) .cl-ico::after { background: #0a1f44; }
-.cl-hex .bx { grid-row: 1; align-self: end; position: relative; width: 100%; margin-bottom: 18px; padding: 26px 14px 16px; border-radius: 6px; background: #fff; color: #4b5563; font-size: 14px; line-height: 1.5; }
-.cl-hex .bx .n { position: absolute; left: 50%; top: -13px; transform: translateX(-50%); padding: 4px 20px; background: var(--c); color: var(--t); font-size: 13px; font-weight: 800; }
-.cl-hex li:nth-child(2) .n { color: #0a1f44; }
-.cl-hex b { grid-row: 3; align-self: start; margin-top: 18px; color: #fff; font-size: 16.5px; line-height: 1.3; }
-.cl-hex li:nth-child(even) .bx { grid-row: 3; align-self: start; margin: 18px 0 0; padding: 16px 14px 26px; }
-.cl-hex li:nth-child(even) .bx .n { top: auto; bottom: -13px; }
-.cl-hex li:nth-child(even) b { grid-row: 1; align-self: end; margin: 0 0 18px; }
+/* Lưu đồ thẻ viền đỏ nối mũi tên vàng (trang Nga, theo mẫu Canva A) */
+.cl-hex { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; margin: 0; padding: 0; list-style: none; }
+.cl-hex li { position: relative; display: flex; flex-direction: column; padding: 58px 18px 22px; border: 1.5px solid rgba(224,36,79,.75); border-radius: 12px; background: rgba(255,255,255,.04); text-align: left; }
+.cl-hex li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -28px; width: 22px; height: 14px; margin-top: -7px; background: #f3c969; clip-path: polygon(0 40%, 60% 40%, 60% 0, 100% 50%, 60% 100%, 60% 60%, 0 60%); }
+.cl-hex .cl-ico { display: block; width: 52px; height: 52px; margin: 0 0 18px; background: #f3c969; }
+.cl-hex b { display: block; margin: 0 0 10px; color: #fff; font-size: 16.5px; line-height: 1.3; }
+.cl-hex .bx { color: #c9d1e0; font-size: 14px; line-height: 1.55; }
+.cl-hex .bx .n { position: absolute; left: 16px; top: 16px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 6px; background: #e0244f; color: #fff; font-size: 15px; font-weight: 800; }
 
 /* Lưu đồ mũi tên nối nhau (trang Kazakhstan) */
 .cl-arrow { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; }
@@ -928,17 +921,17 @@ html:not(:has(.chat-float)) .cl-float { right: 20px; }
 .cl-chips li:first-child { background: var(--brand); }
 @media (max-width: 1023px) {
   .cl-hex, .cl-arrow { grid-template-columns: 1fr 1fr; row-gap: 32px; }
-  .cl-hex::before { display: none; }
-  .cl-hex li, .cl-hex li:nth-child(even) { grid-template-rows: auto auto auto; }
-  .cl-hex .cl-ico, .cl-hex li:nth-child(even) .cl-ico { grid-row: 1; }
-  .cl-hex b, .cl-hex li:nth-child(even) b { grid-row: 2; align-self: start; margin: 14px 0 8px; }
-  .cl-hex .bx, .cl-hex li:nth-child(even) .bx { grid-row: 3; margin: 6px 0 0; padding: 26px 14px 16px; }
-  .cl-hex li:nth-child(even) .bx .n { top: -13px; bottom: auto; }
+  .cl-hex li::after { display: none; }
   .cl-arrow .cl-ico, .cl-arrow li:first-child .cl-ico { margin: 0; clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%); }
   .cl-duo { grid-template-columns: 1fr; }
 }
 @media (max-width: 639px) {
   .cl-hex, .cl-arrow { grid-template-columns: 1fr; }
+  .cl-hex { row-gap: 30px; }
+  .cl-hex li { padding: 18px 18px 18px 112px; min-height: 96px; }
+  .cl-hex .cl-ico { position: absolute; left: 60px; top: 18px; width: 38px; height: 38px; margin: 0; }
+  .cl-hex .bx .n { top: 20px; }
+  .cl-hex li:not(:last-child)::after { display: block; top: auto; bottom: -24px; right: auto; left: 50%; margin: 0 0 0 -11px; transform: rotate(90deg); }
 }
 /* Lưu đồ bậc thang đi lên (trang Trung Quốc) */
 .cl-stairs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: end; margin: 0; padding: 0; list-style: none; }
