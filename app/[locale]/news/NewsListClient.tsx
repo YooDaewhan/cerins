@@ -26,6 +26,7 @@ export interface NewsListRow {
   // Kiến Thức: loại bài ("" = không có) + chủ đề
   kind: string;
   topics: string[];
+  minutes?: number;
 }
 
 interface NewsListClientProps {
@@ -101,6 +102,7 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
 
   const inCat = cat === "all" ? rows : rows.filter((r) => r.category === cat);
   const markets = useMemo(() => Array.from(new Set(inCat.map((r) => r.market).filter(Boolean))).sort(), [inCat]);
+  const kinds = useMemo(() => KNOWLEDGE_KINDS.filter((k) => inCat.some((r) => r.kind === k)), [inCat]);
   const topics = useMemo(() => Array.from(new Set(inCat.flatMap((r) => r.topics))).sort(), [inCat]);
   const filtered = inCat.filter(
     (r) =>
@@ -131,9 +133,9 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
     <div className="bg-white">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
       {isKnowledge && (
-        <div className="mb-8 border-l-4 border-[#E2014C] pl-4">
-          <h2 className="text-2xl font-bold text-gray-900">{u.knowledgeTitle}</h2>
-          <p className="mt-1 text-[15px] text-gray-600 text-justify">{u.knowledgeLead}</p>
+        <div className="kn-lhead">
+          <h2>{u.knowledgeTitle}</h2>
+          <p>{u.knowledgeLead}</p>
         </div>
       )}
       {/* Bộ lọc: loại tin (nút bo tròn) + thị trường / loại bài / chủ đề + chuyển lưới/danh sách */}
@@ -156,10 +158,10 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
             </button>
           ))}
         </div>
-        {isKnowledge && (
+        {isKnowledge && kinds.length > 1 && (
           <PillSelect icon="kind" label={u.kind} value={kind} onChange={(v) => { setKind(v); resetPage(); }}>
             <option value="">{u.kind}: {u.all}</option>
-            {KNOWLEDGE_KINDS.map((k) => (
+            {kinds.map((k) => (
               <option key={k} value={k}>{kindLabel(k, locale)}</option>
             ))}
           </PillSelect>
@@ -209,7 +211,28 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
 
       {items.length === 0 && <p className="py-16 text-center text-gray-500">{u.empty}</p>}
 
-      {items.length === 0 ? null : view === "grid" ? (
+      {items.length === 0 ? null : view === "grid" && isKnowledge ? (
+        <div className="kn-cards">
+          {items.map((item) => (
+            <Link key={item.id} href={localized(`/news/${item.slug}`, locale)} className="kn-card">
+              <div className="ph">
+                {item.images.length > 0 ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={item.images[0]} alt="" loading="lazy" />
+                ) : null}
+              </div>
+              <div className="bd">
+                <div className="mt">
+                  {kindLabel(item.kind, locale) && <span className="kd">{kindLabel(item.kind, locale)}</span>}
+                  {item.minutes ? <span>{u.minRead(item.minutes)}</span> : null}
+                </div>
+                <h3>{item.title}</h3>
+                {item.summary && <p>{item.summary}</p>}
+              </div>
+            </Link>
+          ))}
+        </div>
+      ) : view === "grid" ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {items.map((item) => (
             <Link

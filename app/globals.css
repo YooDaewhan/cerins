@@ -2054,3 +2054,20 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 .qa-tab { border: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: #0a1f44; background: #f3f1ec; padding: 8px 16px; border-radius: 999px; transition: background .15s, color .15s; }
 .qa-tab:hover { background: #e9e5dc; }
 .qa-tab.on { background: var(--brand); color: #fff; }
+/* Insights: danh sach bai (0115) */
+.kn-lhead{margin:0 0 26px;padding:20px 24px;border-radius:16px;background:#e7f2f1}
+.kn-lhead h2{margin:0;font-size:24px;font-weight:700;color:#0f5e66}
+.kn-lhead p{margin:4px 0 0;font-size:15px;color:#3d4b5c}
+.kn-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.kn-card{display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:#fff;border:1px solid #e6e8ec;box-shadow:0 2px 10px rgba(19,35,63,.06);transition:box-shadow .2s,transform .2s;text-decoration:none}
+.kn-card:hover{box-shadow:0 12px 30px rgba(19,35,63,.14);transform:translateY(-2px)}
+.kn-card .ph{aspect-ratio:16/8;overflow:hidden;background:#0f5e66}
+.kn-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.kn-card:hover .ph img{transform:scale(1.04)}
+.kn-card .bd{padding:18px 22px 22px}
+.kn-card .mt{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:#6b7280}
+.kn-card .kd{font-weight:700;color:#0f5e66;background:#e7f2f1;padding:3px 10px;border-radius:999px}
+.kn-card h3{margin:10px 0 0;font-size:19px;line-height:1.35;font-weight:700;color:#111827}
+.kn-card:hover h3{color:#0f5e66}
+.kn-card p{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:#4b5563;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:760px){.kn-cards{grid-template-columns:1fr;gap:18px}.kn-card h3{font-size:17px}}
