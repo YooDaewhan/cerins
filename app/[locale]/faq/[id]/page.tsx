@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import {
@@ -20,9 +20,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, id } = await params;
   if (!isLocale(locale)) return {};
-  const post =
-    (await getPostBySlug("faq", id, locale as LocaleCode)) ??
-    (await getPostBySlug("faq", id, "ko"));
+  const post = await getPostBySlug("faq", id, locale as LocaleCode);
   if (!post) return {};
   return {
     title: `${post.title} — CERINS FAQ`,
@@ -35,10 +33,9 @@ export default async function FaqDetailPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
 
-  const item =
-    (await getPostBySlug("faq", id, code)) ??
-    (await getPostBySlug("faq", id, "ko"));
-  if (!item) notFound();
+  // Câu hỏi chưa có bản dịch ngôn ngữ này -> về danh sách Hỏi Đáp (không hiện bản tiếng Hàn)
+  const item = await getPostBySlug("faq", id, code);
+  if (!item) redirect(buildLocalizedPath(code, "/faq"));
 
   const allPosts = await getPosts("faq", item.locale);
   const idx = allPosts.findIndex((p) => p.id === item.id);

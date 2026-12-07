@@ -145,6 +145,8 @@ export interface PostTranslationInput {
 }
 
 export const POST_CATEGORIES = ["company", "regulation", "knowledge", "other"] as const;
+// Hỏi Đáp: lĩnh vực câu hỏi (nút chọn ở trang Hỏi Đáp)
+export const FAQ_CATEGORIES = ["cr", "eac", "ce", "general"] as const;
 
 export interface UpsertResult {
   slug: string;
@@ -287,7 +289,8 @@ export async function upsertPostGroup(
 
     // 분류는 글 단위: 입력된 언어판 중 분류가 지정된 값을 같은 slug 의 모든 언어판에 맞춘다.
     const cat = Object.values(translations).find((t) => t && t.category)?.category;
-    if (cat && (POST_CATEGORIES as readonly string[]).includes(cat)) {
+    const allowed: readonly string[] = boardCode === "faq" ? FAQ_CATEGORIES : POST_CATEGORIES;
+    if (cat && allowed.includes(cat)) {
       await conn.execute(
         "UPDATE posts SET category = ? WHERE board_code = ? AND slug = ?",
         [cat, boardCode, slug],

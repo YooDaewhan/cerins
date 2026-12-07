@@ -388,6 +388,21 @@ export default function PostEditorClient({
               <span>사이트에 공개</span>
             </label>
           </Field>
+          {listSlug === "faqs" && (
+            <Field label="분야 (Lĩnh vực)">
+              <select
+                value={["cr", "eac", "ce", "general"].includes(form.category) ? form.category : "general"}
+                onChange={(e) => update({ category: e.target.value })}
+                className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
+              >
+                <option value="cr">CR 마크 · Dấu CR</option>
+                <option value="eac">EAC 마크 · Dấu EAC</option>
+                <option value="ce">CE 마크 · Dấu CE</option>
+                <option value="general">일반 · Câu Hỏi Chung</option>
+              </select>
+              <p className="text-[11px] text-gray-400 mt-1">모든 언어판에 같은 분야가 적용됩니다.</p>
+            </Field>
+          )}
           {listSlug === "posts" && (
             <Field label="분류 (Loại tin)">
               <select

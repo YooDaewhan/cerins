@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { headers } from "next/headers";
 import { SITE_URL } from "@/src/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -15,9 +16,10 @@ export const metadata: Metadata = {
     "CERINS provides professional certification, inspection, documentation, project management and customs brokerage services for companies entering global markets.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = (await headers()).get("x-locale") || "ko";
   return (
-    <html className={`${inter.variable} h-full`} suppressHydrationWarning>
+    <html lang={lang} className={`${inter.variable} h-full`} suppressHydrationWarning>
       <head>
         {/* Light mode only (dark mode retired 18/11/2026). */}
         <script

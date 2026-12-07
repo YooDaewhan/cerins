@@ -24,15 +24,20 @@ function isStandalone(pathname: string): boolean {
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Ngôn ngữ trang -> header x-locale, để layout gốc ghi <html lang="..">
+  const headers = new Headers(request.headers);
+  const seg = pathname.split("/")[1] ?? "";
+  headers.set("x-locale", hasLocalePrefix(pathname) ? seg : DEFAULT_LOCALE);
+
   if (hasLocalePrefix(pathname) || isStandalone(pathname)) {
-    return NextResponse.next();
+    return NextResponse.next({ request: { headers } });
   }
 
   // Rewrite "/about" → "/ko/about" (URL bar keeps "/about").
   const rewritten = pathname === "/" ? `/${DEFAULT_LOCALE}` : `/${DEFAULT_LOCALE}${pathname}`;
   const url = request.nextUrl.clone();
   url.pathname = rewritten;
-  return NextResponse.rewrite(url);
+  return NextResponse.rewrite(url, { request: { headers } });
 }
 
 export const config = {

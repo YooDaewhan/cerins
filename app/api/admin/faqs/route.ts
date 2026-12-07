@@ -50,6 +50,7 @@ function validateTranslation(
       author: t.author ?? null,
       is_published: t.is_published !== false,
       published_at,
+      category: t.category === "cr" || t.category === "eac" || t.category === "ce" ? t.category : "general",
     },
   };
 }
