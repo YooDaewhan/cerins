@@ -256,7 +256,7 @@ export function AboutAccreditation({ locale }: { locale: LocaleCode }) {
                 )}
                 {c.site && (
                   <a href={c.site} target="_blank" rel="noopener noreferrer" className="ab-more">
-                    {c.site.replace(/^https?:\/\/(www\.)?/, "")} ↗
+                    {c.siteLabel ?? c.site.replace(/^https?:\/\/(www\.)?/, "")} ↗
                   </a>
                 )}
                 {c.certificate && (

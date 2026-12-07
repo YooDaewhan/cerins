@@ -63,14 +63,16 @@ export const ACCR_CARDS: {
   certificate?: string; // PDF link — button hidden until a file is set
   /** Official website of the accrediting / recognizing organisation */
   site?: string;
+  /** Text shown for the link when `site` is a deep link (default: domain of `site`) */
+  siteLabel?: string;
 }[] = [
   { group: "cert", logo: "/accreditation/eac.png", std: "GOST / ISO/IEC 17065", countries: ["ru", "kz"] },
   { group: "cert", badge: "GOST UZ", std: "GOST", countries: ["uz"] },
   { group: "cert", badge: "LAB", std: "GOST / ISO/IEC 17025", countries: ["kz", "uz"] },
   { group: "cert", badge: "ISE", countries: ["kz"] },
-  { group: "insp", logo: "/accreditation/anab.png", std: "ANAB – ISO/IEC 17020:2012", countries: ["kr", "cn", "vn"], site: "https://anab.ansi.org" },
-  { group: "insp", logo: "/accreditation/tic-council.png", std: "TIC Council", countries: ["all"], site: "https://www.tic-council.org" },
-  { group: "insp", logo: "/accreditation/dgft.png", countries: ["vn", "ru", "cn", "in"], site: "https://www.dgft.gov.in" },
+  { group: "insp", logo: "/accreditation/anab.png", std: "ANAB – ISO/IEC 17020:2012", countries: ["kr", "cn", "vn"], site: "https://search.anab.org/public/organization_files/CERINS-Co-Ltd-Cert-and-Scope-File-08-05-2026_1785963654.pdf", siteLabel: "anab.ansi.org" },
+  { group: "insp", logo: "/accreditation/tic-council.png", std: "TIC Council", countries: ["all"], site: "https://www.tic-council.org/membership/members-directory", siteLabel: "tic-council.org" },
+  { group: "insp", logo: "/accreditation/dgft.png", countries: ["vn", "ru", "cn", "in"], site: "https://www.dgft.gov.in/CP/?opt=psia", siteLabel: "dgft.gov.in" },
   { group: "insp", logo: "/accreditation/iei.png", countries: ["kr"], site: "https://www.ieindia.org" },
 ];
 
