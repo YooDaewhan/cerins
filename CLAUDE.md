@@ -128,18 +128,17 @@ GitHub (`v3`) ở `d7c1743` = **0116** (server đã cài đến 0116, kiểm tra
 3-ho-so-thi-truong\moi-*-vi.png`, nguồn `noi-dung/*-vi.html`). Brian đã chốt: bỏ "Thời gian thực hiện 1–2 tuần" (không căn cứ); trang GOST-K ghi thử nghiệm + cấp chứng nhận do CERINS Kazakhstan (KZ.T.02.1865, KZ.O.02.0329) là đúng; GOST R CERINS vẫn làm.
 - [ ] **Lưu đồ 3 trang TR CU / GOST-R / GOST-K (kiểu `steps arrow`, `steps`, `steps timeline`): Brian thấy "quê" – làm tạm, 08/12 làm lại kiểu lưu đồ đẹp hơn (tham khảo mẫu Canva như 0106/0107), gửi mockup trước.**
 - [ ] 0123 trang CE: sửa nội dung (bỏ GPSR, PPE loại II–III, "máy chưa hoàn chỉnh", "hài hòa", 2019/1020, đào tạo bỏ "2–3 giờ"), dịch đủ RU/KK/JA; banner = `D:\Hinh website\EU.jpg` (mockup `banner-ce-eu.png`) – chờ duyệt.
-- [ ] Bỏ dòng "Certification · <nước>" trên banner: chỉ CE hay mọi trang con Chứng Nhận – chờ Brian.
+- [ ] Bỏ dòng chữ nhỏ trên tiêu đề banner (prop `breadcrumb` của PageHero: "Certification · <nước>", "About", "FAQ", "Services", Liên Hệ, Tìm Kiếm…): Brian 07/12 "bỏ hết ở các trang" → bỏ ở mọi trang con (sửa PageHero không hiện breadcrumb). Làm 08/12, mockup trước.
 - [x] 0124 tiêu đề 3 bài Kiến Thức – đã cài, kiểm tra 07/12.
 - [ ] Dịch 3 trang TR CU / GOST-R / GOST-K: EN xong (`D:\cerins-web-mockup
 3-ho-so-thi-truong
 oi-dung\*-en.html`), còn KO/RU/KK/ZH/JA – làm 08/12.
-- [ ] 0120 catalog 30 năm (câu ZH "+100 知名客户").
+- [ ] 0120 catalog 30 năm: Brian trả lời "catalog… kg nhé" (07/12) – hiểu là KHÔNG giữ "+100 知名客户" ở bản ZH; xác nhận lại với Brian có cài catalog không.
 
 **Nhật ký 06/12/2026 – mai làm tiếp:**
 - [x] 0098 + 0099 đã cài, đã kiểm tra 06/12 (bảng không còn tràn ở 390px). Nếu Brian báo bảng nào còn xấu thì xem: dải Tầm Nhìn/Đạo Đức; bảng ở `/certification/{russia,kazakhstan,vietnam,europe,china,indiacerti}`, `russia-gost-r`, `kazakhstan-gost-k`, `uzbekistan-gust-uz`, `vietnm-cr-methods`, `europe/cemark`, tin tức có bảng (máy tính + điện thoại 390px); banner Giới Thiệu cao hơn.
 - [ ] Trang Công Nhận Và Chỉ Định: chờ ảnh banner + logo GOST UZ / LAB / ISE (đang dùng biểu tượng tạm, `ACCR_ICON` trong `AboutSections.tsx`).
 - [ ] Ảnh Tầm Nhìn (about2/1.jpg) có chữ tiếng Anh in sẵn – thay nếu Brian có ảnh không chữ.
-- [ ] Chữ nhỏ màu hồng trên tiêu đề banner các trang con khác (Liên Hệ, Hỏi Đáp…) – hỏi Brian có bỏ không.
 - [ ] Ảnh Ethics/1.jpg (đám mây chữ) không dùng – nền trắng, không hợp banner.
 - [ ] Video Giáng Sinh tự hiện 20–26/12 – kiểm tra ngày 20/12.
 - [ ] Catalog PDF bản vi trang 2 còn ghi "20+ năm".
