@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { splitNewsMedia } from "@/src/lib/newsContent";
+import { splitNewsMedia, knowledgeBody } from "@/src/lib/newsContent";
 import NewsGallery from "@/components/NewsGallery";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -75,7 +75,7 @@ export default async function NewsDetailPage({ params }: Props) {
 
   // Kiến Thức: mục lục từ các thẻ <h2>, thời gian đọc, bài liên quan
   const toc: { id: string; text: string }[] = [];
-  let body = gallery.body;
+  let body = isKnowledge ? knowledgeBody(item.content, item.title) : gallery.body;
   if (isKnowledge) {
     let n = 0;
     body = body.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs: string, inner: string) => {
@@ -83,8 +83,8 @@ export default async function NewsDetailPage({ params }: Props) {
       const id = `muc-${n}`;
       const text = inner.replace(/<[^>]+>/g, "").trim();
       if (text) toc.push({ id, text });
-      const cleaned = attrs.replace(/\sid=["'][^"']*["']/i, "");
-      return `<h2 id="${id}"${cleaned}>${inner}</h2>`;
+      const cleaned = attrs.replace(/\s(id|data-n)=["'][^"']*["']/gi, "");
+      return `<h2 id="${id}" data-n="${String(n).padStart(2, "0")}"${cleaned}>${inner}</h2>`;
     });
   }
   const minutes = isKnowledge ? readingMinutes(item.content, code) : 0;
@@ -113,6 +113,137 @@ export default async function NewsDetailPage({ params }: Props) {
   const relCat = (c?: string) =>
     c === "regulation" ? nt.catRegulation : c === "other" ? nt.catOther : c === "knowledge" ? u.catKnowledge : nt.catCompany;
   const cta = (item.cta ?? "").trim();
+
+  const heroImg =
+    item.thumbnail || gallery.media.find((m) => m.kind === "img")?.src || "";
+
+  const relatedSection = related.length > 0 && (
+    <section className="mt-10">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-lg font-bold text-[#13233f]">{isKnowledge ? u.related : u.relatedNews}</h2>
+        <Link
+          href={buildLocalizedPath(code, isKnowledge ? "/news?cat=knowledge" : "/news")}
+          className="rounded-full border border-[#13233f] bg-white px-4 py-1.5 text-sm font-medium text-[#13233f] hover:bg-[#13233f] hover:text-white transition-colors"
+        >
+          {u.viewAll} ›
+        </Link>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {related.map((r) => {
+          const img = r.thumbnail || splitNewsMedia(r.content, r.title, r.thumbnail).media.find((m) => m.kind === "img")?.src;
+          const rm = marketLabel(r.market, code);
+          return (
+            <Link
+              key={r.id}
+              href={buildLocalizedPath(code, `/news/${r.slug}`)}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[#dde0e6] bg-white transition-shadow hover:shadow-[0_8px_24px_rgba(19,35,63,0.12)]"
+            >
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#4C4C3C]">
+                {img ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/cerins_logo.png" alt="" className="h-9 w-auto rounded-full bg-white px-2 py-1" />
+                  </div>
+                )}
+              </div>
+              <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E2014C]">
+                  {isKnowledge ? kindLabel(r.kind, code) || u.catKnowledge : relCat(r.category)}
+                  {!isKnowledge && rm ? ` · ${rm}` : ""}
+                </span>
+                <span className="mt-1 text-sm font-semibold leading-snug text-[#13233f] line-clamp-2">{r.title}</span>
+                <span className="mt-auto pt-2 text-xs text-gray-400">{fmtNewsDate(r.published_at, code)}</span>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+
+  const ctaSection = cta && (
+    <section data-own-cta className="bg-(--cta-bg) text-white">
+      {/* Ẩn thanh chung ở footer khi bài có thanh "CERINS đồng hành" riêng */}
+      <style>{"footer .footer-cta{display:none}"}</style>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="max-w-3xl">
+          <div className="text-xs font-semibold text-white/60 mb-1">{siteText(code).footer.readyToStart}</div>
+          <h3 className="text-xl sm:text-2xl font-bold text-[#c9a84c]">{u.ctaTitle}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-white/85 whitespace-pre-line text-justify">{cta}</p>
+        </div>
+        <ContactButton
+          label={common.getQuote}
+          className="shrink-0 self-start md:self-center whitespace-nowrap px-6 py-3 rounded-full bg-(--brand) text-white text-sm font-bold hover:opacity-90 transition-opacity"
+        />
+      </div>
+    </section>
+  );
+
+  // Kiến Thức: banner ảnh + mục lục cố định bên trái (CSS .kn-* trong globals.css)
+  if (isKnowledge) {
+    const tocList = toc.map((h) => (
+      <li key={h.id}>
+        <a href={`#${h.id}`}>{h.text}</a>
+      </li>
+    ));
+    return (
+      <div className="bg-white">
+        <header className="kn-hero" style={heroImg ? { backgroundImage: `url("${heroImg}")` } : undefined}>
+          <div>
+            <nav className="kn-crumb">
+              <Link href={buildLocalizedPath(code, "/")}>{u.home}</Link>
+              <span>/</span>
+              <Link href={buildLocalizedPath(code, "/news")}>{u.news}</Link>
+              <span>/</span>
+              <Link href={buildLocalizedPath(code, "/news?cat=knowledge")}>{u.catKnowledge}</Link>
+            </nav>
+            <div className="kn-tags">
+              <span className="k">{u.catKnowledge}</span>
+              {kindLabel(item.kind, code) && <span>{kindLabel(item.kind, code)}</span>}
+              {myTopics.map((x) => (
+                <span key={x}>#{x}</span>
+              ))}
+            </div>
+            <h1>{item.title}</h1>
+            {item.summary && <p className="sum">{item.summary}</p>}
+            <div className="kn-meta">
+              <span><b>{author}</b></span>
+              <span>{fmtNewsDate(item.published_at, code)}</span>
+              {minutes > 0 && <span>{u.minRead(minutes)}</span>}
+            </div>
+          </div>
+        </header>
+        <div className="kn-wrap">
+          {toc.length >= 2 ? (
+            <aside className="kn-toc">
+              <div className="t">{u.toc}</div>
+              <ol>{tocList}</ol>
+            </aside>
+          ) : (
+            <div />
+          )}
+          <div className="kn-main">
+            {toc.length >= 2 && (
+              <details className="kn-mtoc">
+                <summary>{u.toc}</summary>
+                <ol>{tocList}</ol>
+              </details>
+            )}
+            <div
+              lang={code}
+              className={`post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-700 leading-relaxed text-base`}
+              dangerouslySetInnerHTML={{ __html: body }}
+            />
+            {relatedSection}
+          </div>
+        </div>
+        {ctaSection}
+      </div>
+    );
+  }
 
   return (
     <div className="bg-white">
@@ -201,71 +332,10 @@ export default async function NewsDetailPage({ params }: Props) {
           </div>
         </article>
 
-        {related.length > 0 && (
-          <section className="mt-10">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-[#13233f]">{isKnowledge ? u.related : u.relatedNews}</h2>
-              <Link
-                href={buildLocalizedPath(code, isKnowledge ? "/news?cat=knowledge" : "/news")}
-                className="rounded-full border border-[#13233f] bg-white px-4 py-1.5 text-sm font-medium text-[#13233f] hover:bg-[#13233f] hover:text-white transition-colors"
-              >
-                {u.viewAll} ›
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {related.map((r) => {
-                const img = r.thumbnail || splitNewsMedia(r.content, r.title, r.thumbnail).media.find((m) => m.kind === "img")?.src;
-                const rm = marketLabel(r.market, code);
-                return (
-                  <Link
-                    key={r.id}
-                    href={buildLocalizedPath(code, `/news/${r.slug}`)}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-[#dde0e6] bg-white transition-shadow hover:shadow-[0_8px_24px_rgba(19,35,63,0.12)]"
-                  >
-                    <div className="relative aspect-[16/9] overflow-hidden bg-[#4C4C3C]">
-                      {img ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-                      ) : (
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src="/cerins_logo.png" alt="" className="h-9 w-auto rounded-full bg-white px-2 py-1" />
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E2014C]">
-                        {isKnowledge ? kindLabel(r.kind, code) || u.catKnowledge : relCat(r.category)}
-                        {!isKnowledge && rm ? ` · ${rm}` : ""}
-                      </span>
-                      <span className="mt-1 text-sm font-semibold leading-snug text-[#13233f] line-clamp-2">{r.title}</span>
-                      <span className="mt-auto pt-2 text-xs text-gray-400">{fmtNewsDate(r.published_at, code)}</span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        )}
+        {relatedSection}
       </div>
 
-      {cta && (
-        <section data-own-cta className="bg-(--cta-bg) text-white">
-          {/* Ẩn thanh chung ở footer khi bài có thanh "CERINS đồng hành" riêng */}
-          <style>{"footer .footer-cta{display:none}"}</style>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div className="max-w-3xl">
-              <div className="text-xs font-semibold text-white/60 mb-1">{siteText(code).footer.readyToStart}</div>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#c9a84c]">{u.ctaTitle}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/85 whitespace-pre-line text-justify">{cta}</p>
-            </div>
-            <ContactButton
-              label={common.getQuote}
-              className="shrink-0 self-start md:self-center whitespace-nowrap px-6 py-3 rounded-full bg-(--brand) text-white text-sm font-bold hover:opacity-90 transition-opacity"
-            />
-          </div>
-        </section>
-      )}
+      {ctaSection}
     </div>
   );
 }

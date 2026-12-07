@@ -144,3 +144,8 @@ export function splitNewsMedia(
   if (media.length === 0 && thumbnail) media.push({ kind: "img", src: thumbnail, alt: title });
   return { media, body };
 }
+
+/** Kiến Thức: body text with photos kept where the author placed them (no gallery). */
+export function knowledgeBody(html: string, title: string): string {
+  return normalizeNewsContent((html || "").replace(CONTACT_P, ""), title).replace(/<div class="cta">\s*<\/div>/g, "");
+}
