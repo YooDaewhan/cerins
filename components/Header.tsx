@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { siteText, mobileNavText, CERT_TYPE_HREF } from "@/src/lib/siteText";
+import { siteText, mobileNavText, CERT_TYPE_HREF, COMING_SOON_HREF, comingSoonLabel } from "@/src/lib/siteText";
 import MobileNav from "@/components/MobileNav";
 import { useState, useRef, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -326,6 +326,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                                       className="whitespace-nowrap border-l-2 border-transparent px-5 py-2.5 text-sm font-medium text-(--dd-fg) transition-colors duration-200 hover:border-(--brand) hover:bg-(--dd-hover) hover:text-(--brand)"
                                     >
                                       {child.label}
+                                      {COMING_SOON_HREF.test(child.href) && <span className="soon-tag">{comingSoonLabel(locale)}</span>}
                                     </MenuLink>
                                   ))}
                                 </div>

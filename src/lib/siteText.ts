@@ -1036,3 +1036,12 @@ export function mobileNavText(locale: LocaleCode): MobileNavText {
 
 /** Nhóm "Theo Loại Dịch Vụ" trong menu Chứng Nhận: nhóm có link chứa product-certification hoặc management-systems (chưa có trang thì link "#management-systems" = chữ mờ). */
 export const CERT_TYPE_HREF = /(product-certification|management-systems)/;
+
+/** Dịch vụ chưa mở (Logistics Và Đại Lý Hải Quan): nhãn "Sắp Ra Mắt" ở menu và thẻ trang chủ. */
+export const COMING_SOON_HREF = /\/services\/logistics-customs-brokerage\/?$/;
+const COMING_SOON_LABEL: Record<LocaleCode, string> = {
+  vi: "Sắp Ra Mắt", en: "Coming Soon", ko: "준비 중", ru: "Скоро", kk: "Жақында", zh: "即将开放", ja: "準備中",
+};
+export function comingSoonLabel(locale: LocaleCode): string {
+  return COMING_SOON_LABEL[locale] ?? COMING_SOON_LABEL.en;
+}

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { LocaleCode, MenuNode } from "@/src/lib/types";
-import { mobileNavText, CERT_TYPE_HREF } from "@/src/lib/siteText";
+import { mobileNavText, CERT_TYPE_HREF, COMING_SOON_HREF, comingSoonLabel } from "@/src/lib/siteText";
 import { SOCIAL_CONNECT_LABEL } from "@/src/lib/social";
 import { buildLocalizedPath } from "@/src/lib/i18n";
 import { openContact } from "@/components/ContactModal";
@@ -130,6 +130,7 @@ export default function MobileNav({
         {item.children.map((c) => (
           <SheetLink key={c.id} href={c.href} className="mn-chip" onGo={go}>
             {c.label}
+            {COMING_SOON_HREF.test(c.href) && <span className="soon-tag">{comingSoonLabel(locale)}</span>}
           </SheetLink>
         ))}
       </div>

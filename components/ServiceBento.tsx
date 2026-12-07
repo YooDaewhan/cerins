@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import type { LocaleCode } from "@/src/lib/types";
 import { buildLocalizedPath } from "@/src/lib/i18n";
-import { siteText } from "@/src/lib/siteText";
+import { siteText, COMING_SOON_HREF, comingSoonLabel } from "@/src/lib/siteText";
 
 // Ảnh từng thẻ dịch vụ (public/images/services, Brian chọn 03/12/2026). Lập Hồ Sơ và Quản Lý Dự Án giữ ảnh cũ.
 const IMAGES = {
@@ -35,6 +35,7 @@ interface BentoItem {
   image: string;
   video?: string;
   big?: boolean;
+  soon?: string;
 }
 
 const cert = (
@@ -108,7 +109,7 @@ const ITEMS: Omit<BentoItem, "title" | "eyebrow" | "description">[] = [
   },
   {
     id: "customs",
-    href: "/services/project-management-custom-brokerage",
+    href: "/services/logistics-customs-brokerage",
     className: "lg:col-span-1 lg:row-span-1",
     icon: ship,
     image: IMAGES.customs,
@@ -208,6 +209,7 @@ function SmallCard({ item, index }: { item: BentoItem; index: number }) {
         <div className="relative flex flex-col flex-1 p-5">
           <span className="text-[10px] font-semibold tracking-[0.12em] text-(--brand) uppercase mb-2">
             {item.eyebrow}
+            {item.soon && <span className="soon-tag">{item.soon}</span>}
           </span>
           <h3 className="text-base lg:text-lg font-semibold text-(--on-brand) mb-1.5 tracking-tight leading-snug">
             {item.title}
@@ -232,6 +234,7 @@ export default function ServiceBento({ locale }: { locale: LocaleCode }) {
     ...it,
     ...t.items[it.id],
     href: buildLocalizedPath(locale, it.href),
+    soon: COMING_SOON_HREF.test(it.href) ? comingSoonLabel(locale) : undefined,
   }));
   return (
     <section className="relative w-full h-full overflow-hidden text-(--on-brand)">
