@@ -8,6 +8,7 @@ import {
   getEnabledLocales,
   getPageWithTranslation,
   listPagesByTemplateRaw,
+  LOCALE_ONLY_PAGES,
 } from "@/src/lib/mockRepository";
 import { isLanding, prepareLanding, splitCertLead } from "@/src/lib/certLead";
 import { landingText, siteText } from "@/src/lib/siteText";
@@ -26,7 +27,11 @@ export async function generateStaticParams() {
     listPagesByTemplateRaw("simple"),
   ]);
   const codes = locales.map((l) => l.code);
-  return pages.flatMap((p) => codes.map((locale) => ({ locale, slug: p.slug })));
+  return pages.flatMap((p) =>
+    codes
+      .filter((locale) => !LOCALE_ONLY_PAGES[p.slug] || LOCALE_ONLY_PAGES[p.slug].includes(locale as LocaleCode))
+      .map((locale) => ({ locale, slug: p.slug })),
+  );
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -39,7 +44,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: page.translation.meta_description,
     alternates: {
       languages: Object.fromEntries(
-        (await getAlternateUrls(slug)).map((a) => [a.locale, a.url]),
+        (await getAlternateUrls(slug))
+          .filter((a) => !LOCALE_ONLY_PAGES[slug] || LOCALE_ONLY_PAGES[slug].includes(a.locale as LocaleCode))
+          .map((a) => [a.locale, a.url]),
       ),
     },
   };
@@ -50,6 +57,7 @@ export default async function StandalonePage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
 
+  if (LOCALE_ONLY_PAGES[slug] && !LOCALE_ONLY_PAGES[slug].includes(code)) notFound();
   const page = await getPageWithTranslation(slug, code);
   if (!page || page.page.template !== "simple") notFound();
   const { lead, rest } = splitCertLead(page.translation.content);
@@ -85,6 +93,7 @@ export default async function StandalonePage({ params }: Props) {
         title={page.translation.title}
         subtitle={page.translation.subtitle}
         image={page.translation.hero_image}
+        tall={slug === "certificate-verification" || slug === "complaints-appeals"}
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col lg:flex-row gap-8 items-start">
         <div className="flex-1 min-w-0">

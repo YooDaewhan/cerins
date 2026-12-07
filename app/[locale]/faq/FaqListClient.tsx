@@ -29,15 +29,19 @@ const CHIP: Record<LocaleCode, string> = {
   vi: "Hỏi & Đáp",
 };
 
-const COUNT: Record<LocaleCode, (n: number) => string> = {
-  ko: (n) => `질문 ${n}개 · 질문을 클릭하면 답변을 볼 수 있습니다`,
-  en: (n) => `${n} questions · click a question to see the answer`,
-  ja: (n) => `質問 ${n}件 · 質問をクリックすると回答が表示されます`,
-  zh: (n) => `${n} 个问题 · 点击问题查看答案`,
-  ru: (n) => `Вопросов: ${n} · нажмите на вопрос, чтобы увидеть ответ`,
-  kk: (n) => `Сұрақтар: ${n} · жауапты көру үшін сұрақты басыңыз`,
-  vi: (n) => `${n} câu hỏi · bấm vào câu hỏi để xem câu trả lời`,
+// Lĩnh vực câu hỏi (cột posts.category của bảng FAQ). Trống = câu hỏi chung.
+const CATS = ["cr", "eac", "ce", "general"] as const;
+type Cat = (typeof CATS)[number];
+const CAT_LABEL: Record<LocaleCode, Record<"all" | Cat, string>> = {
+  vi: { all: "Tất Cả", cr: "Dấu CR", eac: "Dấu EAC", ce: "Dấu CE", general: "Câu Hỏi Chung" },
+  en: { all: "All", cr: "CR mark", eac: "EAC mark", ce: "CE mark", general: "General" },
+  ko: { all: "전체", cr: "CR 마크", eac: "EAC 마크", ce: "CE 마크", general: "일반" },
+  ru: { all: "Все", cr: "Знак CR", eac: "Знак EAC", ce: "Знак CE", general: "Общие вопросы" },
+  kk: { all: "Барлығы", cr: "CR белгісі", eac: "EAC белгісі", ce: "CE белгісі", general: "Жалпы сұрақтар" },
+  zh: { all: "全部", cr: "CR 标志", eac: "EAC 标志", ce: "CE 标志", general: "一般问题" },
+  ja: { all: "すべて", cr: "CRマーク", eac: "EACマーク", ce: "CEマーク", general: "一般" },
 };
+const catOf = (c?: string | null): Cat => (CATS as readonly string[]).includes(c ?? "") ? (c as Cat) : "general";
 
 export interface FaqListRow {
   id: number;
@@ -45,6 +49,7 @@ export interface FaqListRow {
   title: string;
   summary: string;
   content: string;
+  category?: string | null;
   published_at: string;
   author: string;
 }
@@ -61,20 +66,38 @@ function localized(path: string, locale: LocaleCode): string {
 
 export default function FaqListClient({ rows, locale }: FaqListClientProps) {
   const [page, setPage] = useState(1);
+  const [cat, setCat] = useState<"all" | Cat>("all");
   const [openId, setOpenId] = useState<number | null>(rows[0]?.id ?? null);
-  const totalPages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
+  const present = CATS.filter((c) => rows.some((r) => catOf(r.category) === c));
+  const shown = cat === "all" ? rows : rows.filter((r) => catOf(r.category) === cat);
+  const totalPages = Math.max(1, Math.ceil(shown.length / PER_PAGE));
   const start = (page - 1) * PER_PAGE;
-  const items = rows.slice(start, start + PER_PAGE);
+  const items = shown.slice(start, start + PER_PAGE);
+  const pick = (c: "all" | Cat) => {
+    setCat(c);
+    setPage(1);
+    const first = c === "all" ? rows[0] : rows.find((r) => catOf(r.category) === c);
+    setOpenId(first?.id ?? null);
+  };
 
   return (
     <section className="qa-wrap">
       <div className="qa-head">
         <span className="qa-chip">{CHIP[locale]}</span>
-        <p className="qa-count">{COUNT[locale](rows.length)}</p>
         <Link href={localized("/contact", locale)} className="qa-contact">
           {CONTACT_LABEL[locale]} →
         </Link>
       </div>
+
+      {present.length > 1 && (
+        <div className="qa-tabs" role="tablist">
+          {(["all", ...present] as const).map((c) => (
+            <button key={c} type="button" role="tab" aria-selected={cat === c} className={"qa-tab" + (cat === c ? " on" : "")} onClick={() => pick(c)}>
+              {CAT_LABEL[locale][c]}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="qa-list">
         {items.map((item) => {

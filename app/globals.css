@@ -2049,3 +2049,8 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 @media (max-width: 640px) { .post-content .cp-flow::before { left: 19px; } .post-content .cp-flow > li { grid-template-columns: 40px 1fr; gap: 12px; } .post-content .cp-flow .n { width: 40px; height: 40px; font-size: 18px; box-shadow: 0 0 0 4px #fff; } }
 .qa-detail .qa-sum { cursor: default; margin-top: 0; margin-bottom: 0; }
 .qa-detail .qa-sum { grid-template-columns: 1fr; }
+/* Hỏi Đáp: chọn lĩnh vực (0114) */
+.qa-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 22px; }
+.qa-tab { border: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: #0a1f44; background: #f3f1ec; padding: 8px 16px; border-radius: 999px; transition: background .15s, color .15s; }
+.qa-tab:hover { background: #e9e5dc; }
+.qa-tab.on { background: var(--brand); color: #fff; }

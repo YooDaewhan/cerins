@@ -12,9 +12,11 @@ interface PageHeroProps {
   large?: boolean;
   /** Chỉ hiện tiêu đề: bỏ chữ nhỏ phía trên và dòng phụ (trang Giới Thiệu, 0097) */
   plain?: boolean;
+  /** Banner cao hơn, giữ chữ nhỏ và dòng phụ (trang Hỗ Trợ: Hỏi Đáp, Tra Cứu, Khiếu Nại – 0114) */
+  tall?: boolean;
 }
 
-export default async function PageHero({ title, subtitle: sub, breadcrumb: crumb, image, upper, large, plain }: PageHeroProps) {
+export default async function PageHero({ title, subtitle: sub, breadcrumb: crumb, image, upper, large, plain, tall }: PageHeroProps) {
   const subtitle = plain ? undefined : sub;
   const breadcrumb = plain ? undefined : crumb;
   const bg = image && image.length > 0 ? image : await getDefaultHeroImage();
@@ -54,7 +56,7 @@ export default async function PageHero({ title, subtitle: sub, breadcrumb: crumb
     <div
       className="relative flex items-center overflow-hidden"
       // 0099: trang Giới Thiệu (plain) cao hơn để ảnh banner rõ hơn.
-      style={plain ? { height: "clamp(220px, 34vh, 340px)" } : { height: "20vh", minHeight: "140px" }}
+      style={plain || tall ? { height: tall ? "clamp(240px, 38vh, 380px)" : "clamp(220px, 34vh, 340px)" } : { height: "20vh", minHeight: "140px" }}
     >
       {slides.length > 1 ? (
         <HeroSlides images={slides} />

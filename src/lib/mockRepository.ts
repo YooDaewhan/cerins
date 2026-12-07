@@ -318,9 +318,22 @@ export async function getMenus(locale: LocaleCode): Promise<MenuNode[]> {
       description: descMap.get(m.id) ?? null,
       href: getHref(m),
       children: build(m.id),
-    }));
+    })).filter((n) => !isHiddenForLocale(n.href, locale));
 
   return build(null);
+}
+
+// Trang chỉ áp dụng cho CERINS Việt Nam: ẩn khỏi menu và trả 404 ở các ngôn ngữ khác.
+// (Khiếu nại, kháng nghị công khai chỉ áp dụng cho hoạt động giám định, chứng nhận của CERINS VN.)
+export const LOCALE_ONLY_PAGES: Record<string, LocaleCode[]> = {
+  "complaints-appeals": ["vi", "en"],
+};
+
+export function isHiddenForLocale(href: string, locale: LocaleCode): boolean {
+  for (const [slug, locales] of Object.entries(LOCALE_ONLY_PAGES)) {
+    if (new RegExp(`/${slug}/?$`).test(href) && !locales.includes(locale)) return true;
+  }
+  return false;
 }
 
 // ── Posts ──────────────────────────────────────────────────────────────────

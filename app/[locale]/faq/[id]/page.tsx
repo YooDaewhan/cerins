@@ -52,6 +52,7 @@ export default async function FaqDetailPage({ params }: Props) {
         title={root?.translation.title ?? "FAQ"}
         subtitle={root?.translation.subtitle}
         breadcrumb="FAQ"
+        tall
         image={root?.translation.hero_image}
       />
 

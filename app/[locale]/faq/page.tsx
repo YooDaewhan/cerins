@@ -47,6 +47,7 @@ export default async function FaqListPage({ params }: Props) {
     title: p.title,
     summary: p.summary,
     content: p.content,
+    category: p.category ?? null,
     published_at: p.published_at,
     author: p.author ?? "CERINS",
   }));
@@ -57,6 +58,7 @@ export default async function FaqListPage({ params }: Props) {
         title={root.translation.title}
         subtitle={root.translation.subtitle}
         breadcrumb="FAQ"
+        tall
         image={root.translation.hero_image}
       />
       <FaqListClient rows={rows} locale={code} />
