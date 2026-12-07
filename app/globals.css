@@ -1975,3 +1975,77 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
   .kn-main .post-content .kt-cmp td:nth-child(3)::before { content: "EAC"; color: var(--kc); }
 }
 @media (max-width: 760px) { .kn-main .post-content { -webkit-hyphens: auto; hyphens: auto; } }
+
+/* ── Hỏi Đáp (0113): thẻ câu hỏi bo tròn; mở ra khung navy, bong bóng Q (viền trắng) + A (nền trắng) ── */
+.qa-wrap { max-width: 980px; margin: 0 auto; padding: 56px 20px 72px; }
+.qa-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 26px; }
+.qa-chip { background: #0a1f44; color: #f3c969; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; padding: 8px 16px; border-radius: 10px; }
+.qa-count { color: #6b7280; font-size: 14px; margin: 0; }
+.qa-contact { margin-left: auto; color: var(--brand); font-weight: 600; font-size: 14px; }
+.qa-contact:hover { text-decoration: underline; }
+.qa-list { display: grid; gap: 14px; }
+.qa { border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.06); transition: box-shadow .2s, background .2s; }
+.qa-sum { width: 100%; text-align: left; cursor: pointer; display: grid; grid-template-columns: 44px 1fr 28px; gap: 16px; align-items: center; padding: 18px 22px; background: none; border: 0; font: inherit; }
+.qa .qb { width: 44px; height: 44px; border-radius: 14px; background: #f3f1ec; color: #0a1f44; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+.qa .qt { font-weight: 600; color: #0a1f44; font-size: 16px; line-height: 1.45; }
+.qa .chev { width: 28px; height: 28px; border-radius: 50%; background: #f3f1ec; position: relative; transition: transform .2s; }
+.qa .chev::after { content: ""; position: absolute; left: 10px; top: 8px; width: 8px; height: 8px; border-right: 2px solid #0a1f44; border-bottom: 2px solid #0a1f44; transform: rotate(45deg); }
+.qa:hover:not(.open) { box-shadow: 0 2px 4px rgba(16,24,40,.08), 0 12px 28px rgba(16,24,40,.1); }
+.qa.open { background: radial-gradient(circle at 90% 0%, #1d3a70 0, #0a1f44 55%); box-shadow: 0 12px 36px rgba(10,31,68,.25); padding: 30px 34px 30px; }
+.qa.open .qa-sum { position: relative; grid-template-columns: 1fr 28px; border: 2px solid rgba(255,255,255,.55); border-radius: 20px; padding: 22px 22px 20px 38px; margin-right: 14%; width: 86%; }
+.qa.open .qb { position: absolute; left: -14px; top: -16px; width: 46px; height: 46px; background: var(--brand); color: #fff; font-size: 22px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.qa.open .qt { color: #fff; font-size: 17px; }
+.qa.open .chev { background: rgba(255,255,255,.15); transform: rotate(180deg); }
+.qa.open .chev::after { border-color: #fff; }
+.qa-body { padding-top: 30px; }
+.bub { position: relative; border-radius: 20px; line-height: 1.6; }
+.bub .badge { position: absolute; top: -16px; width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.bub.a { background: #fff; color: #1f2937; margin-left: 14%; padding: 24px 30px 20px 26px; }
+.bub.a .badge { right: -14px; background: #f3c969; color: #0a1f44; }
+.bub.a::after { content: ""; position: absolute; left: 40px; top: -10px; width: 20px; height: 20px; background: #fff; transform: rotate(45deg); border-radius: 3px; }
+.bub.a .post-content { font-size: 15px; text-align: justify; }
+.bub.a .post-content > :first-child { margin-top: 0; }
+.bub.a .post-content p { margin: 0 0 .6em; }
+.bub.a .post-content h2, .bub.a .post-content h3 { font-size: 16px; color: #0a1f44; margin: 1em 0 .4em; }
+.bub.a .post-content ul { margin: .4em 0 .8em; }
+[data-mode="dark"] .qa:not(.open) { background: #0d2550; }
+[data-mode="dark"] .qa:not(.open) .qt { color: #e6ebf5; }
+@media (max-width: 640px) {
+  .qa.open { padding: 26px 16px 20px; }
+  .qa.open .qa-sum { margin-right: 0; width: 100%; padding: 20px 16px 16px 30px; }
+  .bub.a { margin-left: 0; padding: 22px 18px 16px; }
+  .qa.open .qb, .bub .badge { width: 38px; height: 38px; font-size: 18px; }
+  .qa-sum { grid-template-columns: 38px 1fr 24px; gap: 12px; padding: 14px 16px; }
+  .qa .qb { width: 38px; height: 38px; }
+  .qa-contact { margin-left: 0; }
+}
+
+/* ── Tra Cứu Chứng Chỉ (0113): khung cổng tra cứu trực tuyến (VI/EN) ── */
+.post-content .cv-portal { display: grid; grid-template-columns: 56px 1fr auto; gap: 18px; align-items: center; margin: 0 0 34px; padding: 22px 24px; border-radius: 18px; background: radial-gradient(circle at 90% 0%, #1d3a70 0, #0a1f44 60%); color: #fff; box-shadow: 0 12px 32px rgba(10,31,68,.22); }
+.post-content .cv-portal .cv-ic { width: 56px; height: 56px; border-radius: 16px; background: #f3c969; color: #0a1f44; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.post-content .cv-portal b { display: block; font-size: 18px; color: #fff; margin-bottom: 4px; }
+.post-content .cv-portal p { margin: 0; color: rgba(255,255,255,.85); font-size: 14.5px; line-height: 1.55; text-align: left; }
+.post-content .cv-portal a.cv-btn { background: var(--brand); color: #fff; font-weight: 700; padding: 12px 20px; border-radius: 12px; white-space: nowrap; text-decoration: none; }
+.post-content .cv-portal a.cv-btn:hover { filter: brightness(1.1); }
+@media (max-width: 640px) { .post-content .cv-portal { grid-template-columns: 48px 1fr; } .post-content .cv-portal .cv-ic { width: 48px; height: 48px; } .post-content .cv-portal a.cv-btn { grid-column: 1 / -1; text-align: center; } }
+
+/* ── Khiếu Nại (0113): lưu đồ dọc 8 bước theo Phụ lục A PR-VN-GEN-QU-018 ── */
+.post-content .cp-flow { list-style: none; margin: 28px 0 22px; padding: 0; position: relative; }
+.post-content .cp-flow::before { content: ""; position: absolute; left: 25px; top: 20px; bottom: 40px; width: 2px; background: repeating-linear-gradient(#c9ced8 0 6px, transparent 6px 12px); }
+.post-content .cp-flow > li { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 18px; margin: 0 0 16px; padding: 0; }
+.post-content .cp-flow > li::before { display: none; }
+.post-content .cp-flow .n { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px #fff, 0 6px 16px rgba(200,16,46,.3); }
+.post-content .cp-flow > li > div { background: #f7f6f3; border-radius: 16px; padding: 14px 18px; }
+.post-content .cp-flow b { display: block; color: #0a1f44; font-size: 16.5px; margin: 2px 0 4px; }
+.post-content .cp-flow p { margin: 0 0 .5em; text-align: justify; line-height: 1.6; }
+.post-content .cp-flow p:last-child { margin: 0; }
+.post-content .cp-flow strong { color: var(--brand); }
+.post-content .cp-flow li.hl > div { background: #0a1f44; }
+.post-content .cp-flow li.hl b { color: #f3c969; }
+.post-content .cp-flow li.hl p { color: rgba(255,255,255,.9); }
+.post-content .cp-flow li.hl .n { background: #f3c969; color: #0a1f44; box-shadow: 0 0 0 6px #fff, 0 6px 16px rgba(243,201,105,.45); }
+.post-content .cp-note { font-size: 14px; color: #6b7280; border-top: 1px solid #ece8e2; padding-top: 14px; }
+.post-content .cp-note a { font-weight: 700; color: var(--brand); margin-left: 6px; white-space: nowrap; }
+@media (max-width: 640px) { .post-content .cp-flow::before { left: 19px; } .post-content .cp-flow > li { grid-template-columns: 40px 1fr; gap: 12px; } .post-content .cp-flow .n { width: 40px; height: 40px; font-size: 18px; box-shadow: 0 0 0 4px #fff; } }
+.qa-detail .qa-sum { cursor: default; margin-top: 0; margin-bottom: 0; }
+.qa-detail .qa-sum { grid-template-columns: 1fr; }

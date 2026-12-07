@@ -46,6 +46,7 @@ export default async function FaqListPage({ params }: Props) {
     slug: p.slug,
     title: p.title,
     summary: p.summary,
+    content: p.content,
     published_at: p.published_at,
     author: p.author ?? "CERINS",
   }));

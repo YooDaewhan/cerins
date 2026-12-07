@@ -6,7 +6,7 @@ import Pagination from "@/components/Pagination";
 import type { LocaleCode } from "@/src/lib/types";
 
 const DEFAULT_LOCALE: LocaleCode = "ko";
-const PER_PAGE = 5;
+const PER_PAGE = 10;
 
 // 찾는 답이 없을 때 /contact 문의 폼으로. (상단 '문의' 탭은 서비스 의뢰로 감)
 const CONTACT_LABEL: Record<LocaleCode, string> = {
@@ -19,11 +19,32 @@ const CONTACT_LABEL: Record<LocaleCode, string> = {
   vi: "Liên hệ với chúng tôi",
 };
 
+const CHIP: Record<LocaleCode, string> = {
+  ko: "Q&A",
+  en: "Q&A",
+  ja: "Q&A",
+  zh: "问答",
+  ru: "Вопросы и ответы",
+  kk: "Сұрақ-жауап",
+  vi: "Hỏi & Đáp",
+};
+
+const COUNT: Record<LocaleCode, (n: number) => string> = {
+  ko: (n) => `질문 ${n}개 · 질문을 클릭하면 답변을 볼 수 있습니다`,
+  en: (n) => `${n} questions · click a question to see the answer`,
+  ja: (n) => `質問 ${n}件 · 質問をクリックすると回答が表示されます`,
+  zh: (n) => `${n} 个问题 · 点击问题查看答案`,
+  ru: (n) => `Вопросов: ${n} · нажмите на вопрос, чтобы увидеть ответ`,
+  kk: (n) => `Сұрақтар: ${n} · жауапты көру үшін сұрақты басыңыз`,
+  vi: (n) => `${n} câu hỏi · bấm vào câu hỏi để xem câu trả lời`,
+};
+
 export interface FaqListRow {
   id: number;
   slug: string;
   title: string;
   summary: string;
+  content: string;
   published_at: string;
   author: string;
 }
@@ -40,73 +61,54 @@ function localized(path: string, locale: LocaleCode): string {
 
 export default function FaqListClient({ rows, locale }: FaqListClientProps) {
   const [page, setPage] = useState(1);
+  const [openId, setOpenId] = useState<number | null>(rows[0]?.id ?? null);
   const totalPages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
   const start = (page - 1) * PER_PAGE;
   const items = rows.slice(start, start + PER_PAGE);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="flex items-center justify-between mb-6">
-        <p className="text-sm text-gray-500">
-          Total <span className="font-semibold text-(--brand)">{rows.length}</span> questions
-        </p>
-        <div className="flex items-center gap-4">
-          <Link
-            href={localized("/contact", locale)}
-            className="text-sm font-semibold text-(--brand) hover:underline"
-          >
-            {CONTACT_LABEL[locale]} →
-          </Link>
-          <p className="text-sm text-gray-400">
-            Page {page} of {totalPages}
-          </p>
-        </div>
+    <section className="qa-wrap">
+      <div className="qa-head">
+        <span className="qa-chip">{CHIP[locale]}</span>
+        <p className="qa-count">{COUNT[locale](rows.length)}</p>
+        <Link href={localized("/contact", locale)} className="qa-contact">
+          {CONTACT_LABEL[locale]} →
+        </Link>
       </div>
 
-      <div className="border border-gray-200 rounded-lg overflow-hidden">
-        <div className="hidden sm:grid grid-cols-[60px_1fr_140px_110px] bg-(--brand) text-xs font-semibold text-gray-300 uppercase tracking-wider px-4 py-3">
-          <span>No.</span>
-          <span>Question</span>
-          <span>Author</span>
-          <span>Date</span>
-        </div>
-
-        <div className="divide-y divide-gray-100">
-          {items.map((item, idx) => (
-            <div
-              key={item.id}
-              className={`grid grid-cols-1 sm:grid-cols-[60px_1fr_140px_110px] items-center gap-1 sm:gap-0 px-4 py-4 hover:bg-[#f8f9fc] transition-colors ${
-                idx % 2 === 0 ? "bg-white" : "bg-gray-50/50"
-              }`}
-            >
-              <span className="hidden sm:block text-sm text-gray-400 font-mono">{item.id}</span>
-              <div>
-                <Link
-                  href={localized(`/faq/${item.slug}`, locale)}
-                  className="text-sm font-semibold text-(--brand) hover:text-(--brand) transition-colors leading-snug"
-                >
-                  {item.title}
-                </Link>
-                <p className="text-xs text-gray-400 mt-0.5 line-clamp-1">{item.summary}</p>
-                <p className="sm:hidden text-xs text-gray-400 mt-1">
-                  No.{item.id} · {item.author} · {item.published_at}
-                </p>
-              </div>
-              <span className="hidden sm:block text-sm text-gray-500">{item.author}</span>
-              <span className="hidden sm:block text-sm text-gray-400">{item.published_at}</span>
+      <div className="qa-list">
+        {items.map((item) => {
+          const isOpen = openId === item.id;
+          return (
+            <div key={item.id} className={"qa" + (isOpen ? " open" : "")}>
+              <button type="button" className="qa-sum" aria-expanded={isOpen} onClick={() => setOpenId(isOpen ? null : item.id)}>
+                <span className="qb">Q</span>
+                <span className="qt">{item.title}</span>
+                <span className="chev" aria-hidden="true" />
+              </button>
+              {isOpen && (
+                <div className="qa-body">
+                  <div className="bub a">
+                    <span className="badge">A</span>
+                    <div className="post-content" dangerouslySetInnerHTML={{ __html: item.content || `<p>${item.summary}</p>` }} />
+                  </div>
+                </div>
+              )}
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
 
-      <Pagination
-        currentPage={page}
-        totalPages={totalPages}
-        onPageChange={(p) => {
-          setPage(p);
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }}
-      />
-    </div>
+      {totalPages > 1 && (
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={(p) => {
+            setPage(p);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        />
+      )}
+    </section>
   );
 }
