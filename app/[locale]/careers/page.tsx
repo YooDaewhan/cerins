@@ -5,6 +5,8 @@ import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { CAREERS_EMAIL, COLLAB_PHONE, COLLAB_TEXT, libraryText } from "@/src/lib/libraryText";
 import { sanitizePostHtml } from "@/src/lib/sanitizeHtml";
+import { consentText } from "@/src/lib/candidateConsent";
+import CandidateConsentGate from "@/components/CandidateConsentGate";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -32,6 +34,9 @@ export default async function CareersPage({ params }: Props) {
   const t = libraryText(code);
   const jobs = await getPosts("jobs", code).catch(() => []);
   const collab = COLLAB_TEXT[code];
+  // 0135: vi/en – mọi nút gửi CV phải qua cửa sổ đồng ý (data-consent); ngôn ngữ khác giữ nguyên.
+  const consent = consentText(code);
+  const gate = (ch: "email" | "zalo" | "whatsapp") => (consent ? { "data-consent": ch } : {});
   const mail = (subject?: string) => `mailto:${CAREERS_EMAIL}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
 
   return (
@@ -54,10 +59,10 @@ export default async function CareersPage({ params }: Props) {
               </ul>
               <div className="cr-collab-ct">
                 <b>{collab.contact}</b>
-                <a className="cr-chat zalo" href={COLLAB_PHONE.zalo} target="_blank" rel="noopener noreferrer">
+                <a className="cr-chat zalo" href={COLLAB_PHONE.zalo} {...gate("zalo")} target="_blank" rel="noopener noreferrer">
                   Zalo
                 </a>
-                <a className="cr-chat wa" href={COLLAB_PHONE.whatsapp} target="_blank" rel="noopener noreferrer">
+                <a className="cr-chat wa" href={COLLAB_PHONE.whatsapp} {...gate("whatsapp")} target="_blank" rel="noopener noreferrer">
                   WhatsApp
                 </a>
                 <span>{COLLAB_PHONE.display}</span>
@@ -68,7 +73,7 @@ export default async function CareersPage({ params }: Props) {
             <div className="cr-empty">
               <b>{t.noJobsTitle}</b>
               <p>{t.noJobsText}</p>
-              <a className="cr-mail" href={mail()}>
+              <a className="cr-mail" href={mail()} {...gate("email")}>
                 ✉ {CAREERS_EMAIL}
               </a>
             </div>
@@ -76,7 +81,7 @@ export default async function CareersPage({ params }: Props) {
             <>
               <p className="cr-intro">
                 {t.jobsIntro}{" "}
-                <a href={mail()}>{CAREERS_EMAIL}</a>
+                <a href={mail()} {...gate("email")}>{CAREERS_EMAIL}</a>
               </p>
               <div className="cr-list">
                 {jobs.map((j) => (
@@ -89,7 +94,7 @@ export default async function CareersPage({ params }: Props) {
                       <i aria-hidden>›</i>
                     </summary>
                     <div className="cr-body post-content" dangerouslySetInnerHTML={{ __html: sanitizePostHtml(j.content ?? "") }} />
-                    <a className="cr-mail" href={mail(j.title)}>
+                    <a className="cr-mail" href={mail(j.title)} {...gate("email")}>
                       ✉ {t.apply}
                     </a>
                   </details>
@@ -97,8 +102,19 @@ export default async function CareersPage({ params }: Props) {
               </div>
             </>
           )}
+          {consent && (
+            <div className="cr-pd">
+              <i aria-hidden>🔒</i>
+              <div>
+                <b>{consent.boxTitle}</b>
+                <p>{consent.boxText}</p>
+                <a href={buildLocalizedPath(code, "/careers/privacy")}>{consent.boxLink} ›</a>
+              </div>
+            </div>
+          )}
         </div>
       </section>
+      {consent && <CandidateConsentGate t={consent} locale={code} />}
     </div>
   );
 }
