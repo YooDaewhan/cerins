@@ -736,6 +736,45 @@ main .news-row:hover .news-title,
 [data-mode="dark"] .post-content .steps.zigzag .n { background:#0a1f44; color:#fff; border-color:#e6eaf2; box-shadow:0 0 0 5px #0a1f44; }
 [data-mode="dark"] .post-content .steps.stair li, [data-mode="dark"] .post-content .steps.orbit li { background-color:transparent; }
 
+/* 0129: lưu đồ kiểu "ribbon" (GOST UZ) – thẻ nền nhạt, huy hiệu số tròn nằm trên mép thẻ, nối bằng đường đứt nét vàng */
+.post-content .steps.ribbon { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; margin: 30px 0 12px; padding: 28px 0 0; }
+.post-content .steps.ribbon::before { content: ""; position: absolute; left: 40px; right: 40px; top: 28px; border-top: 3px dashed #f3c969; }
+.post-content .steps.ribbon li { position: relative; border: 0; border-radius: 14px; background: #f2f5fa; padding: 40px 18px 18px; text-align: left; }
+.post-content .steps.ribbon li::after { display: none; }
+.post-content .steps.ribbon .n { position: absolute; left: 18px; top: -28px; width: 56px; height: 56px; margin: 0; font-size: 22px; font-weight: 800; background: #0a1f44; color: #f3c969; box-shadow: 0 0 0 6px #fff; }
+.post-content .steps.ribbon li.hl { border: 0; background: #fdecf1; }
+.post-content .steps.ribbon li.hl .n { background: #E2014C; color: #fff; }
+.post-content .steps.ribbon b { font-size: 15px; color: #0a1f44; margin-bottom: 6px; }
+.post-content .steps.ribbon li.hl b { color: #c00140; }
+.post-content .steps.ribbon small { text-align: left; color: #4a5568; font-size: 13px; }
+@media (max-width: 640px) {
+  .post-content .steps.ribbon { grid-auto-flow: row; padding: 0; gap: 14px; }
+  .post-content .steps.ribbon::before { left: 27px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed #f3c969; }
+  .post-content .steps.ribbon li { margin-left: 28px; padding: 14px 16px 14px 46px; min-height: 72px; }
+  .post-content .steps.ribbon .n { left: -28px; top: 8px; width: 56px; height: 56px; }
+}
+[data-mode="dark"] .post-content .steps.ribbon li { background: #0f2a57; }
+[data-mode="dark"] .post-content .steps.ribbon b { color: #e6eaf2; }
+[data-mode="dark"] .post-content .steps.ribbon .n { box-shadow: 0 0 0 6px #0a1f44; }
+/* 0129: lưu đồ kiểu "frame" (TDS) – thẻ trắng viền đỏ, ô số vuông đỏ, mũi tên vàng giữa các thẻ (theo mẫu Canva như 0106) */
+.post-content .steps.frame { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 34px; margin: 26px 0 12px; }
+.post-content .steps.frame li { position: relative; border: 1.5px solid rgba(226,1,76,.7); border-radius: 12px; background: #fff; padding: 62px 18px 20px; text-align: left; box-shadow: 0 6px 18px rgba(10,31,68,.06); }
+.post-content .steps.frame li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -28px; left: auto; bottom: auto; width: 22px; height: 14px; margin-top: -7px; border: 0; transform: none; background: #e0a82e; clip-path: polygon(0 40%, 60% 40%, 60% 0, 100% 50%, 60% 100%, 60% 60%, 0 60%); }
+.post-content .steps.frame .n { position: absolute; left: 18px; top: 18px; width: 34px; height: 34px; margin: 0; border-radius: 7px; background: #E2014C; color: #fff; font-size: 16px; font-weight: 800; }
+.post-content .steps.frame li.hl { border: 1.5px solid #E2014C; background: #0a1f44; }
+.post-content .steps.frame li.hl .n { background: #f3c969; color: #0a1f44; }
+.post-content .steps.frame b { font-size: 15.5px; color: #0a1f44; margin-bottom: 6px; }
+.post-content .steps.frame li.hl b { color: #fff; }
+.post-content .steps.frame small { text-align: left; color: #4a5568; font-size: 13px; }
+.post-content .steps.frame li.hl small { color: #c9d1e0; }
+@media (max-width: 640px) {
+  .post-content .steps.frame { grid-auto-flow: row; gap: 30px; }
+  .post-content .steps.frame li { padding: 16px 16px 16px 66px; }
+  .post-content .steps.frame li:not(:last-child)::after { top: auto; bottom: -24px; right: auto; left: 50%; margin: 0 0 0 -11px; transform: rotate(90deg); }
+}
+[data-mode="dark"] .post-content .steps.frame li { background: #0f2a57; }
+[data-mode="dark"] .post-content .steps.frame b { color: #e6eaf2; }
+
 /* News article: every text block justified (tables, quotes, captions too) — Latin scripts only */
 .news-body .ctb td, .news-body .ctb th { text-align: justify; }
 .post-content.cjk .ctb td, .post-content.cjk .ctb th { text-align: start; }
