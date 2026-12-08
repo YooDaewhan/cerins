@@ -888,8 +888,12 @@ export function siteText(locale: LocaleCode): SiteText {
   if (DICTS[locale]) return base;
   const nl = NEWS_LABELS[locale];
   const ml = MENU_LABELS[locale];
+  // 0128: dải "Sẵn sàng bắt đầu?" ở chân trang + nút báo giá dùng bản dịch đã có của trang landing (trước hiện tiếng Anh ở ru/kk/zh/ja).
+  const lt = LANDING_TEXT[locale];
   return {
     ...base,
+    common: lt?.quote ? { ...base.common, getQuote: lt.quote } : base.common,
+    footer: lt ? { ...base.footer, ...(lt.ready ? { readyToStart: lt.ready } : {}), ...(lt.tagline ? { tagline: lt.tagline } : {}) } : base.footer,
     news: nl ? { ...base.news, ...nl } : base.news,
     header: ml ? { ...base.header, ...ml } : base.header,
     values: VALUES_TEXT[locale] ?? base.values,
