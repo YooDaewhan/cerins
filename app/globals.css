@@ -1485,6 +1485,21 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 .cr-job[open] summary i { transform: rotate(90deg); }
 .cr-job[open] { padding-bottom: 20px; }
 .cr-body { border-top: 1px solid #eef1f5; padding-top: 14px; }
+/* 0134: khối "Luôn tuyển cộng tác viên" (vi/en) */
+.cr-collab { margin: 0 0 28px; padding: 28px 30px; border-radius: 14px; background: #f1f6f7; color: #3a4458; }
+.cr-collab h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; color: #0a1f44; }
+.cr-collab > p { margin: 0 0 18px; }
+.cr-collab ul { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cr-collab li { position: relative; padding: 13px 16px 13px 40px; border-radius: 10px; background: #fff; font-weight: 700; color: #0a1f44; }
+.cr-collab li::before { content: "✓"; position: absolute; left: 15px; top: 12px; color: #0f5e66; font-weight: 800; }
+.cr-collab-ct { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.cr-collab-ct b { color: #0a1f44; margin-right: 4px; }
+.cr-collab-ct span { font-weight: 700; color: #0a1f44; }
+.cr-chat { display: inline-flex; padding: 9px 20px; border-radius: 999px; color: #fff; font-weight: 700; }
+.cr-chat.zalo { background: #0068ff; }
+.cr-chat.wa { background: #1fa855; }
+.cr-chat:hover { opacity: .9; }
+@media (max-width: 639px) { .cr-collab { padding: 22px 18px; } .cr-collab ul { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .lb-tabs button { padding: 10px 16px; font-size: 14px; } .lb-play span { width: 60px; height: 60px; } }
 
 /* ── 0088: bản đồ trang chủ – nút ‹ › và hàng tên khu vực ── */

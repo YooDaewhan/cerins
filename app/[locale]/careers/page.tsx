@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { buildLocalizedPath, getEnabledLocales, getPosts } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
-import { CAREERS_EMAIL, libraryText } from "@/src/lib/libraryText";
+import { CAREERS_EMAIL, COLLAB_PHONE, COLLAB_TEXT, libraryText } from "@/src/lib/libraryText";
 import { sanitizePostHtml } from "@/src/lib/sanitizeHtml";
 
 interface Props {
@@ -31,6 +31,7 @@ export default async function CareersPage({ params }: Props) {
   const code = locale as LocaleCode;
   const t = libraryText(code);
   const jobs = await getPosts("jobs", code).catch(() => []);
+  const collab = COLLAB_TEXT[code];
   const mail = (subject?: string) => `mailto:${CAREERS_EMAIL}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
 
   return (
@@ -42,6 +43,27 @@ export default async function CareersPage({ params }: Props) {
       </section>
       <section className="lb-sec">
         <div className="lb-w">
+          {collab && (
+            <div className="cr-collab">
+              <h2>{collab.title}</h2>
+              <p>{collab.text}</p>
+              <ul>
+                {collab.roles.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+              <div className="cr-collab-ct">
+                <b>{collab.contact}</b>
+                <a className="cr-chat zalo" href={COLLAB_PHONE.zalo} target="_blank" rel="noopener noreferrer">
+                  Zalo
+                </a>
+                <a className="cr-chat wa" href={COLLAB_PHONE.whatsapp} target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
+                <span>{COLLAB_PHONE.display}</span>
+              </div>
+            </div>
+          )}
           {jobs.length === 0 ? (
             <div className="cr-empty">
               <b>{t.noJobsTitle}</b>

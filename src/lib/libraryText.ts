@@ -135,6 +135,36 @@ const T: Record<string, LibraryText> = {
   },
 };
 
+// Khối "Luôn tuyển cộng tác viên" ở đầu trang /careers – chỉ VI và EN (Brian 08/12/2026).
+// Ngôn ngữ không có ở đây = không hiện khối.
+export const COLLAB_PHONE = { zalo: "https://zalo.me/84976355425", whatsapp: "https://wa.me/84976355425", display: "+84 976 355 425" };
+
+export interface CollabText {
+  title: string;
+  text: string;
+  roles: string[];
+  contact: string;
+}
+
+export const COLLAB_TEXT: Partial<Record<string, CollabText>> = {
+  vi: {
+    title: "Luôn Tuyển Cộng Tác Viên",
+    text: "CERINS luôn tìm kiếm cộng tác viên có kinh nghiệm cho các vị trí dưới đây. Vui lòng liên hệ để trao đổi.",
+    roles: [
+      "Giám Định Viên Cộng Tác",
+      "Chuyên Gia Chứng Nhận Sản Phẩm Cộng Tác",
+      "Chuyên Gia Tư Vấn ISO Cộng Tác",
+    ],
+    contact: "Liên Hệ Trao Đổi",
+  },
+  en: {
+    title: "Always Recruiting Freelance Associates",
+    text: "CERINS is always looking for experienced freelance associates for the roles below. Please contact us to discuss.",
+    roles: ["Freelance Inspector", "Freelance Product Certification Expert", "Freelance ISO Consultant"],
+    contact: "Contact Us To Discuss",
+  },
+};
+
 export function libraryText(locale: LocaleCode): LibraryText {
   return T[locale] ?? T.en;
 }
