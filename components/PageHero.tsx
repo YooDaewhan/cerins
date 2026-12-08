@@ -1,6 +1,9 @@
 import { getDefaultHeroImage } from "@/src/lib/mockRepository";
 import HeroSlides from "./HeroSlides";
 
+// Đặt true nếu muốn hiện lại dòng chữ nhỏ trên tiêu đề banner.
+const SHOW_BREADCRUMB = false;
+
 interface PageHeroProps {
   title: string;
   subtitle?: string;
@@ -18,7 +21,8 @@ interface PageHeroProps {
 
 export default async function PageHero({ title, subtitle: sub, breadcrumb: crumb, image, upper, large, plain, tall }: PageHeroProps) {
   const subtitle = plain ? undefined : sub;
-  const breadcrumb = plain ? undefined : crumb;
+  // 0125: Brian 07–08/12/2026 – bỏ dòng chữ nhỏ trên tiêu đề banner ở mọi trang con.
+  const breadcrumb: string | undefined = SHOW_BREADCRUMB && !plain ? crumb : undefined;
   const bg = image && image.length > 0 ? image : await getDefaultHeroImage();
   // Several images separated by "|" (or new lines) = sliding banner.
   const slides = bg.split(/\s*\|\s*|\n+/).map((s) => s.trim()).filter(Boolean);
