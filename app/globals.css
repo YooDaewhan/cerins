@@ -686,10 +686,10 @@ main .news-row:hover .news-title,
 .post-content .steps.zigzag li.hl:nth-child(odd) small::after { border-top-color:#E2014C; }
 .post-content .steps.zigzag li.hl:nth-child(even) b::after { border-bottom-color:#E2014C; }
 /* B. stair – bậc thang đi lên (GOST-R, 4 bước) */
-.post-content .steps.stair { display:flex; align-items:flex-end; gap:10px; margin:28px 0 12px; }
+.post-content .steps.stair { display:flex; align-items:stretch; gap:10px; margin:28px 0 12px; }
 .post-content .steps.stair li { flex:1 1 0; min-width:0; border:0; border-radius:12px 12px 4px 4px; background:linear-gradient(180deg,#14305e,#0a1f44); color:#fff; text-align:left; padding:18px 18px 20px; display:flex; flex-direction:column; justify-content:flex-end; }
-.post-content .steps.stair li:nth-child(1) { min-height:150px; } .post-content .steps.stair li:nth-child(2) { min-height:185px; }
-.post-content .steps.stair li:nth-child(3) { min-height:220px; } .post-content .steps.stair li:nth-child(4) { min-height:255px; }
+.post-content .steps.stair li { min-height:150px; } .post-content .steps.stair li:nth-child(1) { margin-top:105px; } .post-content .steps.stair li:nth-child(2) { margin-top:70px; }
+.post-content .steps.stair li:nth-child(3) { margin-top:35px; } .post-content .steps.stair li:nth-child(4) { margin-top:0; }
 .post-content .steps.stair li.hl { background:linear-gradient(180deg,#f0215f,#c00140); border:0; }
 .post-content .steps.stair li::after { display:none; }
 .post-content .steps.stair .n { width:auto; height:auto; margin:0 0 auto; padding:0 0 10px; border-radius:0; background:none; color:#f3c969; font-size:40px; font-weight:800; line-height:1; justify-content:flex-start; }
@@ -719,7 +719,7 @@ main .news-row:hover .news-title,
   .post-content .steps.zigzag li:nth-child(n) b::after { content:""; position:absolute; top:14px; bottom:auto; left:auto; right:100%; margin:0; border:9px solid transparent; border-right-color:#eef2f8; }
   .post-content .steps.zigzag li.hl:nth-child(n) b::after { border-right-color:#E2014C; }
   .post-content .steps.stair { flex-direction:column; align-items:stretch; }
-  .post-content .steps.stair li { flex:none; min-height:0 !important; border-radius:12px; padding:14px 16px 16px; }
+  .post-content .steps.stair li { flex:none; min-height:0 !important; margin-top:0 !important; border-radius:12px; padding:14px 16px 16px; }
   .post-content .steps.stair li:nth-child(1) { margin-right:24%; } .post-content .steps.stair li:nth-child(2) { margin-right:16%; } .post-content .steps.stair li:nth-child(3) { margin-right:8%; }
   .post-content .steps.stair .n { font-size:30px; padding-bottom:4px; }
   .post-content .steps.stair b { margin-top:6px; }
@@ -2334,3 +2334,8 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 }
 .kn-main .post-content .kt-tree, .kn-main .post-content .kt-tree *, .kn-main .post-content .kt-ed *, .kn-main .post-content .kt-scope li, .kn-main .post-content .kt-who *, .kn-main .post-content .kt-name *, .kn-main .post-content .kt-two * { text-align: left; }
 .kn-main .post-content .kt-tree .root, .kn-main .post-content .kt-tree .root *, .kn-main .post-content .kt-tree .core, .kn-main .post-content .kt-tree .core * { text-align: center; }
+/* 0123: bảng trên điện thoại – bảng rộng hơn màn hình (RU/KK có từ dài) thì vuốt ngang trong khung, không đẩy trang tràn */
+@media (max-width: 640px) {
+  .post-content table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .post-content td, .post-content th { padding: 8px 9px; font-size: 13.5px; }
+}
