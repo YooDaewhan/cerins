@@ -21,8 +21,21 @@ function isStandalone(pathname: string): boolean {
   );
 }
 
+// Trang đã ẩn → chuyển hẳn (301) sang trang thay thế, giữ tiền tố ngôn ngữ. 0133: trang Phương Thức Đánh Giá Sự Phù Hợp (nội dung đã có ở trang Việt Nam).
+const MOVED_PAGES: Record<string, string> = {
+  "/certification/vietnam/vietnm-cr-methods": "/certification/vietnam",
+};
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const prefix = hasLocalePrefix(pathname) ? "/" + pathname.split("/")[1] : "";
+  const moved = MOVED_PAGES[pathname.slice(prefix.length).replace(/\/$/, "")];
+  if (moved) {
+    const to = request.nextUrl.clone();
+    to.pathname = prefix + moved;
+    return NextResponse.redirect(to, 301);
+  }
 
   // Ngôn ngữ trang -> header x-locale, để layout gốc ghi <html lang="..">
   const headers = new Headers(request.headers);
