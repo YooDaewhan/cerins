@@ -9,7 +9,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>한 회원국에서 발급된 EAC 인증서 또는 적합성 선언은 5개 회원국 모두에서 유효합니다. 제품이 인증을 받거나 적합성 선언이 등록되면 단일 유통 마크인 EAC 마크를 표시합니다(관세동맹위원회 2011년 7월 15일 결정 제711호). EAC 마크는 각 제품, 포장 또는 동봉 서류에 표시하며, 인증서에는 인쇄되지 않습니다.</p>
 <h2>EAC 인증 대상 제품</h2>
 <p>공통 의무 요건 적용 대상 단일 제품 목록은 관세동맹위원회 2011년 1월 28일 결정 제526호로 채택되었습니다. 각 TR CU 규정은 인증서가 필요한 제품과 적합성 선언만 필요한 제품을 구분해 정하고 있습니다. 기계·설비에 자주 적용되는 규정은 다음과 같습니다.</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>규정</th><th>적용 범위</th><th>시행일</th></tr></thead>
 <tbody>
 <tr><td>TR CU 004/2011</td><td>저전압 설비의 안전</td><td>2013년 2월 15일</td></tr>
@@ -23,7 +23,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>어떤 TR CU 규정에도 해당하지 않는 제품도 국가 인증이 필요할 수 있습니다. 예: <a href="/certification/russia/russia-gost-r">러시아 GOST R</a>, <a href="/certification/kazakhstan/kazakhstan-gost-k">카자흐스탄 GOST K</a>.</p>
 <h2>인증서인가, 적합성 선언인가?</h2>
 <p>유라시아경제위원회 이사회 2018년 4월 18일 결정 제44호는 표준 적합성 평가 체계로 인증 체계 9종과 선언 체계 6종을 규정하고 있습니다.</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th></th><th>적합성 인증서</th><th>적합성 선언</th></tr></thead>
 <tbody>
 <tr><td>확인 주체</td><td>인정 인증기관이 인증서 발급</td><td>신청인이 시험 결과를 바탕으로 적합성을 선언하고, 선언을 등록</td></tr>
@@ -54,7 +54,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>An EAC certificate or declaration of conformity issued in one member state is valid in all 5. Once the product is certified or the declaration is registered, it carries the single EAC circulation mark (Customs Union Commission Decision No. 711 of 15/07/2011). The EAC mark is placed on each product, on the packaging or in the accompanying documents; it is not printed on the certificate.</p>
 <h2>Which Products Need EAC Certification?</h2>
 <p>The single list of products subject to common mandatory requirements was adopted by Customs Union Commission Decision No. 526 of 28/01/2011. Each TR CU regulation states which products need a certificate and which only need a declaration of conformity. Regulations often met for machinery and equipment:</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>Regulation</th><th>Scope</th><th>Applies from</th></tr></thead>
 <tbody>
 <tr><td>TR CU 004/2011</td><td>Safety of low-voltage equipment</td><td>15/02/2013</td></tr>
@@ -68,7 +68,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Products not covered by any TR CU regulation may still need national certification, for example <a href="/en/certification/russia/russia-gost-r">GOST-R in Russia</a> or <a href="/en/certification/kazakhstan/kazakhstan-gost-k">GOST-K in Kazakhstan</a>.</p>
 <h2>Certificate or Declaration of Conformity?</h2>
 <p>Eurasian Economic Commission Council Decision No. 44 of 18/04/2018 sets out the typical conformity assessment schemes: 9 certification schemes and 6 declaration schemes.</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th></th><th>Certificate of conformity</th><th>Declaration of conformity</th></tr></thead>
 <tbody>
 <tr><td>Who confirms</td><td>An accredited certification body issues the certificate</td><td>The applicant declares conformity based on test results; the declaration is registered</td></tr>
@@ -99,7 +99,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Một chứng nhận hoặc tuyên bố hợp chuẩn EAC cấp tại một nước thành viên có giá trị tại cả 5 nước. Sau khi được chứng nhận hoặc đăng ký tuyên bố, sản phẩm được gắn dấu lưu thông thống nhất EAC (Quyết định số 711 ngày 15/07/2011 của Ủy ban Liên minh Hải quan). Dấu EAC được gắn trên từng sản phẩm, trên bao bì hoặc trên tài liệu kèm theo, không in trên giấy chứng nhận.</p>
 <h2>Sản Phẩm Nào Phải Có Chứng Nhận EAC?</h2>
 <p>Danh mục sản phẩm áp dụng yêu cầu bắt buộc chung được ban hành theo Quyết định số 526 ngày 28/01/2011 của Ủy ban Liên minh Hải quan. Mỗi quy chuẩn TR CU quy định cụ thể sản phẩm nào phải có chứng nhận, sản phẩm nào chỉ cần tuyên bố hợp chuẩn. Một số quy chuẩn thường gặp với máy móc, thiết bị:</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>Quy chuẩn</th><th>Đối tượng</th><th>Áp dụng từ</th></tr></thead>
 <tbody>
 <tr><td>TR CU 004/2011</td><td>An toàn thiết bị điện hạ áp</td><td>15/02/2013</td></tr>
@@ -113,7 +113,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Sản phẩm chưa thuộc quy chuẩn TR CU nào vẫn có thể phải chứng nhận theo quy định quốc gia, ví dụ <a href="/vi/certification/russia/russia-gost-r">GOST-R tại Nga</a> hoặc <a href="/vi/certification/kazakhstan/kazakhstan-gost-k">GOST-K tại Kazakhstan</a>.</p>
 <h2>Chứng Nhận Hay Tuyên Bố Hợp Chuẩn?</h2>
 <p>Quyết định số 44 ngày 18/04/2018 của Hội đồng Ủy ban Kinh tế Á-Âu quy định các sơ đồ đánh giá sự phù hợp điển hình: 9 sơ đồ chứng nhận và 6 sơ đồ tuyên bố.</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th></th><th>Chứng nhận hợp chuẩn</th><th>Tuyên bố hợp chuẩn</th></tr></thead>
 <tbody>
 <tr><td>Ai xác nhận</td><td>Tổ chức chứng nhận được công nhận cấp giấy chứng nhận</td><td>Người nộp đơn tự tuyên bố, dựa trên kết quả thử nghiệm; tuyên bố được đăng ký</td></tr>
@@ -144,7 +144,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Сертификат или декларация о соответствии EAC, оформленные в одном государстве-члене, действуют во всех 5. После сертификации продукции или регистрации декларации продукция маркируется единым знаком обращения продукции на рынке ЕАЭС (Решение Комиссии Таможенного союза № 711 от 15.07.2011). Знак EAC наносится на каждое изделие, на упаковку или в сопроводительные документы; на сертификате он не печатается.</p>
 <h2>Какая продукция подлежит сертификации EAC?</h2>
 <p>Единый перечень продукции, в отношении которой устанавливаются обязательные требования, утверждён Решением Комиссии Таможенного союза № 526 от 28.01.2011. В каждом регламенте ТР ТС указано, какая продукция подлежит сертификации, а какая — только декларированию соответствия. Регламенты, часто применяемые к машинам и оборудованию:</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>Регламент</th><th>Область применения</th><th>Действует с</th></tr></thead>
 <tbody>
 <tr><td>ТР ТС 004/2011</td><td>«О безопасности низковольтного оборудования»</td><td>15.02.2013</td></tr>
@@ -158,7 +158,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Продукция, на которую не распространяется ни один регламент ТР ТС, может подлежать национальной сертификации, например <a href="/ru/certification/russia/russia-gost-r">ГОСТ Р в России</a> или <a href="/ru/certification/kazakhstan/kazakhstan-gost-k">ГОСТ К в Казахстане</a>.</p>
 <h2>Сертификат или декларация о соответствии?</h2>
 <p>Решение Совета ЕЭК № 44 от 18.04.2018 устанавливает типовые схемы оценки соответствия: 9 схем сертификации и 6 схем декларирования.</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th></th><th>Сертификат соответствия</th><th>Декларация о соответствии</th></tr></thead>
 <tbody>
 <tr><td>Кто подтверждает</td><td>Сертификат выдаёт аккредитованный орган по сертификации</td><td>Заявитель декларирует соответствие на основании результатов испытаний; декларация подлежит регистрации</td></tr>
@@ -189,7 +189,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Бір мүше мемлекетте берілген EAC сәйкестік сертификаты немесе сәйкестік туралы декларация барлық 5 мемлекетте жарамды. Өнім сертификатталғаннан немесе декларация тіркелгеннен кейін оған өнімнің нарықта айналысының бірыңғай EAC белгісі қойылады (Кеден одағы Комиссиясының 15.07.2011 № 711 шешімі). EAC таңбасы әрбір өнімге, қаптамаға немесе ілеспе құжаттарға қойылады; ол сертификатқа басылмайды.</p>
 <h2>Қандай өнімдерге EAC сертификаттауы қажет?</h2>
 <p>Міндетті талаптар белгіленетін өнімдердің бірыңғай тізбесі Кеден одағы Комиссиясының 28.01.2011 № 526 шешімімен бекітілген. Әрбір КО ТР регламенті қай өнімдерге сертификат, қайсысына тек сәйкестік туралы декларация қажет екенін белгілейді. Машиналар мен жабдықтар үшін жиі кездесетін регламенттер:</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>Регламент</th><th>Қолданылу аясы</th><th>Қолданылу басталған күн</th></tr></thead>
 <tbody>
 <tr><td>КО ТР 004/2011</td><td>Төмен вольтты жабдықтың қауіпсіздігі</td><td>15.02.2013</td></tr>
@@ -203,7 +203,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Ешбір КО ТР регламентіне жатпайтын өнімдерге ұлттық сертификаттау қажет болуы мүмкін, мысалы, <a href="/kk/certification/russia/russia-gost-r">Ресейде ГОСТ Р</a> немесе <a href="/kk/certification/kazakhstan/kazakhstan-gost-k">Қазақстанда ГОСТ К</a>.</p>
 <h2>Сертификат па, әлде сәйкестік туралы декларация ма?</h2>
 <p>Еуразиялық экономикалық комиссия Кеңесінің 18.04.2018 № 44 шешімі сәйкестікті бағалаудың үлгілік схемаларын белгілейді: сертификаттаудың 9 схемасы және декларациялаудың 6 схемасы.</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th></th><th>Сәйкестік сертификаты</th><th>Сәйкестік туралы декларация</th></tr></thead>
 <tbody>
 <tr><td>Кім растайды</td><td>Сертификатты аккредиттелген сертификаттау жөніндегі орган береді</td><td>Өтініш беруші сынақ нәтижелері негізінде сәйкестікті мәлімдейді; декларация тіркеледі</td></tr>
@@ -234,7 +234,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>在一个成员国颁发的EAC合格证书或符合性声明在全部5个成员国均有效。产品取得证书或声明完成注册后，须加贴统一的EAC流通标志（海关联盟委员会2011年7月15日第711号决定）。EAC标志加贴在每件产品、包装或随附文件上，不印在证书上。</p>
 <h2>哪些产品需要EAC认证？</h2>
 <p>适用统一强制性要求的产品统一清单由海关联盟委员会2011年1月28日第526号决定通过。每项TR CU法规都规定了哪些产品须取得证书、哪些产品只需符合性声明。机械设备常涉及的法规：</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>法规</th><th>范围</th><th>适用日期</th></tr></thead>
 <tbody>
 <tr><td>TR CU 004/2011</td><td>低压设备安全</td><td>2013年2月15日</td></tr>
@@ -248,7 +248,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>不属于任何TR CU法规范围的产品仍可能需要国家认证，例如<a href="/zh/certification/russia/russia-gost-r">俄罗斯GOST-R</a>或<a href="/zh/certification/kazakhstan/kazakhstan-gost-k">哈萨克斯坦GOST-K</a>。</p>
 <h2>合格证书还是符合性声明？</h2>
 <p>欧亚经济委员会理事会2018年4月18日第44号决定规定了典型合格评定模式：9种认证模式和6种声明模式。</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th></th><th>合格证书</th><th>符合性声明</th></tr></thead>
 <tbody>
 <tr><td>确认方</td><td>由认可认证机构颁发证书</td><td>申请人根据检测结果声明符合性，声明须注册</td></tr>
@@ -279,7 +279,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>1つの加盟国で発行されたEAC適合証明書または適合宣言は、5か国すべてで有効です。製品が認証されるか適合宣言が登録されると、統一流通マークであるEACマークが付されます（関税同盟委員会決定第711号、2011年7月15日）。EACマークは各製品、包装または添付書類に表示され、証明書には印刷されません。</p>
 <h2>EAC認証が必要な製品は？</h2>
 <p>共通の強制要求事項の対象となる製品の統一リストは、関税同盟委員会決定第526号（2011年1月28日）により採択されました。各TR CU規則は、どの製品に適合証明書が必要で、どの製品は適合宣言のみでよいかを定めています。機械・設備でよく該当する規則：</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>規則</th><th>対象範囲</th><th>適用開始日</th></tr></thead>
 <tbody>
 <tr><td>TR CU 004/2011</td><td>低電圧機器の安全性</td><td>2013年2月15日</td></tr>
@@ -293,7 +293,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>どのTR CU規則の対象にもならない製品でも、国家認証が必要な場合があります。例：<a href="/ja/certification/russia/russia-gost-r">ロシアのGOST R</a>、<a href="/ja/certification/kazakhstan/kazakhstan-gost-k">カザフスタンのGOST K</a>。</p>
 <h2>適合証明書か適合宣言か？</h2>
 <p>ユーラシア経済委員会評議会決定第44号（2018年4月18日）は、典型的な適合性評価スキームとして、認証スキーム9種類と適合宣言スキーム6種類を定めています。</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th></th><th>適合証明書</th><th>適合宣言</th></tr></thead>
 <tbody>
 <tr><td>確認する者</td><td>認定認証機関が証明書を発行します</td><td>申請者が試験結果に基づき適合を宣言し、宣言が登録されます</td></tr>
@@ -320,7 +320,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>목록에 포함된 제품은 OKPD2 분류 코드(OK 034-2014)로 식별하며, 이 코드는 2017년 1월 1일부터 기존 OKP 코드를 대체했습니다.</p>
 <h2>GOST R 인증 유형</h2>
 <p>기술규정에 관한 연방법 제184-FZ호는 다음 3가지 형태를 규정하고 있습니다.</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>형태</th><th>법적 근거</th><th>신청인</th></tr></thead>
 <tbody>
 <tr><td>의무 인증</td><td>제25조</td><td>해당 제품의 기술규정에서 정한 자</td></tr>
@@ -350,7 +350,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Products on the lists are identified by their OKPD2 classification code (OK 034-2014), which replaced the old OKP code from 01/01/2017.</p>
 <h2>Types of GOST R Certification</h2>
 <p>Federal Law No. 184-FZ on technical regulation provides for three forms:</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>Form</th><th>Legal basis</th><th>Applicant</th></tr></thead>
 <tbody>
 <tr><td>Mandatory certification</td><td>Article 25</td><td>As set by the technical regulation for the product</td></tr>
@@ -380,7 +380,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Sản phẩm trong danh mục được xác định theo mã phân loại OKPD2 (OK 034-2014), áp dụng từ 01/01/2017 thay cho mã OKP cũ.</p>
 <h2>Các Hình Thức Chứng Nhận GOST R</h2>
 <p>Luật Liên bang số 184-FZ về quy chuẩn kỹ thuật quy định ba hình thức:</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>Hình thức</th><th>Căn cứ</th><th>Người nộp đơn</th></tr></thead>
 <tbody>
 <tr><td>Chứng nhận bắt buộc</td><td>Điều 25</td><td>Theo quy chuẩn kỹ thuật áp dụng cho sản phẩm</td></tr>
@@ -410,7 +410,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Продукция в перечнях определяется по коду ОКПД2 (ОК 034-2014), который с 01.01.2017 заменил прежний код ОКП.</p>
 <h2>Виды сертификации ГОСТ Р</h2>
 <p>Федеральный закон № 184-ФЗ «О техническом регулировании» предусматривает три формы:</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>Форма</th><th>Правовое основание</th><th>Заявитель</th></tr></thead>
 <tbody>
 <tr><td>Обязательная сертификация</td><td>Статья 25</td><td>В соответствии с техническим регламентом на продукцию</td></tr>
@@ -440,7 +440,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Тізбелердегі өнімдер ОКПД2 жіктеу кодымен (ОК 034-2014) анықталады, ол 01.01.2017 бастап бұрынғы ОКП кодының орнын басты.</p>
 <h2>ГОСТ Р сертификаттауының түрлері</h2>
 <p>Техникалық реттеу туралы № 184-ФЗ Федералдық заң үш нысанды көздейді:</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>Нысаны</th><th>Құқықтық негіз</th><th>Өтініш беруші</th></tr></thead>
 <tbody>
 <tr><td>Міндетті сертификаттау</td><td>25-бап</td><td>Өнімге арналған техникалық регламентте белгіленгендей</td></tr>
@@ -470,7 +470,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>清单中的产品按OKPD2分类代码（OK 034-2014）识别，该代码自2017年1月1日起取代旧的OKP代码。</p>
 <h2>GOST R认证类型</h2>
 <p>联邦法律第184-FZ号《技术法规法》规定了三种形式：</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>形式</th><th>法律依据</th><th>申请人</th></tr></thead>
 <tbody>
 <tr><td>强制性认证</td><td>第25条</td><td>按该产品技术法规的规定</td></tr>
@@ -500,7 +500,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>リスト上の製品はOKPD2分類コード（OK 034-2014）で識別されます。このコードは2017年1月1日から旧OKPコードに代わって使われています。</p>
 <h2>GOST R認証の種類</h2>
 <p>連邦法第184-FZ号「技術規制について」は、次の3つの形態を定めています。</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>形態</th><th>法的根拠</th><th>申請者</th></tr></thead>
 <tbody>
 <tr><td>強制認証</td><td>第25条</td><td>製品の技術規則で定められた者</td></tr>
@@ -528,7 +528,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>관할 기관은 무역통합부 기술규정·계량위원회입니다. 인증기관과 시험소의 인정은 국가인정센터가 담당합니다.</p>
 <h2>인증 체계별 유효기간</h2>
 <p>인증기관은 선택한 인증 체계에 따라 유효기간을 정합니다(적합성 평가 규칙 부속서 2).</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>체계</th><th>평가 방식</th><th>최대 유효기간</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>형식 시험</td><td>6개월</td></tr>
@@ -562,7 +562,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>The competent authority is the Committee of Technical Regulation and Metrology of the Ministry of Trade and Integration. Certification bodies and laboratories are accredited by the National Accreditation Center.</p>
 <h2>Validity by Certification Scheme</h2>
 <p>The certification body sets the validity according to the chosen scheme (Annex 2, Conformity Assessment Rules):</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>Scheme</th><th>Assessment</th><th>Maximum validity</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>Type testing</td><td>6 months</td></tr>
@@ -596,7 +596,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Cơ quan quản lý là Ủy ban Quy chuẩn Kỹ thuật và Đo lường thuộc Bộ Thương mại và Hội nhập. Việc công nhận tổ chức chứng nhận và phòng thử nghiệm do Trung tâm Công nhận Quốc gia thực hiện.</p>
 <h2>Thời Hạn Hiệu Lực Theo Sơ Đồ Chứng Nhận</h2>
 <p>Tổ chức chứng nhận ấn định thời hạn theo sơ đồ đã chọn (Phụ lục 2, Quy tắc đánh giá sự phù hợp):</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>Sơ đồ</th><th>Cách đánh giá</th><th>Thời hạn tối đa</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>Thử nghiệm mẫu điển hình</td><td>6 tháng</td></tr>
@@ -630,7 +630,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Уполномоченный орган — Комитет технического регулирования и метрологии Министерства торговли и интеграции РК. Органы по сертификации и лаборатории аккредитует Национальный центр аккредитации.</p>
 <h2>Срок действия по схемам сертификации</h2>
 <p>Орган по сертификации устанавливает срок действия в зависимости от выбранной схемы (приложение 2 к Правилам оценки соответствия):</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>Схема</th><th>Оценка</th><th>Максимальный срок действия</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>Испытания типа</td><td>6 месяцев</td></tr>
@@ -664,7 +664,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>Уәкілетті орган – Сауда және интеграция министрлігінің Техникалық реттеу және метрология комитеті. Сертификаттау жөніндегі органдар мен зертханаларды Ұлттық аккредиттеу орталығы аккредиттейді.</p>
 <h2>Сертификаттау схемасы бойынша жарамдылық мерзімі</h2>
 <p>Сертификаттау жөніндегі орган жарамдылық мерзімін таңдалған схемаға сәйкес белгілейді (Сәйкестікті бағалау қағидаларының 2-қосымшасы):</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>Схема</th><th>Бағалау</th><th>Ең ұзақ жарамдылық мерзімі</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>Типтік сынақтар</td><td>6 ай</td></tr>
@@ -698,7 +698,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>主管机关为贸易与一体化部技术法规和计量委员会。认证机构和实验室由国家认可中心认可。</p>
 <h2>各认证模式的有效期</h2>
 <p>认证机构根据所选模式确定有效期（《合格评定规则》附件2）：</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>模式</th><th>评定内容</th><th>最长有效期</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>型式检测</td><td>6个月</td></tr>
@@ -732,7 +732,7 @@ UPDATE page_translations pt JOIN pages p ON p.id = pt.page_id SET pt.content = J
 <p>所管機関は商業・統合省技術規制・計量委員会です。認証機関と試験所は国家認定センターが認定します。</p>
 <h2>認証スキーム別の有効期間</h2>
 <p>認証機関は、選択されたスキームに応じて有効期間を定めます（適合性評価規則 附属書2）。</p>
-<table>
+<table class="tbl-nb">
 <thead><tr><th>スキーム</th><th>評価内容</th><th>最長有効期間</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>型式試験</td><td>6か月</td></tr>
