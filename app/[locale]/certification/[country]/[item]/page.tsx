@@ -15,6 +15,9 @@ import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
 
+// 0127: trang có banner cao hơn để ảnh rõ hơn (Brian duyệt 08/12/2026 cho trang CE).
+const TALL_HERO_ITEMS = new Set(["cemark"]);
+
 interface Props {
   params: Promise<{ locale: string; country: string; item: string }>;
 }
@@ -89,6 +92,7 @@ export default async function CertificationItemPage({ params }: Props) {
         subtitle={page.translation.subtitle}
         breadcrumb={`Certification · ${parent.translation.title}`}
         image={page.translation.hero_image ?? parent.translation.hero_image}
+        tall={TALL_HERO_ITEMS.has(item)}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
