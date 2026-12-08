@@ -121,6 +121,17 @@ GitHub (`v3`) ở `d7c1743` = **0116** (server đã cài đến 0116, kiểm tra
 
 ## 5. Việc còn chờ
 
+**Chia phiên (Brian, 08/12/2026):** phiên "giao diện/trang" lo trang con, CSS, component; phiên "tin tức" lo bài Tin Tức + Insights/Kiến Thức. Số bản: giao diện **0125–0139**, tin tức **0140 trở lên**. Trước khi commit/push: `git fetch` + `git pull --ff-only` (cả hai có thể sửa `app/globals.css`, `CLAUDE.md`); chỉ `git add` đúng file của mình, không `git add -A`.
+
+**Số công nhận chính thức** (thư mục `D:\CERINS-accreditation`, 08/12/2026):
+- Nga: **RA.RU.11НК31** (Rosaccreditation), ООО «Сертификация и Инспекция», Moscow, GOST R ISO/IEC 17065-2012, vào sổ 16/07/2024. Phạm vi: chứng nhận bắt buộc theo TR EAEU, **chỉ TR CU 010/2011 và TR CU 032/2013**.
+- Kazakhstan theo chứng chỉ: CB **KZ.O.02.E1097** (15/06/2022–15/06/2027), phòng thử nghiệm **KZ.T.04.E1118** (22/06/2022–22/06/2027). Khác số trên web (0329/1865 lấy từ brochure) – **đang hỏi Brian**. Phạm vi CB KZ: TR CU 004, 010, 016, 020, 032, TR EAEU 037 + hệ quốc gia RK.
+
+**Nhật ký 08/12/2026:**
+- [x] 0125 bỏ dòng chữ nhỏ trên banner (PageHero `SHOW_BREADCRUMB = false`) – commit `6711642`, tag `truoc-0125`, **chưa cài**.
+- [x] 0123 CSS lưu đồ mới `steps zigzag` / `stair` / `orbit` (Brian duyệt, mockup `D:\cerins-web-mockup\0123-ho-so-thi-truong\luu-do\luu-do-moi.png`) – commit `a335ded`, chưa dùng trong nội dung.
+- [ ] Banner CE: Brian duyệt ảnh EU + muốn banner cao hơn (mockup `banner-ce-cao-so-sanh.png`, chiều cao như `tall`).
+
 
 **Nhật ký 07/12/2026 – việc đang dở (0123/0124):**
 - [ ] **Số công nhận CERINS Nga:** Brian tra rồi gửi → thêm vào thẻ EAC (`numbers` trong `ACCR_CARDS`, `k: "ru"`), có thể ghi CERINS cấp chứng nhận tại Nga ở trang TR CU / GOST-R (hiện mockup chỉ ghi "hỗ trợ").
