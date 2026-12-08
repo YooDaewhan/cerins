@@ -13,7 +13,7 @@ import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
 import { marketLabel } from "@/src/lib/markets";
-import { NEWS_UI, kindLabel, parseTopics, readingMinutes, fmtNewsDate } from "@/src/lib/knowledge";
+import { NEWS_UI, kindLabel, parseTopics, fmtNewsDate } from "@/src/lib/knowledge";
 
 export const dynamic = "force-dynamic";
 
@@ -87,7 +87,6 @@ export default async function NewsDetailPage({ params }: Props) {
       return `<h2 id="${id}" data-n="${String(n).padStart(2, "0")}"${cleaned}>${inner}</h2>`;
     });
   }
-  const minutes = isKnowledge ? readingMinutes(item.content, code) : 0;
   const myTopics = parseTopics(item.topics);
   // Tin liên quan: Kiến Thức → cùng chủ đề / loại bài; tin khác → cùng thị trường, rồi cùng loại tin, rồi mới nhất
   const others = allPosts.filter((p) => p.id !== item.id);
@@ -212,7 +211,6 @@ export default async function NewsDetailPage({ params }: Props) {
             <div className="kn-meta">
               <span><b>{author}</b></span>
               <span>{fmtNewsDate(item.published_at, code)}</span>
-              {minutes > 0 && <span>{u.minRead(minutes)}</span>}
             </div>
           </div>
         </header>
@@ -300,14 +298,6 @@ export default async function NewsDetailPage({ params }: Props) {
                 </svg>
                 {fmtNewsDate(item.published_at, code)}
               </span>
-              {minutes > 0 && (
-                <span className="flex items-center gap-1.5">
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  {u.minRead(minutes)}
-                </span>
-              )}
             </div>
           </div>
 

@@ -26,7 +26,6 @@ export interface NewsListRow {
   // Kiến Thức: loại bài ("" = không có) + chủ đề
   kind: string;
   topics: string[];
-  minutes?: number;
 }
 
 interface NewsListClientProps {
@@ -224,7 +223,6 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
               <div className="bd">
                 <div className="mt">
                   {kindLabel(item.kind, locale) && <span className="kd">{kindLabel(item.kind, locale)}</span>}
-                  {item.minutes ? <span>{u.minRead(item.minutes)}</span> : null}
                 </div>
                 <h3>{item.title}</h3>
                 {item.summary && <p>{item.summary}</p>}
