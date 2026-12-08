@@ -67,12 +67,12 @@ export const ACCR_CARDS: {
   site?: string;
   /** Text shown for the link when `site` is a deep link (default: domain of `site`) */
   siteLabel?: string;
-  /** Accreditation numbers (from the company profile, Canva "Company Intro_CERINS") */
+  /** Accreditation numbers – 0126: from the official certificates in D:\CERINS-accreditation (RU RA.RU.11НК31; KZ CB KZ.O.02.E1097, lab KZ.T.04.E1118). ISE number still from the company profile. */
   numbers?: { k: CountryKey; no: string }[];
 }[] = [
-  { group: "cert", logo: "/accreditation/eac-2.png", std: "GOST / ISO/IEC 17065", countries: ["ru", "kz"], numbers: [{ k: "kz", no: "KZ.O.02.0329" }] },
+  { group: "cert", logo: "/accreditation/eac-2.png", std: "GOST / ISO/IEC 17065", countries: ["ru", "kz"], numbers: [{ k: "ru", no: "RA.RU.11НК31" }, { k: "kz", no: "KZ.O.02.E1097" }] },
   { group: "cert", logo: "/accreditation/gost-uz.png", badge: "GOST UZ", std: "GOST", countries: ["uz"] },
-  { group: "cert", badge: "LAB", std: "GOST / ISO/IEC 17025", countries: ["kz", "uz"], numbers: [{ k: "kz", no: "KZ.T.02.1865" }] },
+  { group: "cert", badge: "LAB", std: "GOST / ISO/IEC 17025", countries: ["kz", "uz"], numbers: [{ k: "kz", no: "KZ.T.04.E1118" }] },
   { group: "cert", badge: "ISE", countries: ["kz"], numbers: [{ k: "kz", no: "KZ67VEK00011845" }] },
   { group: "insp", logo: "/accreditation/anab-2.png", std: "ANAB – ISO/IEC 17020:2012", countries: ["kr", "cn", "vn"], site: "https://search.anab.org/public/organization_files/CERINS-Co-Ltd-Cert-and-Scope-File-08-05-2026_1785963654.pdf", siteLabel: "anab.ansi.org" },
   { group: "insp", logo: "/accreditation/tic-council.png", std: "TIC Council", countries: ["all"], site: "https://www.tic-council.org/membership/members-directory", siteLabel: "tic-council.org" },
