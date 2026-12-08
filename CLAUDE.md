@@ -131,7 +131,10 @@ GitHub (`v3`) ở `d7c1743` = **0116** (server đã cài đến 0116, kiểm tra
 - [x] 0125 bỏ dòng chữ nhỏ trên banner (PageHero `SHOW_BREADCRUMB = false`) – commit `6711642`, tag `truoc-0125`, **chưa cài**.
 - [x] 0126 số công nhận chính thức trên trang Công Nhận (Brian duyệt 08/12): thẻ EAC thêm RU RA.RU.11НК31, KZ CB KZ.O.02.E1097, LAB KZ.T.04.E1118; ISE giữ nguyên. Commit `8be3102`, tag `truoc-0126`, `cai-0126.sh` gộp 0125, **chưa cài**. Ghi chú cho team KZ kiểm tra: `D:\CERINS-accreditation\CERINS-KZ-so-cong-nhan-can-kiem-tra.docx`. Trang GOST R: CERINS Nga chỉ "hỗ trợ/phối hợp" (Brian đồng ý).
 - [x] 0123 CSS lưu đồ mới `steps zigzag` / `stair` / `orbit` (Brian duyệt, mockup `D:\cerins-web-mockup\0123-ho-so-thi-truong\luu-do\luu-do-moi.png`) – commit `a335ded`, chưa dùng trong nội dung.
-- [ ] Banner CE: Brian duyệt ảnh EU + muốn banner cao hơn (mockup `banner-ce-cao-so-sanh.png`, chiều cao như `tall`).
+- [ ] 0123 nội dung TR CU / GOST R / GOST K 7 ngôn ngữ (dịch KO/RU/KK/ZH/JA 08/12), lưu đồ zigzag/stair/orbit, câu "CERINS có tổ chức chứng nhận được công nhận tại Nga (RA.RU.11НК31: TR CU 010, 032) và Kazakhstan (E1097…)" ở cuối trang TR CU; bảng điện thoại vuốt ngang; mã quy chuẩn dùng khoảng trắng không ngắt. Nguồn `db/content/cert-<slug>-<lang>.html`, migration `2026-12-08-tr-cu-gost-r-gost-k.sql` (sao lưu `bk_0123_page_translations`). Commit `b52b030` (chưa push), tag `truoc-0123`. Mockup `D:\cerins-web-mockup
+3-ho-so-thi-truong-ngon-ngu\` – **chờ Brian duyệt**.
+- [ ] 0127 banner CE: ảnh cờ EU (`ce-eu-flags.jpg` = ảnh đã duyệt `dau-ce-eu.jpg`; file `D:\Hinh website\EU.jpg` là bản đồ, KHÔNG phải ảnh duyệt), banner cao (`TALL_HERO_ITEMS` trong `[item]/page.tsx`). Commit `cedb4e2` (chưa push), tag `truoc-0127`. `cai-0127.sh` cài cả 0123 + 0127.
+- [ ] Nội dung trang CE (bỏ GPSR, PPE loại II–III…, dịch RU/KK/JA): chưa rõ Brian đã chốt chưa – hỏi.
 
 
 **Nhật ký 07/12/2026 – việc đang dở (0123/0124):**
