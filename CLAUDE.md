@@ -130,6 +130,10 @@ GitHub (`v3`) ở `d7c1743` = **0116** (server đã cài đến 0116, kiểm tra
 - Nga: **RA.RU.11НК31** (Rosaccreditation), ООО «Сертификация и Инспекция», Moscow, GOST R ISO/IEC 17065-2012, vào sổ 16/07/2024. Phạm vi: chứng nhận bắt buộc theo TR EAEU, **chỉ TR CU 010/2011 và TR CU 032/2013**.
 - Kazakhstan theo chứng chỉ: CB **KZ.O.02.E1097** (15/06/2022–15/06/2027), phòng thử nghiệm **KZ.T.04.E1118** (22/06/2022–22/06/2027). Brian 08/12: dùng số trên chứng chỉ (0329/1865 trong brochure là sai/cũ – team KZ kiểm tra). Phạm vi CB KZ: TR CU 004, 010, 016, 020, 032, TR EAEU 037 + hệ quốc gia RK.
 
+**Nhật ký 09/12/2026:**
+- [x] **0136 + 0136a lưu đồ 14 trang Giám Định** theo mẫu thư viện `D:\LIBRARY\Chart\Presentation` (Brian duyệt 09/12): 11 kiểu mới `steps g-cards` (CEC), `g-ring` (Đầu Chuyền), `g-arch` (PSIC), `g-pins` (Lấy Mẫu), `g-hexa` (Tiến Độ), `g-wave` (Số Lượng), `g-chevron` (Tổn Thất), `g-flowbar` (Trước Xếp Hàng), `g-bars` (Hàng Hải), `g-rail` (GOST), `g-pennant` (Đóng Container); 3 trang Có/Không (NDT, Trong Sản Xuất, FAT) dùng chung kiểu `decide` mới (ô thoi). Màu teal/cam/vàng/navy/đỏ gạch theo `nth-child`; điện thoại = danh sách dọc. Chỉ đổi lớp, chữ giữ nguyên, 7 ngôn ngữ. Migration `2026-12-09-luu-do-giam-dinh.sql` (bk_0136_page_translations), CSS cuối globals.css. Commit `6b9b7ec`, `7942775`; tag `truoc-0136`, `truoc-0136a`. Mockup + công cụ chụp `D:\cerins-web-mockup6-luu-do-giam-dinh\` (`tao.py`, `LIVE=1` chụp web thật). Đã cài, đã kiểm tra 09/12 (98 trang; 1280 zh/kk, 390 vi/ru/ja). Kiểu `g-*` dùng được cho trang khác (cần khung `.gd-block`).
+- [ ] 0135 tạm dừng – xem dòng 0135 bên dưới. Thư mục script cài thật: `D:\Claude\cerins-patches\`.
+
 **Nhật ký 08/12/2026:**
 - [x] 0142/0142b bài Kiến Thức Nhãn EU 2027 (7 ngôn ngữ) + ảnh Canva đồ gia dụng – đã cài, kiểm tra 08/12. Canva create-design lỗi internal_error rất nhiều (6/8 lần) và hay chèn chữ/nhãn vẽ đè lên ảnh – luôn xem ảnh trước khi dùng.
 - [x] 0141 bài Kiến Thức ISO 14000 (7 ngôn ngữ) – đã cài, kiểm tra 08/12.
