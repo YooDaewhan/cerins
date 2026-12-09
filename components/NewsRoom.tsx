@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { LocaleCode, Post } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
+import { marketLabel, stripMarketPrefix } from "@/src/lib/markets";
 
 const DEFAULT_LOCALE: LocaleCode = "ko";
 
@@ -58,7 +59,16 @@ export default function NewsRoom({ posts, locale }: NewsRoomProps) {
             >
               <div>
                 <h3 className="text-base lg:text-lg font-semibold text-[#f3c969] [text-shadow:0_1px_6px_rgba(0,0,0,.6)] group-hover:text-white group-hover:translate-x-1 transition duration-500 ease-out">
-                  {item.title}
+                  {(() => {
+                    const mk = marketLabel(item.market, locale);
+                    if (!mk) return item.title;
+                    return (
+                      <>
+                        <span className={`news-mk news-mk-dark${item.market === "global" ? " g" : ""}`}>{mk}</span>
+                        {stripMarketPrefix(item.title, mk)}
+                      </>
+                    );
+                  })()}
                 </h3>
                 <p className="text-sm lg:text-[15px] text-white/90 mt-1 [text-shadow:0_1px_6px_rgba(0,0,0,.6)]">{item.summary}</p>
               </div>

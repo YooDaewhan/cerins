@@ -3056,3 +3056,9 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
   .post-content .nl-lab { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .post-content .nl-dual, .post-content .nl-check, .post-content .nl-two { grid-template-columns: 1fr; }
 }
+
+/* 0139: nhãn nước dạng thẻ trước tiêu đề tin (danh sách Tin Tức, Kiến Thức, trang chủ) */
+.news-mk{display:inline-block;vertical-align:.12em;margin-right:.5em;padding:.2em .65em .15em;border-radius:4px;background:#B4123A;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;white-space:nowrap}
+.news-mk.g{background:#4C4C3C}
+.news-mk-dark{font-size:12px;margin-right:.65em;text-shadow:none}
+.news-mk-dark.g{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5)}

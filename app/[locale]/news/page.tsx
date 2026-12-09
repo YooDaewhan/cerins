@@ -6,11 +6,10 @@ import {
   getPosts,
 } from "@/src/lib/mockRepository";
 import { buildLocalizedPath, isLocale } from "@/src/lib/i18n";
-import Link from "next/link";
 import NewsListClient, { type NewsListRow } from "./NewsListClient";
 import type { LocaleCode } from "@/src/lib/types";
 import { marketLabel } from "@/src/lib/markets";
-import { NEWS_UI, isKnowledgeKind, parseTopics } from "@/src/lib/knowledge";
+import { isKnowledgeKind, parseTopics } from "@/src/lib/knowledge";
 import { Suspense } from "react";
 
 interface Props {
@@ -54,6 +53,7 @@ export default async function NewsListPage({ params }: Props) {
     category:
       p.category === "regulation" || p.category === "other" || p.category === "knowledge" ? p.category : "company",
     market: marketLabel(p.market, code),
+    marketCode: p.market ?? "",
     kind: isKnowledgeKind(p.kind) ? p.kind : "",
     topics: parseTopics(p.topics),
     // 카드 이미지: 썸네일 → 본문 첫 이미지 (첫 장만 표시). 없으면 기본 이미지.
@@ -66,24 +66,18 @@ export default async function NewsListPage({ params }: Props) {
     ).slice(0, 5),
   }));
 
-  const u = NEWS_UI[code] ?? NEWS_UI.en;
 
   return (
-    <>
-      <div className="bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-          <nav className="flex items-center gap-2 text-xs text-gray-400 mb-4">
-            <Link href={buildLocalizedPath(code, "/")} className="hover:text-(--brand) transition">{u.home}</Link>
-            <span>/</span>
-            <span className="text-gray-600">{u.news}</span>
-          </nav>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#13233f]">{root.translation.title}</h1>
-          {root.translation.subtitle && <p className="mt-2 text-sm text-gray-500">{root.translation.subtitle}</p>}
-        </div>
-      </div>
-      <Suspense>
-        <NewsListClient rows={rows} locale={code} />
-      </Suspense>
-    </>
+    <Suspense>
+      <NewsListClient
+        rows={rows}
+        locale={code}
+        head={{
+          homeHref: buildLocalizedPath(code, "/"),
+          title: root.translation.title,
+          subtitle: root.translation.subtitle ?? "",
+        }}
+      />
+    </Suspense>
   );
 }

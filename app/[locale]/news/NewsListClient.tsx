@@ -7,6 +7,7 @@ import { siteText } from "@/src/lib/siteText";
 import Link from "next/link";
 import Pagination from "@/components/Pagination";
 import type { LocaleCode } from "@/src/lib/types";
+import { stripMarketPrefix } from "@/src/lib/markets";
 
 const DEFAULT_LOCALE: LocaleCode = "ko";
 const PER_PAGE = 9;
@@ -22,6 +23,8 @@ export interface NewsListRow {
   category: "company" | "regulation" | "knowledge" | "other";
   // 시장 이름 (이미 현재 언어로 번역됨) / Tên thị trường, "" = không có
   market: string;
+  // Mã thị trường (vn, eu, global…) – nhãn nước trước tiêu đề
+  marketCode: string;
   images: string[];
   // Kiến Thức: loại bài ("" = không có) + chủ đề
   kind: string;
@@ -31,6 +34,19 @@ export interface NewsListRow {
 interface NewsListClientProps {
   rows: NewsListRow[];
   locale: LocaleCode;
+  // Đầu trang Tin Tức (Kiến Thức: bỏ, chỉ giữ đường dẫn + khung Kiến Thức)
+  head: { homeHref: string; title: string; subtitle: string };
+}
+
+/** Nhãn nước dạng thẻ trước tiêu đề + tiêu đề đã bỏ "Tên nước:" ở đầu */
+function MarketTitle({ row }: { row: NewsListRow }) {
+  if (!row.market) return <>{row.title}</>;
+  return (
+    <>
+      <span className={`news-mk${row.marketCode === "global" ? " g" : ""}`}>{row.market}</span>
+      {stripMarketPrefix(row.title, row.market)}
+    </>
+  );
 }
 
 type View = "grid" | "list";
@@ -53,7 +69,7 @@ function localized(path: string, locale: LocaleCode): string {
   return "/" + locale + path;
 }
 
-export default function NewsListClient({ rows, locale }: NewsListClientProps) {
+export default function NewsListClient({ rows, locale, head }: NewsListClientProps) {
   const t = siteText(locale).news;
   const u = NEWS_UI[locale] ?? NEWS_UI.en;
   const router = useRouter();
@@ -131,6 +147,25 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
   return (
     <div className="bg-white">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+      <nav className="flex items-center gap-2 text-xs text-gray-400 mb-4">
+        <Link href={head.homeHref} className="hover:text-(--brand) transition">{u.home}</Link>
+        <span>/</span>
+        {isKnowledge ? (
+          <>
+            <button type="button" onClick={() => setCat("all")} className="hover:text-(--brand) transition">{u.news}</button>
+            <span>/</span>
+            <span className="text-gray-600">{u.catKnowledge}</span>
+          </>
+        ) : (
+          <span className="text-gray-600">{u.news}</span>
+        )}
+      </nav>
+      {!isKnowledge && (
+        <div className="mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#13233f]">{head.title}</h1>
+          {head.subtitle && <p className="mt-2 text-sm text-gray-500">{head.subtitle}</p>}
+        </div>
+      )}
       {isKnowledge && (
         <div className="kn-lhead">
           <h2>{u.knowledgeTitle}</h2>
@@ -224,7 +259,7 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
                 <div className="mt">
                   {kindLabel(item.kind, locale) && <span className="kd">{kindLabel(item.kind, locale)}</span>}
                 </div>
-                <h3>{item.title}</h3>
+                <h3><MarketTitle row={item} /></h3>
                 {item.summary && <p>{item.summary}</p>}
               </div>
             </Link>
@@ -252,7 +287,7 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
               {/* Thẻ gọn: chỉ ảnh + tiêu đề */}
               <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
                 <h3 className="text-[17px] font-bold leading-snug text-[#111827] line-clamp-2 min-h-[2.8em] transition-colors group-hover:text-(--brand)">
-                  {item.title}
+                  <MarketTitle row={item} />
                 </h3>
               </div>
             </Link>
@@ -281,7 +316,7 @@ export default function NewsListClient({ rows, locale }: NewsListClientProps) {
               </span>
               <span>
                 <span className="news-title block text-[15px] font-semibold text-gray-900 transition-colors">
-                  {item.title}
+                  <MarketTitle row={item} />
                 </span>
                 <span className="text-[13.5px] text-gray-500 mt-0.5 line-clamp-1">{item.summary}</span>
                 <span className="sm:hidden block text-xs text-gray-400 mt-1">

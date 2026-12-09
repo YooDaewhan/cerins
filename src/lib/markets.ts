@@ -24,3 +24,15 @@ export function marketLabel(m: string | null | undefined, locale: LocaleCode | s
   if (!isNewsMarket(m)) return "";
   return L[m][locale] ?? L[m].en;
 }
+
+/** Danh sách tin: tiêu đề đã có nhãn nước → bỏ "Tên nước:" ở đầu khi hiển thị (không đổi CSDL). */
+export function stripMarketPrefix(title: string, label: string): string {
+  if (!label) return title;
+  const t = title.trimStart();
+  if (t.toLocaleLowerCase().startsWith(label.toLocaleLowerCase())) {
+    const rest = t.slice(label.length);
+    const m = rest.match(/^\s*[:：]\s*/);
+    if (m) return rest.slice(m[0].length);
+  }
+  return title;
+}
