@@ -2990,3 +2990,66 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
   .post-content table.kt-meth td { white-space: nowrap; overflow-wrap: normal; }
   .post-content table.kt-meth td.s { white-space: normal; }
 }
+
+/* 0146 – Tin nhãn năng lượng 2027. nl-road (thanh lộ trình dạng thang hiệu suất), nl-lab (thẻ sản phẩm kiểu nhãn năng lượng),
+   nl-dual (hai mốc trùng ngày), nl-check (bốn điểm rà soát dạng ô tick), nl-two (nhóm bắt buộc / tự nguyện) */
+.post-content .nl-road, .post-content .nl-lab, .post-content .nl-dual, .post-content .nl-check, .post-content .nl-two { text-align: left; }
+
+/* lộ trình: 4 nấc như thang hiệu suất, nấc cuối dài nhất */
+.post-content .nl-road { list-style: none; margin: 18px 0 22px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.post-content .nl-road li { position: relative; margin: 0; display: grid; grid-template-columns: 118px minmax(0, 1fr); align-items: center; gap: 0;
+  min-height: 46px; color: #fff; border-radius: 6px 0 0 6px; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); }
+.post-content .nl-road li:nth-child(1) { width: 70%; background: #7fb8a4; }
+.post-content .nl-road li:nth-child(2) { width: 80%; background: #3f9a86; }
+.post-content .nl-road li:nth-child(3) { width: 90%; background: #1d7a72; }
+.post-content .nl-road li:nth-child(4) { width: 100%; background: #0f5e66; }
+.post-content .nl-road li b { align-self: stretch; display: flex; align-items: center; padding: 0 12px; font-size: 14.5px; font-variant-numeric: tabular-nums; background: rgba(0,0,0,.14); }
+.post-content .nl-road li span { padding: 8px 32px 8px 14px; font-size: 14px; line-height: 1.4; }
+.post-content .nl-road li.hl { background: #c8553d; }
+.post-content .nl-road li.hl span { font-weight: 700; }
+
+/* thẻ sản phẩm kiểu nhãn năng lượng */
+.post-content .nl-lab { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 16px 0 10px; }
+.post-content .nl-lab > div { position: relative; display: flex; flex-direction: column; background: #fff; border: 2px solid #13233f; border-radius: 10px; overflow: hidden; }
+.post-content .nl-lab > div > small { display: block; padding: 6px 10px; font-size: 9.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #fff; background: #13233f; }
+.post-content .nl-lab > div > b { display: block; flex: 1; padding: 10px 10px 8px; font-size: 14px; line-height: 1.35; color: #13233f; }
+.post-content .nl-lab ul { list-style: none; margin: 0 12px 10px; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.post-content .nl-lab ul li { margin: 0; height: 7px; border-radius: 0 4px 4px 0; }
+.post-content .nl-lab ul li:nth-child(1) { width: 40%; background: #2e8b57; }
+.post-content .nl-lab ul li:nth-child(2) { width: 55%; background: #7cb342; }
+.post-content .nl-lab ul li:nth-child(3) { width: 70%; background: #e0b43a; }
+.post-content .nl-lab ul li:nth-child(4) { width: 85%; background: #e8853a; }
+.post-content .nl-lab ul li:nth-child(5) { width: 100%; background: #c8553d; }
+.post-content .nl-lab > div > p { margin: 0; padding: 9px 12px 10px; border-top: 1px dashed #c9cfd8; font-size: 12px; line-height: 1.4; color: #5b6575; }
+.post-content .nl-lab > div > p code { display: block; margin-top: 2px; font-family: inherit; font-size: 13px; font-weight: 800; color: #0f5e66; background: none; border: 0; padding: 0; white-space: nowrap; }
+.post-content .nl-src { font-size: 12.5px; color: #5b6575; }
+
+/* hai mốc trùng ngày */
+.post-content .nl-dual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+.post-content .nl-dual > div { padding: 14px 16px; border-radius: 12px; background: #f4f7fb; border: 1px solid #e3e8ef; }
+.post-content .nl-dual > div > b { display: block; font-size: 15.5px; color: #13233f; margin-bottom: 8px; }
+.post-content .nl-dual > div > em { display: inline-block; font-style: normal; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 99px; margin: 0 6px 8px 0; color: #fff; background: #0f5e66; }
+.post-content .nl-dual > div > em + em { background: #c8553d; }
+.post-content .nl-dual > div > p { margin: 0; font-size: 14px; line-height: 1.6; color: #2d3748; }
+
+/* bốn điểm rà soát: ô tick */
+.post-content .nl-check { list-style: none; margin: 16px 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.post-content .nl-check li { position: relative; margin: 0; padding: 14px 14px 14px 52px; background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; box-shadow: 0 4px 12px rgba(16,24,40,.05); }
+.post-content .nl-check li::before { content: "✓"; position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: 2px solid #0f5e66; border-radius: 6px; color: #0f5e66; font-weight: 900; font-size: 15px; }
+.post-content .nl-check b { display: block; font-size: 15px; line-height: 1.35; color: #13233f; margin-bottom: 5px; }
+.post-content .nl-check p { margin: 0; font-size: 14px; line-height: 1.55; color: #3d4757; }
+
+/* nhóm bắt buộc / tự nguyện */
+.post-content .nl-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+.post-content .nl-two > div { padding: 12px 14px; border-radius: 12px; border: 1px solid #e3e8ef; }
+.post-content .nl-two > div > b { display: block; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 8px; color: #0f5e66; }
+.post-content .nl-two > div + div > b { color: #8a6a1c; }
+.post-content .nl-two > div > span { display: inline-block; margin: 0 5px 6px 0; padding: 3px 10px; border-radius: 99px; font-size: 13px; background: #e7f2f1; color: #0f5e66; }
+.post-content .nl-two > div + div > span { background: #f8f1df; color: #8a6a1c; }
+
+@media (max-width: 900px) { .post-content .nl-lab { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .post-content .nl-road li { width: 100% !important; grid-template-columns: 96px minmax(0, 1fr); }
+  .post-content .nl-lab { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .post-content .nl-dual, .post-content .nl-check, .post-content .nl-two { grid-template-columns: 1fr; }
+}
