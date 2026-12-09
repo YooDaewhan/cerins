@@ -41,7 +41,7 @@ export default function CandidateNotice({ t, compact = false }: { t: ConsentText
           </section>
         );
       })}
-      <p className="pdn-meta">{t.effective}</p>
+      {t.effective && <p className="pdn-meta">{t.effective}</p>}
     </div>
   );
 }

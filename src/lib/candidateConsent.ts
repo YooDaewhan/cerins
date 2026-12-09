@@ -8,9 +8,8 @@ export const CONSENT_NOTICE_VERSION = "2026-12-v1";
 export const CONSENT_LOCALES = ["vi", "en"] as const;
 export const PRIVACY_CONTACT = "brian@cerins.net";
 
-// TODO(0135): Brian cung cấp tên pháp nhân công ty mẹ + ngày hiệu lực trước khi cài.
-const PARENT_COMPANY = { vi: "[TÊN CÔNG TY MẸ]", en: "[PARENT COMPANY NAME]" };
-const EFFECTIVE_DATE = { vi: "…/…/2026", en: "…/…/2026" };
+// Brian 09/12: công ty mẹ = CERINS Co., Ltd.; không ghi ngày hiệu lực.
+const PARENT_COMPANY = { vi: "CERINS Co., Ltd.", en: "CERINS Co., Ltd." };
 
 export type ConsentChannel = "email" | "zalo" | "whatsapp";
 
@@ -26,6 +25,7 @@ export interface ConsentText {
   pageTitle: string;
   lead: string;
   sections: NoticeSection[];
+  /** dòng cuối trang thông báo; rỗng = không hiện */
   effective: string;
   // ô trên trang Tuyển Dụng
   boxTitle: string;
@@ -130,7 +130,7 @@ export const CONSENT_TEXT: Record<(typeof CONSENT_LOCALES)[number], ConsentText>
         ],
       },
     ],
-    effective: `Có hiệu lực từ ngày ${EFFECTIVE_DATE.vi}.`,
+    effective: "",
     boxTitle: "Bảo Vệ Dữ Liệu Cá Nhân Ứng Viên",
     boxText:
       "Khi bạn gửi CV qua email, Zalo hoặc WhatsApp, CERINS Việt Nam chỉ thu thập CV và thông tin liên hệ để xem xét hồ sơ. Khi bấm Zalo, WhatsApp hoặc email, bạn sẽ được đọc thông báo và chọn đồng ý trước khi gửi CV.",
@@ -230,7 +230,7 @@ export const CONSENT_TEXT: Record<(typeof CONSENT_LOCALES)[number], ConsentText>
         ],
       },
     ],
-    effective: `Effective from ${EFFECTIVE_DATE.en}. The Vietnamese version prevails in case of discrepancy.`,
+    effective: "The Vietnamese version prevails in case of discrepancy.",
     boxTitle: "Candidate Personal Data Protection",
     boxText:
       "When you send your CV by email, Zalo or WhatsApp, CERINS Vietnam only collects your CV and contact details to review your application. When you click Zalo, WhatsApp or email, you will read our notice and choose to consent before sending your CV.",
