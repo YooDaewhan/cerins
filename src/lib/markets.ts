@@ -32,7 +32,11 @@ export function stripMarketPrefix(title: string, label: string): string {
   if (t.toLocaleLowerCase().startsWith(label.toLocaleLowerCase())) {
     const rest = t.slice(label.length);
     const m = rest.match(/^\s*[:：]\s*/);
-    if (m) return rest.slice(m[0].length);
+    if (m) {
+      // Viết hoa chữ đầu phần còn lại (vd RU "Вьетнам: товары…" → "Товары…")
+      const r = rest.slice(m[0].length);
+      return r.charAt(0).toLocaleUpperCase() + r.slice(1);
+    }
   }
   return title;
 }
