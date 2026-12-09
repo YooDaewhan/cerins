@@ -25,6 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// 0138: Brian 09/12/2026 – tạm tắt video giới thiệu công ty (đang làm video mới). Đặt lại true để hiện.
+const SHOW_INTRO_VIDEO = false;
+
 const isVideo = (u: string) => /\.(mp4|webm|ogg)(\?|$)/i.test(u);
 
 export default async function LibraryPage({ params, searchParams }: Props) {
@@ -40,7 +43,7 @@ export default async function LibraryPage({ params, searchParams }: Props) {
   let videos: LibraryVideo[] = posts
     .filter((p) => p.thumbnail && isVideo(p.thumbnail))
     .map((p) => ({ id: p.slug, src: p.thumbnail as string, title: p.title }));
-  if (videos.length === 0 && heroVideo) videos = [{ id: "intro", src: heroVideo, title: t.introVideo }];
+  if (SHOW_INTRO_VIDEO && videos.length === 0 && heroVideo) videos = [{ id: "intro", src: heroVideo, title: t.introVideo }];
 
   return (
     <LibraryClient
