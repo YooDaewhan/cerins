@@ -2952,3 +2952,41 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
   .post-content .kt-dye { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .post-content .kt-care p { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* 0145 – Kiến Thức dệt may: ma trận phương pháp thử. kt-meth (bảng theo nhóm, cột đầu cố định, vuốt ngang trên điện thoại), kt-pin (giấy ghi chú ghim) */
+.kn-main .post-content .kt-meth *, .kn-main .post-content .kt-pin * { text-align: left; }
+/* bảng phương pháp thử theo nhóm */
+.post-content .kt-meth-w { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid #e6e9ee; box-shadow: var(--card, 0 6px 18px rgba(16,24,40,.07)); -webkit-overflow-scrolling: touch; }
+.post-content .kt-meth-w.g1 { --c: var(--kc, #c8553d); --bg: var(--kc1, #fbece8); }
+.post-content .kt-meth-w.g2 { --c: var(--kt, #0f5e66); --bg: var(--kt1, #e7f2f1); }
+.post-content .kt-meth-w.g3 { --c: var(--km, #b0841f); --bg: var(--km1, #f8f1df); }
+.post-content .kt-meth-w.g4 { --c: #2c5a96; --bg: #eaf1fa; }
+.post-content .kt-meth-w.g5 { --c: var(--kp, #6b4f8a); --bg: var(--kp1, #f1edf6); }
+.post-content table.kt-meth { width: 100%; min-width: 0; margin: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 12.5px; background: #fff; }
+.post-content table.kt-meth th, .post-content table.kt-meth td { border: 0; border-bottom: 1px solid #eef0f3; padding: 8px 8px; vertical-align: top; }
+.post-content table.kt-meth thead th { background: var(--c); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+.post-content table.kt-meth thead th.s { font-size: 13px; letter-spacing: .02em; }
+.post-content table.kt-meth td { white-space: normal; overflow-wrap: anywhere; color: #2d3748; font-variant-numeric: tabular-nums; }
+.post-content table.kt-meth td.n { color: #c3c8d0; text-align: center; }
+.post-content table.kt-meth .s { position: sticky; left: 0; z-index: 1; width: 28%; white-space: normal; background: #fff; box-shadow: 2px 0 0 #eef0f3; }
+.post-content table.kt-meth thead .s { background: var(--c); }
+.post-content table.kt-meth td.s b { display: block; font-size: 13px; line-height: 1.35; color: var(--ink, #1d2939); }
+.post-content table.kt-meth td.s small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.35; color: #7a8494; }
+.post-content table.kt-meth tbody tr:nth-child(even) td { background-color: color-mix(in srgb, var(--bg) 45%, #fff); }
+.post-content table.kt-meth tbody tr:last-child td { border-bottom: 0; }
+
+/* ghi chú ghim */
+.post-content .kt-pin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; margin: 22px 0 16px; }
+.post-content .kt-pin > div { position: relative; padding: 20px 16px 14px; background: #fff8dc; border-radius: 3px; box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 10px 18px rgba(120,90,20,.12); transform: rotate(-.6deg); }
+.post-content .kt-pin > div:nth-child(even) { transform: rotate(.6deg); background: #eef6f4; }
+.post-content .kt-pin > div::before { content: ""; position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f19a85, var(--kc, #c8553d) 60%); box-shadow: 0 2px 3px rgba(0,0,0,.25); }
+.post-content .kt-pin b { display: block; font-size: 14.5px; line-height: 1.35; color: var(--ink, #1d2939); margin-bottom: 6px; }
+.post-content .kt-pin p { margin: 0; font-size: 13.5px; line-height: 1.55; color: #3d4757; }
+
+@media (max-width: 640px) {
+  .post-content .kt-pin { grid-template-columns: 1fr; }
+  .post-content table.kt-meth { width: auto; table-layout: auto; }
+  .post-content table.kt-meth .s { width: auto; min-width: 140px; max-width: 150px; }
+  .post-content table.kt-meth td { white-space: nowrap; overflow-wrap: normal; }
+  .post-content table.kt-meth td.s { white-space: normal; }
+}
