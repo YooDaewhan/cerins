@@ -73,6 +73,7 @@ export default async function StandalonePage({ params }: Props) {
           title={page.translation.title}
           subtitle={page.translation.subtitle}
           image={page.translation.hero_image}
+          tall={slug === "consulting"}
         />
         <CountryLandingBar
           sections={sections}
