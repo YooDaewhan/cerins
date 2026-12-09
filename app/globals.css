@@ -2839,3 +2839,116 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
   .gd .gd-blocks .gd-block .steps.decide small { grid-column: 2; }
   .gd .gd-blocks .gd-block .steps.decide small::before, .gd .gd-blocks .gd-block .steps.decide small::after { display: none; }
 }
+
+/* 0143 – Kiến Thức dệt may 10 thị trường, kiểu "vải và nhãn may":
+   kt-swatch (mẫu vải cắt răng cưa, đường may), kt-loom (dải ruy băng dệt theo mức quản lý),
+   kt-tape (thước dây formaldehyde), kt-dye (thẻ màu nhuộm), kt-care (nhãn may từng thị trường),
+   kt-stitch (đường chỉ thời gian), kt-ask (hỏi đáp) */
+.kn-main .post-content .kt-swatch *, .kn-main .post-content .kt-loom *, .kn-main .post-content .kt-tape *,
+.kn-main .post-content .kt-dye *, .kn-main .post-content .kt-care *, .kn-main .post-content .kt-stitch *,
+.kn-main .post-content .kt-ask * { text-align: left; }
+
+/* 1. Hai lớp yêu cầu: mẫu vải, mép cắt răng cưa, đường may chỉ */
+.post-content .kt-swatch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 18px 0 10px; }
+.post-content .kt-swatch > div { position: relative; padding: 22px 22px 26px; border-radius: 6px 6px 0 0; color: var(--ink, #1d2939);
+  background: var(--sw); outline: 2px dashed color-mix(in srgb, var(--c) 55%, transparent); outline-offset: -9px; }
+.post-content .kt-swatch > div::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px;
+  background: linear-gradient(135deg, var(--sw) 50%, transparent 50%) 0 0 / 14px 10px, linear-gradient(225deg, var(--sw) 50%, transparent 50%) 0 0 / 14px 10px; }
+.post-content .kt-swatch > div:nth-child(1) { --c: var(--kc, #c8553d); --sw: repeating-linear-gradient(45deg, rgba(200,85,61,.05) 0 2px, transparent 2px 6px), var(--kc1, #fbece8); }
+.post-content .kt-swatch > div:nth-child(2) { --c: var(--kt, #0f5e66); --sw: repeating-linear-gradient(-45deg, rgba(15,94,102,.05) 0 2px, transparent 2px 6px), var(--kt1, #e7f2f1); }
+.post-content .kt-swatch > div:nth-child(1)::after { background: linear-gradient(135deg, var(--kc1, #fbece8) 50%, transparent 50%) 0 0 / 14px 10px, linear-gradient(225deg, var(--kc1, #fbece8) 50%, transparent 50%) 0 0 / 14px 10px; }
+.post-content .kt-swatch > div:nth-child(2)::after { background: linear-gradient(135deg, var(--kt1, #e7f2f1) 50%, transparent 50%) 0 0 / 14px 10px, linear-gradient(225deg, var(--kt1, #e7f2f1) 50%, transparent 50%) 0 0 / 14px 10px; }
+.post-content .kt-swatch code { display: inline-block; font-family: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--c); border: 0; border-radius: 99px; padding: 3px 11px; }
+.post-content .kt-swatch b { display: block; margin: 9px 0 6px; font-size: 17px; line-height: 1.3; color: var(--c); }
+.post-content .kt-swatch p { margin: 0; font-size: 14px; line-height: 1.6; color: #3d4757; }
+.post-content .kt-swatch + p { margin-top: 18px; }
+
+/* Ví dụ trong mục Mức độ quản lý */
+.kn-main .post-content h3.kt-eg { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin: 30px 0 8px; font-size: 1.18rem; color: var(--ink, #1d2939); }
+.kn-main .post-content h3.kt-eg span { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--km, #b0841f); border-radius: 99px; padding: 3px 11px; }
+
+/* 2. Mức quản lý: dải ruy băng dệt + nhãn thị trường */
+.post-content .kt-loom { margin: 16px 0; display: grid; gap: 10px; }
+.post-content .kt-loom > div { display: grid; grid-template-columns: 210px minmax(0, 1fr); align-items: stretch; background: #fff; border: 1px solid #eceff3; border-radius: 12px; overflow: hidden; box-shadow: var(--card, 0 6px 18px rgba(16,24,40,.07)); }
+.post-content .kt-loom > div:nth-child(1) { --c: var(--kc, #c8553d); }
+.post-content .kt-loom > div:nth-child(2) { --c: var(--km, #b0841f); }
+.post-content .kt-loom > div:nth-child(3) { --c: var(--kt, #0f5e66); }
+.post-content .kt-loom > div:nth-child(4) { --c: var(--ks, #4f7d68); }
+.post-content .kt-loom b { position: relative; display: flex; align-items: center; padding: 12px 16px 12px 18px; font-size: 13.5px; line-height: 1.35; color: #fff;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.09) 0 1px, transparent 1px 4px), repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 4px), var(--c); }
+.post-content .kt-loom b::after { content: ""; position: absolute; right: -1px; top: 0; bottom: 0; width: 12px; background: linear-gradient(135deg, transparent 50%, #fff 50%) 0 0 / 12px 12px, linear-gradient(45deg, transparent 50%, #fff 50%) 0 0 / 12px 12px; }
+.post-content .kt-loom span { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 14px; }
+.post-content .kt-loom span i { font-style: normal; font-size: 13px; font-weight: 600; color: var(--c); background: color-mix(in srgb, var(--c) 9%, #fff); border: 1px dashed color-mix(in srgb, var(--c) 45%, transparent); border-radius: 4px; padding: 4px 10px; white-space: nowrap; }
+.post-content .kt-loom small { flex-basis: 100%; font-size: 12.5px; line-height: 1.45; color: #5b6575; }
+
+/* 3. Formaldehyde: thước dây */
+.post-content .kt-tape { margin: 18px 0 8px; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #eceff3; box-shadow: var(--card, 0 6px 18px rgba(16,24,40,.07)); }
+.post-content .kt-tape .h, .post-content .kt-tape .r { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); }
+.post-content .kt-tape .h { padding-top: 14px; color: #3f2a05; background: repeating-linear-gradient(90deg, rgba(63,42,5,.55) 0 1px, transparent 1px 10px) 0 0 / 100% 7px no-repeat, repeating-linear-gradient(90deg, rgba(63,42,5,.75) 0 1.5px, transparent 1.5px 50px) 0 0 / 100% 12px no-repeat, #f3c969; }
+.post-content .kt-tape .h span { padding: 6px 12px 10px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; line-height: 1.3; }
+.post-content .kt-tape .r { border-top: 1px dashed #e3e6ea; }
+.post-content .kt-tape .r span { padding: 11px 12px; font-size: 13px; line-height: 1.4; color: #5b6575; }
+.post-content .kt-tape .r span:first-child b { display: block; font-size: 14.5px; color: var(--ink, #1d2939); }
+.post-content .kt-tape .r span:first-child { color: #7a8494; font-size: 12px; }
+.post-content .kt-tape .r strong { display: block; font-size: 22px; font-weight: 800; color: var(--kt, #0f5e66); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.post-content .kt-tape .r strong.lo { color: var(--kc, #c8553d); }
+.post-content .kt-tape .r strong.na { font-size: 13px; font-weight: 600; color: #8a93a3; line-height: 1.35; }
+.post-content .kt-tape + p { font-size: 13px; color: #5b6575; }
+.post-content .kt-tape .r em { display: none; }
+
+/* 4. Amin azo: thẻ màu nhuộm */
+.post-content .kt-dye { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 10px; }
+.post-content .kt-dye > div { background: #fff; border: 1px solid #eceff3; border-radius: 10px; overflow: hidden; box-shadow: var(--card, 0 6px 18px rgba(16,24,40,.07)); }
+.post-content .kt-dye > div::before { content: ""; display: block; height: 26px; background: linear-gradient(90deg, var(--d1), var(--d2)); }
+.post-content .kt-dye > div:nth-child(1) { --d1: #c8553d; --d2: #e9a23b; }
+.post-content .kt-dye > div:nth-child(2) { --d1: #1f4e8c; --d2: #6b4f8a; }
+.post-content .kt-dye > div:nth-child(3) { --d1: #0f5e66; --d2: #4f9a6a; }
+.post-content .kt-dye > div:nth-child(4) { --d1: #8a2c3c; --d2: #c8553d; }
+.post-content .kt-dye b { display: block; padding: 10px 12px 0; font-size: 14px; color: var(--ink, #1d2939); }
+.post-content .kt-dye strong { display: block; padding: 2px 12px; font-size: 21px; font-weight: 800; color: var(--d1); line-height: 1.2; }
+.post-content .kt-dye small { display: block; padding: 0 12px 12px; font-size: 12.5px; line-height: 1.4; color: #5b6575; }
+
+/* 5. Từng thị trường: nhãn may */
+.post-content .kt-care { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 18px 0; align-items: start; }
+.post-content .kt-care > div { position: relative; background: #fffdf8; border: 1px solid #e9e3d6; border-radius: 4px 4px 10px 10px; padding: 26px 16px 12px; box-shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 18px rgba(16,24,40,.07); }
+.post-content .kt-care > div::before { content: ""; position: absolute; left: 10px; right: 10px; top: 9px; border-top: 2px dashed color-mix(in srgb, var(--c) 60%, transparent); }
+.post-content .kt-care > div.a { --c: var(--kc, #c8553d); }
+.post-content .kt-care > div.b { --c: var(--km, #b0841f); }
+.post-content .kt-care > div.c { --c: var(--kt, #0f5e66); }
+.post-content .kt-care > div.d { --c: var(--ks, #4f7d68); }
+.post-content .kt-care .h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid #ece6d9; }
+.post-content .kt-care .h b { font-size: 16.5px; color: var(--c); }
+.post-content .kt-care .h small { font-size: 12px; color: #7a8494; }
+.post-content .kt-care p { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; margin: 0; padding: 6px 0; font-size: 13.5px; line-height: 1.5; color: #3d4757; border-bottom: 1px dotted #e6e0d2; }
+.post-content .kt-care p:last-child { border-bottom: 0; }
+.post-content .kt-care p i { font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .03em; overflow-wrap: anywhere; text-transform: uppercase; color: var(--c); padding-top: 3px; }
+.post-content .kt-care p.x { display: block; margin-top: 4px; padding: 8px 10px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--c) 8%, #fff); font-size: 13px; }
+
+/* 6. Mốc thời gian: đường chỉ khâu */
+.post-content .kt-stitch { position: relative; list-style: none; margin: 18px 0; padding: 0 0 0 34px; }
+.post-content .kt-stitch::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 0; border-left: 3px dashed var(--kt, #0f5e66); opacity: .5; }
+.post-content .kt-stitch li { position: relative; margin: 0 0 12px; padding: 11px 14px; background: #fff; border: 1px solid #eceff3; border-radius: 12px; box-shadow: var(--card, 0 6px 18px rgba(16,24,40,.07)); font-size: 14px; line-height: 1.5; color: #3d4757; }
+.post-content .kt-stitch li::before { content: ""; position: absolute; left: -29px; top: 15px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--c, var(--kt, #0f5e66)); }
+.post-content .kt-stitch li:nth-child(odd) { --c: var(--kt, #0f5e66); }
+.post-content .kt-stitch li:nth-child(even) { --c: var(--kc, #c8553d); }
+.post-content .kt-stitch span { display: inline-block; margin-right: 8px; font-weight: 800; color: var(--c); font-variant-numeric: tabular-nums; }
+.post-content .kt-stitch code { font-family: inherit; font-size: 11.5px; font-weight: 700; border: 0; border-radius: 99px; padding: 2px 9px; margin-right: 6px; color: var(--c); background: color-mix(in srgb, var(--c) 10%, #fff); }
+
+/* 7. Hỏi đáp */
+.post-content .kt-ask { display: grid; gap: 12px; margin: 16px 0; }
+.post-content .kt-ask > div { background: var(--km1, #f8f1df); border-radius: 14px; padding: 14px 16px; }
+.post-content .kt-ask b { display: block; font-size: 15px; color: var(--ink, #1d2939); margin-bottom: 6px; }
+.post-content .kt-ask b::before { content: "H"; display: inline-block; width: 22px; height: 22px; margin-right: 8px; border-radius: 6px; background: var(--km, #b0841f); color: #fff; font-size: 12px; text-align: center; line-height: 22px; vertical-align: 1px; }
+.post-content .kt-ask p { margin: 0; font-size: 14px; line-height: 1.6; color: #3d4757; }
+
+@media (max-width: 640px) {
+  .post-content .kt-swatch, .post-content .kt-care { grid-template-columns: 1fr; }
+  .post-content .kt-loom > div { grid-template-columns: 1fr; }
+  .post-content .kt-loom b::after { display: none; }
+  .post-content .kt-tape .h { display: none; }
+  .post-content .kt-tape .r { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .post-content .kt-tape .r span:first-child { grid-column: 1 / -1; padding-bottom: 0; }
+  .post-content .kt-tape .r em { display: block; font-style: normal; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #8a93a3; margin-bottom: 2px; }
+  .post-content .kt-dye { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post-content .kt-care p { grid-template-columns: 1fr; gap: 0; }
+}
