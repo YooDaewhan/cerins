@@ -2993,7 +2993,8 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 
 /* 0146 – Tin nhãn năng lượng 2027. nl-road (thanh lộ trình dạng thang hiệu suất), nl-lab (thẻ sản phẩm kiểu nhãn năng lượng),
    nl-dual (hai mốc trùng ngày), nl-check (bốn điểm rà soát dạng ô tick), nl-two (nhóm bắt buộc / tự nguyện) */
-.post-content .nl-road, .post-content .nl-lab, .post-content .nl-dual, .post-content .nl-check, .post-content .nl-two { text-align: left; }
+.post-content .nl-road, .post-content .nl-lab, .post-content .nl-dual, .post-content .nl-check, .post-content .nl-two,
+.post-content .nl-road *, .post-content .nl-lab *, .post-content .nl-dual *, .post-content .nl-check *, .post-content .nl-two * { text-align: left !important; }
 
 /* lộ trình: 4 nấc như thang hiệu suất, nấc cuối dài nhất */
 .post-content .nl-road { list-style: none; margin: 18px 0 22px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -3049,7 +3050,9 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 
 @media (max-width: 900px) { .post-content .nl-lab { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
-  .post-content .nl-road li { width: 100% !important; grid-template-columns: 96px minmax(0, 1fr); }
+  .post-content .nl-road li { width: 100% !important; display: block; border-radius: 6px; clip-path: none; }
+  .post-content .nl-road li b { display: block; padding: 5px 12px; font-size: 13.5px; }
+  .post-content .nl-road li span { display: block; padding: 7px 12px 9px; font-size: 13.5px; }
   .post-content .nl-lab { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .post-content .nl-dual, .post-content .nl-check, .post-content .nl-two { grid-template-columns: 1fr; }
 }
