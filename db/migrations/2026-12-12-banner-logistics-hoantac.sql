@@ -1,0 +1,4 @@
+-- Hoan tac 0150: tra banner trang Logistics ve ban sao luu.
+SET NAMES utf8mb4;
+UPDATE page_translations t JOIN bk_0150_page_translations b ON b.page_id = t.page_id AND b.locale = t.locale SET t.hero_image = b.hero_image;
+SELECT t.locale, t.hero_image FROM page_translations t JOIN bk_0150_page_translations b ON b.page_id = t.page_id AND b.locale = t.locale ORDER BY t.locale;
