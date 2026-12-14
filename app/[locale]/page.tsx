@@ -54,6 +54,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// 0151 (Brian 14/12/2026): tạm ẩn dải "Khách Hàng Và Dự Án" để rà soát pháp lý.
+// Dữ liệu bảng partners giữ nguyên; bật lại = đặt true.
+const SHOW_CLIENT_STRIP = false;
+
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -96,7 +100,7 @@ export default async function HomePage({ params }: Props) {
         <div className="flex-1 min-h-0">
           <HeroSlider slides={slides} locale={code} greeting={greeting} />
         </div>
-        {partners.length > 0 && <ClientStrip partners={partners} label={siteText(code).values.clients} />}
+        {SHOW_CLIENT_STRIP && partners.length > 0 && <ClientStrip partners={partners} label={siteText(code).values.clients} />}
       </div>
       <div className={snapFull}>
         <ServiceBento locale={code} />
