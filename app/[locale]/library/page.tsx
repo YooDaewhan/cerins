@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { buildLocalizedPath, getEnabledLocales, getHeroVideo, getPosts } from "@/src/lib/mockRepository";
+import { buildLocalizedPath, getEnabledLocales, getPosts } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { libraryText } from "@/src/lib/libraryText";
@@ -26,7 +26,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // 0138: Brian 09/12/2026 – tạm tắt video giới thiệu công ty (đang làm video mới). Đặt lại true để hiện.
-const SHOW_INTRO_VIDEO = false;
+// 0157: Brian 15/12/2026 – bật lại với video giới thiệu mới theo ngôn ngữ (file chép thẳng lên server, không nằm trong git).
+const SHOW_INTRO_VIDEO = true;
+
+// 0157: video giới thiệu theo ngôn ngữ. Chỉ có VI/EN/KO/RU → KK dùng bản RU, ZH/JA dùng bản EN (Brian 15/12).
+const INTRO_VIDEO: Record<LocaleCode, string> = {
+  vi: "/uploads/intro-2026-vi.mp4",
+  en: "/uploads/intro-2026-en.mp4",
+  ko: "/uploads/intro-2026-ko.mp4",
+  ru: "/uploads/intro-2026-ru.mp4",
+  kk: "/uploads/intro-2026-ru.mp4",
+  zh: "/uploads/intro-2026-en.mp4",
+  ja: "/uploads/intro-2026-en.mp4",
+};
 
 const isVideo = (u: string) => /\.(mp4|webm|ogg)(\?|$)/i.test(u);
 
@@ -38,12 +50,12 @@ export default async function LibraryPage({ params, searchParams }: Props) {
   const t = libraryText(code);
 
   // Video: bài trong mục "Thư Viện" của admin (board media, ô ảnh đại diện = file video).
-  // Chưa có bài nào → dùng video đang đặt cho trang chủ.
-  const [posts, heroVideo] = await Promise.all([getPosts("media", code).catch(() => []), getHeroVideo()]);
+  // Chưa có bài nào → dùng video giới thiệu theo ngôn ngữ (INTRO_VIDEO).
+  const posts = await getPosts("media", code).catch(() => []);
   let videos: LibraryVideo[] = posts
     .filter((p) => p.thumbnail && isVideo(p.thumbnail))
     .map((p) => ({ id: p.slug, src: p.thumbnail as string, title: p.title }));
-  if (SHOW_INTRO_VIDEO && videos.length === 0 && heroVideo) videos = [{ id: "intro", src: heroVideo, title: t.introVideo }];
+  if (SHOW_INTRO_VIDEO && videos.length === 0 && INTRO_VIDEO[code]) videos = [{ id: "intro", src: INTRO_VIDEO[code], title: t.introVideo }];
 
   return (
     <LibraryClient
