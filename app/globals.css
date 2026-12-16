@@ -3184,3 +3184,97 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
   .post-content .ea-road li:last-child { border-left-color: transparent; padding-bottom: 0; }
   .post-content .ea-road li::before { left: -10px; top: 1px; }
 }
+
+/* 0159 – Insights EAEU đình chỉ chứng nhận. eg-who (3 cột phạm vi), eg-grp (9 căn cứ chia 3 nhóm), eg-lane (sơ đồ 3 làn Nước A / EEC / Nước B),
+   eg-clock (5 ngày làm việc + 2 hướng), eg-steps (4 việc ngay), eg-tbl (bảng 12 biện pháp có hàng nhóm), eg-check (danh sách kiểm tra) */
+.post-content .eg-who, .post-content .eg-grp, .post-content .eg-lane, .post-content .eg-clock, .post-content .eg-steps, .post-content .eg-check,
+.post-content .eg-who *, .post-content .eg-grp *, .post-content .eg-lane *, .post-content .eg-clock *, .post-content .eg-steps *, .post-content .eg-check * { text-align: left !important; }
+
+/* phạm vi: 3 cột nhãn */
+.post-content .eg-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.post-content .eg-who > div { padding: 14px 16px; border-radius: 14px; background: #f4f7fb; }
+.post-content .eg-who > div:nth-child(2) { background: #fbf0ed; }
+.post-content .eg-who > div:nth-child(3) { background: #ecf5f4; }
+.post-content .eg-who small { display: block; margin-bottom: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #5b6575; }
+.post-content .eg-who b { display: block; margin: 0 0 6px; padding: 7px 10px; border-radius: 8px; background: #fff; font-size: 14px; line-height: 1.35; color: #13233f; box-shadow: 0 1px 3px rgba(16,24,40,.06); }
+
+/* 9 căn cứ: 3 nhóm */
+.post-content .eg-grp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+.post-content .eg-grp > div { border: 1px solid #e3e8ef; border-radius: 14px; overflow: hidden; background: #fff; }
+.post-content .eg-grp > div > b { display: block; padding: 10px 14px; font-size: 14px; font-weight: 800; color: #fff; background: #13233f; }
+.post-content .eg-grp > div:nth-child(2) > b { background: #0f5e66; }
+.post-content .eg-grp > div:nth-child(3) > b { background: #c8553d; }
+.post-content .eg-grp ul { list-style: none; margin: 0; padding: 4px 14px 8px; }
+.post-content .eg-grp li { margin: 0; padding: 9px 0; border-bottom: 1px dashed #dfe4eb; font-size: 13.5px; line-height: 1.5; color: #3d4757; }
+.post-content .eg-grp li:last-child { border-bottom: 0; }
+.post-content .eg-grp li strong { display: block; font-size: 14.5px; color: #13233f; margin-bottom: 2px; }
+
+/* sơ đồ 3 làn */
+.post-content .eg-lane { margin: 16px 0; border: 1px solid #e3e8ef; border-radius: 14px; overflow: hidden;
+  background: linear-gradient(90deg, #fbf0ed 0 33.33%, #f4f6f9 33.33% 66.66%, #ecf5f4 66.66%); }
+.post-content .eg-lane .hd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.post-content .eg-lane .hd span { padding: 10px 14px; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: #c8553d; }
+.post-content .eg-lane .hd span:nth-child(2) { background: #5b6575; }
+.post-content .eg-lane .hd span:nth-child(3) { background: #0f5e66; }
+.post-content .eg-lane .r { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 0; position: relative; }
+.post-content .eg-lane .r p { margin: 0 12px; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid #e3e8ef; font-size: 13px; line-height: 1.5; color: #3d4757; box-shadow: 0 2px 6px rgba(16,24,40,.05); }
+.post-content .eg-lane .c1 { grid-column: 1; }
+.post-content .eg-lane .c2 { grid-column: 2; }
+.post-content .eg-lane .c3 { grid-column: 3; }
+.post-content .eg-lane .r p b { display: block; font-size: 14.5px; color: #13233f; margin-bottom: 2px; }
+.post-content .eg-lane .r p i { display: none; }
+.post-content .eg-lane .r p em { display: inline-block; margin-bottom: 5px; padding: 1px 9px; border-radius: 99px; font-style: normal; font-size: 11.5px; font-weight: 700; color: #13233f; background: #e8edf4; }
+
+/* đồng hồ 5 ngày */
+.post-content .eg-clock { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; align-items: stretch; margin: 16px 0; }
+.post-content .eg-clock .t { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; border-radius: 50%; aspect-ratio: 1; background: #13233f;
+  box-shadow: inset 0 0 0 8px #13233f, inset 0 0 0 11px #c8553d; color: #fff; }
+.post-content .eg-clock .t strong { font-size: 54px; line-height: 1; font-weight: 800; color: #fff; text-align: center !important; }
+.post-content .eg-clock .t span { margin-top: 4px; font-size: 12.5px; line-height: 1.35; text-align: center !important; color: #dfe6f0; }
+.post-content .eg-clock .o { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.post-content .eg-clock .o p { margin: 0; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.55; color: #3d4757; }
+.post-content .eg-clock .o p.ok { background: #ecf5f4; border-left: 4px solid #0f5e66; }
+.post-content .eg-clock .o p.no { background: #fbf0ed; border-left: 4px solid #c8553d; }
+.post-content .eg-clock .o b { display: block; font-size: 15px; color: #13233f; }
+
+/* 4 việc ngay: mũi tên ngang */
+.post-content .eg-steps { list-style: none; margin: 12px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; counter-reset: eg; }
+.post-content .eg-steps li { position: relative; margin: 0; padding: 12px 22px 12px 14px; font-size: 13px; line-height: 1.5; color: #fff; background: #0f5e66; counter-increment: eg;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 10px 50%); padding-left: 22px; }
+.post-content .eg-steps li:first-child { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); padding-left: 14px; }
+.post-content .eg-steps li:nth-child(2) { background: #1d7a72; }
+.post-content .eg-steps li:nth-child(3) { background: #13233f; }
+.post-content .eg-steps li:nth-child(4) { background: #c8553d; }
+.post-content .eg-steps li b { display: block; font-size: 14.5px; margin-bottom: 3px; color: #fff; }
+.post-content .eg-steps li b::before { content: counter(eg) ". "; }
+
+/* bảng 12 biện pháp */
+.post-content table.eg-tbl td:first-child { width: 36px; font-weight: 800; color: #0f5e66; text-align: center; }
+.post-content table.eg-tbl td:last-child { width: 26%; }
+.post-content table.eg-tbl tr.g td { background: #13233f; color: #fff; font-weight: 800; text-align: left; }
+
+/* danh sách kiểm tra */
+.post-content .eg-check { list-style: none; margin: 14px 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.post-content .eg-check li { position: relative; margin: 0; padding: 12px 14px 12px 50px; border-radius: 12px; background: #fff; border: 1px solid #e3e8ef; font-size: 14px; line-height: 1.55; color: #3d4757; }
+.post-content .eg-check li::before { content: "✓"; position: absolute; left: 14px; top: 13px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+  border-radius: 6px; background: #0f5e66; color: #fff; font-weight: 900; font-size: 14px; }
+.post-content .eg-check b { display: block; font-size: 15px; color: #13233f; margin-bottom: 2px; }
+
+@media (max-width: 900px) {
+  .post-content .eg-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .post-content .eg-who, .post-content .eg-grp, .post-content .eg-check { grid-template-columns: 1fr; }
+  .post-content .eg-lane { background: #f8fafc; }
+  .post-content .eg-lane .hd { display: none; }
+  .post-content .eg-lane .r { grid-template-columns: 1fr; padding: 6px 0; }
+  .post-content .eg-lane .r p { grid-column: 1 !important; margin: 0 10px; }
+  .post-content .eg-lane .r p i { display: block; margin-bottom: 4px; font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #5b6575; }
+  .post-content .eg-lane .r p.c1 { border-left: 4px solid #c8553d; }
+  .post-content .eg-lane .r p.c2 { border-left: 4px solid #5b6575; }
+  .post-content .eg-lane .r p.c3 { border-left: 4px solid #0f5e66; }
+  .post-content .eg-clock { grid-template-columns: 1fr; }
+  .post-content .eg-clock .t { width: 170px; margin: 0 auto; }
+  .post-content .eg-steps { grid-template-columns: 1fr; }
+  .post-content .eg-steps li, .post-content .eg-steps li:first-child { clip-path: none; border-radius: 10px; padding: 12px 14px; }
+}
