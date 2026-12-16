@@ -3084,7 +3084,7 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 /* 0153: bảng Lô Hàng / Hợp Đồng / Hàng Loạt trang Uzbekistan – điện thoại giữ cột rộng, vuốt ngang */
 @media (max-width: 640px) { .post-content table.tbl-uz td, .post-content table.tbl-uz th { min-width: 170px; } .post-content table.tbl-uz td:first-child, .post-content table.tbl-uz th:first-child { min-width: 0; white-space: nowrap; } }
 
-/* 0158 – Tin EAEU đình chỉ chứng nhận 2027. ea-doc (hai văn bản dạng tờ giấy), ea-case (9 trường hợp a–i),
+/* 0158 – Tin EAEU đình chỉ chứng nhận 2027. ea-doc (hai văn bản dạng tờ giấy), ea-case (9 trường hợp, khung chữ có viền trái màu),
    ea-relay (chuyền tin giữa các nước, thời hạn trên đường nối), ea-fork (nhánh không đồng ý), ea-split (đình chỉ → 2 hướng),
    ea-three (3 tiêu chí số lớn), ea-road (lộ trình quý, hàng ngang), ea-todo (6 việc cần làm), ea-note */
 .post-content .ea-doc, .post-content .ea-case, .post-content .ea-relay, .post-content .ea-fork, .post-content .ea-split,
@@ -3107,11 +3107,9 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 
 /* 9 trường hợp: ô chữ cái */
 .post-content .ea-case { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 8px; }
-.post-content .ea-case > div { position: relative; display: flex; align-items: center; min-height: 52px; padding: 10px 12px 10px 50px; border-radius: 12px; background: #f6f8fb; border: 1px solid #e3e8ef; }
-.post-content .ea-case i { position: absolute; left: 12px; top: 50%; margin-top: -14px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
-  border-radius: 8px; background: #13233f; color: #fff; font-style: normal; font-weight: 800; font-size: 14px; }
-.post-content .ea-case > div:nth-child(3n+2) i { background: #0f5e66; }
-.post-content .ea-case > div:nth-child(3n) i { background: #c8553d; }
+.post-content .ea-case > div { position: relative; display: flex; align-items: center; min-height: 52px; padding: 10px 14px; border-radius: 12px; background: #f6f8fb; border: 1px solid #e3e8ef; border-left: 4px solid #13233f; }
+.post-content .ea-case > div:nth-child(3n+2) { border-left-color: #0f5e66; }
+.post-content .ea-case > div:nth-child(3n) { border-left-color: #c8553d; }
 .post-content .ea-case b { display: block; font-size: 14.5px; line-height: 1.3; color: #13233f; }
 .post-content .ea-case p { margin: 5px 0 0; font-size: 13px; line-height: 1.5; color: #3d4757; }
 
