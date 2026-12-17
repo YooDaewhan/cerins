@@ -24,6 +24,9 @@ function isStandalone(pathname: string): boolean {
 // Trang đã ẩn → chuyển hẳn (301) sang trang thay thế, giữ tiền tố ngôn ngữ. 0133: trang Phương Thức Đánh Giá Sự Phù Hợp (nội dung đã có ở trang Việt Nam).
 const MOVED_PAGES: Record<string, string> = {
   "/certification/vietnam/vietnm-cr-methods": "/certification/vietnam",
+  // 0162: gỡ dịch vụ thông quan (Brian 17/12) – trang Logistics đã ẩn; Quản Lý Dự Án đổi đường dẫn
+  "/services/logistics-customs-brokerage": "/services/documentation",
+  "/services/project-management-custom-brokerage": "/services/project-management",
 };
 
 export function proxy(request: NextRequest) {

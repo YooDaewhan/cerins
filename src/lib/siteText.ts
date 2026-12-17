@@ -94,7 +94,7 @@ export interface SiteText {
     intro: string;
     viewMore: string;
     items: Record<
-      "certification" | "inspection" | "ndt" | "documentation" | "pm" | "customs",
+      "certification" | "inspection" | "ndt" | "documentation" | "pm",
       { title: string; eyebrow: string; description: string }
     >;
   };
@@ -262,11 +262,6 @@ const ko: SiteText = {
         title: "프로젝트 관리",
         eyebrow: "조율",
         description: "다국가·다업체 무역 프로젝트 일괄 관리.",
-      },
-      customs: {
-        title: "통관 대리",
-        eyebrow: "통관",
-        description: "러시아·CIS·한국 자체 면허 통관사 운영.",
       },
     },
   },
@@ -456,11 +451,6 @@ const en: SiteText = {
         eyebrow: "Coordination",
         description: "End-to-end management of multi-country, multi-supplier trade projects.",
       },
-      customs: {
-        title: "Customs Brokerage",
-        eyebrow: "Customs",
-        description: "Licensed in-house customs brokers in Russia, CIS and Korea.",
-      },
     },
   },
   process: {
@@ -649,11 +639,6 @@ const vi: SiteText = {
         eyebrow: "Điều Phối",
         description: "Quản lý trọn gói các dự án thương mại nhiều quốc gia, nhiều nhà cung cấp.",
       },
-      customs: {
-        title: "Đại Lý Hải Quan",
-        eyebrow: "Thông Quan",
-        description: "Đại lý hải quan có giấy phép tại Nga, CIS và Hàn Quốc.",
-      },
     },
   },
   process: {
@@ -830,7 +815,6 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
       ndt: { title: "Неразрушающий контроль", eyebrow: "Инжиниринг", description: "Ультразвуковой контроль (УЗК) сварных швов и материалов и толщинометрия специалистами, сертифицированными по ISO 9712." },
       documentation: { title: "Документация", eyebrow: "Соответствие", description: "Подготовка, перевод и нотариальное заверение документов по требованиям страны назначения." },
       pm: { title: "Управление проектами", eyebrow: "Координация", description: "Комплексное управление торговыми проектами с участием нескольких стран и поставщиков." },
-      customs: { title: "Таможенное оформление", eyebrow: "Таможня", description: "Собственные лицензированные таможенные брокеры в России, СНГ, Вьетнаме и Корее." },
     },
   },
   kk: {
@@ -844,7 +828,6 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
       ndt: { title: "Бұзбайтын бақылау", eyebrow: "Инжиниринг", description: "ISO 9712 бойынша сертификатталған мамандардың дәнекерлеу жіктері мен материалдарды ультрадыбыстық бақылауы (UT) және қалыңдықты өлшеуі." },
       documentation: { title: "Құжаттама", eyebrow: "Сәйкестік", description: "Баратын ел талаптарына сай құжаттарды дайындау, аудару және нотариаттық куәландыру." },
       pm: { title: "Жобаларды басқару", eyebrow: "Үйлестіру", description: "Бірнеше ел мен жеткізушіні қамтитын сауда жобаларын толық басқару." },
-      customs: { title: "Кедендік рәсімдеу", eyebrow: "Кеден", description: "Ресей, ТМД, Вьетнам және Кореядағы өз лицензиясы бар кеден брокерлері." },
     },
   },
   zh: {
@@ -858,7 +841,6 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
       ndt: { title: "无损检测", eyebrow: "工程", description: "由ISO 9712认证人员进行焊缝和材料超声检测（UT）及测厚。" },
       documentation: { title: "文件编制", eyebrow: "合规", description: "按目的国规定编制、翻译和公证文件。" },
       pm: { title: "项目管理", eyebrow: "协调", description: "多国家、多供应商贸易项目的全流程管理。" },
-      customs: { title: "报关代理", eyebrow: "清关", description: "在俄罗斯、独联体、越南和韩国拥有自有持证报关员。" },
     },
   },
   ja: {
@@ -872,7 +854,6 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
       ndt: { title: "非破壊検査", eyebrow: "エンジニアリング", description: "ISO 9712認証技術者による溶接部・材料の超音波探傷検査（UT）と板厚測定。" },
       documentation: { title: "書類作成", eyebrow: "コンプライアンス", description: "仕向国の規則に合わせた書類作成・翻訳・公証。" },
       pm: { title: "プロジェクト管理", eyebrow: "調整", description: "複数国・複数サプライヤーにまたがる貿易プロジェクトを一括管理。" },
-      customs: { title: "通関代理", eyebrow: "通関", description: "ロシア、CIS、ベトナム、韓国に自社の認可通関士を配置。" },
     },
   },
 };
@@ -1046,8 +1027,8 @@ export function mobileNavText(locale: LocaleCode): MobileNavText {
 /** Nhóm "Theo Loại Dịch Vụ" trong menu Chứng Nhận: nhóm có link chứa product-certification hoặc management-systems (chưa có trang thì link "#management-systems" = chữ mờ). */
 export const CERT_TYPE_HREF = /(product-certification|management-systems)/;
 
-/** Dịch vụ chưa mở (Logistics Và Đại Lý Hải Quan): nhãn "Sắp Ra Mắt" ở menu và thẻ trang chủ. */
-export const COMING_SOON_HREF = /\/services\/logistics-customs-brokerage\/?$/;
+/** Dịch vụ chưa mở: nhãn "Sắp Ra Mắt" ở menu và thẻ trang chủ. 0162: trang Logistics đã gỡ (Brian 17/12) → hiện không có dịch vụ nào (regex không khớp gì). */
+export const COMING_SOON_HREF = /(?!)/;
 const COMING_SOON_LABEL: Record<LocaleCode, string> = {
   vi: "Sắp Ra Mắt", en: "Coming Soon", ko: "준비 중", ru: "Скоро", kk: "Жақында", zh: "即将开放", ja: "準備中",
 };

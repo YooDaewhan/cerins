@@ -44,5 +44,5 @@ export const pages: Page[] = [
 
   // ── Services ───────────────────────────────────────────────────────────────
   { id: 40, slug: "documentation",                       template: "services", is_published: true, sort_order: 41, created_at: NOW, updated_at: NOW },
-  { id: 41, slug: "project-management-custom-brokerage", template: "services", is_published: true, sort_order: 42, created_at: NOW, updated_at: NOW },
+  { id: 41, slug: "project-management", template: "services", is_published: true, sort_order: 42, created_at: NOW, updated_at: NOW },
 ];

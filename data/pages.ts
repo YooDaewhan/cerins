@@ -443,7 +443,7 @@ export const pages: PageData[] = [
     ],
   },
   {
-    slug: "project-management-custom-brokerage",
+    slug: "project-management",
     category: "services",
     title: "Project Management & Custom Brokerage",
     subtitle: "End-to-End Trade Execution",

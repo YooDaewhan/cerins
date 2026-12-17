@@ -34,7 +34,7 @@ export const services: Service[] = [
     id: "project-management",
     title: "Project Management & Custom Brokerage",
     description: "End-to-end trade execution combining project coordination with licensed customs clearance services.",
-    path: "/services/project-management-custom-brokerage",
+    path: "/services/project-management",
     icon: "briefcase",
   },
 ];

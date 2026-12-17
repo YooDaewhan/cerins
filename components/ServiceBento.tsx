@@ -16,13 +16,12 @@ const IMAGES = {
     "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80",
   pm:
     "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
-  customs: "/images/services/customs.jpg",
 };
 
 // Optional mp4 URLs per card (muted loop, IMAGES entry as poster). None for now: every card shows its photo.
 const VIDEOS: Partial<Record<keyof typeof IMAGES, string>> = {};
 
-type BentoId = "certification" | "inspection" | "ndt" | "documentation" | "pm" | "customs";
+type BentoId = "certification" | "inspection" | "ndt" | "documentation" | "pm";
 
 interface BentoItem {
   id: BentoId;
@@ -63,11 +62,6 @@ const brief = (
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
   </svg>
 );
-const ship = (
-  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 17l3 3 3-3M9 14V7a2 2 0 012-2h6l4 4v5M21 17h-9M5 9V5a2 2 0 012-2h2" />
-  </svg>
-);
 
 const ITEMS: Omit<BentoItem, "title" | "eyebrow" | "description">[] = [
   {
@@ -100,19 +94,13 @@ const ITEMS: Omit<BentoItem, "title" | "eyebrow" | "description">[] = [
     icon: doc,
     image: IMAGES.documentation,
   },
+  // 0162: bỏ thẻ Thông Quan (gỡ dịch vụ thông quan, Brian 17/12) → Quản Lý Dự Án rộng 2 cột
   {
     id: "pm",
-    href: "/services/project-management-custom-brokerage",
-    className: "lg:col-span-1 lg:row-span-1",
+    href: "/services/project-management",
+    className: "sm:col-span-2 lg:col-span-2 lg:row-span-1",
     icon: brief,
     image: IMAGES.pm,
-  },
-  {
-    id: "customs",
-    href: "/services/logistics-customs-brokerage",
-    className: "lg:col-span-1 lg:row-span-1",
-    icon: ship,
-    image: IMAGES.customs,
   },
 ];
 

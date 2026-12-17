@@ -85,7 +85,7 @@ INSERT INTO pages (id, slug, template, is_published, sort_order, created_at, upd
   (33, 'general-inspection',      'inspection', 1, 34, '2026-01-01 00:00:00', '2026-01-01 00:00:00'),
   (34, 'other-services',          'inspection', 1, 35, '2026-01-01 00:00:00', '2026-01-01 00:00:00'),
   (40, 'documentation',                       'services', 1, 41, '2026-01-01 00:00:00', '2026-01-01 00:00:00'),
-  (41, 'project-management-custom-brokerage', 'services', 1, 42, '2026-01-01 00:00:00', '2026-01-01 00:00:00');
+  (41, 'project-management', 'services', 1, 42, '2026-01-01 00:00:00', '2026-01-01 00:00:00');
 
 -- 인증서 하위 상세 페이지 (parent_id = 국가 페이지 20~28)
 INSERT INTO pages (id, slug, template, parent_id, is_published, sort_order) VALUES
