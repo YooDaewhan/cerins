@@ -95,6 +95,15 @@ export default async function InspectionIndexPage({ params }: Props) {
         </div>
       </section>
       <InspectionProcess locale={code} />
+      {t.statement && (
+        <section className="gd-sec gd-note-sec">
+          <div className="gd-w">
+            <ul className="gd-note">
+              <li>{t.statement}</li>
+            </ul>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

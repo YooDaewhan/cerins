@@ -3350,3 +3350,9 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
   .post-content .ex-time li { grid-template-columns: 1fr; gap: 0; }
   .post-content .ex-plan { grid-template-columns: 1fr; }
 }
+
+/* 0162: ghi chú tuyên bố độc lập loại A cuối trang /inspection – cùng kiểu ghi chú danh sách trang Lập Hồ Sơ Kỹ Thuật (.cl-why li) */
+.gd-note-sec { padding-top: 0; }
+.gd-note { list-style: none; margin: 0; padding: 0; max-width: 860px; color: #374151; font-size: 15.5px; line-height: 1.7; }
+.gd-note li { position: relative; padding: 0 0 0 28px; text-align: justify; }
+.gd-note li::before { content: ""; position: absolute; left: 0; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--brand); }

@@ -246,7 +246,7 @@ export const pageTranslations: SeedTranslation[] = [
       { heading: "CERINS Advantage",  body: "Our Ho Chi Minh City liaison office provides on-the-ground support, ensuring accurate and timely submission to Vietnamese authorities." },
     ],
     meta_title: "Vietnam Certification (CR, CB) ??CERINS",
-    meta_description: "CR and CB conformity support for Vietnam, with on-the-ground assistance from our Ho Chi Minh City office.",
+    meta_description: "Vietnam CR and CB certification services performed by our Ho Chi Minh City office.",
     created_at: NOW, updated_at: NOW,
   },
   {
@@ -573,7 +573,7 @@ export const pageTranslations: SeedTranslation[] = [
       { heading: "CERINS의 강점", body: "호찌민 연락 사무소를 통해 현지 밀착 지원을 제공하며, 베트남 당국 제출이 정확하고 신속하게 진행되도록 돕습니다." },
     ],
     meta_title: "베트남 인증(CR, CB) - CERINS",
-    meta_description: "호찌민 현지 지원을 포함한 베트남 CR 및 CB 적합성 지원 서비스입니다.",
+    meta_description: "호찌민 사무소에서 수행하는 베트남 CR 및 CB 인증 서비스입니다.",
     created_at: NOW, updated_at: NOW,
   },
   {

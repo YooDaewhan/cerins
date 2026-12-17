@@ -235,7 +235,7 @@ const ko: SiteText = {
   bento: {
     eyebrow: "서비스",
     title: { pre: "글로벌 진출에 필요한 ", hi: "모든 것", post: "." },
-    intro: "검사, 시험, 인증, 기술 지원, 규제 준수 컨설팅부터 통관 지원까지, 다양한 서비스를 하나의 창구에서 제공합니다.",
+    intro: "검사, 시험, 인증 및 기술 지원 서비스를 제공합니다.",
     viewMore: "자세히 보기",
     items: {
       certification: {
@@ -266,7 +266,7 @@ const ko: SiteText = {
       customs: {
         title: "통관 대리",
         eyebrow: "통관",
-        description: "러시아·CIS·베트남·한국 자체 면허 통관사 운영.",
+        description: "러시아·CIS·한국 자체 면허 통관사 운영.",
       },
     },
   },
@@ -428,7 +428,7 @@ const en: SiteText = {
   bento: {
     eyebrow: "Services",
     title: { pre: "All-In ", hi: "Bundle", post: "" },
-    intro: "One point of contact for inspection, testing, certification, technical support, compliance consulting and customs clearance support.",
+    intro: "We provide inspection, testing, certification and technical support services.",
     viewMore: "View Details",
     items: {
       certification: {
@@ -459,7 +459,7 @@ const en: SiteText = {
       customs: {
         title: "Customs Brokerage",
         eyebrow: "Customs",
-        description: "Licensed in-house customs brokers in Russia, CIS, Vietnam and Korea.",
+        description: "Licensed in-house customs brokers in Russia, CIS and Korea.",
       },
     },
   },
@@ -621,7 +621,7 @@ const vi: SiteText = {
   bento: {
     eyebrow: "Dịch Vụ",
     title: { pre: "Mọi thứ bạn cần để ", hi: "vươn ra toàn cầu", post: "." },
-    intro: "Một đầu mối cho nhiều loại dịch vụ từ giám định, thử nghiệm, chứng nhận, hỗ trợ kỹ thuật, tư vấn tuân thủ, đến hỗ trợ thủ tục hải quan.",
+    intro: "Cung cấp dịch vụ giám định, thử nghiệm, chứng nhận và hỗ trợ kỹ thuật.",
     viewMore: "Xem Chi Tiết",
     items: {
       certification: {
@@ -652,7 +652,7 @@ const vi: SiteText = {
       customs: {
         title: "Đại Lý Hải Quan",
         eyebrow: "Thông Quan",
-        description: "Đại lý hải quan có giấy phép tại Nga, CIS, Việt Nam và Hàn Quốc.",
+        description: "Đại lý hải quan có giấy phép tại Nga, CIS và Hàn Quốc.",
       },
     },
   },
@@ -938,12 +938,15 @@ export type InspectionText = {
   colGoods: string;
   viewDetail: string;
   steps: { title: string; desc: string }[];
+  /** 0162: câu tuyên bố độc lập loại A ở cuối trang /inspection (chỉ vi/en/ko; ngôn ngữ khác không hiện). */
+  statement?: string;
 };
 const INSPECTION_TEXT: Record<LocaleCode, InspectionText> = {
   vi: {
     overview: "Tổng Quan", services: "Dịch Vụ", chooseType: "Chọn Loại Giám Định", process: "Quy Trình",
     processTitle: "Giám Định Diễn Ra Thế Nào", lookup: "Tra Cứu", byCountry: "Hạng Mục Giám Định Theo Nước",
     colCountry: "Nước Nhập Khẩu", colItem: "Hạng Mục", colGoods: "Hàng Hóa", viewDetail: "Xem Chi Tiết ›",
+    statement: "CERINS không cung cấp dịch vụ tư vấn đối với các đối tượng thuộc phạm vi giám định được công nhận độc lập loại A hoặc sản phẩm tương tự cạnh tranh, và không chứng nhận sản phẩm mà CERINS đã tư vấn. Để được trao đổi chi tiết, vui lòng liên hệ inquiry@cerins.net.",
     steps: [
       { title: "Đăng Ký Giám Định", desc: "Thống nhất phạm vi giám định theo hợp đồng dịch vụ ký với CERINS." },
       { title: "Kiểm Tra Tại Hiện Trường", desc: "Kiểm tra số lượng, chất lượng, đóng gói và ký mã hiệu của lô hàng tại nhà máy, kho hoặc cảng." },
@@ -955,6 +958,7 @@ const INSPECTION_TEXT: Record<LocaleCode, InspectionText> = {
     overview: "Overview", services: "Services", chooseType: "Choose An Inspection Type", process: "Process",
     processTitle: "How Inspection Works", lookup: "Lookup", byCountry: "Inspection Items By Country",
     colCountry: "Importing Country", colItem: "Item", colGoods: "Goods", viewDetail: "View Details ›",
+    statement: "CERINS does not provide consultancy on items within its Type A accredited inspection scope or similar competitive items, and does not certify products on which it has provided consultancy. For details, please contact inquiry@cerins.net.",
     steps: [
       { title: "Inspection Booking", desc: "Agree the inspection scope under the service contract signed with CERINS." },
       { title: "On-Site Inspection", desc: "Check the quantity, quality, packing and marking of the shipment at the factory, warehouse or port." },
@@ -966,6 +970,7 @@ const INSPECTION_TEXT: Record<LocaleCode, InspectionText> = {
     overview: "개요", services: "서비스", chooseType: "검사 유형 선택", process: "절차",
     processTitle: "검사 진행 방식", lookup: "조회", byCountry: "국가별 검사 항목",
     colCountry: "수입국", colItem: "항목", colGoods: "대상 품목", viewDetail: "자세히 보기 ›",
+    statement: "CERINS는 공인된 독립 A형 검사 범위에 해당하는 대상 또는 이와 유사한 경쟁 제품에 대해 컨설팅을 제공하지 않으며, CERINS가 컨설팅한 제품은 인증하지 않습니다. 자세한 내용은 inquiry@cerins.net으로 문의해 주십시오.",
     steps: [
       { title: "검사 신청", desc: "CERINS와 체결한 서비스 계약에 따라 검사 범위를 확정합니다." },
       { title: "현장 검사", desc: "공장, 창고 또는 항만에서 화물의 수량, 품질, 포장 및 화인을 검사합니다." },
