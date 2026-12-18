@@ -7,28 +7,27 @@ import type { LocaleCode } from "@/src/lib/types";
 import { buildLocalizedPath } from "@/src/lib/i18n";
 import { siteText, COMING_SOON_HREF, comingSoonLabel } from "@/src/lib/siteText";
 
-// Ảnh từng thẻ dịch vụ (public/images/services, Brian chọn 03/12/2026). Lập Hồ Sơ và Quản Lý Dự Án giữ ảnh cũ.
+// Ảnh từng thẻ dịch vụ (public/images/services, Brian chọn 03/12/2026).
+// 0165 (Brian 18/12): bỏ Lập Hồ Sơ + Quản Lý Dự Án; thêm Đánh Giá Nhà Cung Cấp Và FAT (ảnh trang FAT) và Chứng Kiến Thử Nghiệm (chưa có trang).
 const IMAGES = {
   certification: "/images/services/certification.jpg",
   inspection: "/images/services/inspection.jpg",
   ndt: "/images/services/ndt.jpg",
-  documentation:
-    "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80",
-  pm:
-    "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+  fat: "/images/hero/inspection-supplier-audit.jpg",
+  witness: "/images/services/doc-test.jpg",
 };
 
 // Optional mp4 URLs per card (muted loop, IMAGES entry as poster). None for now: every card shows its photo.
 const VIDEOS: Partial<Record<keyof typeof IMAGES, string>> = {};
 
-type BentoId = "certification" | "inspection" | "ndt" | "documentation" | "pm";
+type BentoId = "certification" | "inspection" | "ndt" | "fat" | "witness";
 
 interface BentoItem {
   id: BentoId;
   title: string;
   eyebrow: string;
   description: string;
-  href: string;
+  href?: string; // không có = chưa có trang (hiện nhãn Sắp Ra Mắt, không bấm được)
   className: string;
   icon: ReactNode;
   image: string;
@@ -57,17 +56,20 @@ const doc = (
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
   </svg>
 );
-const brief = (
+
+const eye = (
   <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z" />
+    <circle cx="12" cy="12" r="3" strokeWidth={1.5} />
   </svg>
 );
 
 const ITEMS: Omit<BentoItem, "title" | "eyebrow" | "description">[] = [
+  // 0165: Chứng Nhận rộng hết hàng trên, 4 thẻ nhỏ hàng dưới
   {
     id: "certification",
     href: "/certification/russia",
-    className: "lg:col-span-2 lg:row-span-2",
+    className: "sm:col-span-2 lg:col-span-4 lg:row-span-1",
     icon: cert,
     image: IMAGES.certification,
     video: VIDEOS.certification,
@@ -88,19 +90,17 @@ const ITEMS: Omit<BentoItem, "title" | "eyebrow" | "description">[] = [
     image: IMAGES.ndt,
   },
   {
-    id: "documentation",
-    href: "/services/documentation",
+    id: "fat",
+    href: "/inspection/general-inspection/supplier-audit-fat",
     className: "lg:col-span-1 lg:row-span-1",
     icon: doc,
-    image: IMAGES.documentation,
+    image: IMAGES.fat,
   },
-  // 0162: bỏ thẻ Thông Quan (gỡ dịch vụ thông quan, Brian 17/12) → Quản Lý Dự Án rộng 2 cột
   {
-    id: "pm",
-    href: "/services/project-management",
-    className: "sm:col-span-2 lg:col-span-2 lg:row-span-1",
-    icon: brief,
-    image: IMAGES.pm,
+    id: "witness",
+    className: "lg:col-span-1 lg:row-span-1",
+    icon: eye,
+    image: IMAGES.witness,
   },
 ];
 
@@ -114,7 +114,7 @@ function BigCard({ item, index }: { item: BentoItem; index: number }) {
       className={item.className}
     >
       <Link
-        href={item.href}
+        href={item.href ?? "#"}
         className="group relative h-full block overflow-hidden rounded-2xl border border-(--hairline) bg-[#0a1f44] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_70px_-25px_rgba(10,31,68,0.5)]"
       >
         <div className="absolute inset-0 overflow-hidden transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]">
@@ -154,6 +154,12 @@ function BigCard({ item, index }: { item: BentoItem; index: number }) {
   );
 }
 
+/** Thẻ có trang → Link; chưa có trang → khung tĩnh (0165). */
+function CardShell({ href, className, children }: { href?: string; className: string; children: ReactNode }) {
+  if (href) return <Link href={href} className={className}>{children}</Link>;
+  return <div className={className.replace(/hover:\S+/g, "")}>{children}</div>;
+}
+
 function SmallCard({ item, index }: { item: BentoItem; index: number }) {
   return (
     <motion.div
@@ -163,7 +169,7 @@ function SmallCard({ item, index }: { item: BentoItem; index: number }) {
       transition={{ duration: 0.5, delay: index * 0.06, ease: [0.2, 0.7, 0.2, 1] }}
       className={item.className}
     >
-      <Link
+      <CardShell
         href={item.href}
         className="group relative h-full flex flex-col overflow-hidden rounded-2xl border border-(--hairline) bg-white transition-all duration-300 hover:-translate-y-1 hover:border-(--on-brand)/20 hover:shadow-[0_24px_60px_-24px_rgba(10,31,68,0.18)]"
       >
@@ -205,13 +211,13 @@ function SmallCard({ item, index }: { item: BentoItem; index: number }) {
           <p className="text-xs text-(--ink-muted) leading-snug line-clamp-2">
             {item.description}
           </p>
-          <div className="mt-auto pt-3 inline-flex items-center text-(--brand) transition-transform group-hover:translate-x-1">
+          {item.href && <div className="mt-auto pt-3 inline-flex items-center text-(--brand) transition-transform group-hover:translate-x-1">
             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
-          </div>
+          </div>}
         </div>
-      </Link>
+      </CardShell>
     </motion.div>
   );
 }
@@ -221,8 +227,8 @@ export default function ServiceBento({ locale }: { locale: LocaleCode }) {
   const items: BentoItem[] = ITEMS.map((it) => ({
     ...it,
     ...t.items[it.id],
-    href: buildLocalizedPath(locale, it.href),
-    soon: COMING_SOON_HREF.test(it.href) ? comingSoonLabel(locale) : undefined,
+    href: it.href ? buildLocalizedPath(locale, it.href) : undefined,
+    soon: !it.href || COMING_SOON_HREF.test(it.href) ? comingSoonLabel(locale) : undefined,
   }));
   return (
     <section className="relative w-full h-full overflow-hidden text-(--on-brand)">
@@ -254,7 +260,7 @@ export default function ServiceBento({ locale }: { locale: LocaleCode }) {
           </div>
         </div>
 
-        <div className="grid flex-1 min-h-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-3 gap-3 lg:gap-4">
+        <div className="grid flex-1 min-h-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3 lg:gap-4">
           {items.map((item, i) =>
             item.big ? (
               <BigCard key={item.id} item={item} index={i} />

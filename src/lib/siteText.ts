@@ -94,7 +94,7 @@ export interface SiteText {
     intro: string;
     viewMore: string;
     items: Record<
-      "certification" | "inspection" | "ndt" | "documentation" | "pm",
+      "certification" | "inspection" | "ndt" | "fat" | "witness",
       { title: string; eyebrow: string; description: string }
     >;
   };
@@ -207,7 +207,7 @@ const ko: SiteText = {
   footer: {
     readyToStart: "시작할 준비가 되셨나요?",
     tagline: "글로벌 시장 진출, 함께하는 파트너",
-    about: "표준과 시장, 신뢰를 잇는 글로벌 인증·검사 파트너.",
+    about: "표준과 시장, 신뢰를 잇는 글로벌 적합성평가 파트너.",
     headquarters: "본사",
     hqAddress: "대한민국 서울",
     email: "이메일",
@@ -235,7 +235,7 @@ const ko: SiteText = {
   bento: {
     eyebrow: "서비스",
     title: { pre: "글로벌 진출에 필요한 ", hi: "모든 것", post: "." },
-    intro: "검사, 시험, 인증 및 기술 지원 서비스를 제공합니다.",
+    intro: "검사, 시험, 인증 및 컴플라이언스 교육 서비스를 제공합니다.",
     viewMore: "자세히 보기",
     items: {
       certification: {
@@ -253,15 +253,15 @@ const ko: SiteText = {
         eyebrow: "엔지니어링",
         description: "ISO 9712 자격 기술자가 수행하는 용접부·소재 초음파 검사(UT) 및 두께 측정.",
       },
-      documentation: {
-        title: "서류 작성",
-        eyebrow: "컴플라이언스",
-        description: "목적국 기준에 맞춘 서류 작성·번역·공증.",
+      fat: {
+        title: "공급업체 평가 및 FAT",
+        eyebrow: "공장",
+        description: "출하 전 공급업체 역량 평가 및 공장 인수 시험(FAT).",
       },
-      pm: {
-        title: "프로젝트 관리",
-        eyebrow: "조율",
-        description: "다국가·다업체 무역 프로젝트 일괄 관리.",
+      witness: {
+        title: "제품 시험 입회",
+        eyebrow: "시험",
+        description: "고객을 대신하여 시험소 또는 공장에서 제품 시험에 입회합니다.",
       },
     },
   },
@@ -395,7 +395,7 @@ const en: SiteText = {
   footer: {
     readyToStart: "Ready to start?",
     tagline: "Bring your products to global markets with",
-    about: "Global certification and inspection partner, connecting standards, markets and trust.",
+    about: "Global conformity assessment partner, connecting standards, markets and trust.",
     headquarters: "Headquarters",
     hqAddress: "Seoul, Republic of Korea",
     email: "Email",
@@ -423,7 +423,7 @@ const en: SiteText = {
   bento: {
     eyebrow: "Services",
     title: { pre: "All-In ", hi: "Bundle", post: "" },
-    intro: "We provide inspection, testing, certification and technical support services.",
+    intro: "Inspection, testing, certification and compliance training services.",
     viewMore: "View Details",
     items: {
       certification: {
@@ -441,15 +441,15 @@ const en: SiteText = {
         eyebrow: "Engineering",
         description: "Ultrasonic testing (UT) of welds and materials and thickness measurement by ISO 9712 certified technicians.",
       },
-      documentation: {
-        title: "Documentation",
-        eyebrow: "Compliance",
-        description: "Document preparation, translation and notarization to destination-country rules.",
+      fat: {
+        title: "Supplier Audit And FAT",
+        eyebrow: "Factory",
+        description: "Supplier capability audits and factory acceptance tests before delivery.",
       },
-      pm: {
-        title: "Project Management",
-        eyebrow: "Coordination",
-        description: "End-to-end management of multi-country, multi-supplier trade projects.",
+      witness: {
+        title: "Witnessing Product Testing",
+        eyebrow: "Testing",
+        description: "Witnessing product tests at the laboratory or factory on the client's behalf.",
       },
     },
   },
@@ -583,7 +583,7 @@ const vi: SiteText = {
   footer: {
     readyToStart: "Sẵn sàng bắt đầu?",
     tagline: "Đưa sản phẩm của bạn ra thị trường toàn cầu cùng",
-    about: "Đối tác chứng nhận và giám định toàn cầu, kết nối tiêu chuẩn, thị trường và niềm tin.",
+    about: "Đối tác đánh giá sự phù hợp toàn cầu, kết nối tiêu chuẩn, thị trường và niềm tin.",
     headquarters: "Trụ Sở Chính",
     hqAddress: "Seoul, Hàn Quốc",
     email: "Email",
@@ -611,7 +611,7 @@ const vi: SiteText = {
   bento: {
     eyebrow: "Dịch Vụ",
     title: { pre: "Mọi thứ bạn cần để ", hi: "vươn ra toàn cầu", post: "." },
-    intro: "Cung cấp dịch vụ giám định, thử nghiệm, chứng nhận và hỗ trợ kỹ thuật.",
+    intro: "Dịch vụ giám định, thử nghiệm, chứng nhận và đào tạo tuân thủ.",
     viewMore: "Xem Chi Tiết",
     items: {
       certification: {
@@ -629,15 +629,15 @@ const vi: SiteText = {
         eyebrow: "Kỹ Thuật",
         description: "Kiểm tra siêu âm (UT) mối hàn, vật liệu và đo chiều dày bởi kỹ thuật viên chứng chỉ ISO 9712.",
       },
-      documentation: {
-        title: "Lập Hồ Sơ",
-        eyebrow: "Tuân Thủ",
-        description: "Lập hồ sơ, dịch thuật và công chứng theo quy định của nước nhập khẩu.",
+      fat: {
+        title: "Đánh Giá Nhà Cung Cấp Và FAT",
+        eyebrow: "Nhà Máy",
+        description: "Đánh giá năng lực nhà cung cấp và nghiệm thu thiết bị tại nhà máy trước khi giao hàng.",
       },
-      pm: {
-        title: "Quản Lý Dự Án",
-        eyebrow: "Điều Phối",
-        description: "Quản lý trọn gói các dự án thương mại nhiều quốc gia, nhiều nhà cung cấp.",
+      witness: {
+        title: "Chứng Kiến Thử Nghiệm Sản Phẩm",
+        eyebrow: "Thử Nghiệm",
+        description: "Đại diện khách hàng chứng kiến thử nghiệm sản phẩm tại phòng thử nghiệm hoặc nhà máy.",
       },
     },
   },
@@ -807,55 +807,62 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
   ru: {
     eyebrow: "Услуги",
     title: { pre: "Всё, что нужно для ", hi: "выхода на мировой рынок", post: "." },
-    intro: "Единое окно для широкого спектра услуг: от инспекции, испытаний и сертификации до технической поддержки, консультаций по соответствию требованиям и содействия в таможенном оформлении.",
+    intro: "Инспекция, испытания, сертификация и обучение требованиям соответствия.",
     viewMore: "Подробнее",
     items: {
       certification: { title: "Сертификация", eyebrow: "Доступ на рынок", description: "Сертификация EAC, ГОСТ Р, CE и BIS по принципу единого окна для России, СНГ, Европы и Азии." },
       inspection: { title: "Инспекция", eyebrow: "Качество", description: "Инспекция качества на месте и предотгрузочная инспекция аккредитованными инспекторами." },
       ndt: { title: "Неразрушающий контроль", eyebrow: "Инжиниринг", description: "Ультразвуковой контроль (УЗК) сварных швов и материалов и толщинометрия специалистами, сертифицированными по ISO 9712." },
-      documentation: { title: "Документация", eyebrow: "Соответствие", description: "Подготовка, перевод и нотариальное заверение документов по требованиям страны назначения." },
-      pm: { title: "Управление проектами", eyebrow: "Координация", description: "Комплексное управление торговыми проектами с участием нескольких стран и поставщиков." },
+      fat: { title: "Аудит поставщика и FAT", eyebrow: "Производство", description: "Аудит возможностей поставщика и заводские приёмочные испытания до отгрузки." },
+      witness: { title: "Присутствие на испытаниях продукции", eyebrow: "Испытания", description: "Присутствие на испытаниях продукции в лаборатории или на заводе от имени клиента." },
     },
   },
   kk: {
     eyebrow: "Қызметтер",
     title: { pre: "Әлемдік нарыққа шығуға ", hi: "қажеттің бәрі", post: "." },
-    intro: "Инспекция, сынақ, сертификаттау, техникалық қолдау, сәйкестік бойынша кеңес беруден бастап кедендік рәсімдеуге көмектесуге дейінгі көптеген қызметтерге бір терезе.",
+    intro: "Инспекция, сынақ, сертификаттау және сәйкестік талаптары бойынша оқыту.",
     viewMore: "Толығырақ",
     items: {
       certification: { title: "Сертификаттау", eyebrow: "Нарыққа шығу", description: "Ресей, ТМД, Еуропа және Азия үшін EAC, ГОСТ Р, CE және BIS сертификаттауы бір терезе қағидатымен." },
       inspection: { title: "Инспекция", eyebrow: "Сапа", description: "Аккредиттелген инспекторлардың орнындағы сапа инспекциясы және тиеу алдындағы инспекция." },
       ndt: { title: "Бұзбайтын бақылау", eyebrow: "Инжиниринг", description: "ISO 9712 бойынша сертификатталған мамандардың дәнекерлеу жіктері мен материалдарды ультрадыбыстық бақылауы (UT) және қалыңдықты өлшеуі." },
-      documentation: { title: "Құжаттама", eyebrow: "Сәйкестік", description: "Баратын ел талаптарына сай құжаттарды дайындау, аудару және нотариаттық куәландыру." },
-      pm: { title: "Жобаларды басқару", eyebrow: "Үйлестіру", description: "Бірнеше ел мен жеткізушіні қамтитын сауда жобаларын толық басқару." },
+      fat: { title: "Жеткізушіні бағалау және FAT", eyebrow: "Өндіріс", description: "Жөнелту алдында жеткізушінің мүмкіндігін бағалау және зауыттық қабылдау сынақтары." },
+      witness: { title: "Өнім сынақтарына қатысу", eyebrow: "Сынақ", description: "Клиент атынан зертханада немесе зауытта өнім сынақтарына қатысу." },
     },
   },
   zh: {
     eyebrow: "服务",
     title: { pre: "走向", hi: "全球", post: "所需的一切。" },
-    intro: "一个窗口，多项服务：从检验、测试、认证、技术支持、合规咨询到清关协助。",
+    intro: "检验、测试、认证及合规培训服务。",
     viewMore: "查看详情",
     items: {
       certification: { title: "认证", eyebrow: "市场准入", description: "面向俄罗斯、独联体、欧洲和亚洲的 EAC、GOST-R、CE 和 BIS 一站式认证。" },
       inspection: { title: "检验", eyebrow: "质量", description: "由认可检验员进行现场质量检验和装运前检验。" },
       ndt: { title: "无损检测", eyebrow: "工程", description: "由ISO 9712认证人员进行焊缝和材料超声检测（UT）及测厚。" },
-      documentation: { title: "文件编制", eyebrow: "合规", description: "按目的国规定编制、翻译和公证文件。" },
-      pm: { title: "项目管理", eyebrow: "协调", description: "多国家、多供应商贸易项目的全流程管理。" },
+      fat: { title: "供应商评估和 FAT", eyebrow: "工厂", description: "发货前的供应商能力评估及工厂验收测试。" },
+      witness: { title: "产品测试见证", eyebrow: "测试", description: "代表客户在实验室或工厂见证产品测试。" },
     },
   },
   ja: {
     eyebrow: "サービス",
     title: { pre: "グローバル展開に", hi: "必要なすべて", post: "。" },
-    intro: "検査、試験、認証、技術サポート、コンプライアンス・コンサルティングから通関手続きのサポートまで、多様なサービスをひとつの窓口で。",
+    intro: "検査、試験、認証、コンプライアンス研修のサービス。",
     viewMore: "詳しく見る",
     items: {
       certification: { title: "認証", eyebrow: "市場参入", description: "ロシア、CIS、欧州、アジア向けのEAC、GOST-R、CE、BIS認証をワンストップで。" },
       inspection: { title: "検査", eyebrow: "品質", description: "認定検査員による現地品質検査と船積前検査。" },
       ndt: { title: "非破壊検査", eyebrow: "エンジニアリング", description: "ISO 9712認証技術者による溶接部・材料の超音波探傷検査（UT）と板厚測定。" },
-      documentation: { title: "書類作成", eyebrow: "コンプライアンス", description: "仕向国の規則に合わせた書類作成・翻訳・公証。" },
-      pm: { title: "プロジェクト管理", eyebrow: "調整", description: "複数国・複数サプライヤーにまたがる貿易プロジェクトを一括管理。" },
+      fat: { title: "サプライヤー評価とFAT", eyebrow: "工場", description: "出荷前のサプライヤー能力評価と工場立会検査（FAT）。" },
+      witness: { title: "製品試験の立会い", eyebrow: "試験", description: "お客様に代わり、試験所や工場で製品試験に立ち会います。" },
     },
   },
+};
+// 0165 (Brian 18/12): câu giới thiệu ở chân trang cho ru/kk/zh/ja (trước hiện tiếng Anh).
+const FOOTER_ABOUT: Partial<Record<LocaleCode, string>> = {
+  ru: "Глобальный партнёр по оценке соответствия, объединяющий стандарты, рынки и доверие.",
+  kk: "Стандарттарды, нарықтар мен сенімді байланыстыратын жаһандық сәйкестікті бағалау серіктесі.",
+  zh: "连接标准、市场与信任的全球合格评定合作伙伴。",
+  ja: "規格・市場・信頼をつなぐ、グローバルな適合性評価パートナー。",
 };
 const MAP_EYEBROW: Partial<Record<LocaleCode, string>> = {
   ru: "Сфера услуг",
@@ -874,7 +881,7 @@ export function siteText(locale: LocaleCode): SiteText {
   return {
     ...base,
     common: lt?.quote ? { ...base.common, getQuote: lt.quote } : base.common,
-    footer: lt ? { ...base.footer, ...(lt.ready ? { readyToStart: lt.ready } : {}), ...(lt.tagline ? { tagline: lt.tagline } : {}) } : base.footer,
+    footer: { ...base.footer, ...(lt?.ready ? { readyToStart: lt.ready } : {}), ...(lt?.tagline ? { tagline: lt.tagline } : {}), ...(FOOTER_ABOUT[locale] ? { about: FOOTER_ABOUT[locale] } : {}) },
     news: nl ? { ...base.news, ...nl } : base.news,
     header: ml ? { ...base.header, ...ml } : base.header,
     values: VALUES_TEXT[locale] ?? base.values,

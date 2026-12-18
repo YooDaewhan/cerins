@@ -30,6 +30,16 @@ function findMenu(menus: MenuNode[], test: (href: string) => boolean): MenuNode 
   return menus.find((m) => test(m.href) || m.children.some((c) => test(c.href)));
 }
 
+/** 0165: find any menu node (any depth) by its link. */
+function findNode(nodes: MenuNode[], test: (href: string) => boolean): MenuNode | undefined {
+  for (const n of nodes) {
+    if (test(n.href)) return n;
+    const c = findNode(n.children, test);
+    if (c) return c;
+  }
+  return undefined;
+}
+
 function Column({ title, items }: { title: string; items: LinkItem[] }) {
   return (
     <div>
@@ -57,15 +67,20 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
 
   // 서비스 / 고객지원 열은 관리자 메뉴에서 그대로 가져온다 (메뉴를 고치면 푸터도 바뀜).
   const services = menus[3];
-  // 서비스 열: 인증 · 검사(상위 메뉴) + 서비스 하위 메뉴
+  // 서비스 열: 인증 · 검사 · NDT · FAT + 서비스 하위 메뉴 (프로젝트 관리 제외)
   const serviceItems: LinkItem[] = [
     ...[
       findMenu(menus, (h) => /^(\/[a-z]{2})?\/certification(\/|$)/.test(h)),
       findMenu(menus, (h) => /^(\/[a-z]{2})?\/inspection(\/|$)/.test(h)),
+      // 0165 (Brian 18/12): thêm Kiểm Tra Không Phá Hủy + Đánh Giá Nhà Cung Cấp Và FAT, bỏ Quản Lý Dự Án (menu trên vẫn giữ)
+      findNode(menus, (h) => /\/inspection\/other-inspection\/ndt$/.test(h)),
+      findNode(menus, (h) => /\/supplier-audit-fat$/.test(h)),
     ]
       .filter((m): m is MenuNode => !!m && m !== services)
       .map((m) => ({ id: m.id, label: m.label, href: m.href })),
-    ...(services ? (services.children.length ? services.children : [services]) : []),
+    ...(services ? (services.children.length ? services.children : [services]) : []).filter(
+      (m) => !/\/project-management/.test(m.href),
+    ),
   ];
   const support = findMenu(menus, (h) => h.includes("certificate-verification") || h.includes("/faq"));
   const news = findMenu(menus, (h) => /\/news(\/|$)/.test(h));
