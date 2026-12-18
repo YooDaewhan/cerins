@@ -10,7 +10,7 @@ import {
 } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
-import { siteText } from "@/src/lib/siteText";
+import { megaText, certPageText, COUNTRY_IMAGES, COUNTRY_TAG } from "@/src/lib/megaMenu";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -36,7 +36,8 @@ export default async function CertificationIndexPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
-  const t = siteText(code).common;
+  const t = certPageText(code);
+  const tags = megaText(code).tags;
 
   const root = await getPageWithTranslation("certification", code);
   if (!root) notFound();
@@ -53,31 +54,30 @@ export default async function CertificationIndexPage({ params }: Props) {
         image={root.translation.hero_image}
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <p className="text-gray-500 text-sm max-w-2xl mb-10">
-          CERINS facilitates mandatory product certification for exporters entering regulated markets worldwide. Select a country or region below to learn about specific requirements and our service scope.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {items.map((c) => (
-            <Link
-              key={c.page.id}
-              href={buildLocalizedPath(code, `/certification/${c.page.slug}`)}
-              className="group flex flex-col border border-gray-200 rounded-lg overflow-hidden hover:border-(--brand) hover:shadow-md transition-all"
-            >
-              <div className="h-1.5 bg-(--brand) group-hover:bg-(--brand) transition-colors" />
-              <div className="p-5 flex-1">
-                <h2 className="text-base font-bold text-(--brand) mb-2 group-hover:text-(--brand) transition-colors">
-                  {c.translation.title}
-                </h2>
-                <p className="text-sm text-gray-500 leading-relaxed">{c.translation.meta_description}</p>
-              </div>
-              <div className="px-5 pb-4 flex items-center gap-1 text-xs font-semibold text-(--brand)">
-                {t.viewDetails}
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-            </Link>
-          ))}
+        <p className="text-gray-500 text-sm max-w-2xl mb-10">{t.intro}</p>
+        {/* 0167: khung nước có ảnh địa danh + nhãn (Brian duyệt 18/12) */}
+        <div className="cx-grid">
+          {items.map((c) => {
+            const img = COUNTRY_IMAGES[c.page.slug];
+            const tag = COUNTRY_TAG[c.page.slug];
+            return (
+              <Link key={c.page.id} href={buildLocalizedPath(code, `/certification/${c.page.slug}`)} className="cx">
+                <div className="cx-ph" style={img ? { backgroundImage: `url('${img}')` } : undefined}>
+                  <b>{c.translation.title}</b>
+                  {tag && <em className={`cx-tag cx-tag-${tag.kind}`}>{tags[tag.key]}</em>}
+                </div>
+                <div className="cx-bd">{c.translation.meta_description}</div>
+                <div className="cx-ft">
+                  <span className="cx-btn">
+                    {t.view}
+                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </>

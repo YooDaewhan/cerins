@@ -3514,3 +3514,24 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 @media (max-width: 1180px) { .mx-in { grid-template-columns: 240px 1fr; gap: 20px; padding: 20px; } .mx-t { font-size: 21px; } .mx-ph { height: 76px; } }
 [data-mode="dark"] .mx-i { border-color: rgba(255,255,255,.12); }
 [data-mode="dark"] .mx-chip { border-color: rgba(255,255,255,.2); }
+
+/* ── 0167: trang Chứng Nhận – khung nước có ảnh địa danh + nhãn ── */
+.cx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 1023px) { .cx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .cx-grid { grid-template-columns: 1fr; gap: 18px; } }
+.cx { display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px -12px rgba(10,31,68,.28), 0 2px 6px rgba(10,31,68,.06); transition: transform .3s, box-shadow .3s; }
+.cx:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -16px rgba(10,31,68,.42); }
+.cx-ph { position: relative; isolation: isolate; height: 190px; background: #0a1f44 center / cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 16px 20px; color: #fff; overflow: hidden; }
+.cx-ph::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10,31,68,.92) 0%, rgba(10,31,68,.15) 70%); }
+.cx-ph b { font-size: 24px; font-weight: 800; line-height: 1.15; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.cx-tag { font-style: normal; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-top: 6px; background: rgba(255,255,255,.24); }
+.cx-tag-cert { background: var(--brand); }
+.cx-tag-support { background: #f3c969; color: #0a1f44; }
+.cx-bd { flex: 1; padding: 18px 20px 4px; font-size: 14.5px; line-height: 1.65; color: #4a5468; }
+.cx-ft { padding: 14px 20px 20px; }
+.cx-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--brand); border: 1.5px solid var(--brand); border-radius: 999px; padding: 7px 16px; transition: background .25s, color .25s; }
+.cx:hover .cx-btn { background: var(--brand); color: #fff; }
+.cx-btn svg { transition: transform .25s; }
+.cx:hover .cx-btn svg { transform: translateX(3px); }
+[data-mode="dark"] .cx { background: #13233f; }
+[data-mode="dark"] .cx-bd { color: #c5cde0; }

@@ -130,3 +130,18 @@ export function groupImage(href: string): string | null {
   for (const [re, img] of GROUP_IMAGES) if (re.test(path)) return img;
   return null;
 }
+
+// 0167: trang Chứng Nhận – khung nước có ảnh + nhãn (dùng chung ảnh/nhãn với menu), đoạn mở đầu + nút dịch đủ 7 ngôn ngữ.
+const CERT_PAGE: Record<LocaleCode, { intro: string; view: string }> = {
+  vi: { intro: "CERINS đồng hành cùng doanh nghiệp xuất khẩu trong chứng nhận sản phẩm bắt buộc tại các thị trường có quản lý. Chọn quốc gia hoặc khu vực bên dưới để xem yêu cầu cụ thể và phạm vi dịch vụ của chúng tôi.", view: "Xem Chi Tiết" },
+  en: { intro: "CERINS facilitates mandatory product certification for exporters entering regulated markets worldwide. Select a country or region below to learn about specific requirements and our service scope.", view: "View Details" },
+  ko: { intro: "CERINS는 규제 시장에 진출하는 수출 기업의 의무 제품 인증을 지원합니다. 아래에서 국가 또는 지역을 선택하여 구체적인 요구사항과 서비스 범위를 확인하십시오.", view: "자세히 보기" },
+  ru: { intro: "CERINS помогает экспортёрам пройти обязательную сертификацию продукции для выхода на регулируемые рынки. Выберите страну или регион ниже, чтобы узнать требования и объём наших услуг.", view: "Подробнее" },
+  kk: { intro: "CERINS экспорттаушыларға реттелетін нарықтарға шығу үшін өнімді міндетті сертификаттаудан өтуге көмектеседі. Талаптар мен қызметтеріміздің ауқымын білу үшін төменнен елді немесе өңірді таңдаңыз.", view: "Толығырақ" },
+  zh: { intro: "CERINS协助出口企业完成进入受监管市场所需的强制性产品认证。请在下方选择国家或地区，了解具体要求和我们的服务范围。", view: "查看详情" },
+  ja: { intro: "CERINSは、規制市場へ輸出する企業の強制製品認証を支援しています。下記から国・地域を選択し、具体的な要件と当社のサービス範囲をご確認ください。", view: "詳細を見る" },
+} as Record<LocaleCode, { intro: string; view: string }>;
+
+export function certPageText(locale: LocaleCode) {
+  return CERT_PAGE[locale] ?? CERT_PAGE.en;
+}
