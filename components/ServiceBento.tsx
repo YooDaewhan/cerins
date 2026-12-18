@@ -27,7 +27,7 @@ interface BentoItem {
   title: string;
   eyebrow: string;
   description: string;
-  href?: string; // không có = chưa có trang (hiện nhãn Sắp Ra Mắt, không bấm được)
+  href?: string; // không có = chưa có trang riêng (không bấm được). 0165a: không hiện Sắp Ra Mắt – dịch vụ đã có (Brian 18/12)
   className: string;
   icon: ReactNode;
   image: string;
@@ -228,7 +228,7 @@ export default function ServiceBento({ locale }: { locale: LocaleCode }) {
     ...it,
     ...t.items[it.id],
     href: it.href ? buildLocalizedPath(locale, it.href) : undefined,
-    soon: !it.href || COMING_SOON_HREF.test(it.href) ? comingSoonLabel(locale) : undefined,
+    soon: it.href && COMING_SOON_HREF.test(it.href) ? comingSoonLabel(locale) : undefined,
   }));
   return (
     <section className="relative w-full h-full overflow-hidden text-(--on-brand)">
