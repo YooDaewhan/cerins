@@ -108,7 +108,8 @@ export default async function HomePage({ params }: Props) {
       <div className={snapFull}>
         <ServiceFlatMap steps={certSteps} locale={code} />
       </div>
-      <div className={snapFull}>
+      {/* 0174: khối Tin Tức cao vừa nội dung (không chiếm cả màn hình) để footer nằm ngay sau */}
+      <div className="snap-page snap-start nt-snap">
         <NewsRoom posts={posts} locale={code} />
       </div>
     </>

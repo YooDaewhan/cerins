@@ -3604,3 +3604,24 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 .dt-way p { margin: 0; font-size: 14px; line-height: 1.55; color: #4a5468; }
 @media (max-width: 1023px) { .dt-mk { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .dt-mk, .dt-way { grid-template-columns: 1fr; } }
+
+/* 0174: Tin Tức Mới Nhất trang chủ – thẻ ảnh chạy từ phải sang trái */
+.nt-snap{height:auto!important}
+.nt{background:#f4f6f9;padding:44px 0 52px}
+.nt-hd{max-width:1064px;margin:0 auto 24px;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nt-hd h2{margin:0;display:flex;align-items:center;gap:12px;font-size:30px;font-weight:700;color:#0a1f44}
+.nt-hd h2:before{content:"";width:32px;height:2px;background:#b5123a}
+.nt-more{border:1px solid #0a1f44;color:#0a1f44;border-radius:6px;padding:8px 16px;font-weight:600;font-size:14px;white-space:nowrap}
+.nt-vp{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.nt-tr{display:flex;gap:18px;width:max-content;animation:ntmove 70s linear infinite}
+.nt-vp:hover .nt-tr{animation-play-state:paused}
+@keyframes ntmove{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 9px))}}
+.nt-card{position:relative;flex:0 0 300px;height:220px;border-radius:14px;overflow:hidden;display:block;box-shadow:0 4px 14px rgba(10,31,68,.10)}
+.nt-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.nt-card:hover img{transform:scale(1.05)}
+.nt-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;background:linear-gradient(0deg,rgba(10,31,68,.95) 0%,rgba(10,31,68,.82) 38%,rgba(10,31,68,0) 72%);color:#fff}
+.nt-mk{align-self:flex-start;background:#b5123a;color:#fff;font-size:10.5px;font-weight:700;text-transform:uppercase;border-radius:3px;padding:2px 6px;margin-bottom:6px;letter-spacing:.02em}
+.nt-mk.g{background:#5b5b45}
+.nt-ov b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.38;font-weight:600}
+@media(max-width:640px){.nt-card{flex-basis:250px;height:190px}.nt-hd h2{font-size:21px;white-space:nowrap}.nt-hd h2:before{width:20px}.nt-more{padding:6px 12px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.nt-vp{overflow-x:auto}.nt-tr{animation:none}}
