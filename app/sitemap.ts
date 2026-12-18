@@ -10,12 +10,10 @@ import { buildLocalizedPath } from "@/src/lib/i18n";
 import { SITE_URL } from "@/src/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [locales, pages, koreanPosts] = await Promise.all([
-    getEnabledLocales(),
-    listPublishedPages(),
-    getPosts("news", "ko"),
-  ]);
+  const [locales, pages] = await Promise.all([getEnabledLocales(), listPublishedPages()]);
   const localeCodes = locales.map((l) => l.code);
+  // 0170: mỗi ngôn ngữ chỉ liệt kê bài đã có bản dịch (trước lấy danh sách bài tiếng Hàn cho cả 7 ngôn ngữ → /ru/news/... hiện chữ Hàn)
+  const postsByLocale = await Promise.all(localeCodes.map(async (code) => ({ code, posts: await getPosts("news", code) })));
 
   const slugById = new Map(pages.map((p) => [p.id, p.slug]));
   const parentSlugOf = (p: typeof pages[number]) =>
@@ -35,8 +33,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  const postEntries: MetadataRoute.Sitemap = koreanPosts.flatMap((post) =>
-    localeCodes.map((code) => ({
+  const postEntries: MetadataRoute.Sitemap = postsByLocale.flatMap(({ code, posts }) =>
+    posts.map((post) => ({
       url: SITE_URL + buildLocalizedPath(code, `/news/${post.slug}`),
       lastModified: new Date(post.updated_at),
     })),

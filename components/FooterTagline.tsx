@@ -14,7 +14,7 @@ const INSPECTION_TAGLINE: Record<string, string> = {
   kk: "Жүкке инспекция қажет пе?",
   ja: "貨物の検査が必要ですか？",
 };
-const USED_MACHINERY_TAGLINE_VI = "Cần Tư Vấn Nhập Khẩu Và Giám Định Máy Móc Cũ Vào Việt Nam?";
+const USED_MACHINERY_TAGLINE_VI = "Cần Giám Định Máy Móc Cũ Nhập Khẩu Vào Việt Nam?";
 
 export default function FooterTagline({ locale, tagline }: { locale: string; tagline: string }) {
   const path = usePathname() || "";

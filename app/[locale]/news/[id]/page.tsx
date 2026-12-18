@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { splitNewsMedia, knowledgeBody } from "@/src/lib/newsContent";
 import NewsGallery from "@/components/NewsGallery";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import ContactButton from "@/components/ContactButton";
 import {
@@ -51,10 +51,12 @@ export default async function NewsDetailPage({ params }: Props) {
   const code = locale as LocaleCode;
   const common = siteText(code).common;
 
-  const item =
-    (await getPostBySlug("news", id, code)) ??
-    (await getPostBySlug("news", id, "ko"));
-  if (!item) notFound();
+  // 0170: bài chưa dịch sang ngôn ngữ đang xem → về danh sách Tin Tức (trước hiện bản tiếng Hàn). Bài không tồn tại ở đâu cả → 404.
+  const item = await getPostBySlug("news", id, code);
+  if (!item) {
+    if (code !== "ko" && (await getPostBySlug("news", id, "ko"))) redirect(buildLocalizedPath(code, "/news"));
+    notFound();
+  }
 
   const allPosts = await getPosts("news", item.locale);
   const nt = siteText(code).news;
