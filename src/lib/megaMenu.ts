@@ -81,7 +81,7 @@ export interface MegaText {
 
 const VI: MegaText = {
   testTitle: "Phòng thử nghiệm được công nhận ISO/IEC 17025",
-  testDesc: "Số công nhận KZ.T.04.E1118, hiệu lực đến 22/06/2027.",
+  testDesc: "Số công nhận KZ.T.04.E1118.",
   testBtn: "Xem Trang Thử Nghiệm",
   trainTitle: "Đào tạo yêu cầu tuân thủ sản phẩm",
   trainDesc: "Quy định thị trường xuất khẩu và hồ sơ kỹ thuật theo TR CU.",
@@ -98,7 +98,7 @@ const TEXT: Record<LocaleCode, MegaText> = {
   vi: VI,
   en: {
     testTitle: "ISO/IEC 17025 accredited testing laboratory",
-    testDesc: "Accreditation No. KZ.T.04.E1118, valid until 22/06/2027.",
+    testDesc: "Accreditation No. KZ.T.04.E1118.",
     testBtn: "View Testing Services",
     trainTitle: "Product compliance training",
     trainDesc: "Export market regulations and TR CU technical documentation.",
@@ -112,7 +112,7 @@ const TEXT: Record<LocaleCode, MegaText> = {
   },
   ko: {
     testTitle: "ISO/IEC 17025 인정 시험소",
-    testDesc: "인정번호 KZ.T.04.E1118, 유효기간 2027.06.22까지.",
+    testDesc: "인정번호 KZ.T.04.E1118.",
     testBtn: "시험 서비스 보기",
     trainTitle: "제품 적합성 교육",
     trainDesc: "수출 시장 규정 및 TR CU 기술문서.",
@@ -126,7 +126,7 @@ const TEXT: Record<LocaleCode, MegaText> = {
   },
   ru: {
     testTitle: "Испытательная лаборатория, аккредитованная по ISO/IEC 17025",
-    testDesc: "Аттестат KZ.T.04.E1118, действует до 22.06.2027.",
+    testDesc: "Аттестат аккредитации KZ.T.04.E1118.",
     testBtn: "Все услуги испытаний",
     trainTitle: "Обучение требованиям к продукции",
     trainDesc: "Требования экспортных рынков и техническая документация по ТР ТС.",
@@ -140,7 +140,7 @@ const TEXT: Record<LocaleCode, MegaText> = {
   },
   kk: {
     testTitle: "ISO/IEC 17025 бойынша аккредиттелген сынақ зертханасы",
-    testDesc: "Аккредиттеу аттестаты KZ.T.04.E1118, 22.06.2027 дейін жарамды.",
+    testDesc: "Аккредиттеу аттестаты KZ.T.04.E1118.",
     testBtn: "Барлық сынақ қызметтері",
     trainTitle: "Өнімге қойылатын талаптар бойынша оқыту",
     trainDesc: "Экспорт нарықтарының талаптары және КО ТР бойынша техникалық құжаттама.",
@@ -154,7 +154,7 @@ const TEXT: Record<LocaleCode, MegaText> = {
   },
   zh: {
     testTitle: "获 ISO/IEC 17025 认可的检测实验室",
-    testDesc: "认可编号 KZ.T.04.E1118，有效期至 2027年6月22日。",
+    testDesc: "认可编号 KZ.T.04.E1118。",
     testBtn: "查看检测服务",
     trainTitle: "产品合规培训",
     trainDesc: "出口市场法规和 TR CU 技术文件。",
@@ -168,7 +168,7 @@ const TEXT: Record<LocaleCode, MegaText> = {
   },
   ja: {
     testTitle: "ISO/IEC 17025 認定試験所",
-    testDesc: "認定番号 KZ.T.04.E1118、2027年6月22日まで有効。",
+    testDesc: "認定番号 KZ.T.04.E1118。",
     testBtn: "試験サービスを見る",
     trainTitle: "製品コンプライアンス研修",
     trainDesc: "輸出市場の規制と TR CU 技術文書。",
