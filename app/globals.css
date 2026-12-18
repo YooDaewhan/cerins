@@ -3799,3 +3799,10 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
   .cl .vn-cr-hero { grid-template-columns: 1fr; }
   .cl .vn-cr-logo { width: 120px; height: 120px; grid-row: 1; margin: 0; }
 }
+
+/* 0176a: ô câu hỏi cuối 3 trang con Việt Nam gộp vào dải "Sẵn sàng bắt đầu?" ở chân trang (Brian duyệt 18/12/2026) */
+.cl .cl-sec:has(> .cl-w > .vn-cta:only-child) { background: var(--cta-bg); padding: 48px 0 0; }
+.cl .cl-sec:has(> .cl-w > .vn-cta:only-child) > .cl-w { max-width: 1280px; padding: 0 32px; }
+.cl .cl-sec > .cl-w > .vn-cta:only-child { background: none; border-radius: 0; padding: 0 0 30px; border-bottom: 1px solid rgba(255,255,255,.14); }
+@media (max-width: 1023px) { .cl .cl-sec:has(> .cl-w > .vn-cta:only-child) > .cl-w { padding: 0 24px; } }
+@media (max-width: 639px) { .cl .cl-sec:has(> .cl-w > .vn-cta:only-child) > .cl-w { padding: 0 16px; } .cl .cl-sec:has(> .cl-w > .vn-cta:only-child) { padding-top: 36px; } }
