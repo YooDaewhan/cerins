@@ -3469,3 +3469,48 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 .post-content .vx-groups,.post-content .vx-duo{grid-template-columns:1fr}
 .post-content .vx-scroll table.vx-tbl{min-width:600px !important;width:600px !important;font-size:13.5px;table-layout:auto}
 }
+
+/* 0166: menu tro thang toi tung phan trang giam dinh (#phan-N) */
+.gd-block h2[id^="phan-"] { scroll-margin-top: calc(var(--header-h, 80px) + 48px); }
+
+/* ── 0166: menu xổ xuống có hình – Giám Định (kiểu A), Chứng Nhận (kiểu C) ── */
+.mx { position: fixed; left: 0; right: 0; top: var(--header-h, 80px); z-index: 110; max-height: calc(100vh - var(--header-h, 80px)); overflow-y: auto; background: var(--dd-bg, #fff); color: var(--dd-fg, #0a1f44); border-top: 3px solid var(--brand); box-shadow: 0 30px 60px -20px rgba(10,31,68,.35); animation: ddIn .22s cubic-bezier(.2,.7,.2,1) both; }
+.mx-in { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 300px 1fr; gap: 28px; padding: 26px 28px 24px; }
+.mx-feat { position: relative; isolation: isolate; border-radius: 14px; overflow: hidden; min-height: 300px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; background: #0a1f44 center / cover no-repeat; }
+.mx-feat::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,31,68,.15) 0%, rgba(10,31,68,.92) 70%); }
+.mx-feat-c { justify-content: flex-start; min-height: 0; }
+.mx-feat-c::before { background: linear-gradient(180deg, rgba(10,31,68,.55), rgba(10,31,68,.92)); }
+.mx-k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #f3c969; font-weight: 700; }
+.mx-t { font-size: 25px; font-weight: 800; margin: 6px 0 8px; line-height: 1.18; }
+.mx-d { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.85); margin-bottom: 14px; }
+.mx-acc { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 16px; }
+.mx-acc span { font-size: 11px; font-weight: 700; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); padding: 3px 8px; border-radius: 999px; }
+.mx-b { align-self: flex-start; background: var(--brand); color: #fff; font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 8px; transition: filter .2s; }
+.mx-feat:hover .mx-b { filter: brightness(1.12); }
+.mx-cols { display: grid; gap: 18px; }
+.mx-g { min-width: 0; }
+.mx-ph { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: 92px; border-radius: 10px; overflow: hidden; margin-bottom: 10px; padding: 8px 10px; background: #0a1f44 center / cover no-repeat; transition: transform .25s; }
+.mx-ph::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10,31,68,.75), transparent 70%); }
+.mx-ph b { color: #fff; font-size: 14px; font-weight: 800; line-height: 1.25; }
+.mx-ph:hover { transform: translateY(-2px); }
+.mx-list { display: flex; flex-direction: column; }
+.mx-i { display: flex; justify-content: space-between; gap: 6px; padding: 7px 4px; border-bottom: 1px dashed #e4e8ef; font-size: 13.5px; font-weight: 600; color: inherit; transition: color .2s; }
+.mx-i::after { content: "›"; color: var(--brand); font-weight: 800; }
+.mx-i:hover { color: var(--brand); }
+.mx-more { border-bottom: 0; color: var(--brand); }
+.mx-cty { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mx-c { position: relative; isolation: isolate; height: 118px; border-radius: 12px; overflow: hidden; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 10px 12px; background: #0a1f44 center / cover no-repeat; transition: transform .25s; }
+.mx-c::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10,31,68,.9), rgba(10,31,68,.05) 75%); }
+.mx-c:hover { transform: translateY(-2px); }
+.mx-c b { font-size: 16px; font-weight: 800; }
+.mx-tag { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-top: 4px; background: rgba(255,255,255,.22); }
+.mx-tag-cert { background: var(--brand); }
+.mx-tag-support { background: #f3c969; color: #0a1f44; }
+.mx-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(10,31,68,.08); }
+.mx-chips-l { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .6; margin-right: 4px; }
+.mx-chip { font-size: 12.5px; font-weight: 700; border: 1px solid #d9dfe8; border-radius: 999px; padding: 5px 11px; transition: color .2s, border-color .2s; }
+.mx-chip:hover { color: var(--brand); border-color: var(--brand); }
+.mx-chip-all { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--brand); white-space: nowrap; }
+@media (max-width: 1180px) { .mx-in { grid-template-columns: 240px 1fr; gap: 20px; padding: 20px; } .mx-t { font-size: 21px; } .mx-ph { height: 76px; } }
+[data-mode="dark"] .mx-i { border-color: rgba(255,255,255,.12); }
+[data-mode="dark"] .mx-chip { border-color: rgba(255,255,255,.2); }

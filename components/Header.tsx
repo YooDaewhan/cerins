@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { siteText, mobileNavText, CERT_TYPE_HREF, COMING_SOON_HREF, comingSoonLabel } from "@/src/lib/siteText";
+import { megaText, groupImage, FEATURE_IMAGES, COUNTRY_IMAGES, COUNTRY_TAG, ACCR_NUMBERS, PRODUCT_CHIPS } from "@/src/lib/megaMenu";
 import MobileNav from "@/components/MobileNav";
 import { useState, useRef, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -553,7 +554,8 @@ function MegaPanel({ item, locale, onNavigate }: { item: MenuNode; locale: Local
     </div>
   );
   const split = types.length > 0 && regions.length > 0;
-  if (split) return <CertPanel regions={regions} types={types} nt={nt} onNavigate={onNavigate} />;
+  if (split) return <CertPanel regions={regions} types={types} item={item} locale={locale} nt={nt} onNavigate={onNavigate} />;
+  if (/\/inspection\/?$/.test(item.href)) return <InspectionPanel item={item} locale={locale} onNavigate={onNavigate} />;
   return (
     <div
       className="absolute top-full left-1/2 -translate-x-1/2 z-[110] mt-2 overflow-hidden rounded-xl border border-[rgba(10,31,68,0.10)] bg-(--dd-bg) text-(--dd-fg) shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]"
@@ -561,6 +563,46 @@ function MegaPanel({ item, locale, onNavigate }: { item: MenuNode; locale: Local
     >
       <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />
       <div className="p-5">{grid(cols)}</div>
+    </div>
+  );
+}
+
+// 0166 (kiểu A): menu Giám Định – ô ảnh nổi bật bên trái + mỗi nhóm một cột có ảnh đầu cột.
+function InspectionPanel({ item, locale, onNavigate }: { item: MenuNode; locale: LocaleCode; onNavigate: () => void }) {
+  const t = megaText(locale);
+  return (
+    <div className="mx">
+      <div className="mx-in">
+        <MenuLink href={item.href} onClick={onNavigate} className="mx-feat" style={{ backgroundImage: `url('${FEATURE_IMAGES.inspection}')` }}>
+          <span className="mx-k">{item.label}</span>
+          <span className="mx-t">{t.inspTitle}</span>
+          <span className="mx-d">{t.inspDesc}</span>
+          <span className="mx-b">{t.inspBtn} →</span>
+        </MenuLink>
+        <div className="mx-cols" style={{ gridTemplateColumns: `repeat(${item.children.length}, minmax(0, 1fr))` }}>
+          {item.children.map((g) => {
+            const img = groupImage(g.href);
+            const groupPath = g.href.split("#")[0].replace(/\/+$/, "");
+            return (
+              <div key={g.id} className="mx-g">
+                <MenuLink href={g.href} onClick={onNavigate} className="mx-ph" style={img ? { backgroundImage: `url('${img}')` } : undefined}>
+                  <b>{g.label}</b>
+                </MenuLink>
+                <div className="mx-list">
+                  {g.children.map((c) => {
+                    const more = c.href.replace(/\/+$/, "") === groupPath && !c.href.includes("#");
+                    return (
+                      <MenuLink key={c.id} href={c.href} onClick={onNavigate} className={more ? "mx-i mx-more" : "mx-i"}>
+                        {more ? c.label.replace(/\s*→\s*$/, "") : c.label}
+                      </MenuLink>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }
@@ -578,62 +620,68 @@ export function certMenuParts(regions: MenuNode[], types: MenuNode[]) {
   return { product, systems, countries, isos };
 }
 
+// 0166 (kiểu C): menu Chứng Nhận – ô nổi bật (số công nhận) + ô ảnh từng nước có nhãn + hàng Chứng Nhận Sản Phẩm.
 function CertPanel({
   regions,
   types,
+  item,
+  locale,
   nt,
   onNavigate,
 }: {
   regions: MenuNode[];
   types: MenuNode[];
+  item: MenuNode;
+  locale: LocaleCode;
   nt: ReturnType<typeof mobileNavText>;
   onNavigate: () => void;
 }) {
-  const { product, systems, countries, isos } = certMenuParts(regions, types);
+  const { product, countries } = certMenuParts(regions, types);
+  const t = megaText(locale);
+  const slugOf = (href: string) => href.split(/[?#]/)[0].replace(/\/+$/, "").split("/").pop() ?? "";
   return (
-    <div
-      className="cm fixed left-1/2 -translate-x-1/2 z-[110] overflow-hidden rounded-xl border border-[rgba(10,31,68,0.10)] bg-(--dd-bg) text-(--dd-fg) shadow-[0_16px_40px_rgba(10,31,68,0.18)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]"
-      style={{ top: "calc(var(--header-h, 80px) + 2px)", width: systems ? "min(760px, calc(100vw - 32px))" : "min(420px, calc(100vw - 32px))" }}
-    >
-      {/* 0093: khối Hệ Thống Quản Lý ẩn trong admin → khung chỉ còn 1 cột Chứng Nhận Sản Phẩm */}
-      <div className={systems ? "grid grid-cols-[1.1fr_1fr]" : "grid"}>
-        <div className="cm-l">
-          <div className="cm-h">
-            <span>{product?.label}</span>
-            {product && (
-              <MenuLink href={product.href} onClick={onNavigate} className="cm-all">
-                {nt.viewAll} ›
-              </MenuLink>
-            )}
-          </div>
-          <p className="cm-sub">{nt.pickMarket}</p>
-          <div className="cm-grid">
-            {countries.map((c) => (
-              <MenuLink key={c.id} href={c.href} onClick={onNavigate} className="cm-c">
-                <i />
-                {c.label}
-              </MenuLink>
+    <div className="mx">
+      <div className="mx-in">
+        <MenuLink href={item.href} onClick={onNavigate} className="mx-feat mx-feat-c" style={{ backgroundImage: `url('${FEATURE_IMAGES.certification}')` }}>
+          <span className="mx-k">{item.label}</span>
+          <span className="mx-t">{t.certTitle}</span>
+          <span className="mx-acc">
+            {ACCR_NUMBERS.map((n) => (
+              <span key={n}>{n}</span>
             ))}
+          </span>
+          <span className="mx-b">{t.certBtn} →</span>
+        </MenuLink>
+        <div>
+          <div className="mx-cty">
+            {countries.map((c) => {
+              const slug = slugOf(c.href);
+              const img = COUNTRY_IMAGES[slug];
+              const tag = COUNTRY_TAG[slug];
+              return (
+                <MenuLink key={c.id} href={c.href} onClick={onNavigate} className="mx-c" style={img ? { backgroundImage: `url('${img}')` } : undefined}>
+                  <b>{c.label}</b>
+                  {tag && <em className={`mx-tag mx-tag-${tag.kind}`}>{t.tags[tag.key]}</em>}
+                </MenuLink>
+              );
+            })}
           </div>
-        </div>
-        {systems && (
-          <div className="cm-r">
-            <div className="cm-h">
-              <MenuLink href={systems.href} onClick={onNavigate} className="cm-ht">
-                {systems.label.split(" – ")[0]}
+          {product && (
+            <div className="mx-chips">
+              <MenuLink href={product.href} onClick={onNavigate} className="mx-chips-l">
+                {product.label}
               </MenuLink>
-            </div>
-            <p className="cm-sub">{nt.isoLine}</p>
-            <div className="cm-iso">
-              {isos.map((c) => (
-                <MenuLink key={c.id} href={c.href} onClick={onNavigate} className="cm-i">
-                  <b>{c.code}</b>
-                  {c.name && <span>{c.name}</span>}
+              {PRODUCT_CHIPS.map((p) => (
+                <MenuLink key={p.id} href={`${product.href.split("#")[0]}#${p.id}`} onClick={onNavigate} className="mx-chip">
+                  {p.code}
                 </MenuLink>
               ))}
+              <MenuLink href={product.href} onClick={onNavigate} className="mx-chip-all">
+                {nt.viewAll} ›
+              </MenuLink>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

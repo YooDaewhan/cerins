@@ -27,6 +27,12 @@ const MOVED_PAGES: Record<string, string> = {
   // 0162: gỡ dịch vụ thông quan (Brian 17/12) – trang Logistics đã ẩn; Quản Lý Dự Án đổi đường dẫn
   "/services/logistics-customs-brokerage": "/services/documentation",
   "/services/project-management-custom-brokerage": "/services/project-management",
+  // 0166: bỏ CCC, BIS (Brian 18/12) – ẩn trang Trung Quốc, Ấn Độ; Thượng Hải làm giám định, Ấn Độ có giám định bắt buộc (CEC, PSIC)
+  "/certification/china": "/inspection",
+  "/certification/china/ccc": "/inspection",
+  "/certification/indiacerti": "/inspection/mandatory-inspection",
+  "/certification/indiacerti/india-bis-isi": "/inspection/mandatory-inspection",
+  "/certification/indiacerti/india-bis-crs": "/inspection/mandatory-inspection",
 };
 
 export function proxy(request: NextRequest) {

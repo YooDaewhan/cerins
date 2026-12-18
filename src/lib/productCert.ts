@@ -3,7 +3,7 @@
 import type { LocaleCode } from "@/src/lib/types";
 
 export type PcRegion = "cis" | "eu" | "asia";
-export type PcRole = "cert" | "consult" | null;
+export type PcRole = "cert" | "consult" | "support" | null;
 
 export interface PcCard {
   id: string; // neo #id – menu trỏ tới
@@ -59,21 +59,9 @@ export const PC_CARDS: PcCard[] = [
       { svc: "eu-technical-file", path: "europe/eu-technical-file" },
     ],
   },
+  // 0166 (Brian 18/12): bỏ CCC, BIS – CERINS không làm, không theo đuổi; trang Trung Quốc/Ấn Độ đã ẩn (301 sang Giám Định).
   {
-    id: "ccc", code: "CCC", region: "asia", role: "consult",
-    name: { text: "ccc" }, desc: { svc: "ccc" }, markets: ["china"],
-    links: [{ svc: "ccc", path: "china/ccc" }],
-  },
-  {
-    id: "bis", code: "BIS", region: "asia", role: "consult",
-    name: { text: "bis" }, desc: { svc: "india-bis-isi" }, markets: ["indiacerti"],
-    links: [
-      { svc: "india-bis-isi", path: "indiacerti/india-bis-isi" },
-      { svc: "india-bis-crs", path: "indiacerti/india-bis-crs" },
-    ],
-  },
-  {
-    id: "vn", code: "CR", region: "asia", role: "consult",
+    id: "vn", code: "CR", region: "asia", role: "support", // 0166: CERINS VN chưa được chỉ định → hỗ trợ
     name: { text: "vn" }, desc: { svc: "vietnam-lotrinh" }, markets: ["vietnam"],
     links: [
       { svc: "vietnam-lotrinh", path: "vietnam/vietnam-lotrinh" },
@@ -92,7 +80,7 @@ export const PC_SPECIAL: { svc: string; links: { country: string; path: string }
   { svc: "russia-medical", links: [{ country: "russia", path: "russia/russia-medical" }] },
 ];
 
-export const PC_COUNTRIES = ["russia", "kazakhstan", "uzbekistan", "europe", "china", "indiacerti", "vietnam"];
+export const PC_COUNTRIES = ["russia", "kazakhstan", "uzbekistan", "europe", "vietnam"];
 
 export interface PcText {
   title: string;
@@ -101,6 +89,7 @@ export interface PcText {
   regions: Record<PcRegion, string>;
   roleCert: string;
   roleConsult: string;
+  roleSupport: string;
   eaeu: string;
   specEyebrow: string;
   specTitle: string;
@@ -117,6 +106,7 @@ const PC_TEXT: Record<string, PcText> = {
     regions: { cis: "CIS", eu: "Châu Âu", asia: "Châu Á" },
     roleCert: "CERINS Cấp Chứng Nhận",
     roleConsult: "Tư Vấn",
+    roleSupport: "Hỗ Trợ",
     eaeu: "các nước EAEU",
     specEyebrow: "Chuyên Ngành",
     specTitle: "Chứng Nhận Và Đăng Ký Chuyên Ngành",
@@ -131,6 +121,7 @@ const PC_TEXT: Record<string, PcText> = {
     regions: { cis: "CIS", eu: "Europe", asia: "Asia" },
     roleCert: "Certified By CERINS",
     roleConsult: "Consulting",
+    roleSupport: "Support",
     eaeu: "EAEU member states",
     specEyebrow: "Sector-Specific",
     specTitle: "Sector-Specific Certification And Registration",
@@ -145,6 +136,7 @@ const PC_TEXT: Record<string, PcText> = {
     regions: { cis: "CIS", eu: "유럽", asia: "아시아" },
     roleCert: "CERINS 직접 인증",
     roleConsult: "컨설팅",
+    roleSupport: "지원",
     eaeu: "EAEU 회원국",
     specEyebrow: "분야별",
     specTitle: "분야별 인증 및 등록",
@@ -159,6 +151,7 @@ const PC_TEXT: Record<string, PcText> = {
     regions: { cis: "独联体", eu: "欧洲", asia: "亚洲" },
     roleCert: "CERINS发证",
     roleConsult: "咨询",
+    roleSupport: "支持",
     eaeu: "EAEU成员国",
     specEyebrow: "专项",
     specTitle: "专项认证与注册",
@@ -173,6 +166,7 @@ const PC_TEXT: Record<string, PcText> = {
     regions: { cis: "СНГ", eu: "Европа", asia: "Азия" },
     roleCert: "Сертифицирует CERINS",
     roleConsult: "Консалтинг",
+    roleSupport: "Поддержка",
     eaeu: "страны ЕАЭС",
     specEyebrow: "Отраслевые",
     specTitle: "Отраслевая сертификация и регистрация",
@@ -187,6 +181,7 @@ const PC_TEXT: Record<string, PcText> = {
     regions: { cis: "ТМД", eu: "Еуропа", asia: "Азия" },
     roleCert: "CERINS сертификаттайды",
     roleConsult: "Кеңес беру",
+    roleSupport: "Қолдау",
     eaeu: "ЕАЭО елдері",
     specEyebrow: "Салалық",
     specTitle: "Салалық сертификаттау және тіркеу",
@@ -201,6 +196,7 @@ const PC_TEXT: Record<string, PcText> = {
     regions: { cis: "CIS", eu: "欧州", asia: "アジア" },
     roleCert: "CERINSが認証",
     roleConsult: "コンサルティング",
+    roleSupport: "サポート",
     eaeu: "EAEU加盟国",
     specEyebrow: "分野別",
     specTitle: "分野別の認証と登録",

@@ -45,7 +45,7 @@ export default async function ProductCertificationPage({ params }: Props) {
     id: c.id,
     code: c.code,
     region: c.region,
-    role: c.role === "cert" ? t.roleCert : c.role === "consult" ? t.roleConsult : null,
+    role: c.role === "cert" ? t.roleCert : c.role === "consult" ? t.roleConsult : c.role === "support" ? t.roleSupport : null,
     roleCert: c.role === "cert",
     name: "svc" in c.name ? svc[c.name.svc]?.[0] ?? c.code : t.names[c.name.text],
     markets: [...c.markets.map((m) => country[m].title), ...(c.eaeu ? [t.eaeu] : [])].join(" · "),
@@ -71,7 +71,7 @@ export default async function ProductCertificationPage({ params }: Props) {
         </div>
       </section>
 
-      <ProductCertGrid cards={cards} all={t.all} regions={t.regions} roleCert={t.roleCert} roleConsult={t.roleConsult} />
+      <ProductCertGrid cards={cards} all={t.all} regions={t.regions} roleCert={t.roleCert} roleConsult={t.roleConsult} roleSupport={t.roleSupport} />
 
       <section className="pc-sec alt">
         <div className="pc-w">

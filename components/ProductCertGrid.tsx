@@ -23,12 +23,14 @@ export default function ProductCertGrid({
   regions,
   roleCert,
   roleConsult,
+  roleSupport,
 }: {
   cards: PcCardView[];
   all: string;
   regions: Record<PcRegion, string>;
   roleCert: string;
   roleConsult: string;
+  roleSupport: string;
 }) {
   const [f, setF] = useState<PcRegion | "all">("all");
   const opts: (PcRegion | "all")[] = ["all", "cis", "eu", "asia"];
@@ -44,6 +46,7 @@ export default function ProductCertGrid({
           <span className="pc-legend">
             <span className="pc-role cert">{roleCert}</span>
             <span className="pc-role">{roleConsult}</span>
+            <span className="pc-role">{roleSupport}</span>
           </span>
         </div>
       </nav>

@@ -135,6 +135,8 @@ export function splitBlocks(html: string): string[] {
   return parts.map((p) => {
     if (!/^<h2[\s>]/.test(p)) return p;
     n += 1;
-    return p.replace(/^<h2([^>]*)>/, `<h2$1><span class="gd-num">${String(n).padStart(2, "0")}</span>`);
+    // 0166: id="phan-N" để menu trỏ thẳng tới từng phần (vd. Đánh Giá Nhà Máy › #phan-1, #phan-2)
+    const id = /\sid=/.test(p.slice(0, p.indexOf(">"))) ? "" : ` id="phan-${n}"`;
+    return p.replace(/^<h2([^>]*)>/, `<h2$1${id}><span class="gd-num">${String(n).padStart(2, "0")}</span>`);
   });
 }
