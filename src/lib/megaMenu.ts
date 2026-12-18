@@ -25,6 +25,7 @@ export const COUNTRY_IMAGES: Record<string, string> = {
 /** Ảnh ô nổi bật bên trái. */
 export const FEATURE_IMAGES = {
   inspection: H + "inspection-container-1.jpg",
+  testing: "/images/testing/testing-banner.jpg",
   certification: "/images/services/certification.jpg",
 };
 
@@ -51,7 +52,17 @@ export const PRODUCT_CHIPS: { id: string; code: string }[] = [
   { id: "vn", code: "CR" },
 ];
 
+/** 0168: ảnh ô từng mục menu Thử Nghiệm (theo neo #muc-N trên trang /testing). */
+export const TESTING_IMAGES: [RegExp, string][] = [
+  [/#muc-2$/, "/images/testing/ndt.jpg"],
+  [/#muc-4$/, "/images/testing/witness.jpg"],
+  [/#muc-5$/, "/images/services/doc-test.jpg"],
+];
+
 export interface MegaText {
+  testTitle: string;
+  testDesc: string;
+  testBtn: string;
   inspTitle: string;
   inspDesc: string;
   inspBtn: string;
@@ -61,6 +72,9 @@ export interface MegaText {
 }
 
 const VI: MegaText = {
+  testTitle: "Phòng thử nghiệm được công nhận ISO/IEC 17025",
+  testDesc: "Số công nhận KZ.T.04.E1118, hiệu lực đến 22/06/2027.",
+  testBtn: "Xem Trang Thử Nghiệm",
   inspTitle: "Giám định độc lập tại hiện trường",
   inspDesc: "Tổ chức giám định loại A theo ISO/IEC 17020, được ANAB công nhận.",
   inspBtn: "Xem Tất Cả Dịch Vụ Giám Định",
@@ -72,6 +86,9 @@ const VI: MegaText = {
 const TEXT: Record<LocaleCode, MegaText> = {
   vi: VI,
   en: {
+    testTitle: "ISO/IEC 17025 accredited testing laboratory",
+    testDesc: "Accreditation No. KZ.T.04.E1118, valid until 22/06/2027.",
+    testBtn: "View Testing Services",
     inspTitle: "Independent on-site inspection",
     inspDesc: "Type A inspection body under ISO/IEC 17020, accredited by ANAB.",
     inspBtn: "View All Inspection Services",
@@ -80,6 +97,9 @@ const TEXT: Record<LocaleCode, MegaText> = {
     tags: { cert: "Certified By CERINS", gostUz: "GOST UZ Certification", tds: "TDS Certification", ce: "CE Marking", vn: "Conformity Certification Support" },
   },
   ko: {
+    testTitle: "ISO/IEC 17025 인정 시험소",
+    testDesc: "인정번호 KZ.T.04.E1118, 유효기간 2027.06.22까지.",
+    testBtn: "시험 서비스 보기",
     inspTitle: "현장 독립 검사",
     inspDesc: "ISO/IEC 17020 A형 검사기관, ANAB 인정.",
     inspBtn: "전체 검사 서비스 보기",
@@ -88,6 +108,9 @@ const TEXT: Record<LocaleCode, MegaText> = {
     tags: { cert: "CERINS 직접 인증", gostUz: "GOST UZ 인증", tds: "TDS 인증", ce: "CE 마킹", vn: "적합성 인증 지원" },
   },
   ru: {
+    testTitle: "Испытательная лаборатория, аккредитованная по ISO/IEC 17025",
+    testDesc: "Аттестат KZ.T.04.E1118, действует до 22.06.2027.",
+    testBtn: "Все услуги испытаний",
     inspTitle: "Независимая инспекция на месте",
     inspDesc: "Инспекционный орган типа A по ISO/IEC 17020, аккредитован ANAB.",
     inspBtn: "Все услуги инспекции",
@@ -96,6 +119,9 @@ const TEXT: Record<LocaleCode, MegaText> = {
     tags: { cert: "Сертифицирует CERINS", gostUz: "Сертификация GOST UZ", tds: "Сертификация TDS", ce: "Маркировка CE", vn: "Поддержка сертификации" },
   },
   kk: {
+    testTitle: "ISO/IEC 17025 бойынша аккредиттелген сынақ зертханасы",
+    testDesc: "Аккредиттеу аттестаты KZ.T.04.E1118, 22.06.2027 дейін жарамды.",
+    testBtn: "Барлық сынақ қызметтері",
     inspTitle: "Орнында тәуелсіз инспекция",
     inspDesc: "ISO/IEC 17020 бойынша A типті инспекция органы, ANAB аккредиттеген.",
     inspBtn: "Барлық инспекция қызметтері",
@@ -104,6 +130,9 @@ const TEXT: Record<LocaleCode, MegaText> = {
     tags: { cert: "CERINS сертификаттайды", gostUz: "GOST UZ сертификаттау", tds: "TDS сертификаттау", ce: "CE таңбалау", vn: "Сертификаттауға қолдау" },
   },
   zh: {
+    testTitle: "获 ISO/IEC 17025 认可的检测实验室",
+    testDesc: "认可编号 KZ.T.04.E1118，有效期至 2027年6月22日。",
+    testBtn: "查看检测服务",
     inspTitle: "独立现场检验",
     inspDesc: "依据 ISO/IEC 17020 的 A 类检验机构，获 ANAB 认可。",
     inspBtn: "查看全部检验服务",
@@ -112,6 +141,9 @@ const TEXT: Record<LocaleCode, MegaText> = {
     tags: { cert: "CERINS发证", gostUz: "GOST UZ 认证", tds: "TDS 认证", ce: "CE 标志", vn: "合规认证支持" },
   },
   ja: {
+    testTitle: "ISO/IEC 17025 認定試験所",
+    testDesc: "認定番号 KZ.T.04.E1118、2027年6月22日まで有効。",
+    testBtn: "試験サービスを見る",
     inspTitle: "独立した現地検査",
     inspDesc: "ISO/IEC 17020 に基づくタイプA検査機関、ANAB認定。",
     inspBtn: "検査サービス一覧",
@@ -123,6 +155,11 @@ const TEXT: Record<LocaleCode, MegaText> = {
 
 export function megaText(locale: LocaleCode): MegaText {
   return TEXT[locale] ?? TEXT.en;
+}
+
+export function testingImage(href: string): string | null {
+  for (const [re, img] of TESTING_IMAGES) if (re.test(href)) return img;
+  return null;
 }
 
 export function groupImage(href: string): string | null {

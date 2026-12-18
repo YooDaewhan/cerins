@@ -40,6 +40,10 @@ function findNode(nodes: MenuNode[], test: (href: string) => boolean): MenuNode 
   return undefined;
 }
 
+const SUPPORT_LABEL: Partial<Record<LocaleCode, string>> & { en: string } = {
+  vi: "Hỗ Trợ", en: "Support", ko: "고객지원", ru: "Поддержка", kk: "Қолдау", zh: "客户支持", ja: "サポート",
+};
+
 function Column({ title, items }: { title: string; items: LinkItem[] }) {
   return (
     <div>
@@ -66,12 +70,15 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
   const connect = SOCIAL_CONNECT_LABEL[locale];
 
   // 서비스 / 고객지원 열은 관리자 메뉴에서 그대로 가져온다 (메뉴를 고치면 푸터도 바뀜).
-  const services = menus[3];
+  // 0168: tìm menu Dịch Vụ theo link con (trước lấy menus[3] – lệch khi thêm menu Thử Nghiệm)
+  const services = findMenu(menus, (h) => /\/services\//.test(h));
   // 서비스 열: 인증 · 검사 · NDT · FAT + 서비스 하위 메뉴 (프로젝트 관리 제외)
   const serviceItems: LinkItem[] = [
     ...[
       findMenu(menus, (h) => /^(\/[a-z]{2})?\/certification(\/|$)/.test(h)),
       findMenu(menus, (h) => /^(\/[a-z]{2})?\/inspection(\/|$)/.test(h)),
+      // 0168: Thử Nghiệm
+      findMenu(menus, (h) => /^(\/[a-z]{2})?\/testing(\/|#|$)/.test(h)),
       // 0165 (Brian 18/12): thêm Kiểm Tra Không Phá Hủy + Đánh Giá Nhà Cung Cấp Và FAT, bỏ Quản Lý Dự Án (menu trên vẫn giữ)
       findNode(menus, (h) => /\/inspection\/other-inspection\/ndt$/.test(h)),
       findNode(menus, (h) => /\/supplier-audit-fat$/.test(h)),
@@ -82,7 +89,11 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
       (m) => !/\/project-management/.test(m.href),
     ),
   ];
-  const support = findMenu(menus, (h) => h.includes("certificate-verification") || h.includes("/faq"));
+  // 0168: menu Hỗ Trợ đã bỏ (3 trang chuyển sang Giới Thiệu / Tin Tức) → cột chân trang tự gom lại 3 trang.
+  const supportLinks = [/certificate-verification$/, /complaints-appeals$/, /\/faq$/]
+    .map((re) => findNode(menus, (h) => re.test(h)))
+    .filter((m): m is MenuNode => !!m);
+  const support = supportLinks.length ? { label: SUPPORT_LABEL[locale] ?? SUPPORT_LABEL.en, children: supportLinks } : null;
   const news = findMenu(menus, (h) => /\/news(\/|$)/.test(h));
   const supportItems: LinkItem[] = [
     ...(support?.children ?? []),

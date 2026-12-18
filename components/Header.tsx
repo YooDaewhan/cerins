@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { siteText, mobileNavText, CERT_TYPE_HREF, COMING_SOON_HREF, comingSoonLabel } from "@/src/lib/siteText";
-import { megaText, groupImage, FEATURE_IMAGES, COUNTRY_IMAGES, COUNTRY_TAG, ACCR_NUMBERS, PRODUCT_CHIPS } from "@/src/lib/megaMenu";
+import { megaText, groupImage, testingImage, FEATURE_IMAGES, COUNTRY_IMAGES, COUNTRY_TAG, ACCR_NUMBERS, PRODUCT_CHIPS } from "@/src/lib/megaMenu";
 import MobileNav from "@/components/MobileNav";
 import { useState, useRef, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -302,7 +302,10 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                     {isOpen && item.children.some((c) => c.children.length > 0) && (
                       <MegaPanel item={item} locale={locale} onNavigate={() => setOpenMenu(null)} />
                     )}
-                    {isOpen && !item.children.some((c) => c.children.length > 0) && (
+                    {isOpen && /\/testing\/?$/.test(item.href) && (
+                      <TestingPanel item={item} locale={locale} onNavigate={() => setOpenMenu(null)} />
+                    )}
+                    {isOpen && !/\/testing\/?$/.test(item.href) && !item.children.some((c) => c.children.length > 0) && (
                       <div className="absolute top-full left-0 z-[110] mt-2 w-max min-w-[240px] overflow-hidden rounded-xl border border-[rgba(10,31,68,0.10)] bg-(--dd-bg) text-(--dd-fg) py-2 shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]">
                         {/* 상단 브랜드 액센트 */}
                         <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />
@@ -563,6 +566,34 @@ function MegaPanel({ item, locale, onNavigate }: { item: MenuNode; locale: Local
     >
       <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />
       <div className="p-5">{grid(cols)}</div>
+    </div>
+  );
+}
+
+// 0168: menu Thử Nghiệm – ô nổi bật (ISO/IEC 17025) + mỗi mục một ô ảnh lớn.
+function TestingPanel({ item, locale, onNavigate }: { item: MenuNode; locale: LocaleCode; onNavigate: () => void }) {
+  const t = megaText(locale);
+  return (
+    <div className="mx">
+      <div className="mx-in">
+        <MenuLink href={item.href} onClick={onNavigate} className="mx-feat" style={{ backgroundImage: `url('${FEATURE_IMAGES.testing}')` }}>
+          <span className="mx-k">{item.label}</span>
+          <span className="mx-t">{t.testTitle}</span>
+          <span className="mx-d">{t.testDesc}</span>
+          <span className="mx-b">{t.testBtn} →</span>
+        </MenuLink>
+        <div className="mx-tiles" style={{ gridTemplateColumns: `repeat(${item.children.length}, minmax(0, 1fr))` }}>
+          {item.children.map((c) => {
+            const img = testingImage(c.href);
+            return (
+              <MenuLink key={c.id} href={c.href} onClick={onNavigate} className="mx-tile" style={img ? { backgroundImage: `url('${img}')` } : undefined}>
+                <b>{c.label}</b>
+                {c.description && <span>{c.description}</span>}
+              </MenuLink>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }
