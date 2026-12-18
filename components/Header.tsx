@@ -302,10 +302,10 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                     {isOpen && item.children.some((c) => c.children.length > 0) && (
                       <MegaPanel item={item} locale={locale} onNavigate={() => setOpenMenu(null)} />
                     )}
-                    {isOpen && /\/testing\/?$/.test(item.href) && (
+                    {isOpen && isTilePanel(item) && (
                       <TestingPanel item={item} locale={locale} onNavigate={() => setOpenMenu(null)} />
                     )}
-                    {isOpen && !/\/testing\/?$/.test(item.href) && !item.children.some((c) => c.children.length > 0) && (
+                    {isOpen && !isTilePanel(item) && !item.children.some((c) => c.children.length > 0) && (
                       <div className="absolute top-full left-0 z-[110] mt-2 w-max min-w-[240px] overflow-hidden rounded-xl border border-[rgba(10,31,68,0.10)] bg-(--dd-bg) text-(--dd-fg) py-2 shadow-[0_16px_40px_rgba(10,31,68,0.14)] animate-[ddIn_.22s_cubic-bezier(.2,.7,.2,1)_both]">
                         {/* 상단 브랜드 액센트 */}
                         <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-(--brand) via-[#d6325a] to-(--brand)" />
@@ -571,16 +571,25 @@ function MegaPanel({ item, locale, onNavigate }: { item: MenuNode; locale: Local
 }
 
 // 0168: menu Thử Nghiệm – ô nổi bật (ISO/IEC 17025) + mỗi mục một ô ảnh lớn.
+// 0168/0169: menu có ô ảnh – Thử Nghiệm (ô nổi bật = trang /testing) và Đào Tạo Và Dịch Vụ (ô nổi bật = trang /training).
+function isTilePanel(item: MenuNode): boolean {
+  return /\/testing\/?$/.test(item.href) || item.children.some((c) => /\/training\/?$/.test(c.href));
+}
+
 function TestingPanel({ item, locale, onNavigate }: { item: MenuNode; locale: LocaleCode; onNavigate: () => void }) {
   const t = megaText(locale);
+  const training = item.children.find((c) => /\/training\/?$/.test(c.href));
+  const feat = training
+    ? { href: training.href, img: FEATURE_IMAGES.training, title: t.trainTitle, desc: t.trainDesc, btn: t.trainBtn }
+    : { href: item.href, img: FEATURE_IMAGES.testing, title: t.testTitle, desc: t.testDesc, btn: t.testBtn };
   return (
     <div className="mx">
       <div className="mx-in">
-        <MenuLink href={item.href} onClick={onNavigate} className="mx-feat" style={{ backgroundImage: `url('${FEATURE_IMAGES.testing}')` }}>
+        <MenuLink href={feat.href} onClick={onNavigate} className="mx-feat" style={{ backgroundImage: `url('${feat.img}')` }}>
           <span className="mx-k">{item.label}</span>
-          <span className="mx-t">{t.testTitle}</span>
-          <span className="mx-d">{t.testDesc}</span>
-          <span className="mx-b">{t.testBtn} →</span>
+          <span className="mx-t">{feat.title}</span>
+          <span className="mx-d">{feat.desc}</span>
+          <span className="mx-b">{feat.btn} →</span>
         </MenuLink>
         <div className="mx-tiles" style={{ gridTemplateColumns: `repeat(${item.children.length}, minmax(0, 1fr))` }}>
           {item.children.map((c) => {

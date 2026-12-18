@@ -25,7 +25,9 @@ function isStandalone(pathname: string): boolean {
 const MOVED_PAGES: Record<string, string> = {
   "/certification/vietnam/vietnm-cr-methods": "/certification/vietnam",
   // 0162: gỡ dịch vụ thông quan (Brian 17/12) – trang Logistics đã ẩn; Quản Lý Dự Án đổi đường dẫn
-  "/services/logistics-customs-brokerage": "/services/documentation",
+  "/services/logistics-customs-brokerage": "/training",
+  // 0169: Lập Hồ Sơ Kỹ Thuật thành mục đào tạo (Brian 18/12, tổ chức chứng nhận không tư vấn)
+  "/services/documentation": "/training",
   "/services/project-management-custom-brokerage": "/services/project-management",
   // 0166: bỏ CCC, BIS (Brian 18/12) – ẩn trang Trung Quốc, Ấn Độ; Thượng Hải làm giám định, Ấn Độ có giám định bắt buộc (CEC, PSIC)
   "/certification/china": "/inspection",

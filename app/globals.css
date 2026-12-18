@@ -3577,3 +3577,30 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 .mx-tile:hover::after { opacity: 1; transform: none; }
 .mx-tile b { font-size: 18px; font-weight: 800; line-height: 1.25; }
 .mx-tile span { font-size: 13px; opacity: .8; margin-top: 4px; }
+
+/* ── 0169: trang Đào Tạo /training ── */
+.dt-mk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.dt-mk > div { position: relative; background: #fff; border-radius: 14px; padding: 22px 20px 18px; box-shadow: 0 10px 28px -14px rgba(10,31,68,.3); border-top: 4px solid #0a1f44; transition: transform .25s; }
+.dt-mk > div:nth-child(2) { border-top-color: #1f4fa3; }
+.dt-mk > div:nth-child(3) { border-top-color: var(--brand); }
+.dt-mk > div:nth-child(4) { border-top-color: #c98a1a; }
+.dt-mk > div:hover { transform: translateY(-4px); }
+.dt-mk em { position: absolute; top: 16px; right: 16px; font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #0a1f44; background: #f3c969; padding: 3px 9px; border-radius: 999px; }
+.dt-mk b { display: block; font-size: 17px; color: #0a1f44; margin: 0 56px 12px 0; line-height: 1.3; }
+.dt-mk ul { list-style: none; margin: 0; padding: 0; }
+.dt-mk li { position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.5; color: #4a5468; border-top: 1px dashed #e4e8ef; }
+.dt-mk li::before { content: "✓"; position: absolute; left: 0; top: 6px; color: var(--brand); font-weight: 800; font-size: 13px; }
+.dt-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.dt-more span { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6b7280; margin-right: 4px; }
+.dt-more i { font-style: normal; font-size: 13px; font-weight: 700; color: #0a1f44; border: 1px solid #d9dfe8; background: #fff; border-radius: 999px; padding: 5px 12px; }
+.dt-mod { list-style: none; counter-reset: dt; margin: 20px 0 0; padding: 0; display: grid; gap: 0; }
+.dt-mod li { counter-increment: dt; position: relative; padding: 10px 0 12px 58px; font-size: 14px; line-height: 1.5; color: #4a5468; }
+.dt-mod li::before { content: counter(dt); position: absolute; left: 0; top: 10px; width: 38px; height: 38px; border-radius: 10px; background: #0a1f44; color: #f3c969; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.dt-mod li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 50px; bottom: -8px; width: 2px; background: #e4e8ef; }
+.dt-mod b { display: block; color: #0a1f44; font-size: 15.5px; }
+.dt-way { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.dt-way > div { background: #f4f6fa; border-radius: 14px; padding: 22px; }
+.dt-way b { display: block; color: #0a1f44; font-size: 17px; margin: 12px 0 6px; }
+.dt-way p { margin: 0; font-size: 14px; line-height: 1.55; color: #4a5468; }
+@media (max-width: 1023px) { .dt-mk { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .dt-mk, .dt-way { grid-template-columns: 1fr; } }
