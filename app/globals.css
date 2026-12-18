@@ -3604,8 +3604,3 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 .dt-way p { margin: 0; font-size: 14px; line-height: 1.55; color: #4a5468; }
 @media (max-width: 1023px) { .dt-mk { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .dt-mk, .dt-way { grid-template-columns: 1fr; } }
-
-/* 0172: banner đám mây chữ trang tổng quan Chứng Nhận */
-.cert-cloud{position:relative;overflow:hidden;background:#f7f6f4;height:clamp(240px,38vh,380px)}
-.cert-cloud img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-@media (max-width:767px){.cert-cloud{height:auto;aspect-ratio:3/2}}
