@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import PageHero from "@/components/PageHero";
 import {
   buildLocalizedPath,
   getAlternateUrls,
@@ -47,12 +46,20 @@ export default async function CertificationIndexPage({ params }: Props) {
 
   return (
     <>
-      <PageHero
-        title={root.translation.title}
-        subtitle={root.translation.subtitle}
-        breadcrumb="Certification"
-        image={root.translation.hero_image}
-      />
+      {/* 0172 (Brian duyệt 18/12): banner đám mây chữ CERTIFICATION, không lớp phủ; tên trang + phụ đề ở dải navy bên dưới.
+          Ảnh điện thoại riêng (khổ 3:2) để chữ lớn không bị cắt. Các trang nước giữ banner ảnh như cũ. */}
+      <div className="cert-cloud">
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/images/hero/certification-cloud-m.jpg" />
+          <img src="/images/hero/certification-cloud.jpg" alt="" />
+        </picture>
+      </div>
+      <div className="bg-[#0a1f44] text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:flex sm:items-baseline sm:gap-3">
+          <h1 className="text-lg sm:text-xl font-bold">{root.translation.title}</h1>
+          {root.translation.subtitle && <p className="text-sm text-white/75">{root.translation.subtitle}</p>}
+        </div>
+      </div>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <p className="text-gray-500 text-sm max-w-2xl mb-10">{t.intro}</p>
         {/* 0167: khung nước có ảnh địa danh + nhãn (Brian duyệt 18/12) */}
