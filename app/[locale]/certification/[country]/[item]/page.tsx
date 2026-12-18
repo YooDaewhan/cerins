@@ -14,6 +14,7 @@ import {
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
+import { isLanding, prepareLanding } from "@/src/lib/certLead";
 
 // 0127: trang có banner cao hơn để ảnh rõ hơn (Brian duyệt 08/12/2026 cho trang CE).
 const TALL_HERO_ITEMS = new Set(["cemark"]);
@@ -84,6 +85,41 @@ export default async function CertificationItemPage({ params }: Props) {
     code,
     parent.page.id,
   );
+
+  // 0176: nội dung chia dải (cl-sec) → bố cục landing toàn chiều ngang; menu trái thay bằng thanh các trang cùng nước.
+  if (isLanding(page.translation.content)) {
+    const { html } = prepareLanding(page.translation.content);
+    return (
+      <>
+        <PageHero
+          title={page.translation.title}
+          subtitle={page.translation.subtitle}
+          image={page.translation.hero_image ?? parent.translation.hero_image}
+          tall={TALL_HERO_ITEMS.has(item)}
+        />
+        <nav className="cl-otp" aria-label={parent.translation.title}>
+          <div className="cl-otp-in">
+            <span className="cl-otp-label">
+              <Link href={buildLocalizedPath(code, `/certification/${country}`)}>{parent.translation.title}</Link>
+            </span>
+            <div className="cl-otp-links">
+              {siblings.map((s) => (
+                <Link
+                  key={s.page.id}
+                  className={s.page.slug === item ? "on" : undefined}
+                  aria-current={s.page.slug === item ? "page" : undefined}
+                  href={buildLocalizedPath(code, `/certification/${country}/${s.page.slug}`)}
+                >
+                  {s.translation.title}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </nav>
+        <div className={`cl${code === "zh" || code === "ja" ? " cjk" : ""}`} lang={code} dangerouslySetInnerHTML={{ __html: html }} />
+      </>
+    );
+  }
 
   return (
     <>

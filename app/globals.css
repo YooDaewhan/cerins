@@ -3625,3 +3625,177 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 .nt-ov b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.38;font-weight:600}
 @media(max-width:640px){.nt-card{flex-basis:250px;height:190px}.nt-hd h2{font-size:21px;white-space:nowrap}.nt-hd h2:before{width:20px}.nt-more{padding:6px 12px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.nt-vp{overflow-x:auto}.nt-tr{animation:none}}
+
+/* 0176: Chứng Nhận › Việt Nam – ma trận 8 phương thức, trang Hợp Quy / Hợp Chuẩn / Dấu CR dạng landing (vn-*); Brian duyệt 18/12/2026 */
+.cl .vn-h3 { font-size: 24px; line-height: 1.3; color: #0a1f44; font-weight: 800; margin: 0 0 10px; }
+.cl .vn-sub { color: #4b5563; margin: 0 0 22px; max-width: 900px; }
+.cl .vn-sub a, .cl .vn-link a { color: var(--brand); font-weight: 600; }
+.cl .vn-link { margin-top: 22px; }
+.cl .vn-src { font-size: 13px; color: #6b7280; margin-top: 14px; font-style: italic; }
+.cl-sec.vn-top { padding: 56px 0 40px; }
+.cl-sec.vn-alt { background: #f4f7f8; }
+
+/* Ma tran 8 phuong thuc */
+.cl .vn-pt-lead { margin: 0 0 14px; color: #4b5563; max-width: 900px; }
+.cl .vn-pt-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 14px; font-size: 13.5px; color: #374151; }
+.cl .vn-pt-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.cl .vn-pt-legend span::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--c); }
+.cl .vn-pt-legend .g1, .cl .vn-pt tr.g1 { --c: #0f5e66; --cl: #e6f1f2; }
+.cl .vn-pt-legend .g2, .cl .vn-pt tr.g2 { --c: #0a1f44; --cl: #e8ecf4; }
+.cl .vn-pt-legend .g3, .cl .vn-pt tr.g3 { --c: #c8553d; --cl: #fbece8; }
+.cl table.vn-pt { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 14.5px; line-height: 1.5; margin: 0; }
+.cl .vn-pt th { text-align: left; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: #6b7280; font-weight: 700; padding: 4px 14px 2px; border: 0; background: none; vertical-align: bottom; }
+.cl .vn-pt th:nth-child(n+2):nth-child(-n+4) { text-align: center; width: 13%; }
+.cl .vn-pt td { background: #fff; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; padding: 12px 14px; vertical-align: middle; color: #374151; }
+.cl .vn-pt td:first-child { width: 150px; background: var(--c); color: #fff; border: 0; border-radius: 10px 0 0 10px; }
+.cl .vn-pt td:last-child { border-right: 1px solid #e5e7eb; border-radius: 0 10px 10px 0; font-weight: 600; color: #0a1f44; width: 19%; }
+.cl .vn-pt td:first-child b { display: flex; align-items: baseline; gap: 6px; font-size: 26px; line-height: 1; font-weight: 800; }
+.cl .vn-pt td:first-child b span { font-weight: 600; font-size: 13px; opacity: .85; }
+.cl .vn-pt td:first-child small { display: block; margin-top: 8px; font-size: 11.5px; line-height: 1.3; background: rgba(255,255,255,.18); border-radius: 4px; padding: 3px 6px; }
+.cl .vn-pt td:nth-child(2) { background: var(--cl); }
+.cl .vn-pt td:nth-child(3), .cl .vn-pt td:nth-child(4) { text-align: center; }
+.cl .vn-pt td.or { text-align: center; background: var(--cl); font-weight: 600; color: #0a1f44; }
+.cl .vn-pt td.or u { text-decoration: none; font-weight: 400; font-style: italic; color: #6b7280; }
+.cl .vn-pt i { display: inline-block; vertical-align: -3px; width: 18px; height: 18px; border-radius: 50%; margin-right: 8px; flex-shrink: 0; }
+.cl .vn-pt i.y { background: var(--c); box-shadow: inset 0 0 0 4px var(--cl), 0 0 0 1.5px var(--c); }
+.cl .vn-pt i.n { width: 14px; height: 2px; border-radius: 1px; background: #cbd2da; vertical-align: 4px; }
+.cl .vn-pt td:nth-child(3) i, .cl .vn-pt td:nth-child(4) i { margin: 0; }
+.cl .vn-pt td.gs { text-align: left; }
+.cl .vn-pt td.or i { margin-right: 6px; }
+.cl .vn-pt em { font-style: normal; font-weight: 700; color: var(--c); }
+.cl .vn-pt .m { display: none; }
+.cl .vn-freq { margin-top: 16px; display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 10px; align-items: stretch; font-size: 14px; }
+.cl .vn-freq > b { align-self: center; color: #0a1f44; padding-right: 6px; }
+.cl .vn-freq div { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 14px; }
+.cl .vn-freq span { display: block; font-weight: 700; font-size: 13px; margin-bottom: 2px; }
+.cl .vn-freq .hi { color: #b4123a; } .cl .vn-freq .mid { color: #b7791f; } .cl .vn-freq .lo { color: #0f5e66; }
+
+/* Cong quyet dinh (hop quy) */
+.cl .vn-gate { list-style: none; margin: 0; padding: 0; counter-reset: g; max-width: 1040px; }
+.cl .vn-gate li { counter-increment: g; display: grid; grid-template-columns: 50px minmax(0,1fr) 56px minmax(0,1fr); align-items: start; gap: 0 14px; position: relative; padding-bottom: 34px; }
+.cl .vn-gate li::before { content: counter(g); width: 50px; height: 50px; clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); background: #f3c969; display: grid; place-items: center; font-weight: 800; color: #0a1f44; font-size: 17px; }
+.cl .vn-gate li::after { content: ""; position: absolute; left: 24px; top: 52px; bottom: 2px; width: 2px; background: #0f5e66; }
+.cl .vn-gate .q { min-height: 50px; display: flex; align-items: center; background: #fff; border: 1.5px solid #f3c969; border-radius: 10px; padding: 12px 16px; font-weight: 700; color: #0a1f44; }
+.cl .vn-gate .go { position: absolute; left: 34px; bottom: 9px; font-size: 12.5px; font-weight: 700; color: #0f5e66; text-transform: uppercase; letter-spacing: .05em; }
+.cl .vn-gate .x { grid-column: 4; background: #fff; border: 1px dashed #c8cfd8; border-radius: 10px; padding: 10px 14px; font-size: 14px; color: #4b5563; position: relative; }
+.cl .vn-gate .x::before { content: ""; position: absolute; right: 100%; top: 24px; width: 64px; border-top: 2px dotted #9aa5b1; }
+.cl .vn-gate .x em { display: block; font-style: normal; font-weight: 700; font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: #c8553d; margin-bottom: 2px; }
+.cl .vn-gate .x a { color: var(--brand); font-weight: 700; }
+.cl .vn-gate li.end { padding-bottom: 0; }
+.cl .vn-gate li.end::before { background: #0f5e66; }
+.cl .vn-gate li.end .q { grid-column: 2 / 5; background: #0f5e66; border-color: #0f5e66; color: #fff; }
+.cl .vn-gate li.end::before { content: "✓"; color: #fff; }
+.cl .vn-warn { margin-top: 22px; background: #fdf0f0; color: #9b1c1c; border-radius: 10px; padding: 12px 16px 12px 44px; font-weight: 600; font-size: 14.5px; position: relative; max-width: 1040px; }
+.cl .vn-warn::before { content: "!"; position: absolute; left: 14px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: #c81e1e; color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 13px; }
+
+/* Lo trinh 8 buoc: 2 hang, so lon, buoc CR noi bat */
+.cl .vn-road { list-style: none; margin: 0; padding: 0; counter-reset: r; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+.cl .vn-road li { counter-increment: r; position: relative; background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 54px 18px 18px; font-size: 14px; color: #4b5563; }
+.cl .vn-road li::before { content: counter(r, decimal-leading-zero); position: absolute; left: 18px; top: 12px; font-size: 30px; font-weight: 800; line-height: 1; color: #d6e5e7; }
+.cl .vn-road li::after { content: ""; position: absolute; left: 18px; right: 18px; top: 46px; height: 3px; border-radius: 2px; background: #0f5e66; opacity: .35; }
+.cl .vn-road b { display: block; color: #0a1f44; font-size: 15.5px; line-height: 1.35; margin-bottom: 6px; }
+.cl .vn-road li.cr { background: #0a1f44; border-color: #0a1f44; color: #cfd6e4; }
+.cl .vn-road li.cr b { color: #fff; }
+.cl .vn-road li.cr::before { color: #f3c969; }
+.cl .vn-road li.cr::after { background: #f3c969; opacity: 1; }
+.cl .vn-road-sm li { padding: 50px 16px 16px; }
+.cl .vn-road-sm b { margin: 0; font-size: 15px; }
+
+/* Can cu cong bo */
+.cl .vn-basis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+.cl .vn-basis div { background: #fff; border-radius: 12px; padding: 18px; border: 1px solid #e3e8ee; font-size: 14.5px; color: #374151; }
+.cl .vn-basis b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #0f5e66; color: #fff; margin-bottom: 10px; font-size: 15px; }
+
+/* Ho so + luu y */
+.cl .vn-two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.cl .vn-check { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.cl .vn-check li { position: relative; padding: 10px 14px 10px 44px; background: #f4f7f8; border-radius: 10px; font-size: 14.5px; }
+.cl .vn-check li::before { content: ""; position: absolute; left: 14px; top: 12px; width: 18px; height: 18px; border-radius: 4px; background: #0f5e66; }
+.cl .vn-check li::after { content: ""; position: absolute; left: 20px; top: 14px; width: 6px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.cl .vn-note { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: n; display: grid; gap: 12px; }
+.cl .vn-note li { counter-increment: n; position: relative; padding: 14px 16px 14px 58px; border: 1px solid #f1d3cc; background: #fdf6f4; border-radius: 10px; font-size: 14.5px; }
+.cl .vn-note li::before { content: counter(n); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: #c8553d; color: #fff; font-weight: 800; display: grid; place-items: center; }
+.cl .vn-note b { display: block; color: #0a1f44; }
+
+/* Hop chuan: vong 6 buoc + cong bo */
+.cl .vn-loop { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: l; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px 34px; }
+.cl .vn-loop li { counter-increment: l; position: relative; background: #fff; border-radius: 12px; border: 1px solid #e3e8ee; padding: 16px 18px 16px 66px; font-size: 13.5px; color: #6b7280; min-height: 86px; }
+.cl .vn-loop li::before { content: counter(l); position: absolute; left: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: #1d4ed8; color: #fff; font-weight: 800; display: grid; place-items: center; }
+.cl .vn-loop b { display: block; color: #0a1f44; font-size: 15px; margin-bottom: 4px; }
+.cl .vn-loop li:nth-child(-n+3)::after { content: "→"; position: absolute; right: -26px; top: 50%; transform: translateY(-50%); color: #1d4ed8; font-weight: 800; }
+.cl .vn-loop li:nth-child(3)::after { content: "↓"; right: 50%; top: auto; bottom: -22px; transform: none; }
+.cl .vn-loop li:nth-child(4) { order: 6; } .cl .vn-loop li:nth-child(5) { order: 5; } .cl .vn-loop li:nth-child(6) { order: 4; }
+.cl .vn-loop li:nth-child(4)::after, .cl .vn-loop li:nth-child(5)::after { content: "←"; position: absolute; left: -26px; top: 50%; transform: translateY(-50%); color: #1d4ed8; font-weight: 800; }
+.cl .vn-loop li:nth-child(6)::before { background: #c8553d; }
+.cl .vn-decl { display: grid; grid-template-columns: 220px minmax(0,1fr) 200px; gap: 26px; align-items: center; margin-top: 18px; }
+.cl .vn-decl .src { display: grid; gap: 12px; }
+.cl .vn-decl .src span { display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid #0f5e66; border-radius: 10px; padding: 12px 14px; font-weight: 700; color: #0f5e66; font-size: 14px; }
+.cl .vn-decl .src b { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #0f5e66; color: #fff; display: grid; place-items: center; }
+.cl .vn-decl ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; counter-reset: d; position: relative; }
+.cl .vn-decl ol li { counter-increment: d; background: #e6f1f2; border-radius: 12px; padding: 16px 18px; font-size: 13.5px; color: #4b5563; position: relative; }
+.cl .vn-decl ol li b { display: block; color: #0a1f44; font-size: 15px; margin-bottom: 4px; }
+.cl .vn-decl ol li b span { color: #0f5e66; }
+.cl .vn-decl ol li + li::before { content: "→"; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); color: #0f5e66; font-weight: 800; }
+.cl .vn-decl .end { padding: 16px; border-radius: 14px; border: 2px solid #0f5e66; display: grid; place-items: center; text-align: center; font-size: 13.5px; font-weight: 600; color: #0f5e66; background: #fff; line-height: 1.6; }
+.cl .vn-mark-note { margin-top: 26px; border-left: 4px solid #c8553d; background: #fdf6f4; border-radius: 0 10px 10px 0; padding: 14px 18px; font-size: 14.5px; }
+.cl .vn-mark-note b { display: block; color: #0a1f44; margin-bottom: 4px; }
+.cl .vn-mark-note p + p { margin-top: 4px; }
+
+/* Dau CR */
+.cl .vn-cr-hero { display: grid; grid-template-columns: minmax(0,1fr) 220px; gap: 40px; align-items: center; }
+.cl .vn-cr-logo { width: 200px; height: 200px; }
+.cl .vn-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.cl .vn-chips span { background: #e6f1f2; color: #0f5e66; font-weight: 600; font-size: 14px; border-radius: 999px; padding: 7px 14px; }
+.cl .vn-when { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+.cl .vn-when div { background: #fff; border-radius: 12px; padding: 18px; border: 1px solid #e3e8ee; font-size: 14.5px; }
+.cl .vn-when .cl-ico { display: block; width: 34px; height: 34px; margin-bottom: 10px; background: #0f5e66; }
+.cl .vn-shape { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 32px; align-items: start; margin-top: 18px; }
+.cl .vn-shape figure { margin: 0; background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 18px; }
+.cl .vn-shape img { width: 100%; height: auto; display: block; }
+.cl .vn-shape figcaption { font-size: 13px; color: #6b7280; margin-top: 10px; text-align: center; }
+.cl .vn-rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cl .vn-rules li { background: #f4f7f8; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #4b5563; border-top: 3px solid #0a1f44; }
+.cl .vn-rules b { display: block; color: #0a1f44; margin-bottom: 2px; }
+.cl .vn-cta { background: #0a1f44; color: #e5e9f2; border-radius: 14px; padding: 24px 28px; font-size: 15.5px; }
+.cl .vn-cta b { display: block; color: #f3c969; font-size: 17px; margin-bottom: 6px; }
+
+/* Thanh dieu huong trang con */
+.cl-otp-links a.on { color: var(--brand); font-weight: 700; text-decoration: none; }
+
+@media (max-width: 1023px) {
+  .cl .vn-road, .cl .vn-basis, .cl .vn-when { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .cl .vn-decl { grid-template-columns: 1fr; }
+  .cl .vn-two, .cl .vn-shape { grid-template-columns: 1fr; gap: 28px; }
+  .cl .vn-freq { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .cl-sec.vn-top { padding: 36px 0 24px; }
+  .cl .vn-h3 { font-size: 20px; }
+  .cl table.vn-pt, .cl .vn-pt tbody, .cl .vn-pt tr, .cl .vn-pt td { display: block; width: auto !important; }
+  .cl .vn-pt thead { display: none; }
+  .cl .vn-pt tr { margin-bottom: 12px; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #fff; }
+  .cl .vn-pt td { border: 0 !important; border-radius: 0 !important; padding: 9px 14px 9px 128px; text-align: left !important; position: relative; min-height: 38px; }
+  .cl .vn-pt td:first-child { padding: 10px 14px; }
+  .cl .vn-pt td:first-child small { margin: 6px 0 0; }
+  .cl .vn-pt td:nth-child(2), .cl .vn-pt td.or { background: #fff; }
+  .cl .vn-pt td + td { border-top: 1px solid #f0f2f5 !important; }
+  .cl .vn-pt .m { display: block; position: absolute; left: 14px; top: 11px; width: 104px; font-size: 11.5px; line-height: 1.35; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: .03em; }
+  .cl .vn-pt td i { margin-right: 6px !important; }
+  .cl .vn-pt td:nth-child(2):has(i.n), .cl .vn-pt td:nth-child(3):has(i.n), .cl .vn-pt td:nth-child(4):has(i.n) { display: none; }
+  .cl .vn-gate li { grid-template-columns: 44px minmax(0,1fr); padding-bottom: 30px; }
+  .cl .vn-gate li::before { width: 44px; height: 44px; }
+  .cl .vn-gate li::after { left: 21px; top: 46px; }
+  .cl .vn-gate .go { left: 30px; }
+  .cl .vn-gate .x { grid-column: 2; margin-top: 8px; }
+  .cl .vn-gate .x::before { display: none; }
+  .cl .vn-gate li.end .q { grid-column: 2; }
+  .cl .vn-road, .cl .vn-basis, .cl .vn-when, .cl .vn-rules, .cl .vn-loop, .cl .vn-decl ol { grid-template-columns: 1fr; }
+  .cl .vn-loop li { order: 0 !important; }
+  .cl .vn-loop li::after { display: none; }
+  .cl .vn-decl ol li + li::before { content: "↓"; left: 50%; top: -20px; transform: none; }
+  .cl .vn-road li { padding: 14px 16px 14px 64px; }
+  .cl .vn-road li::before { left: 14px; top: 50%; transform: translateY(-50%); font-size: 26px; }
+  .cl .vn-road li::after { display: none; }
+  .cl .vn-cr-hero { grid-template-columns: 1fr; }
+  .cl .vn-cr-logo { width: 120px; height: 120px; grid-row: 1; margin: 0; }
+}
