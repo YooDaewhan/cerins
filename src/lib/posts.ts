@@ -2,7 +2,8 @@ import type { RowDataPacket } from "mysql2/promise";
 import { getPool } from "@/src/lib/db";
 import { sanitizePostHtml } from "@/src/lib/sanitizeHtml";
 import { isNewsMarket } from "@/src/lib/markets";
-import { isKnowledgeKind, isKnowledgeIndustry } from "@/src/lib/knowledge";
+import { isKnowledgeKind } from "@/src/lib/knowledge";
+import { getIndustryMap, setIndustry } from "@/src/lib/postIndustry";
 import type { LocaleCode } from "@/src/lib/types";
 
 export const SUPPORTED_POST_LOCALES: LocaleCode[] = [
@@ -118,8 +119,9 @@ export async function getAdminPostGroup(
   );
   if (rows.length === 0) return null;
   const group: AdminPostGroup = { slug, translations: {} };
+  const industry = (await getIndustryMap(boardCode)).get(slug) ?? null;
   for (const row of rows) {
-    group.translations[row.locale] = rowToTranslation(row);
+    group.translations[row.locale] = { ...rowToTranslation(row), industry };
   }
   return group;
 }
@@ -314,20 +316,19 @@ export async function upsertPostGroup(
     const kd = Object.values(translations).find((t) => t && t.kind !== undefined)?.kind;
     const tp = Object.values(translations).find((t) => t && t.topics !== undefined)?.topics;
     const ind = Object.values(translations).find((t) => t && t.industry !== undefined)?.industry;
-    if (kd !== undefined || tp !== undefined || ind !== undefined) {
+    if (kd !== undefined || tp !== undefined) {
       try {
         if (kd !== undefined)
           await conn.execute("UPDATE posts SET kind = ? WHERE board_code = ? AND slug = ?", [isKnowledgeKind(kd) ? kd : null, boardCode, slug]);
         if (tp !== undefined)
           await conn.execute("UPDATE posts SET topics = ? WHERE board_code = ? AND slug = ?", [(tp ?? "").trim().slice(0, 255) || null, boardCode, slug]);
-        if (ind !== undefined)
-          await conn.execute("UPDATE posts SET industry = ? WHERE board_code = ? AND slug = ?", [isKnowledgeIndustry(ind) ? ind : null, boardCode, slug]);
       } catch (e) {
         console.error("posts.kind/topics missing? run db/migrations/2026-11-18-news-knowledge.sql", e);
       }
     }
 
     await conn.commit();
+    if (ind !== undefined) await setIndustry(boardCode, slug, ind ?? null); // 0186a: bảng post_industries
     return { slug, inserted, updated, deleted };
   } catch (err) {
     await conn.rollback();

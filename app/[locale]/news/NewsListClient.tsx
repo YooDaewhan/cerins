@@ -209,7 +209,7 @@ export default function NewsListClient({ rows, locale, head }: NewsListClientPro
             ))}
           </PillSelect>
         )}
-        {isKnowledge && industries.length > 0 && (
+        {industries.length > 0 && (
           <PillSelect icon="topic" label={iu.industry} value={topic} onChange={(v) => { setTopic(v); resetPage(); }}>
             <option value="">{iu.industry}: {u.all}</option>
             {industries.map((x) => (
@@ -217,7 +217,7 @@ export default function NewsListClient({ rows, locale, head }: NewsListClientPro
             ))}
           </PillSelect>
         )}
-        {isKnowledge && (
+        {(
           <label className="kn-search">
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
               <path strokeLinecap="round" strokeWidth={2.2} d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />

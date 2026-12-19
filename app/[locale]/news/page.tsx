@@ -10,6 +10,7 @@ import NewsListClient, { type NewsListRow } from "./NewsListClient";
 import type { LocaleCode } from "@/src/lib/types";
 import { marketLabel } from "@/src/lib/markets";
 import { isKnowledgeIndustry, isKnowledgeKind, parseTopics } from "@/src/lib/knowledge";
+import { getIndustryMap } from "@/src/lib/postIndustry";
 import { Suspense } from "react";
 
 interface Props {
@@ -37,9 +38,10 @@ export default async function NewsListPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const code = locale as LocaleCode;
 
-  const [root, posts] = await Promise.all([
+  const [root, posts, industries] = await Promise.all([
     getPageWithTranslation("news", code),
     getPosts("news", code),
+    getIndustryMap("news"),
   ]);
   if (!root) notFound();
 
@@ -55,7 +57,7 @@ export default async function NewsListPage({ params }: Props) {
     market: marketLabel(p.market, code),
     marketCode: p.market ?? "",
     kind: isKnowledgeKind(p.kind) ? p.kind : "",
-    industry: isKnowledgeIndustry(p.industry) ? p.industry : "",
+    industry: isKnowledgeIndustry(industries.get(p.slug)) ? (industries.get(p.slug) as string) : "",
     topics: parseTopics(p.topics),
     // 카드 이미지: 썸네일 → 본문 첫 이미지 (첫 장만 표시). 없으면 기본 이미지.
     images: Array.from(

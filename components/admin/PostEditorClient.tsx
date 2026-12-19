@@ -455,7 +455,7 @@ export default function PostEditorClient({
               </select>
             </Field>
           )}
-          {listSlug === "posts" && form.category === "knowledge" && (
+          {listSlug === "posts" && (
             <Field label="산업 (Ngành)">
               <select
                 value={form.industry}
@@ -657,7 +657,7 @@ function serialize(f: FormState) {
     category: f.category,
     market: f.market || null,
     kind: f.category === "knowledge" ? f.kind || null : null,
-    industry: f.category === "knowledge" ? f.industry || null : null,
+    industry: f.industry || null,
     topics: f.category === "knowledge" ? f.topics.trim() || null : null,
     cta: f.cta.trim() || null,
     published_at: f.published_at,
