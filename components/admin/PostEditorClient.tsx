@@ -1,7 +1,7 @@
 "use client";
 
 import { NEWS_MARKETS, marketLabel } from "@/src/lib/markets";
-import { KNOWLEDGE_KINDS, kindLabel } from "@/src/lib/knowledge";
+import { KNOWLEDGE_INDUSTRIES, KNOWLEDGE_KINDS, industryLabel, kindLabel } from "@/src/lib/knowledge";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -27,6 +27,7 @@ interface FormState {
   category: string;
   market: string;
   kind: string;
+  industry: string;
   topics: string;
   cta: string;
   published_at: string;
@@ -47,6 +48,7 @@ function emptyForm(): FormState {
     category: "company",
     market: "",
     kind: "",
+    industry: "",
     topics: "",
     cta: "",
     published_at: todayIso(),
@@ -75,6 +77,7 @@ interface InitialTranslation {
   category?: string;
   market?: string | null;
   kind?: string | null;
+  industry?: string | null;
   topics?: string | null;
   published_at: string;
   cta?: string | null;
@@ -138,6 +141,7 @@ export default function PostEditorClient({
         category: t.category ?? "company",
         market: t.market ?? "",
         kind: t.kind ?? "",
+        industry: t.industry ?? "",
         topics: t.topics ?? "",
         cta: t.cta ?? "",
         published_at: t.published_at,
@@ -452,6 +456,22 @@ export default function PostEditorClient({
             </Field>
           )}
           {listSlug === "posts" && form.category === "knowledge" && (
+            <Field label="산업 (Ngành)">
+              <select
+                value={form.industry}
+                onChange={(e) => update({ industry: e.target.value })}
+                className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
+              >
+                <option value="">— 없음 · Không gắn —</option>
+                {KNOWLEDGE_INDUSTRIES.map((k) => (
+                  <option key={k} value={k}>
+                    {industryLabel(k, "ko")} · {industryLabel(k, "vi")}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          )}
+          {listSlug === "posts" && form.category === "knowledge" && (
             <Field label="주제 (Chủ đề)">
               <input
                 value={form.topics}
@@ -459,7 +479,7 @@ export default function PostEditorClient({
                 placeholder="TR CU, CE, BIS"
                 className="w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
               />
-              <p className="text-[11px] text-gray-400 mt-1">쉼표로 구분 · cách nhau bằng dấu phẩy</p>
+              <p className="text-[11px] text-gray-400 mt-1">쉼표로 구분 · cách nhau bằng dấu phẩy · dùng làm từ khóa tìm kiếm (không hiện ở bộ lọc)</p>
             </Field>
           )}
           {listSlug === "posts" && (
@@ -637,6 +657,7 @@ function serialize(f: FormState) {
     category: f.category,
     market: f.market || null,
     kind: f.category === "knowledge" ? f.kind || null : null,
+    industry: f.category === "knowledge" ? f.industry || null : null,
     topics: f.category === "knowledge" ? f.topics.trim() || null : null,
     cta: f.cta.trim() || null,
     published_at: f.published_at,

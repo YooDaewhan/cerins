@@ -2,7 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { NEWS_UI, KNOWLEDGE_KINDS, kindLabel } from "@/src/lib/knowledge";
+import { NEWS_UI, KNOWLEDGE_KINDS, KNOWLEDGE_INDUSTRIES, INDUSTRY_UI, industryLabel, kindLabel } from "@/src/lib/knowledge";
+
+// 0186: so khớp không phân biệt hoa thường và dấu tiếng Việt
+const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
 import { siteText } from "@/src/lib/siteText";
 import Link from "next/link";
 import Pagination from "@/components/Pagination";
@@ -28,6 +31,7 @@ export interface NewsListRow {
   images: string[];
   // Kiến Thức: loại bài ("" = không có) + chủ đề
   kind: string;
+  industry: string; // 0186
   topics: string[];
 }
 
@@ -72,6 +76,7 @@ function localized(path: string, locale: LocaleCode): string {
 export default function NewsListClient({ rows, locale, head }: NewsListClientProps) {
   const t = siteText(locale).news;
   const u = NEWS_UI[locale] ?? NEWS_UI.en;
+  const iu = INDUSTRY_UI[locale] ?? INDUSTRY_UI.en;
   const router = useRouter();
   const params = useSearchParams();
   const rawCat = params.get("cat");
@@ -80,7 +85,8 @@ export default function NewsListClient({ rows, locale, head }: NewsListClientPro
   const [page, setPage] = useState(1);
   const [market, setMarket] = useState("");
   const [kind, setKind] = useState("");
-  const [topic, setTopic] = useState("");
+  const [topic, setTopic] = useState(""); // 0186: giá trị = ngành
+  const [q, setQ] = useState("");
   const [view, setView] = useState<View>("grid");
   const isKnowledge = cat === "knowledge";
 
@@ -99,6 +105,7 @@ export default function NewsListClient({ rows, locale, head }: NewsListClientPro
     setMarket("");
     setKind("");
     setTopic("");
+    setQ("");
   }, [cat]);
 
   // 보기 방식(카드/목록)은 방문자 브라우저에 기억
@@ -118,12 +125,14 @@ export default function NewsListClient({ rows, locale, head }: NewsListClientPro
   const inCat = cat === "all" ? rows : rows.filter((r) => r.category === cat);
   const markets = useMemo(() => Array.from(new Set(inCat.map((r) => r.market).filter(Boolean))).sort(), [inCat]);
   const kinds = useMemo(() => KNOWLEDGE_KINDS.filter((k) => inCat.some((r) => r.kind === k)), [inCat]);
-  const topics = useMemo(() => Array.from(new Set(inCat.flatMap((r) => r.topics))).sort(), [inCat]);
+  const industries = useMemo(() => KNOWLEDGE_INDUSTRIES.filter((k) => inCat.some((r) => r.industry === k)), [inCat]);
+  const qn = norm(q.trim());
   const filtered = inCat.filter(
     (r) =>
       (!market || r.market === market) &&
       (!kind || r.kind === kind) &&
-      (!topic || r.topics.includes(topic)),
+      (!topic || r.industry === topic) &&
+      (!qn || norm([r.title, r.summary, ...r.topics].join(" ")).includes(qn)),
   );
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const start = (page - 1) * PER_PAGE;
@@ -200,13 +209,21 @@ export default function NewsListClient({ rows, locale, head }: NewsListClientPro
             ))}
           </PillSelect>
         )}
-        {isKnowledge && topics.length > 0 && (
-          <PillSelect icon="topic" label={u.topic} value={topic} onChange={(v) => { setTopic(v); resetPage(); }}>
-            <option value="">{u.topic}: {u.all}</option>
-            {topics.map((x) => (
-              <option key={x} value={x}>{x}</option>
+        {isKnowledge && industries.length > 0 && (
+          <PillSelect icon="topic" label={iu.industry} value={topic} onChange={(v) => { setTopic(v); resetPage(); }}>
+            <option value="">{iu.industry}: {u.all}</option>
+            {industries.map((x) => (
+              <option key={x} value={x}>{industryLabel(x, locale)}</option>
             ))}
           </PillSelect>
+        )}
+        {isKnowledge && (
+          <label className="kn-search">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+              <path strokeLinecap="round" strokeWidth={2.2} d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input type="search" value={q} onChange={(e) => { setQ(e.target.value); resetPage(); }} placeholder={iu.search} aria-label={iu.search} />
+          </label>
         )}
         {!isKnowledge && markets.length > 0 && (
           <PillSelect icon="world" label={u.market} value={market} onChange={(v) => { setMarket(v); resetPage(); }}>

@@ -118,6 +118,7 @@ export interface Post {
   market?: string | null;
   // Kiến Thức: loại bài (compare/guide/experience) + chủ đề (comma separated)
   kind?: string | null;
+  industry?: string | null; // 0186: ngành (Kiến Thức)
   topics?: string | null;
   // Nội dung "CERINS đồng hành" cho thanh cuối trang (mỗi ngôn ngữ). null = câu chung
   cta?: string | null;

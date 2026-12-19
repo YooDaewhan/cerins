@@ -9,7 +9,7 @@ import { buildLocalizedPath, isLocale } from "@/src/lib/i18n";
 import NewsListClient, { type NewsListRow } from "./NewsListClient";
 import type { LocaleCode } from "@/src/lib/types";
 import { marketLabel } from "@/src/lib/markets";
-import { isKnowledgeKind, parseTopics } from "@/src/lib/knowledge";
+import { isKnowledgeIndustry, isKnowledgeKind, parseTopics } from "@/src/lib/knowledge";
 import { Suspense } from "react";
 
 interface Props {
@@ -55,6 +55,7 @@ export default async function NewsListPage({ params }: Props) {
     market: marketLabel(p.market, code),
     marketCode: p.market ?? "",
     kind: isKnowledgeKind(p.kind) ? p.kind : "",
+    industry: isKnowledgeIndustry(p.industry) ? p.industry : "",
     topics: parseTopics(p.topics),
     // 카드 이미지: 썸네일 → 본문 첫 이미지 (첫 장만 표시). 없으면 기본 이미지.
     images: Array.from(

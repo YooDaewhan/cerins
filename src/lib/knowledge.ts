@@ -24,6 +24,35 @@ export function kindLabel(kind: string | null | undefined, locale: LocaleCode): 
   return (KIND_LABELS[locale] ?? KIND_LABELS.en)[kind];
 }
 
+// 0186 (Brian 19/12): ngành – thay ô Chủ đề ở bộ lọc Kiến Thức (chủ đề giữ làm từ khóa ẩn cho ô tìm kiếm).
+export const KNOWLEDGE_INDUSTRIES = ["electrical", "machinery", "furniture", "textile", "toys", "food", "cosmetics", "medical", "management", "regulation"] as const;
+export type KnowledgeIndustry = (typeof KNOWLEDGE_INDUSTRIES)[number];
+export function isKnowledgeIndustry(v: unknown): v is KnowledgeIndustry {
+  return typeof v === "string" && (KNOWLEDGE_INDUSTRIES as readonly string[]).includes(v);
+}
+const INDUSTRY_LABELS: Record<LocaleCode, Record<KnowledgeIndustry, string>> = {
+  vi: { electrical: "Điện – Điện Tử", machinery: "Máy Móc Và Thiết Bị Áp Lực", furniture: "Nội Thất Và Gỗ", textile: "Dệt May", toys: "Đồ Chơi", food: "Thực Phẩm", cosmetics: "Mỹ Phẩm", medical: "Thiết Bị Y Tế", management: "Hệ Thống Quản Lý", regulation: "Quy Định Thị Trường" },
+  en: { electrical: "Electrical & Electronics", machinery: "Machinery & Pressure Equipment", furniture: "Furniture & Wood", textile: "Textiles & Apparel", toys: "Toys", food: "Food", cosmetics: "Cosmetics", medical: "Medical Devices", management: "Management Systems", regulation: "Market Regulations" },
+  ko: { electrical: "전기·전자", machinery: "기계·압력장비", furniture: "가구·목재", textile: "섬유·의류", toys: "완구", food: "식품", cosmetics: "화장품", medical: "의료기기", management: "경영시스템", regulation: "시장 규제" },
+  ru: { electrical: "Электротехника и электроника", machinery: "Машины и оборудование под давлением", furniture: "Мебель и древесина", textile: "Текстиль и одежда", toys: "Игрушки", food: "Пищевая продукция", cosmetics: "Косметика", medical: "Медицинские изделия", management: "Системы менеджмента", regulation: "Регулирование рынков" },
+  kk: { electrical: "Электротехника және электроника", machinery: "Машиналар және қысымдағы жабдық", furniture: "Жиһаз және ағаш", textile: "Тоқыма және киім", toys: "Ойыншықтар", food: "Тамақ өнімдері", cosmetics: "Косметика", medical: "Медициналық бұйымдар", management: "Менеджмент жүйелері", regulation: "Нарықтық реттеу" },
+  zh: { electrical: "电气电子", machinery: "机械与承压设备", furniture: "家具与木材", textile: "纺织服装", toys: "玩具", food: "食品", cosmetics: "化妆品", medical: "医疗器械", management: "管理体系", regulation: "市场法规" },
+  ja: { electrical: "電気・電子", machinery: "機械・圧力機器", furniture: "家具・木材", textile: "繊維・衣料", toys: "玩具", food: "食品", cosmetics: "化粧品", medical: "医療機器", management: "マネジメントシステム", regulation: "市場規制" },
+};
+export function industryLabel(v: string | null | undefined, locale: LocaleCode): string {
+  if (!isKnowledgeIndustry(v)) return "";
+  return (INDUSTRY_LABELS[locale] ?? INDUSTRY_LABELS.en)[v];
+}
+export const INDUSTRY_UI: Record<LocaleCode, { industry: string; search: string }> = {
+  vi: { industry: "Ngành", search: "Tìm bài: IEC 60335, pin, dệt may…" },
+  en: { industry: "Industry", search: "Search: IEC 60335, battery, textiles…" },
+  ko: { industry: "산업", search: "검색: IEC 60335, 배터리, 섬유…" },
+  ru: { industry: "Отрасль", search: "Поиск: IEC 60335, батареи, текстиль…" },
+  kk: { industry: "Сала", search: "Іздеу: IEC 60335, батарея, тоқыма…" },
+  zh: { industry: "行业", search: "搜索：IEC 60335、电池、纺织…" },
+  ja: { industry: "業界", search: "検索：IEC 60335、電池、繊維…" },
+};
+
 export function parseTopics(raw: string | null | undefined): string[] {
   return (raw ?? "")
     .split(",")
