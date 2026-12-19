@@ -4007,7 +4007,7 @@ body:has(.cl .vn-cta) .footer-cta { background: #0a1f44; }
 }
 
 /* 0186: ô tìm từ khóa ở Kiến Thức */
-.kn-search{display:flex;align-items:center;gap:8px;height:38px;width:280px;padding:0 14px;border:1px solid #d1d5db;border-radius:999px;background:#fff;color:#13233f}
+.kn-search{display:flex;align-items:center;gap:8px;height:38px;width:320px;padding:0 14px;border:1px solid #d1d5db;border-radius:999px;background:#fff;color:#13233f}
 .kn-search:focus-within{border-color:#13233f}
 .kn-search svg{flex:none;opacity:.55}
 .kn-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:14px}
