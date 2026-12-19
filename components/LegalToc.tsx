@@ -5,11 +5,13 @@ import { useEffect, useRef, useState } from "react";
 export default function LegalToc({ label, items }: { label: string; items: { n: string; title: string }[] }) {
   const [active, setActive] = useState(1);
   const ref = useRef<HTMLDetailsElement>(null);
+  const lockUntil = useRef(0); // 0184b: sau khi bấm mục lục, giữ mục đã bấm (mục gần cuối trang không cuộn lên đầu được)
 
   useEffect(() => {
     if (ref.current && window.innerWidth >= 1024) ref.current.open = true;
     const secs = items.map((_, i) => document.getElementById(`muc-${i + 1}`)).filter(Boolean) as HTMLElement[];
     const onScroll = () => {
+      if (Date.now() < lockUntil.current) return;
       let cur = 1;
       secs.forEach((s, i) => {
         if (s.getBoundingClientRect().top < 220) cur = i + 1;
@@ -32,6 +34,8 @@ export default function LegalToc({ label, items }: { label: string; items: { n: 
               href={`#muc-${i + 1}`}
               className={active === i + 1 ? "on" : undefined}
               onClick={() => {
+                setActive(i + 1);
+                lockUntil.current = Date.now() + 1200;
                 if (window.innerWidth < 1024 && ref.current) ref.current.open = false;
               }}
             >
