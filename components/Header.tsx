@@ -351,7 +351,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
               {searchOpen ? (
                 <form
                   onSubmit={handleSearch}
-                  className="flex items-center w-56 rounded-full border border-(--hdr-border) bg-(--ub-bg) focus-within:border-(--brand)"
+                  className="flex items-center w-56 rounded-full border border-(--hdr-border) bg-[rgba(10,31,68,.05)] focus-within:border-(--brand)"
                 >
                   <input
                     ref={searchInputRef}
