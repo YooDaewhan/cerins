@@ -12,7 +12,7 @@ export default function LegalToc({ label, items }: { label: string; items: { n: 
     const onScroll = () => {
       let cur = 1;
       secs.forEach((s, i) => {
-        if (s.getBoundingClientRect().top < 140) cur = i + 1;
+        if (s.getBoundingClientRect().top < 220) cur = i + 1;
       });
       if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = secs.length;
       setActive(cur);
