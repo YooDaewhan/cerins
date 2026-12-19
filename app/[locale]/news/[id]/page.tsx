@@ -156,7 +156,7 @@ export default async function NewsDetailPage({ params }: Props) {
                   {!isKnowledge && rm ? ` · ${rm}` : ""}
                 </span>
                 <span className="mt-1 text-sm font-semibold leading-snug text-[#13233f] line-clamp-2">{r.title}</span>
-                <span className="mt-auto pt-2 text-xs text-gray-400">{fmtNewsDate(r.published_at, code)}</span>
+                {!isKnowledge && <span className="mt-auto pt-2 text-xs text-gray-400">{fmtNewsDate(r.published_at, code)}</span>}
               </div>
             </Link>
           );
@@ -212,7 +212,7 @@ export default async function NewsDetailPage({ params }: Props) {
             {item.summary && <p className="sum">{item.summary}</p>}
             <div className="kn-meta">
               <span><b>{author}</b></span>
-              <span>{fmtNewsDate(item.published_at, code)}</span>
+              {/* 0178: Kiến Thức không hiện ngày đăng (Brian 19/12) */}
             </div>
           </div>
         </header>
