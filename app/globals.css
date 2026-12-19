@@ -3810,3 +3810,126 @@ body:has(.cl .vn-cta) .footer-cta > div > div:first-child { display: none; }
 @media (max-width: 639px) { .cl .cl-sec:has(> .cl-w > .vn-cta:only-child) > .cl-w { padding: 0 16px; } .cl .cl-sec:has(> .cl-w > .vn-cta:only-child) { padding-top: 36px; } body:has(.cl .vn-cta) .footer-cta > div { align-items: flex-start; } }
 body:has(.cl .vn-cta) footer { border-top: 0; }
 body:has(.cl .vn-cta) .footer-cta { background: #0a1f44; }
+
+/* 0177: khối chung kq-* cho 13 bài Kiến Thức tiêu chuẩn (Brian duyệt kiểu mới 19/12) */
+/* kq-: bộ khối chung cho các bài Kiến Thức tiêu chuẩn (0177). Một màu nhấn teal + navy, nền trắng/xám nhạt, ít khối, chữ 15px. */
+.kn-main .post-content .kq-fig{margin:28px 0;padding:24px 28px;background:#fff;border:1px solid #e3e8ee;border-radius:14px;box-shadow:0 6px 20px rgba(10,31,68,.05)}
+.kn-main .post-content .kq-t{display:block;margin:0 0 16px;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#0f5e66}
+.kn-main .post-content .kq-cap{margin:14px 0 0;font-size:13.5px;line-height:1.6;color:#5b6b7b;text-align:left}
+.kn-main .post-content .kq-fig > p:last-child{margin-bottom:0}
+
+/* Ô ý chính */
+.kn-main .post-content .kq-key{margin:24px 0;padding:18px 22px;background:#eef5f5;border-radius:12px;font-size:15px;line-height:1.7;color:#1d2939;text-align:left}
+.kn-main .post-content .kq-key .kq-t{margin-bottom:6px}
+.kn-main .post-content .kq-key p{margin:0;text-align:left}
+.kn-main .post-content .kq-key p + p{margin-top:8px}
+
+/* Bảng: dùng table.tbl-nb của web; bọc để vuốt ngang trên điện thoại */
+.kn-main .post-content .kq-tw{margin:24px 0;overflow-x:auto}
+.kn-main .post-content .kq-tw table.tbl-nb{margin:0;width:100%;font-size:14.5px}
+.kn-main .post-content .kq-tw table.tbl-nb td,.kn-main .post-content .kq-tw table.tbl-nb th{text-align:left;vertical-align:top;line-height:1.55}
+.kn-main .post-content .kq-tw table.tbl-nb td.c,.kn-main .post-content .kq-tw table.tbl-nb th.c{text-align:center}
+
+/* Dòng thời gian ngang */
+.kn-main .post-content .kq-time{display:flex;margin:4px 0 0;padding:0;list-style:none}
+.kn-main .post-content .kq-time li{flex:1 1 0;position:relative;margin:0;padding:22px 12px 0 0;list-style:none}
+.kn-main .post-content .kq-time li::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:#d5dde4}
+.kn-main .post-content .kq-time li::after{content:"";position:absolute;left:0;top:1px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #0f5e66;box-sizing:border-box}
+.kn-main .post-content .kq-time li.on::after{background:#0a1f44;border-color:#0a1f44}
+.kn-main .post-content .kq-time li:last-child::before{right:auto;width:12px}
+.kn-main .post-content .kq-time b{display:block;font-size:15px;color:#0a1f44;margin-bottom:4px}
+.kn-main .post-content .kq-time span{display:block;font-size:13.5px;line-height:1.5;color:#475467}
+
+/* Các bước đánh số */
+.kn-main .post-content ol.kq-steps{counter-reset:kq;margin:8px 0 0;padding:0;list-style:none}
+.kn-main .post-content ol.kq-steps > li{counter-increment:kq;position:relative;margin:0;padding:14px 0 14px 46px;border-top:1px solid #edf1f5;list-style:none}
+.kn-main .post-content ol.kq-steps > li:first-child{border-top:0;padding-top:4px}
+.kn-main .post-content ol.kq-steps > li::before{content:counter(kq);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:#0a1f44;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.kn-main .post-content ol.kq-steps > li:first-child::before{top:2px}
+.kn-main .post-content ol.kq-steps b{display:block;font-size:15px;color:#0a1f44;margin-bottom:3px}
+.kn-main .post-content ol.kq-steps span{display:block;font-size:14.5px;line-height:1.6;color:#344054}
+
+/* Hai/ba cột so sánh */
+.kn-main .post-content .kq-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.kn-main .post-content .kq-cols.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kn-main .post-content .kq-col{padding:18px 20px;background:#fff;border:1px solid #e3e8ee;border-radius:12px}
+.kn-main .post-content .kq-col > b{display:block;font-size:15.5px;color:#0a1f44;margin-bottom:8px}
+.kn-main .post-content .kq-col p,.kn-main .post-content .kq-col li{font-size:14.5px;line-height:1.6;text-align:left}
+.kn-main .post-content .kq-col p{margin:0}
+.kn-main .post-content .kq-col ul{margin:0;padding-left:18px}
+.kn-main .post-content .kq-col li{margin:4px 0}
+
+/* Giải mã ký hiệu */
+.kn-main .post-content .kq-code{display:flex;flex-wrap:wrap;gap:10px}
+.kn-main .post-content .kq-code > div{flex:1 1 0;min-width:96px}
+.kn-main .post-content .kq-code i{display:flex;align-items:center;justify-content:center;height:64px;border-radius:10px;background:#f2f5f8;color:#0a1f44;font-style:normal;font-size:30px;font-weight:700;letter-spacing:.02em}
+.kn-main .post-content .kq-code .on i{background:#0a1f44;color:#fff}
+.kn-main .post-content .kq-code .opt i{background:#fff;border:1.5px dashed #c5d0da;color:#8a99a8}
+.kn-main .post-content .kq-code b{display:block;margin-top:10px;font-size:14px;color:#0a1f44}
+.kn-main .post-content .kq-code span{display:block;font-size:13px;line-height:1.5;color:#5b6b7b}
+
+/* Danh sách kiểm tra */
+.kn-main .post-content ul.kq-check{margin:8px 0 0;padding:0;list-style:none}
+.kn-main .post-content ul.kq-check li{position:relative;margin:0;padding:9px 0 9px 30px;border-top:1px solid #edf1f5;font-size:15px;line-height:1.6;text-align:left;list-style:none}
+.kn-main .post-content ul.kq-check li:first-child{border-top:0}
+.kn-main .post-content ul.kq-check li::before{content:"";position:absolute;left:2px;top:15px;width:14px;height:8px;border-left:2.5px solid #0f5e66;border-bottom:2.5px solid #0f5e66;transform:rotate(-45deg)}
+
+/* Hiểu lầm / thực tế */
+.kn-main .post-content .kq-myth{margin:8px 0 0}
+.kn-main .post-content .kq-myth > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;padding:14px 0;border-top:1px solid #edf1f5}
+.kn-main .post-content .kq-myth > div:first-child{border-top:0;padding-top:0}
+.kn-main .post-content .kq-myth q{display:block;font-size:15px;line-height:1.6;color:#5b6b7b;font-style:italic;quotes:"“" "”"}
+.kn-main .post-content .kq-myth span{display:block;font-size:15px;line-height:1.6;color:#1d2939;text-align:left}
+
+/* Ghi chú cuối bài */
+.kn-main .post-content .kq-note{margin:32px 0 8px;padding-top:14px;border-top:1px solid #e3e8ee;font-size:13.5px;line-height:1.6;color:#667085;font-style:italic;text-align:left}
+
+@media (max-width:640px){
+  .kn-main .post-content .kq-fig{padding:18px 16px}
+  .kn-main .post-content .kq-cols,.kn-main .post-content .kq-cols.k3{grid-template-columns:1fr}
+  .kn-main .post-content .kq-time{flex-direction:column}
+  .kn-main .post-content .kq-time li{padding:0 0 16px 26px}
+  .kn-main .post-content .kq-time li::before{left:5px;right:auto;top:6px;bottom:-6px;width:2px;height:auto}
+  .kn-main .post-content .kq-time li:last-child::before{display:none}
+  .kn-main .post-content .kq-time li::after{top:2px}
+  .kn-main .post-content .kq-code > div{flex:1 1 calc(50% - 10px)}
+  .kn-main .post-content .kq-myth > div{grid-template-columns:1fr;gap:6px}
+}
+.kn-main .post-content .kq-fig,.kn-main .post-content .kq-fig *,.kn-main .post-content .kq-cols *,.kn-main .post-content .kq-tw td{text-align:left}
+.kn-main .post-content .kq-tw table.tbl-nb td:first-child,.kn-main .post-content .kq-tw table.tbl-nb th{white-space:nowrap}
+.kn-main .post-content .kq-tw table.tbl-nb th:not(:first-child){white-space:normal}
+.kn-main .post-content .kq-code i{text-align:center}
+@media (max-width:640px){
+  .kn-main .post-content .kq-tw table.tbl-nb td:first-child,.kn-main .post-content .kq-tw table.tbl-nb th{white-space:normal}
+  .kn-main .post-content .kq-tw table.tbl-nb td,.kn-main .post-content .kq-tw table.tbl-nb th{padding:8px 8px;font-size:13.5px}
+  .kn-main .post-content .kq-code > div{flex:1 1 calc(33.3% - 10px);min-width:0}
+  .kn-main .post-content .kq-code i{height:54px;font-size:26px}
+}
+@media (max-width:640px){.kn-main .post-content .kq-tw table.tbl-nb .c{white-space:nowrap}}
+
+@media (max-width:640px){.kn-main:is(:lang(ko),:lang(zh),:lang(ja)) .post-content .kq-tw table.tbl-nb th:first-child{white-space:nowrap}}
+
+/* 0177 en-10204-chung-chi-vat-lieu */
+.kn-main .post-content .kq-fig > .kq-cols:last-child{margin-bottom:0}
+
+/* 0177 en-13480-2024-duong-ong */
+.kn-main .post-content .kq-fig > .kq-tw{margin:0}
+
+/* 0177 iec-60204-1-thiet-bi-dien-cua-may */
+/* Dòng nhóm trong bảng "điểm hay sai" */
+.kn-main .post-content .kq-tw table.tbl-nb tr.kq-g td{background:#eef5f5;color:#0f5e66;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding-top:10px;padding-bottom:10px}
+/* Cột "Khi nào" của bảng kiểm tra xuất xưởng không xuống dòng */
+@media (min-width:641px){.kn-main .post-content .kq-tw table.tbl-nb td.n{white-space:nowrap}}
+
+/* 0177 iec-60335-ban-do-cac-phan */
+/* Bản đồ Phần 2-x: các bảng cùng độ rộng cột Phần và Năm */
+.kn-main .post-content .kq-tw table.tbl-nb.kq-map th:first-child{width:84px}
+.kn-main .post-content .kq-tw table.tbl-nb.kq-map th.c:last-child{width:72px}
+
+/* 0177 lo-hoi-en-12952-en-12953 */
+.kn-main .post-content .kq-fig > .kq-cols:last-child{margin-bottom:0}
+
+/* 0177 thep-thiet-bi-ap-luc-en-10028-10216-10217 */
+.kn-main .post-content .kq-col p + ul{margin-top:8px}
+.kn-main .post-content .kq-code + .kq-t{margin-top:24px}
+@media (max-width:640px){.kn-main .post-content .kq-code > div:first-child:nth-last-child(4),.kn-main .post-content .kq-code > div:first-child:nth-last-child(4) ~ div{flex:1 1 calc(50% - 10px)}}
