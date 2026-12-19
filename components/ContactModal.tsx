@@ -3,6 +3,7 @@
 // Contact popup (no login). Opened from the header "Liên Hệ" button, the footer buttons
 // and anywhere else via openContact(). Sends to /api/inquiries (→ CONTACT_TO_EMAIL, inquiry@cerins.net),
 // with up to 5 attachments of 10 MB (PDF, Word, Excel, images).
+// 0181: on desktop (>= 640px) the window can be dragged by its title bar; it re-centres on every open.
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -113,11 +114,15 @@ export default function ContactModal({ locale }: { locale: LocaleCode }) {
   const [sending, setSending] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const drag = useRef<{ sx: number; sy: number; ox: number; oy: number; moved: boolean } | null>(null);
+  const justDragged = useRef(false);
 
   useEffect(() => {
     const on = () => {
       setOpen(true);
       setMsg(null);
+      setPos({ x: 0, y: 0 });
     };
     window.addEventListener(EVENT, on);
     return () => window.removeEventListener(EVENT, on);
@@ -173,6 +178,36 @@ export default function ContactModal({ locale }: { locale: LocaleCode }) {
     }
   };
 
+  const onDragStart = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (window.innerWidth < 640 || e.button !== 0) return;
+    if ((e.target as HTMLElement).closest("button")) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { sx: e.clientX, sy: e.clientY, ox: pos.x, oy: pos.y, moved: false };
+  };
+  const onDragMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+    if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true;
+    // keep the title bar on screen
+    const form = formRef.current;
+    const r = form?.getBoundingClientRect();
+    let x = d.ox + dx, y = d.oy + dy;
+    if (r) {
+      const baseL = r.left - pos.x, baseT = r.top - pos.y;
+      x = Math.min(Math.max(x, 80 - baseL - r.width), window.innerWidth - 80 - baseL);
+      y = Math.min(Math.max(y, -baseT), window.innerHeight - 60 - baseT);
+    }
+    setPos({ x, y });
+  };
+  const onDragEnd = () => {
+    if (drag.current?.moved) {
+      justDragged.current = true;
+      setTimeout(() => (justDragged.current = false), 0);
+    }
+    drag.current = null;
+  };
+
   if (!open) return null;
 
   const input =
@@ -182,7 +217,7 @@ export default function ContactModal({ locale }: { locale: LocaleCode }) {
   return (
     <div
       className="fixed inset-0 z-[300] flex items-center justify-center bg-black/50 p-3"
-      onClick={() => setOpen(false)}
+      onClick={() => !justDragged.current && setOpen(false)}
       role="dialog"
       aria-modal="true"
       aria-label={t.title}
@@ -191,9 +226,16 @@ export default function ContactModal({ locale }: { locale: LocaleCode }) {
         ref={formRef}
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
+        style={pos.x || pos.y ? { transform: `translate(${pos.x}px, ${pos.y}px)` } : undefined}
         className="max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-xl bg-white p-5 shadow-2xl sm:p-6"
       >
-        <div className="mb-1 flex items-center justify-between">
+        <div
+          className="-mx-5 -mt-5 mb-1 flex items-center justify-between px-5 pt-5 select-none sm:-mx-6 sm:-mt-6 sm:cursor-move sm:px-6 sm:pt-6"
+          onPointerDown={onDragStart}
+          onPointerMove={onDragMove}
+          onPointerUp={onDragEnd}
+          onPointerCancel={onDragEnd}
+        >
           <h2 className="text-lg font-bold text-(--brand)">{t.title}</h2>
           <button type="button" aria-label={t.close} onClick={() => setOpen(false)} className="h-8 w-8 rounded-full text-xl leading-none text-gray-400 hover:bg-gray-100 hover:text-gray-700">
             ×
