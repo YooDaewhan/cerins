@@ -6,6 +6,7 @@ import FeedbackButton, { type FeedbackUser } from "./FeedbackButton";
 import type { LocaleCode, MenuNode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
 import { SocialIcons } from "@/components/Header";
+import { CookieSettingsButton } from "@/components/CookieConsent";
 import { SOCIAL_CONNECT_LABEL } from "@/src/lib/social";
 import { libraryText } from "@/src/lib/libraryText";
 
@@ -16,6 +17,15 @@ interface FooterProps {
 }
 
 const DEFAULT_LOCALE: LocaleCode = "ko";
+
+// 0183: tên 2 trang pháp lý ở chân trang (vi/ko lấy từ siteText; các ngôn ngữ khác trước đây hiện "Privacy"/"Terms" tiếng Anh).
+const LEGAL: Partial<Record<LocaleCode, { privacy: string; terms: string }>> = {
+  en: { privacy: "Privacy Policy", terms: "Terms of Use" },
+  ru: { privacy: "Политика конфиденциальности", terms: "Условия использования" },
+  kk: { privacy: "Құпиялылық саясаты", terms: "Пайдалану шарттары" },
+  zh: { privacy: "隐私政策", terms: "使用条款" },
+  ja: { privacy: "プライバシーポリシー", terms: "利用規約" },
+};
 
 function localized(path: string, locale: LocaleCode): string {
   if (locale === DEFAULT_LOCALE) return path;
@@ -179,9 +189,15 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
           <p>
             © {new Date().getFullYear()} <span className="font-semibold text-(--brand)">CERINS</span>. {t.rights}
           </p>
-          <div className="flex gap-5">
-            <span>{t.privacy}</span>
-            <span>{t.terms}</span>
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-1.5 whitespace-nowrap">
+            {/* 0183: link sang 2 trang (trước chỉ là chữ) */}
+            <Link href={localized("/privacy-policy", locale)} className="hover:text-(--brand) transition-colors">
+              {LEGAL[locale]?.privacy ?? t.privacy}
+            </Link>
+            <Link href={localized("/terms-of-use", locale)} className="hover:text-(--brand) transition-colors">
+              {LEGAL[locale]?.terms ?? t.terms}
+            </Link>
+            <CookieSettingsButton locale={locale} className="hover:text-(--brand) transition-colors" />
             {/* 로그인: 상단 바에서 푸터로 이동 (고객·직원용 작은 링크) */}
             {!currentUser && (
               <Link href={localized("/login", locale)} className="hover:text-(--brand) transition-colors">
