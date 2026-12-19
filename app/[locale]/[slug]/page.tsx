@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import CountryLandingBar from "@/components/CountryLandingBar";
 import SidePhoto from "@/components/SidePhoto";
+import LegalPage, { LEGAL_SLUGS } from "@/components/LegalPage";
 import {
   getAlternateUrls,
   getEnabledLocales,
@@ -60,6 +61,18 @@ export default async function StandalonePage({ params }: Props) {
   if (LOCALE_ONLY_PAGES[slug] && !LOCALE_ONLY_PAGES[slug].includes(code)) notFound();
   const page = await getPageWithTranslation(slug, code);
   if (!page || page.page.template !== "simple") notFound();
+  // 0184: Chính Sách Bảo Mật / Điều Khoản Sử Dụng – bố cục pháp lý riêng (mục lục, mục đánh số).
+  if ((LEGAL_SLUGS as readonly string[]).includes(slug)) {
+    const tabs = (
+      await Promise.all(
+        LEGAL_SLUGS.map(async (s: string) => {
+          const p = s === slug ? page : await getPageWithTranslation(s, code);
+          return p && p.page.template === "simple" ? { slug: s, title: p.translation.title } : null;
+        }),
+      )
+    ).filter((x): x is { slug: string; title: string } => x !== null);
+    return <LegalPage slug={slug} locale={code} title={page.translation.title} content={page.translation.content} tabs={tabs} />;
+  }
   const { lead, rest } = splitCertLead(page.translation.content);
 
   // Nội dung chia dải (cl-sec) → bố cục landing toàn chiều ngang (như trang Dịch Vụ, Chứng Nhận theo nước).
