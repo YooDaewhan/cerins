@@ -161,7 +161,7 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
             {connect && (
               <>
                 <h4 className="mt-5 mb-2.5 text-[13.5px] font-bold text-(--ft-head)">{connect}</h4>
-                <SocialIcons className="ft-soc !gap-2.5 text-(--ft-head) [&_svg]:w-[18px] [&_svg]:h-[18px]" />
+                <SocialIcons real className="ft-soc ft-soc-real !gap-2.5 text-(--ft-head) [&_svg]:w-[18px] [&_svg]:h-[18px]" />
               </>
             )}
           </div>

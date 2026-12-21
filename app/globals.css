@@ -1252,6 +1252,10 @@ html:not(:has(.chat-float)) .cl-float { right: 20px; }
 .ft-redline { height: 4px; background: #c8102e; }
 .ft-soc a { width: 36px; height: 36px; border: 1.5px solid currentColor; border-radius: 6px; display: flex; align-items: center; justify-content: center; opacity: .85; }
 .ft-soc a:hover { background: #c8102e; border-color: #c8102e; color: #fff; opacity: 1; }
+/* 0197: chân trang dùng logo màu thật Facebook / LinkedIn */
+.ft-soc-real a { border: none; opacity: 1; transition: transform .15s; }
+.ft-soc-real a:hover { background: none; transform: scale(1.08); }
+.ft-soc-real img { display: block; width: 36px; height: 36px; }
 
 .cl-chain { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .cl-chain li { flex: 1; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; text-align: center; font-size: 13.5px; position: relative; }

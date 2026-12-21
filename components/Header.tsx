@@ -497,7 +497,8 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
   );
 }
 
-export function SocialIcons({ className = "" }: { className?: string }) {
+// 0197: real = logo màu thật (public/social/*.png) thay biểu tượng nét – dùng ở chân trang.
+export function SocialIcons({ className = "", real = false }: { className?: string; real?: boolean }) {
   const links = SOCIAL_LINKS.filter((l) => l.href);
   if (links.length === 0) return null;
   return (
@@ -512,11 +513,16 @@ export function SocialIcons({ className = "" }: { className?: string }) {
           title={l.label}
           className="opacity-80 hover:opacity-100 hover:text-(--brand) transition-colors"
         >
+          {real && (l.key === "facebook" || l.key === "linkedin") ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={`/social/${l.key}.png`} alt="" width={36} height={36} />
+          ) : (
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             {l.key === "facebook" && <path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z" />}
             {l.key === "linkedin" && <path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21H9z" />}
             {l.key === "youtube" && <path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.8 15.1V8.9l5.4 3.1-5.4 3.1z" />}
           </svg>
+          )}
         </a>
       ))}
     </div>
