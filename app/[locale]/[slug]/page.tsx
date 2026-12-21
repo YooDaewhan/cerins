@@ -87,6 +87,9 @@ export default async function StandalonePage({ params }: Props) {
           subtitle={page.translation.subtitle}
           image={page.translation.hero_image}
           tall={slug === "consulting"}
+          // 0188: Thử Nghiệm dùng banner lớn như trang Chứng Nhận theo nước (Brian duyệt 21/12).
+          upper={slug === "testing"}
+          large={slug === "testing"}
         />
         <CountryLandingBar
           sections={sections}
