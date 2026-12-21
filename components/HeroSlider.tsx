@@ -12,11 +12,12 @@ const DEFAULT_LOCALE: LocaleCode = "ko";
 interface HeroSliderProps {
   slides: HeroSlide[];
   locale: LocaleCode;
-  // 0090: video chúc mừng (admin › Video chúc mừng) – trong khoảng ngày hiện thì là cảnh đầu tiên.
+  // 0090: video chúc mừng (admin › Video chúc mừng). 0195: khung nhỏ góc trên phải banner (không còn là cảnh riêng),
+  // title = câu chúc theo ngôn ngữ hiện dưới video; khách bấm × để tắt.
   greeting?: { src: string; title: string } | null;
 }
 
-type Scene = { eyebrow: string; pre: string; hi: string; post: string; desc: string; metric: string; video?: string };
+type Scene = { eyebrow: string; pre: string; hi: string; post: string; desc: string; metric: string };
 
 function localized(path: string, locale: LocaleCode): string {
   if (locale === DEFAULT_LOCALE) return path;
@@ -39,20 +40,15 @@ export default function HeroSlider({ slides, locale, greeting = null }: HeroSlid
         })),
       ]
     : [];
-  const scenes: Scene[] =
-    greeting && base.length
-      ? [{ eyebrow: "", pre: greeting.title, hi: "", post: "", desc: "", metric: "", video: greeting.src }, ...base]
-      : base;
-  const off = scenes.length - base.length; // số cảnh video đứng trước
-  const bgs = scenes.map((_, i) => slides[Math.max(0, i - off) % slides.length]);
+  const scenes: Scene[] = base;
+  const bgs = scenes.map((_, i) => slides[i % slides.length]);
   const total = scenes.length;
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [vidMs, setVidMs] = useState(8000);
   const [vidMuted, setVidMuted] = useState(true);
+  const [greetOpen, setGreetOpen] = useState(true);
+  const showGreet = !!greeting && greetOpen && total > 0;
 
   const [current, setCurrent] = useState(0);
   const [progress, setProgress] = useState(0);
-  const curIsVideo = !!scenes[current]?.video;
   const rafRef = useRef<number | null>(null);
   const startRef = useRef<number>(0);
 
@@ -78,7 +74,7 @@ export default function HeroSlider({ slides, locale, greeting = null }: HeroSlid
     startRef.current = performance.now();
     const tick = (now: number) => {
       const elapsed = now - startRef.current;
-      const pct = Math.min(elapsed / (curIsVideo ? vidMs : INTERVAL), 1);
+      const pct = Math.min(elapsed / INTERVAL, 1);
       setProgress(pct);
       if (pct >= 1) {
         setProgress(0);
@@ -91,17 +87,7 @@ export default function HeroSlider({ slides, locale, greeting = null }: HeroSlid
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [total, current, goTo, curIsVideo, vidMs]);
-
-  // Video chúc mừng: tới cảnh video thì chạy lại từ đầu, rời cảnh thì dừng.
-  useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
-    if (curIsVideo) {
-      el.currentTime = 0;
-      void el.play().catch(() => {});
-    } else el.pause();
-  }, [curIsVideo, current]);
+  }, [total, current, goTo]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -162,47 +148,46 @@ export default function HeroSlider({ slides, locale, greeting = null }: HeroSlid
 
       <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-(--brand) via-[#d6325a] to-(--brand) z-[3]" />
 
-      {greeting && (
-        <div
-          className="hero-greet absolute inset-0 z-[4] transition-opacity duration-700"
-          style={{ opacity: curIsVideo ? 1 : 0, pointerEvents: curIsVideo ? "auto" : "none" }}
-          aria-hidden={!curIsVideo}
-        >
-          <video
-            ref={videoRef}
-            src={greeting.src}
-            muted={vidMuted}
-            playsInline
-            preload="auto"
-            aria-label={greeting.title}
-            onLoadedMetadata={(e) => {
-              const d = e.currentTarget.duration;
-              if (Number.isFinite(d) && d > 1) setVidMs(Math.min(d, 60) * 1000);
-            }}
-          />
-          <button
-            type="button"
-            className="hero-greet-sound"
-            onClick={() => setVidMuted((m) => !m)}
-            aria-label={vidMuted ? t.soundOn : t.mute}
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-              <path d="M4 9v6h4l5 5V4L8 9H4z" />
-              {vidMuted ? (
-                <path d="M16 8l5 5m0-5l-5 5" stroke="currentColor" strokeWidth={2} strokeLinecap="round" fill="none" />
-              ) : (
-                <path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" strokeWidth={2} strokeLinecap="round" fill="none" />
-              )}
-            </svg>
-            <span>{vidMuted ? t.soundOn : t.mute}</span>
-          </button>
+      {showGreet && greeting && (
+        <div className="hero-greet absolute z-[6]">
+          <div className="hero-greet-media">
+            <video
+              src={greeting.src}
+              autoPlay
+              loop
+              muted={vidMuted}
+              playsInline
+              preload="auto"
+              aria-label={greeting.title}
+            />
+            <button
+              type="button"
+              className="hero-greet-sound"
+              onClick={() => setVidMuted((m) => !m)}
+              aria-label={vidMuted ? t.soundOn : t.mute}
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <path d="M4 9v6h4l5 5V4L8 9H4z" />
+                {vidMuted ? (
+                  <path d="M16 8l5 5m0-5l-5 5" stroke="currentColor" strokeWidth={2} strokeLinecap="round" fill="none" />
+                ) : (
+                  <path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" strokeWidth={2} strokeLinecap="round" fill="none" />
+                )}
+              </svg>
+              <span>{vidMuted ? t.soundOn : t.mute}</span>
+            </button>
+            <button type="button" className="hero-greet-x" onClick={() => setGreetOpen(false)} aria-label={t.close}>
+              ×
+            </button>
+          </div>
+          {greeting.title && <p className="hero-greet-cap">{greeting.title}</p>}
         </div>
       )}
 
       <div className="relative z-[5] h-full flex items-center">
         <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-10 lg:px-12">
           <div>
-            <div className="max-w-2xl" key={`text-${displayIdx}`} style={curIsVideo ? { visibility: "hidden" } : undefined}>
+            <div className="max-w-2xl" key={`text-${displayIdx}`}>
             <div
               className="flex items-center gap-3 mb-6"
               style={{

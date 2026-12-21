@@ -1535,12 +1535,16 @@ a.cm-i:hover { background: rgba(255,255,255,.14); }
 @media (min-width: 640px) { .gd-hero-lead, .gd-hero-lead p { text-align: justify; } }
 
 /* ── 0090: video chúc mừng ở trang chủ 1 ── */
-.hero-greet { background: radial-gradient(ellipse at center, #2a2f6b, #0b1230); }
-.hero-greet video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 1023px) { .hero-greet video { object-fit: contain; } }
-.hero-greet-sound { position: absolute; top: 18px; right: 22px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,.4); backdrop-filter: blur(3px); }
+.hero-greet { top: 28px; right: 32px; width: min(380px, 36vw); border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,255,255,.85); box-shadow: 0 18px 40px rgba(0,0,0,.45); background: #0b1230; }
+.hero-greet-media { position: relative; }
+.hero-greet video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.hero-greet-sound { position: absolute; top: 8px; left: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; font-size: 12px; font-weight: 600; border: 1px solid rgba(255,255,255,.4); backdrop-filter: blur(3px); }
 .hero-greet-sound:hover { background: rgba(0,0,0,.65); }
-.hero-greet-sound svg { width: 16px; height: 16px; }
+.hero-greet-sound svg { width: 15px; height: 15px; }
+.hero-greet-x { position: absolute; top: 8px; right: 8px; z-index: 2; width: 26px; height: 26px; border-radius: 50%; background: rgba(0,0,0,.5); color: #fff; border: 1px solid rgba(255,255,255,.5); font-size: 17px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+.hero-greet-x:hover { background: rgba(0,0,0,.75); }
+.hero-greet-cap { margin: 0; padding: 9px 12px 10px; text-align: center; color: #f3c969; font-weight: 700; font-size: 14px; line-height: 1.35; background: linear-gradient(180deg, #14204a, #0b1230); }
+@media (max-width: 600px) { .hero-greet { top: 14px; right: 12px; width: 58vw; } .hero-greet-cap { font-size: 12.5px; padding: 6px 8px 7px; } }
 
 /* ── 0092: kiểu lưu đồ mũi tên / dòng thời gian / Có-Không trong thẻ nội dung trang Giám Định (màu xanh ngọc) ── */
 /* Teal arrow */

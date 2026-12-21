@@ -887,6 +887,7 @@ export function siteText(locale: LocaleCode): SiteText {
     values: VALUES_TEXT[locale] ?? base.values,
     bento: BENTO_TEXT[locale] ?? base.bento,
     map: MAP_EYEBROW[locale] ? { ...base.map, eyebrow: MAP_EYEBROW[locale]! } : base.map,
+    hero: HERO_SOUND[locale] ? { ...base.hero, ...HERO_SOUND[locale] } : base.hero,
     process: {
       ...base.process,
       ...(PROCESS_EYEBROW[locale] ? { eyebrow: PROCESS_EYEBROW[locale]! } : {}),
@@ -894,6 +895,14 @@ export function siteText(locale: LocaleCode): SiteText {
     },
   };
 }
+
+// 0195: nút âm thanh / đóng của khung video chúc mừng trang chủ (trước hiện tiếng Anh ở ru/kk/zh/ja).
+const HERO_SOUND: Partial<Record<LocaleCode, { soundOn: string; mute: string; close: string }>> = {
+  ru: { soundOn: "Включить звук", mute: "Выключить звук", close: "Закрыть" },
+  kk: { soundOn: "Дыбысты қосу", mute: "Дыбысты өшіру", close: "Жабу" },
+  zh: { soundOn: "开启声音", mute: "静音", close: "关闭" },
+  ja: { soundOn: "音声をオン", mute: "ミュート", close: "閉じる" },
+};
 
 /** Trang nước dạng landing (Chứng Nhận › Việt Nam, Châu Âu…): nút tư vấn nổi + nhãn nút báo giá và dải "Sẵn sàng bắt đầu?" dưới banner
  *  khi từ điển chung chưa có bản dịch (ru/kk/zh/ja). tagline luôn được nối thêm chữ CERINS phía sau. */
