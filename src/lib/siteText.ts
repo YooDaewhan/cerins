@@ -293,7 +293,7 @@ const ko: SiteText = {
       coverage: {
         eyebrow: "커버리지",
         title: { pre: "모든 서비스를 ", hi: "하나의 창구로.", post: "" },
-        desc: "한국·러시아·카자흐스탄·우즈베키스탄·중국·인도·베트남 사무소 — 인증, 검사, 기술문서, 통관을 하나의 창구에서 진행합니다.",
+        desc: "한국·러시아·카자흐스탄·우즈베키스탄·중국·인도·베트남 사무소 — 인증, 검사, 시험, 교육을 하나의 창구에서 진행합니다.",
         metric: "7개국 7개 사무소",
       },
       compliance: {
@@ -481,7 +481,7 @@ const en: SiteText = {
       coverage: {
         eyebrow: "Coverage",
         title: { pre: "One point of contact ", hi: "for every service.", post: "" },
-        desc: "Offices in Korea, Russia, Kazakhstan, Uzbekistan, China, India and Vietnam — certification, inspection, technical documentation and customs clearance through a single point of contact.",
+        desc: "Offices in Korea, Russia, Kazakhstan, Uzbekistan, China, India and Vietnam — certification, inspection, testing and training through a single point of contact.",
         metric: "7 offices in 7 countries",
       },
       compliance: {
@@ -669,7 +669,7 @@ const vi: SiteText = {
       coverage: {
         eyebrow: "Phạm Vi",
         title: { pre: "Một đầu mối ", hi: "cho tất cả dịch vụ.", post: "" },
-        desc: "Văn phòng tại Hàn Quốc, Nga, Kazakhstan, Uzbekistan, Trung Quốc, Ấn Độ và Việt Nam — chứng nhận, giám định, hồ sơ kỹ thuật và thông quan qua một đầu mối duy nhất.",
+        desc: "Văn phòng tại Hàn Quốc, Nga, Kazakhstan, Uzbekistan, Trung Quốc, Ấn Độ và Việt Nam — chứng nhận, giám định, thử nghiệm và đào tạo qua một đầu mối duy nhất.",
         metric: "7 văn phòng tại 7 quốc gia",
       },
       compliance: {
@@ -762,7 +762,7 @@ const VALUES_TEXT: Partial<Record<LocaleCode, SiteText["values"]>> = {
     clients: "Клиенты и проекты",
     slides: {
       speed: { eyebrow: "Скорость", title: { pre: "Сократите ", hi: "срок", post: " вывода продукции на рынок." }, desc: "Сертификация, испытания и документация ведутся параллельно — сроки короче без ущерба для качества.", metric: "" },
-      coverage: { eyebrow: "Охват", title: { pre: "Единое окно ", hi: "для всех услуг.", post: "" }, desc: "Офисы в Корее, России, Казахстане, Узбекистане, Китае, Индии и Вьетнаме — сертификация, инспекция, техническая документация и таможенное оформление через единое окно.", metric: "7 офисов в 7 странах" },
+      coverage: { eyebrow: "Охват", title: { pre: "Единое окно ", hi: "для всех услуг.", post: "" }, desc: "Офисы в Корее, России, Казахстане, Узбекистане, Китае, Индии и Вьетнаме — сертификация, инспекция, испытания и обучение через единое окно.", metric: "7 офисов в 7 странах" },
       compliance: { eyebrow: "Соответствие", title: { pre: "Документы без ошибок, ", hi: "таможня без задержек.", post: "" }, desc: "Собственные аккредитованные органы по сертификации и испытательная лаборатория CERINS в России, Казахстане и Узбекистане готовят документы правильно с первого раза и снижают риски на таможне.", metric: "" },
       trust: { eyebrow: "Надёжность", title: { pre: "Более 30 лет. ", hi: "Крупные проекты и клиенты.", post: "" }, desc: "Работая в сфере сертификации с 1994 года, CERINS сотрудничает с Hyundai Heavy Industries, Samsung, Doosan, Linde, TechnipFMC и другими компаниями в нефтегазовых, нефтехимических и энергетических проектах в России и Центральной Азии.", metric: "С 1994 года · Штаб-квартира в Сеуле" },
     },
@@ -773,7 +773,7 @@ const VALUES_TEXT: Partial<Record<LocaleCode, SiteText["values"]>> = {
     clients: "Клиенттер мен жобалар",
     slides: {
       speed: { eyebrow: "Жылдамдық", title: { pre: "Өнімді нарыққа шығару ", hi: "мерзімін", post: " қысқартыңыз." }, desc: "Сертификаттау, сынақ және құжаттама қатар жүргізіледі — сапаны төмендетпей мерзімді қысқартамыз.", metric: "" },
-      coverage: { eyebrow: "Қамту", title: { pre: "Барлық қызметке ", hi: "бір терезе.", post: "" }, desc: "Корея, Ресей, Қазақстан, Өзбекстан, Қытай, Үндістан және Вьетнамдағы кеңселер — сертификаттау, инспекция, техникалық құжаттама және кедендік рәсімдеу бір терезе арқылы.", metric: "7 елде 7 кеңсе" },
+      coverage: { eyebrow: "Қамту", title: { pre: "Барлық қызметке ", hi: "бір терезе.", post: "" }, desc: "Корея, Ресей, Қазақстан, Өзбекстан, Қытай, Үндістан және Вьетнамдағы кеңселер — сертификаттау, инспекция, сынақ және оқыту бір терезе арқылы.", metric: "7 елде 7 кеңсе" },
       compliance: { eyebrow: "Сәйкестік", title: { pre: "Дұрыс құжаттар, ", hi: "кедергісіз кеден.", post: "" }, desc: "CERINS-тің Ресей, Қазақстан және Өзбекстандағы аккредиттелген сертификаттау органдары мен сынақ зертханасы құжаттарды басынан дұрыс дайындап, кедендегі тәуекелді азайтады.", metric: "" },
       trust: { eyebrow: "Сенімділік", title: { pre: "30 жылдан астам. ", hi: "Ірі жобалар мен клиенттер.", post: "" }, desc: "1994 жылдан бері сертификаттау саласында жұмыс істейтін CERINS Ресей мен Орталық Азиядағы мұнай-газ, мұнай-химия және энергетика жобаларында Hyundai Heavy Industries, Samsung, Doosan, Linde, TechnipFMC және басқа компаниялармен бірге жұмыс істеді.", metric: "1994 жылдан бері · Бас кеңсе Сеулде" },
     },
@@ -784,7 +784,7 @@ const VALUES_TEXT: Partial<Record<LocaleCode, SiteText["values"]>> = {
     clients: "客户与项目",
     slides: {
       speed: { eyebrow: "速度", title: { pre: "缩短产品", hi: "上市时间", post: "。" }, desc: "认证、测试与文件同步推进——在不牺牲质量的前提下缩短周期。", metric: "" },
-      coverage: { eyebrow: "覆盖", title: { pre: "一个窗口，", hi: "全部服务。", post: "" }, desc: "在韩国、俄罗斯、哈萨克斯坦、乌兹别克斯坦、中国、印度和越南设有办事处——认证、检验、技术文件与清关均通过一个窗口完成。", metric: "7个国家 · 7个办事处" },
+      coverage: { eyebrow: "覆盖", title: { pre: "一个窗口，", hi: "全部服务。", post: "" }, desc: "在韩国、俄罗斯、哈萨克斯坦、乌兹别克斯坦、中国、印度和越南设有办事处——认证、检验、测试与培训均通过一个窗口完成。", metric: "7个国家 · 7个办事处" },
       compliance: { eyebrow: "合规", title: { pre: "文件准确，", hi: "清关顺畅。", post: "" }, desc: "CERINS 在俄罗斯、哈萨克斯坦和乌兹别克斯坦拥有自己的获认可认证机构和测试实验室，从一开始就确保文件符合要求，降低清关风险。", metric: "" },
       trust: { eyebrow: "信誉", title: { pre: "30余年。", hi: "重大项目与大型客户。", post: "" }, desc: "自1994年起从事认证业务，CERINS 与现代重工、三星、斗山、林德、TechnipFMC 等企业合作，参与俄罗斯和中亚的油气、石化及能源项目。", metric: "始于1994年 · 总部位于首尔" },
     },
@@ -795,7 +795,7 @@ const VALUES_TEXT: Partial<Record<LocaleCode, SiteText["values"]>> = {
     clients: "顧客とプロジェクト",
     slides: {
       speed: { eyebrow: "スピード", title: { pre: "製品の市場投入までの", hi: "期間を短縮", post: "。" }, desc: "認証・試験・書類作成を並行して進め、品質を損なうことなく期間を短縮します。", metric: "" },
-      coverage: { eyebrow: "対応範囲", title: { pre: "すべてのサービスを", hi: "ひとつの窓口で。", post: "" }, desc: "韓国、ロシア、カザフスタン、ウズベキスタン、中国、インド、ベトナムに拠点——認証、検査、技術文書、通関をひとつの窓口で対応します。", metric: "7カ国・7拠点" },
+      coverage: { eyebrow: "対応範囲", title: { pre: "すべてのサービスを", hi: "ひとつの窓口で。", post: "" }, desc: "韓国、ロシア、カザフスタン、ウズベキスタン、中国、インド、ベトナムに拠点——認証、検査、試験、研修をひとつの窓口で対応します。", metric: "7カ国・7拠点" },
       compliance: { eyebrow: "コンプライアンス", title: { pre: "正確な書類、", hi: "スムーズな通関。", post: "" }, desc: "ロシア、カザフスタン、ウズベキスタンにあるCERINS自社の認定認証機関と試験所が、最初から要件に合った書類を整え、通関リスクを抑えます。", metric: "" },
       trust: { eyebrow: "信頼", title: { pre: "30年以上。", hi: "大型プロジェクトと主要顧客。", post: "" }, desc: "1994年から認証分野で活動し、現代重工業、サムスン、斗山、リンデ、TechnipFMCなどとともに、ロシア・中央アジアの石油・ガス、石油化学、エネルギー案件を手がけてきました。", metric: "1994年から・ソウル本社" },
     },
