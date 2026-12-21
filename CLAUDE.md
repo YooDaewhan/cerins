@@ -151,7 +151,7 @@ GitHub (`v3`) ở `d7c1743` = **0116** (server đã cài đến 0116, kiểm tra
 **Nhật ký 21/12/2026:**
 - [x] **0188** banner trang Thử Nghiệm (`/testing`) dùng kiểu lớn như trang Chứng Nhận theo nước (PageHero `large` + `upper`, tiêu đề giữa, chữ in hoa bằng CSS) thay dải thấp 20vh – Brian duyệt 21/12. Chỉ code (`app/[locale]/[slug]/page.tsx`). Commit `61ff5da`, tag `truoc-0188`; `cai-0188.sh` / `hoantac-0188.sh`. Mockup `D:\cerins-web-mockup88-anh-ai-banner-thu-nghiem\`. Đã cài, đã kiểm tra 21/12 (7 ngôn ngữ 200; vi/ru/ja 1280, kk/vi 390).
 - [ ] Ảnh Quản Lý Dự Án / NDT / chứng kiến thử nghiệm: ảnh AI Canva (6 ảnh, link trong `DANH-SACH-ANH-AI.md`) và ảnh Pexels đề xuất (`so-sanh-pexels.jpg`) – Brian 21/12 chưa ưng, tự xem lại. Brian muốn giữ kiểu ảnh như hiện tại; câu lệnh tạo ảnh AI cùng kiểu: `CAU-LENH-ANH-AI-GIONG-HIEN-TAI.md`. Canva 21/12 hết lượt AI (generate-image và create-design đều lỗi). Pexels: trang tìm kiếm chặn bot (403), tải trực tiếp `images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?w=2400` được. Không có ảnh siêu âm mối hàn trên Pexels/Unsplash.
-- Hình logo ISO 17025 (`D:\LIBRARY\Photos for website	im-hieu-ve-iso17025.png`): Brian 21/12 quyết định KHÔNG dùng (logo ISO là thương hiệu đăng ký).
+- Hình logo ISO 17025 (`D:\LIBRARY\Photos for website\tim-hieu-ve-iso17025.png`): Brian 21/12 quyết định KHÔNG dùng (logo ISO là thương hiệu đăng ký).
 
 **Nhật ký 19/12/2026** (phiên tin tức; đã cài, đã kiểm tra web thật 19/12, 7 ngôn ngữ, 1280 + 390):
 - [x] **0182** cookie đăng nhập ký HMAC-SHA256 (`src/lib/session.ts`, `SESSION_SECRET` ≥ 32 ký tự trong .env – `cai-0182.sh` tự tạo nếu thiếu); trước đó `cerins_uid` chỉ chứa id, sửa được để giả người khác. Commit `2346bf9`, tag `truoc-0182`. Đã kiểm tra: cookie giả → chuyển về /login.
