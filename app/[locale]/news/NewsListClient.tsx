@@ -87,7 +87,7 @@ export default function NewsListClient({ rows, locale, head }: NewsListClientPro
   const [kind, setKind] = useState("");
   const [topic, setTopic] = useState(""); // 0186: giá trị = ngành
   const [q, setQ] = useState("");
-  const [view, setView] = useState<View>("grid");
+  const [view, setView] = useState<View>("list"); // 0198: mặc định danh sách thẻ ngang (Brian 21/12)
   const isKnowledge = cat === "knowledge";
 
   // Đổi loại tin → cập nhật ?cat= (menu Tin Tức trỏ tới /news?cat=...)
@@ -311,37 +311,33 @@ export default function NewsListClient({ rows, locale, head }: NewsListClientPro
           ))}
         </div>
       ) : (
-        <div className="border border-gray-200 rounded-lg overflow-hidden bg-white">
-          <div className="hidden sm:grid grid-cols-[150px_1fr_110px] gap-4 bg-(--brand) text-xs font-semibold text-gray-300 uppercase tracking-wider px-4 py-3">
-            <span>{t.colCategory}</span>
-            <span>{t.colTitle}</span>
-            <span className="text-right">{t.colDate}</span>
-          </div>
+        // 0198: danh sách thẻ ngang – ảnh trái; tiêu đề, tóm tắt, ngày · loại tin bên phải (điện thoại: ảnh nhỏ, bỏ tóm tắt).
+        <div className="news-list2">
           {items.map((item) => (
-            <Link
-              key={item.id}
-              href={localized(`/news/${item.slug}`, locale)}
-              className="news-row group grid grid-cols-1 sm:grid-cols-[150px_1fr_110px] gap-1 sm:gap-4 items-center px-4 py-3.5 border-b border-gray-100 last:border-b-0 hover:bg-[#faf9f6] transition-colors"
-            >
-              <span className="hidden sm:block">
-                <span
-                  className={`news-tag inline-block text-xs font-semibold ${catColor(item.category)}`}
-                >
-                  {catLabel(item.category)}
-                </span>
-                {subLabel(item) && <span className="news-mkt block mt-1 text-xs text-gray-500">{subLabel(item)}</span>}
-              </span>
-              <span>
-                <span className="news-title block text-[15px] font-semibold text-gray-900 transition-colors">
-                  <MarketTitle row={item} />
-                </span>
-                <span className="text-[13.5px] text-gray-500 mt-0.5 line-clamp-1">{item.summary}</span>
-                <span className="sm:hidden block text-xs text-gray-400 mt-1">
-                  {catLabel(item.category)}
-                  {subLabel(item) ? ` · ${subLabel(item)}` : ""} · {fmtDate(item.published_at, locale)}
-                </span>
-              </span>
-              <span className="hidden sm:block text-sm text-gray-500 text-right">{fmtDate(item.published_at, locale)}</span>
+            <Link key={item.id} href={localized(`/news/${item.slug}`, locale)} className="nl2-card group">
+              <div className="nl2-ph">
+                {item.images.length > 0 ? (
+                  <CardImage src={item.images[0]} />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/cerins_logo.png" alt="" className="h-9 w-auto rounded-full bg-white px-2 py-1" />
+                  </div>
+                )}
+              </div>
+              <div className="nl2-bd">
+                <h3><MarketTitle row={item} /></h3>
+                {item.summary && <p>{item.summary}</p>}
+                <div className="nl2-ft">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M3 10h18M8 3v4M16 3v4" />
+                  </svg>
+                  <span>{fmtDate(item.published_at, locale)}</span>
+                  <span aria-hidden>·</span>
+                  <b>{catLabel(item.category)}</b>
+                </div>
+              </div>
             </Link>
           ))}
         </div>

@@ -858,6 +858,31 @@ const BENTO_TEXT: Partial<Record<LocaleCode, SiteText["bento"]>> = {
   },
 };
 // 0165 (Brian 18/12): câu giới thiệu ở chân trang cho ru/kk/zh/ja (trước hiện tiếng Anh).
+// 0198: chân trang RU/KK/ZH/JA (trước hiện tiếng Anh: Headquarters, Offices, tên thành phố…).
+type FooterText = Pick<SiteText["footer"], "headquarters" | "hqAddress" | "phone" | "email" | "offices" | "cities" | "allOffices" | "rights">;
+const FOOTER_TEXT: Partial<Record<LocaleCode, FooterText>> = {
+  ru: {
+    headquarters: "Головной офис", hqAddress: "Сеул, Республика Корея", phone: "Телефон", email: "Эл. почта", offices: "Офисы",
+    cities: ["Сеул (головной офис)", "Москва, Россия", "Алматы, Казахстан", "Ташкент, Узбекистан", "Шанхай, Китай", "Хошимин, Вьетнам", "Гуджарат, Индия"],
+    allOffices: "Все офисы →", rights: "Все права защищены.",
+  },
+  kk: {
+    headquarters: "Бас кеңсе", hqAddress: "Сеул, Корея Республикасы", phone: "Телефон", email: "Эл. пошта", offices: "Кеңселер",
+    cities: ["Сеул (бас кеңсе)", "Мәскеу, Ресей", "Алматы, Қазақстан", "Ташкент, Өзбекстан", "Шанхай, Қытай", "Хошимин, Вьетнам", "Гуджарат, Үндістан"],
+    allOffices: "Барлық кеңселер →", rights: "Барлық құқықтар қорғалған.",
+  },
+  zh: {
+    headquarters: "总部", hqAddress: "韩国首尔", phone: "电话", email: "邮箱", offices: "办事处",
+    cities: ["首尔（总部）", "俄罗斯 莫斯科", "哈萨克斯坦 阿拉木图", "乌兹别克斯坦 塔什干", "中国 上海", "越南 胡志明市", "印度 古吉拉特"],
+    allOffices: "查看全部办事处 →", rights: "版权所有。",
+  },
+  ja: {
+    headquarters: "本社", hqAddress: "韓国・ソウル", phone: "電話", email: "メール", offices: "拠点",
+    cities: ["ソウル（本社）", "ロシア・モスクワ", "カザフスタン・アルマトイ", "ウズベキスタン・タシケント", "中国・上海", "ベトナム・ホーチミン", "インド・グジャラート"],
+    allOffices: "すべての拠点を見る →", rights: "無断転載を禁じます。",
+  },
+};
+
 const FOOTER_ABOUT: Partial<Record<LocaleCode, string>> = {
   ru: "Глобальный партнёр по оценке соответствия, объединяющий стандарты, рынки и доверие.",
   kk: "Стандарттарды, нарықтар мен сенімді байланыстыратын жаһандық сәйкестікті бағалау серіктесі.",
@@ -881,7 +906,7 @@ export function siteText(locale: LocaleCode): SiteText {
   return {
     ...base,
     common: lt?.quote ? { ...base.common, getQuote: lt.quote } : base.common,
-    footer: { ...base.footer, ...(lt?.ready ? { readyToStart: lt.ready } : {}), ...(lt?.tagline ? { tagline: lt.tagline } : {}), ...(FOOTER_ABOUT[locale] ? { about: FOOTER_ABOUT[locale] } : {}) },
+    footer: { ...base.footer, ...(lt?.ready ? { readyToStart: lt.ready } : {}), ...(lt?.tagline ? { tagline: lt.tagline } : {}), ...(FOOTER_ABOUT[locale] ? { about: FOOTER_ABOUT[locale] } : {}), ...(FOOTER_TEXT[locale] ?? {}) },
     news: nl ? { ...base.news, ...nl } : base.news,
     header: ml ? { ...base.header, ...ml } : base.header,
     values: VALUES_TEXT[locale] ?? base.values,
