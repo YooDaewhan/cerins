@@ -46,6 +46,14 @@ export default function HeroSlider({ slides, locale, greeting = null }: HeroSlid
   const [vidMuted, setVidMuted] = useState(true);
   const [greetOpen, setGreetOpen] = useState(true);
   const showGreet = !!greeting && greetOpen && total > 0;
+  const greetRef = useRef<HTMLVideoElement>(null);
+  // 0195a: gọi play() khi khung hiện – Chrome đôi khi chỉ nạp video autoPlay khi có lệnh play().
+  useEffect(() => {
+    const el = greetRef.current;
+    if (!el) return;
+    el.muted = true;
+    void el.play().catch(() => {});
+  }, [showGreet]);
 
   const [current, setCurrent] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -152,6 +160,7 @@ export default function HeroSlider({ slides, locale, greeting = null }: HeroSlid
         <div className="hero-greet absolute z-[6]">
           <div className="hero-greet-media">
             <video
+              ref={greetRef}
               src={greeting.src}
               autoPlay
               loop
