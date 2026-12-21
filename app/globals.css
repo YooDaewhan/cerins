@@ -4018,3 +4018,8 @@ body:has(.cl .vn-cta) .footer-cta { background: #0a1f44; }
 .gd-block .gd-gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
 .gd-block .gd-gal img { display: block; width: 100%; height: auto; aspect-ratio: 300 / 190; object-fit: cover; border-radius: 8px; margin: 0; }
 @media (max-width: 600px) { .gd-block .gd-gal { grid-template-columns: 1fr 1fr; } }
+
+/* 0193: hinh trong bai trang Chung Nhan (ISE Nga/KZ): dai anh + hang anh tai lieu (Brian duyet 21/12/2026) */
+.post-content img.cert-photo { display: block; width: 100%; height: auto; border-radius: 10px; margin: 24px 0; }
+.post-content .cert-gal { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 14px; margin: 24px 0; }
+.post-content .cert-gal img { display: block; width: 100%; height: auto; aspect-ratio: 345 / 500; object-fit: contain; background: #fff; border: 1px solid #e3e6ea; border-radius: 8px; margin: 0; }
