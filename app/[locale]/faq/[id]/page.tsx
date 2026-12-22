@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import JsonLd, { breadcrumbList } from "@/components/JsonLd";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -45,6 +46,17 @@ export default async function FaqDetailPage({ params }: Props) {
 
   return (
     <>
+      {/* 0208: BreadcrumbList giống đường dẫn hiển thị (Home / FAQ / câu hỏi) */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          ...breadcrumbList([
+            { name: "Home", path: buildLocalizedPath(code, "/") },
+            { name: "FAQ", path: buildLocalizedPath(code, "/faq") },
+            { name: item.title },
+          ]),
+        }}
+      />
       <PageHero
         title={root?.translation.title ?? "FAQ"}
         subtitle={root?.translation.subtitle}

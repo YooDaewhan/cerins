@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import JsonLd, { plainText } from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import {
   getAlternateUrls,
@@ -52,8 +53,20 @@ export default async function FaqListPage({ params }: Props) {
     author: p.author ?? "CERINS",
   }));
 
+  // 0208: JSON-LD FAQPage = các câu hỏi đang hiện trên trang (câu trả lời dạng chữ thuần)
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: code,
+    mainEntity: rows
+      .map((r) => ({ q: r.title, a: plainText(r.content) || (r.summary ?? "") }))
+      .filter((x) => x.q && x.a)
+      .map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
+  };
+
   return (
     <>
+      <JsonLd data={faqLd} />
       <PageHero
         title={root.translation.title}
         subtitle={root.translation.subtitle}

@@ -7,6 +7,8 @@ import ServiceFlatMap from "@/components/ServiceFlatMap";
 import { ClientStrip } from "@/components/ServiceValues";
 import { siteText } from "@/src/lib/siteText";
 import NewsRoom from "@/components/NewsRoom";
+import JsonLd, { ORGANIZATION } from "@/components/JsonLd";
+import { SITE_URL } from "@/src/lib/site";
 import {
   getAlternateUrls,
   getCountryBackgrounds,
@@ -95,6 +97,13 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
+      {/* 0208: JSON-LD Organization + WebSite (thông tin ở chân trang) */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [ORGANIZATION, { "@type": "WebSite", name: "CERINS", url: SITE_URL + "/", inLanguage: code, publisher: { "@id": ORGANIZATION["@id"] } }],
+        }}
+      />
       {/* 0088: trang 1 = ảnh trượt (gồm các ý của phần "Vì Sao Chọn CERINS" cũ) + dải Khách Hàng Và Dự Án. */}
       <div className={snapFull.replace("justify-center", "justify-start")}>
         <div className="flex-1 min-h-0">

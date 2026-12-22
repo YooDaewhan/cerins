@@ -4,6 +4,7 @@ import NewsGallery from "@/components/NewsGallery";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import ContactButton from "@/components/ContactButton";
+import JsonLd, { ORGANIZATION, abs, breadcrumbList } from "@/components/JsonLd";
 import {
   buildLocalizedPath,
   getEnabledLocales,
@@ -126,6 +127,36 @@ export default async function NewsDetailPage({ params }: Props) {
   const heroImg =
     item.thumbnail || gallery.media.find((m) => m.kind === "img")?.src || "";
 
+  // 0208: JSON-LD Article + BreadcrumbList (giống đường dẫn hiển thị). Kiến Thức không ghi ngày (0178 ẩn ngày đăng).
+  const pageUrl = buildLocalizedPath(code, `/news/${item.slug}`);
+  const ld = (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            headline: item.title,
+            ...(item.summary ? { description: item.summary } : {}),
+            ...(heroImg ? { image: abs(heroImg) } : {}),
+            ...(isKnowledge ? {} : { datePublished: new Date(item.published_at).toISOString(), dateModified: new Date(item.updated_at).toISOString() }),
+            inLanguage: code,
+            mainEntityOfPage: abs(pageUrl),
+            author: { "@type": "Organization", name: author },
+            publisher: { "@id": ORGANIZATION["@id"] },
+          },
+          ORGANIZATION,
+          breadcrumbList([
+            { name: u.home, path: buildLocalizedPath(code, "/") },
+            { name: u.news, path: buildLocalizedPath(code, "/news") },
+            ...(isKnowledge ? [{ name: u.catKnowledge, path: buildLocalizedPath(code, "/news?cat=knowledge") }] : []),
+            { name: item.title },
+          ]),
+        ],
+      }}
+    />
+  );
+
   const relatedSection = related.length > 0 && (
     <section className="mt-10">
       <div className="flex items-center justify-between mb-4">
@@ -200,6 +231,7 @@ export default async function NewsDetailPage({ params }: Props) {
     ));
     return (
       <div className="bg-white">
+        {ld}
         <header className="kn-hero" style={heroImg ? { backgroundImage: `url("${heroImg}")` } : undefined}>
           <div>
             <nav className="kn-crumb">
@@ -255,6 +287,7 @@ export default async function NewsDetailPage({ params }: Props) {
 
   return (
     <div className="bg-white">
+      {ld}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
         <nav className="flex items-center gap-2 text-xs text-gray-400 mb-6">
           <Link href={buildLocalizedPath(code, "/")} className="hover:text-(--brand) transition">{u.home}</Link>
