@@ -363,9 +363,10 @@ export async function getPostBySlug(
   boardCode: string,
   slug: string,
   locale: LocaleCode,
+  includeDraft = false, // 0220: admin xem trước bài nháp (is_published = 0)
 ): Promise<Post | null> {
   const [rows] = await getPool().query<RowDataPacket[]>(
-    "SELECT * FROM posts WHERE board_code = ? AND locale = ? AND slug = ? AND is_published = 1",
+    `SELECT * FROM posts WHERE board_code = ? AND locale = ? AND slug = ?${includeDraft ? "" : " AND is_published = 1"}`,
     [boardCode, locale, slug],
   );
   return rows.length ? (rows[0] as unknown as Post) : null;

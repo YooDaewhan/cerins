@@ -38,6 +38,8 @@ const POST_OPTIONS: IOptions = {
     "sub",
     "video",
     "source",
+    // 0220: công cụ của CERINS nhúng trong bài (chỉ src bắt đầu bằng /tools/ – xem exclusiveFilter)
+    "iframe",
   ],
   allowedAttributes: {
     a: ["href", "target", "rel"],
@@ -55,6 +57,7 @@ const POST_OPTIONS: IOptions = {
       "height",
     ],
     source: ["src", "type"],
+    iframe: ["src", "title", "width", "height", "frameborder", "loading", "data-cerins-tool"],
     span: ["style"],
     td: ["colspan", "rowspan"],
     th: ["colspan", "rowspan"],
@@ -66,6 +69,8 @@ const POST_OPTIONS: IOptions = {
     video: ["http", "https"],
     source: ["http", "https"],
   },
+  // 0220: bỏ mọi iframe không trỏ tới công cụ nội bộ /tools/... (không cho nhúng trang của tên miền khác)
+  exclusiveFilter: (frame) => frame.tag === "iframe" && !isToolSrc(frame.attribs.src),
   transformTags: {
     a: (tagName, attribs) => ({
       tagName,
@@ -77,6 +82,10 @@ const POST_OPTIONS: IOptions = {
     }),
   },
 };
+
+function isToolSrc(src: string | undefined): boolean {
+  return !!src && /^\/tools\/[A-Za-z0-9_\-./]+(\?[A-Za-z0-9_=&\-.%]*)?$/.test(src) && !src.includes("..");
+}
 
 export function sanitizePostHtml(input: string): string {
   if (!input) return "";

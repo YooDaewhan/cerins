@@ -106,7 +106,8 @@ const attr = (tag: string, name: string) => {
   const m = tag.match(new RegExp(`\\b${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, "i"));
   return m ? (m[2] ?? m[3] ?? "") : "";
 };
-const isVideoOnly = (b: string) => /<(video|iframe)\b/i.test(b) && textOf(b) === "";
+// 0220: iframe công cụ (data-cerins-tool) giữ tại chỗ trong bài, không gom lên khung video đầu bài
+const isVideoOnly = (b: string) => /<(video|iframe)\b/i.test(b) && !/data-cerins-tool/i.test(b) && textOf(b) === "";
 const CONTACT_P = /<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?(?:📞|Zalo\s*\/\s*WhatsApp)(?:(?!<\/p>)[\s\S])*?<\/p>/gi;
 
 /**

@@ -5,6 +5,9 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import ContactButton from "@/components/ContactButton";
 import JsonLd, { ORGANIZATION, abs, breadcrumbList } from "@/components/JsonLd";
+import ToolFrameHeight from "@/components/ToolFrameHeight";
+import { getCurrentUser } from "@/src/lib/auth";
+import { isAdminLevel } from "@/src/lib/userTypes";
 import {
   buildLocalizedPath,
   getEnabledLocales,
@@ -61,7 +64,16 @@ export default async function NewsDetailPage({ params }: Props) {
   const common = siteText(code).common;
 
   // 0170: bài chưa dịch sang ngôn ngữ đang xem → về danh sách Tin Tức (trước hiện bản tiếng Hàn). Bài không tồn tại ở đâu cả → 404.
-  const item = await getPostBySlug("news", id, code);
+  let item = await getPostBySlug("news", id, code);
+  // 0220: bài nháp (chưa đăng) chỉ quản trị viên đã đăng nhập xem trước được
+  let draft = false;
+  if (!item) {
+    const user = await getCurrentUser().catch(() => null);
+    if (user && isAdminLevel(user.user_level)) {
+      item = await getPostBySlug("news", id, code, true);
+      draft = !!item;
+    }
+  }
   if (!item) {
     if (code !== "ko" && (await getPostBySlug("news", id, "ko"))) redirect(buildLocalizedPath(code, "/news"));
     notFound();
@@ -162,6 +174,19 @@ export default async function NewsDetailPage({ params }: Props) {
     />
   );
 
+  const extras = (
+    <>
+      {draft ? (
+        <div className="bg-amber-100 border-b border-amber-300 px-4 py-2 text-center text-sm font-semibold text-amber-900">
+          Bản nháp – chưa đăng, chỉ quản trị viên đang đăng nhập mới xem được.
+        </div>
+      ) : (
+        ld
+      )}
+      {item.content.includes("data-cerins-tool") && <ToolFrameHeight />}
+    </>
+  );
+
   const relatedSection = related.length > 0 && (
     <section className="mt-10">
       <div className="flex items-center justify-between mb-4">
@@ -236,7 +261,7 @@ export default async function NewsDetailPage({ params }: Props) {
     ));
     return (
       <div className="bg-white">
-        {ld}
+        {extras}
         <header className="kn-hero" style={heroImg ? { backgroundImage: `url("${heroImg}")` } : undefined}>
           <div>
             <nav className="kn-crumb">
@@ -292,7 +317,7 @@ export default async function NewsDetailPage({ params }: Props) {
 
   return (
     <div className="bg-white">
-      {ld}
+      {extras}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
         <nav className="flex items-center gap-2 text-xs text-gray-400 mb-6">
           <Link href={buildLocalizedPath(code, "/")} className="hover:text-(--brand) transition">{u.home}</Link>

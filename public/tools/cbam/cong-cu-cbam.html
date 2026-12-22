@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra nhanh CBAM – CERINS</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55;color:#23272f;background:transparent}
+.t{background:#f4f6f9;border:1px solid #e1e5ea;border-radius:14px;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+h1{font-size:20px;line-height:1.3;margin:0;color:#0a1f44}
+.lang{display:flex;flex:none;border:1px solid #c3cad4;border-radius:8px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:9px 13px;font-family:inherit;font-weight:600;font-size:13px;color:#4a5260;cursor:pointer}
+.lang button[aria-pressed=true]{background:#0a1f44;color:#fff}
+.c{background:#fff;border:1px solid #e1e5ea;border-radius:12px;padding:16px 18px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 10px;color:#0a1f44}
+.o{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:inherit;font-weight:500;font-size:15px;padding:10px 15px;min-height:44px;border:1px solid #c3cad4;border-radius:10px;background:#fff;color:#23272f;cursor:pointer}
+.chip:hover{border-color:#0a1f44}
+.chip[aria-pressed=true]{background:#0a1f44;border-color:#0a1f44;color:#fff}
+.code{margin-top:14px}
+.code label{display:block;font-size:14px;margin-bottom:6px}
+.code input{font:inherit;width:100%;max-width:260px;padding:10px 12px;border:1px solid #8b94a3;border-radius:10px}
+.h{font-size:14px;color:#4a5260;margin:6px 0 0}
+.k label{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px solid #edf0f3;cursor:pointer}
+.k label:first-child{border-top:0}
+.k input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#0a1f44}
+.k small{display:block;font-size:14px;color:#4a5260}
+.r{margin-bottom:0;border:2px solid #0a1f44}
+.r h2{font-size:18px;margin-bottom:6px}
+.r p{margin:0 0 10px}
+.bar{height:9px;border-radius:5px;background:#e1e5ea;overflow:hidden;margin:4px 0 14px}
+.bar div{height:100%;background:#0a1f44;transition:width .2s}
+.r ol{margin:0 0 14px;padding-left:22px}
+.r li{margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-weight:600;font-size:15px;padding:11px 18px;min-height:46px;border-radius:10px;border:1px solid #0a1f44;background:#fff;color:#0a1f44;text-decoration:none;cursor:pointer}
+.btn.p{background:#0a1f44;color:#fff}
+.n,.r p.n{font-size:13px;color:#4a5260;margin:12px 2px 0}
+a{color:#0a1f44}
+:focus-visible{outline:3px solid #6f9be8;outline-offset:2px}
+@media(max-width:480px){.t{padding:12px}.c{padding:14px}.btn{width:100%}h1{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+</style>
+</head>
+<body>
+<main class="t" id="tool">
+<div class="top"><h1 data-t="title"></h1><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="vi" lang="vi">VI</button><button type="button" data-l="en" lang="en">EN</button></div></div>
+<section class="c"><h2 data-t="q1"></h2><div class="o" id="sec"></div>
+<div class="code"><label for="code" data-t="codeL"></label><input id="code" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="7318 15" aria-describedby="codeR"><p class="h" id="codeR" role="status"></p></div></section>
+<section class="c" id="s2"><h2 data-t="q2"></h2><div class="o" id="thr"></div><p class="h" data-t="q2h"></p></section>
+<section class="c" id="s3"><h2 data-t="q3"></h2><div class="k" id="chk"></div></section>
+<section class="c r"><div role="status"><h2 id="rt"></h2><p id="rd"></p></div>
+<div id="todo"><div class="bar" id="barw"><div id="bar"></div></div><ol id="list"></ol></div>
+<div class="o" id="act"><button type="button" class="btn" id="dl" data-t="dl"></button><a class="btn p" id="mail" target="_top" data-t="mail"></a></div>
+<p class="n" id="mn" data-t="mn"></p></section>
+<p class="n" data-t="note"></p>
+</main>
+<script>
+/* Phụ lục I, Quy định (EU) 2023/956, bản hợp nhất 20/10/2025. Khi EU sửa danh mục, chỉ cần sửa IN, OUT, PART. So sánh theo 6 số đầu. */
+var IN={steel:['72','260112','7301','7302','7303','7304','7305','7306','7307','7308','7309','7310','7311','7318','7326'],
+alu:['7601','7603','7604','7605','7606','7607','7608','7609','7610','7611','7612','7613','7614','7616'],
+cement:['252310','252321','252329','252330','252390'],
+fert:['280800','2814','283421','3102','3105'],
+h2:['280410'],elec:['2716']};
+var OUT=['72022','720230','720250','720270','720280','720291','720292','720293','720299','7204','310560'];
+var PART=['250700'];
+var MAIL='inquiry@cerins.net',TPL='https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en#templates';
+var L={vi:{
+title:'Kiểm tra nhanh CBAM',q1:'1. Nhà máy bán gì sang EU?',codeL:'Hoặc nhập mã HS của hàng (ít nhất 4 số)',
+q2:'2. Khách hàng EU nhập trên 50 tấn hàng CBAM mỗi năm?',q2h:'Tính tổng sắt thép, nhôm, xi măng, phân bón mà khách nhập từ mọi nhà cung cấp trong năm dương lịch, không chỉ riêng hàng của bạn.',
+q3:'3. Đánh dấu những gì nhà máy đã có cho năm 2026',
+sec:{steel:'Sắt thép',alu:'Nhôm',cement:'Xi măng',fert:'Phân bón',h2:'Hydro',elec:'Điện',other:'Hàng khác'},
+thr:{y:'Có',n:'Không',u:'Chưa rõ'},
+items:[['Nhiên liệu tiêu thụ','Than, gas, dầu: lượng dùng cả năm','Tập hợp lượng nhiên liệu đã dùng năm 2026, kèm hóa đơn hoặc số đo'],
+['Điện tiêu thụ','Hóa đơn điện, điện tự phát','Tập hợp hóa đơn điện và lượng điện tự phát năm 2026'],
+['Nhiệt, hơi mua hoặc bán','Đánh dấu nếu có số liệu hoặc không phát sinh','Xác định lượng nhiệt, hơi mua vào và bán ra'],
+['Sản lượng theo mã hàng','Tấn thành phẩm theo từng mã','Tách sản lượng năm 2026 theo từng mã hàng'],
+['Phát thải của nguyên liệu mua vào','Số liệu từ nhà cung cấp phôi, thép cuộn, clinker...','Yêu cầu nhà cung cấp nguyên liệu gửi số liệu phát thải kèm báo cáo thẩm tra'],
+['Kế hoạch giám sát','Có bản tiếng Anh','Lập kế hoạch giám sát, có bản tiếng Anh cho bên thẩm tra'],
+['Giá carbon đã trả trong nước','Đánh dấu nếu có số liệu hoặc không phát sinh','Kiểm tra nhà máy có trả giá carbon trong nước không và giữ chứng từ']],
+always:['Điền mẫu Excel V1.0 của Ủy ban châu Âu','Liên hệ sớm bên thẩm tra được công nhận, vì năm đầu phải thẩm tra tại nhà máy','Gửi số liệu đã thẩm tra cho khách hàng EU trước hạn khai 30/09/2027'],
+cIn:function(s){return 'Có trong danh mục CBAM hiện hành, nhóm '+s.toLowerCase()+'.'},cOut:'Không có trong danh mục CBAM hiện hành.',cPart:'Cần nhập đủ 6 số để xác định.',cKao:'Chỉ cao lanh đã nung thuộc CBAM. Loại chưa nung không thuộc.',cShort:'Nhập ít nhất 4 số.',
+r0:'Kết quả sẽ hiện ở đây',d0:'Chọn nhóm hàng hoặc nhập mã HS ở bước 1.',
+rPart:'Chưa xác định được',dPart:'Xem ghi chú dưới ô mã HS ở bước 1.',
+rOther:'Nhập mã HS để kiểm tra',dOther:'Một số hàng làm từ thép, nhôm đã thuộc CBAM, như ốc vít và ống thép.',
+rOut:'Hàng chưa thuộc CBAM',dOut:'EU dự kiến mở rộng thêm 417 dòng hàng từ thép và nhôm từ 01/01/2028, còn chờ thông qua. Nếu hàng của bạn làm từ thép hoặc nhôm, nên theo dõi.',
+rEx:'Khách hàng EU có thể được miễn CBAM',dEx:'Ngưỡng 50 tấn tính theo từng năm. Nếu vượt, nghĩa vụ áp dụng cho toàn bộ hàng nhập trong năm đó. Nên hỏi khách xác nhận tổng lượng và vẫn lưu số liệu.',
+rIn:function(n,m){return 'Hàng thuộc CBAM, đã có '+n+'/'+m+' mục số liệu'},rSec:function(n,m){return 'Nhóm hàng thuộc CBAM, đã có '+n+'/'+m+' mục số liệu'},
+dIn:'Việc cần làm tiếp:',dU:'Hãy hỏi khách hàng EU về ngưỡng 50 tấn. Việc cần làm tiếp:',dSec:' Nên nhập mã HS ở bước 1 để kiểm tra chắc chắn.',
+dl:'Tải danh sách việc cần làm',mail:'Gửi CERINS tư vấn',mn:'Nút tư vấn mở ứng dụng email của bạn. Có thể gửi trực tiếp đến '+MAIL+'.',
+note:'Danh mục theo Phụ lục I Quy định (EU) 2023/956, bản hợp nhất 20/10/2025; mã được so theo 6 số đầu. Kết quả chỉ để tham khảo. Công cụ không lưu thông tin bạn nhập.',
+subj:'Tư vấn CBAM',hello:'Kính gửi CERINS,\n\nChúng tôi cần tư vấn về CBAM.',f:['Công ty','Người liên hệ, điện thoại','Hàng xuất sang EU','Mã HS','Khách EU nhập trên 50 tấn/năm','Kết quả','Còn thiếu'],doc:'Việc cần làm cho CBAM',file:'viec-can-lam-CBAM.doc',tpl:'Tải mẫu Excel',none:'Không'},
+en:{
+title:'CBAM quick check',q1:'1. What does your plant sell to the EU?',codeL:'Or enter the HS code (at least 4 digits)',
+q2:'2. Does your EU customer import more than 50 tonnes of CBAM goods a year?',q2h:'Count all iron and steel, aluminium, cement and fertilisers the customer imports from every supplier in a calendar year, not only your goods.',
+q3:'3. Tick what your plant already has for 2026',
+sec:{steel:'Iron and steel',alu:'Aluminium',cement:'Cement',fert:'Fertilisers',h2:'Hydrogen',elec:'Electricity',other:'Other goods'},
+thr:{y:'Yes',n:'No',u:'Not sure'},
+items:[['Fuel consumption','Coal, gas, oil: amounts used in the year','Collect 2026 fuel consumption with invoices or meter readings'],
+['Electricity consumption','Electricity bills, own generation','Collect 2026 electricity bills and own generation data'],
+['Heat or steam bought or sold','Tick if you have the data or it does not apply','Determine heat and steam bought in and sold'],
+['Output by product code','Tonnes of finished goods per code','Split 2026 output by product code'],
+['Emissions of purchased materials','Data from suppliers of billets, coils, clinker...','Ask material suppliers for emissions data with a verification report'],
+['Monitoring plan','Available in English','Prepare a monitoring plan, with an English version for the verifier'],
+['Carbon price paid at home','Tick if you have the data or it does not apply','Check whether the plant pays a domestic carbon price and keep the evidence']],
+always:['Fill in the European Commission Excel template V1.0','Contact an accredited verifier early, as the first year requires a site visit','Send verified data to your EU customer before the 30 September 2027 declaration deadline'],
+cIn:function(s){return 'On the current CBAM list, sector: '+s.toLowerCase()+'.'},cOut:'Not on the current CBAM list.',cPart:'Enter 6 digits to get an answer.',cKao:'Only calcined kaolinic clay is covered. Non-calcined clay is not.',cShort:'Enter at least 4 digits.',
+r0:'Your result will appear here',d0:'Choose a product group or enter an HS code in step 1.',
+rPart:'Not yet determined',dPart:'See the note under the HS code box in step 1.',
+rOther:'Enter the HS code to check',dOther:'Some steel and aluminium products are already covered, such as steel screws and tubes.',
+rOut:'Not covered by CBAM yet',dOut:'The EU plans to add 417 steel and aluminium product lines from 1 January 2028, pending adoption. If your goods are made of steel or aluminium, keep watching.',
+rEx:'Your EU customer may be exempt',dEx:'The 50-tonne threshold applies per year. If it is exceeded, the obligations cover all goods imported that year. Ask your customer to confirm the total, and keep your data anyway.',
+rIn:function(n,m){return 'Covered by CBAM: '+n+' of '+m+' data items ready'},rSec:function(n,m){return 'Product group covered by CBAM: '+n+' of '+m+' data items ready'},
+dIn:'What to do next:',dU:'Ask your EU customer about the 50-tonne threshold. What to do next:',dSec:' Enter the HS code in step 1 to be certain.',
+dl:'Download the to-do list',mail:'Ask CERINS for advice',mn:'The button opens your email app. You can also write to '+MAIL+'.',
+note:'List based on Annex I of Regulation (EU) 2023/956, consolidated version of 20 October 2025; codes are compared on the first 6 digits. For reference only. This tool does not store what you enter.',
+subj:'CBAM advice',hello:'Dear CERINS,\n\nWe would like advice on CBAM.',f:['Company','Contact person, phone','Goods sold to the EU','HS code','EU customer imports over 50 tonnes/year','Result','Still missing'],doc:'CBAM to-do list',file:'CBAM-to-do-list.doc',tpl:'Download the Excel template',none:'None'}};
+var $=function(i){return document.getElementById(i)},S={lang:/^en/i.test(new URLSearchParams(location.search).get('lang')||'')?'en':'vi',sec:'',thr:'',c:[0,0,0,0,0,0,0]};
+function starts(a,b){return a.indexOf(b)===0}
+/* trả về {s:'in'|'out'|'part'|'kao'|'short', k:nhóm} */
+function look(raw){var d=raw.replace(/\D/g,'').slice(0,6);if(!d)return null;if(d.length<4)return{s:'short'};
+ if(PART.some(function(p){return starts(d,p)}))return{s:'kao'};
+ if(OUT.some(function(p){return starts(d,p)}))return{s:'out'};
+ var k,hit='',more=PART.concat(OUT).some(function(p){return starts(p,d)});
+ for(k in IN)IN[k].forEach(function(p){if(starts(d,p))hit=k;else if(starts(p,d))more=more||d!=='2523'&&d!=='2808'});
+ if((d==='2523'||d==='25232')&&!hit)return{s:'in',k:'cement'};
+ if(d==='2808')return{s:'in',k:'fert'};
+ if(more)return{s:'part'};
+ return hit?{s:'in',k:hit}:{s:'out'}}
+function calc(){var t=L[S.lang],q=look($('code').value),r={},n=S.c.reduce(function(a,b){return a+b},0),m=S.c.length;
+ $('codeR').textContent=!q?'':q.s==='in'?t.cIn(t.sec[q.k]):{out:t.cOut,part:t.cPart,kao:t.cKao,short:t.cShort}[q.s];
+ var k=q?(q.s==='in'?q.k:''):S.sec,big=k==='h2'||k==='elec';
+ r.k=k;r.big=big;r.miss=t.items.filter(function(x,i){return!S.c[i]});
+ r.full=!!k&&k!=='other';r.act=r.full;r.steps=[];
+ if(q&&(q.s==='part'||q.s==='kao'||q.s==='short')){r.t=t.rPart;r.d=t.dPart}
+ else if(q&&q.s==='out'){r.t=t.rOut;r.d=t.dOut;r.act=true}
+ else if(!k){r.t=t.r0;r.d=t.d0}
+ else if(k==='other'){r.t=t.rOther;r.d=t.dOther}
+ else if(S.thr==='n'&&!big){r.t=t.rEx;r.d=t.dEx;r.ex=true}
+ else{r.t=(q?t.rIn:t.rSec)(n,m);r.d=(S.thr==='y'||big?t.dIn:t.dU);if(!q)r.d=t.dSec.trim()+' '+r.d;r.steps=r.miss.map(function(x){return x[2]}).concat(t.always)}
+ r.pct=Math.round(n/m*100);return r}
+function render(){var t=L[S.lang],r=calc();
+ $('s2').hidden=!r.full||r.big;$('s3').hidden=!r.steps.length;
+ $('rt').textContent=r.t;$('rd').textContent=r.d;
+ $('todo').hidden=!r.steps.length;$('bar').style.width=r.pct+'%';
+ $('list').textContent='';r.steps.forEach(function(x,i){var li=document.createElement('li');
+  if(i===r.miss.length){var a=document.createElement('a');a.href=TPL;a.target='_blank';a.rel='noopener';a.textContent=x;li.appendChild(a)}else li.textContent=x;$('list').appendChild(li)});
+ $('act').hidden=$('mn').hidden=!r.act;$('dl').hidden=!r.steps.length;
+ var code=$('code').value.trim(),v=['','',r.k?t.sec[r.k]:'',code,r.full&&!r.big?(t.thr[S.thr]||''):'',r.t];
+ var b=t.hello+'\n\n'+v.map(function(x,i){return t.f[i]+': '+x}).join('\n')+(r.steps.length?'\n'+t.f[6]+': '+(r.miss.map(function(x){return x[0]}).join('; ')||t.none):'')+'\n';
+ $('mail').href='mailto:'+MAIL+'?subject='+encodeURIComponent(t.subj)+'&body='+encodeURIComponent(b.replace(/\n/g,'\r\n'));
+ document.querySelectorAll('[data-v]').forEach(function(e){e.setAttribute('aria-pressed',(e.dataset.g==='sec'?r.k:S.thr)===e.dataset.v)});
+ size()}
+function chips(id,g,o){$(id).textContent='';Object.keys(o).forEach(function(k){if(k==='elec')return;var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.g=g;b.dataset.v=k;b.textContent=o[k];
+ b.onclick=function(){S[g]=k;if(g==='sec'){$('code').value='';if(k==='other')$('code').focus()}render()};$(id).appendChild(b)})}
+function build(){var t=L[S.lang];document.documentElement.lang=S.lang;document.title=t.title+' – CERINS';
+ document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.dataset.t]});
+ document.querySelectorAll('[data-l]').forEach(function(e){e.setAttribute('aria-pressed',e.dataset.l===S.lang)});
+ chips('sec','sec',t.sec);chips('thr','thr',t.thr);$('chk').textContent='';
+ t.items.forEach(function(x,i){var l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span'),m=document.createElement('small');c.type='checkbox';c.checked=!!S.c[i];c.onchange=function(){S.c[i]=c.checked?1:0;render()};s.textContent=x[0];m.textContent=x[1];s.appendChild(m);l.appendChild(c);l.appendChild(s);$('chk').appendChild(l)});render()}
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+$('dl').onclick=function(){var t=L[S.lang],r=calc(),h='<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+t.doc+'</title></head><body style="font-family:Arial;font-size:12pt"><h1 style="font-size:18pt;color:#0a1f44">'+t.doc+'</h1><p>'+esc(t.f[2]+': '+t.sec[r.k]+($('code').value.trim()?' ('+$('code').value.trim()+')':''))+'</p><p><b>'+esc(r.t)+'</b></p>'+r.steps.map(function(x){return'<p>&#9744; '+esc(x)+'</p>'}).join('')+'<p>'+t.tpl+': <a href="'+TPL+'">'+TPL+'</a></p><p>CERINS: '+MAIL+'</p><p style="font-size:10pt;color:#4a5260">'+esc(t.note)+'</p></body></html>';
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+h],{type:'application/msword'}));a.download=t.file;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)};
+document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){S.lang=b.dataset.l;build()}});
+$('code').oninput=render;
+function size(){if(parent!==window)parent.postMessage({type:'cbam-tool-height',height:Math.ceil($('tool').getBoundingClientRect().height)+2},'*')}
+if(window.ResizeObserver)new ResizeObserver(size).observe($('tool'));window.addEventListener('load',size);build();
+</script>
+</body>
+</html>

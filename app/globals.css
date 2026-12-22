@@ -4121,3 +4121,6 @@ body:has(.cl .vn-cta) .footer-cta { background: #0a1f44; }
   .chat-float.has-merge .chat-stack { display: none; }
   .chat-float.has-merge .chat-merge { display: flex; }
 }
+
+/* 0220: công cụ nhúng trong bài (iframe /tools/..., chiều cao do ToolFrameHeight đặt) */
+.post-content iframe[data-cerins-tool] { display: block; width: 100%; border: 0; margin: 16px 0; min-height: 320px; }
