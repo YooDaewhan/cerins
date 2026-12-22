@@ -4052,3 +4052,60 @@ body:has(.cl .vn-cta) .footer-cta { background: #0a1f44; }
   .nl2-bd p { display: none; }
   .nl2-ft { padding-top: 6px; border-top: none; font-size: 12px; }
 }
+
+/* 0202: tin SABER 13 ma HS (A Rap Xe Ut) - khoi sb-* */
+/* 0202 tin SABER: khoi sb-* (moc thoi gian, 2 nhom ma HS, 2 quy dinh, bang danh sach) */
+.post-content .sb-time { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 22px 0 8px; position: relative; }
+.post-content .sb-time::before { content: ""; position: absolute; left: 8%; right: 8%; top: 17px; height: 3px; background: #d7dee9; border-radius: 2px; }
+.post-content .sb-t { position: relative; text-align: center; padding: 0 8px; }
+.post-content .sb-t span { display: inline-block; position: relative; z-index: 1; background: #0a1f44; color: #fff; font-weight: 700; font-size: 14px; padding: 7px 14px; border-radius: 999px; }
+.post-content .sb-t b { display: block; margin-top: 10px; color: #0a1f44; font-size: 14.5px; line-height: 1.4; }
+.post-content .sb-t.sb-now span { background: #0f6b4f; }
+.post-content .sb-t.sb-now b { color: #0f6b4f; }
+
+.post-content .sb-grp { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0 8px; }
+.post-content .sb-g { border-radius: 14px; padding: 18px 18px 10px; }
+.post-content .sb-g.sb-elec { background: #eef2f8; }
+.post-content .sb-g.sb-door { background: #edf6f1; }
+.post-content .sb-g h3 { margin: 0 0 10px; font-size: 16px; color: #0a1f44; }
+.post-content .sb-g.sb-door h3 { color: #0f6b4f; }
+.post-content .sb-g ul { list-style: none; margin: 0; padding: 0; }
+.post-content .sb-g li { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid rgba(10, 31, 68, .08); font-size: 15px; line-height: 1.45; margin: 0; }
+.post-content .sb-g li:first-child { border-top: 0; }
+.post-content .sb-g code { flex: 0 0 auto; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; font-weight: 700; letter-spacing: .3px; background: #fff; color: #0a1f44; padding: 3px 8px; border-radius: 6px; }
+.post-content .sb-g.sb-door code { color: #0f6b4f; }
+
+.post-content .sb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+.post-content .sb-c { border-radius: 14px; padding: 20px; background: #fff; box-shadow: 0 6px 20px rgba(10, 31, 68, .09); }
+.post-content .sb-c h3 { margin: 0; font-size: 18px; color: #0a1f44; }
+.post-content .sb-c.sb-door h3 { color: #0f6b4f; }
+.post-content .sb-c .sb-reg { margin: 4px 0 12px; font-size: 13.5px; color: #5b6b82; text-align: left; }
+.post-content .sb-c ul { margin: 0; padding-left: 18px; }
+.post-content .sb-c li { font-size: 15px; line-height: 1.55; margin: 0 0 8px; text-align: left; }
+.post-content .sb-c .sb-chk { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #fff6e0; color: #6b4e00; font-size: 14px; line-height: 1.5; text-align: left; }
+
+.post-content table.sb-tbl { width: 100%; border-collapse: separate; border-spacing: 0; margin: 8px 0 18px; font-size: 15px; border-radius: 12px; overflow: hidden; }
+.post-content table.sb-tbl th { background: #0a1f44; color: #fff; padding: 11px 14px; text-align: left; }
+.post-content table.sb-tbl td { padding: 11px 14px; vertical-align: top; text-align: left; border: 0; background: #f5f7fb; line-height: 1.5; }
+.post-content table.sb-tbl tr:nth-child(even) td { background: #fff; }
+.post-content table.sb-tbl td:first-child { font-weight: 700; color: #0a1f44; width: 22%; }
+.post-content table.sb-tbl .sb-l { display: none; }
+
+.post-content .sb-note { margin: 18px 0; padding: 12px 16px; border-radius: 12px; background: #f4f6f9; font-size: 13.5px; line-height: 1.55; color: #4a5260; text-align: left; }
+
+@media (max-width: 760px) {
+  .post-content .sb-grp, .post-content .sb-two { grid-template-columns: 1fr; }
+  .post-content .sb-time { grid-template-columns: 1fr; gap: 12px; }
+  .post-content .sb-time::before { left: 17px; right: auto; top: 6px; bottom: 6px; width: 3px; height: auto; }
+  .post-content .sb-t { text-align: left; display: flex; gap: 12px; align-items: center; padding: 0; }
+  .post-content .sb-t b { margin: 0; }
+  .post-content .sb-g li { flex-direction: column; gap: 4px; }
+  .post-content .sb-t span { white-space: nowrap; flex: 0 0 auto; } .post-content .sb-t b { flex: 1 1 auto; min-width: 0; }
+  .post-content table.sb-tbl, .post-content table.sb-tbl tbody, .post-content table.sb-tbl tr, .post-content table.sb-tbl td { display: block; width: 100%; }
+  .post-content table.sb-tbl thead { display: none; }
+  .post-content table.sb-tbl tr { margin: 0 0 10px; border-radius: 12px; overflow: hidden; background: #f5f7fb; }
+  .post-content table.sb-tbl tr td, .post-content table.sb-tbl tr:nth-child(even) td { background: transparent; padding: 6px 14px; font-size: 14px; }
+  .post-content table.sb-tbl td:first-child { width: 100%; background: #0a1f44 !important; color: #fff; padding: 9px 14px; }
+  .post-content table.sb-tbl .sb-l { display: block; font-weight: 700; color: #0a1f44; font-size: 13px; }
+}
+.post-content .sb-g li { text-align: left; }
