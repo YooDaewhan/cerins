@@ -52,6 +52,8 @@ export function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
   const seg = pathname.split("/")[1] ?? "";
   headers.set("x-locale", hasLocalePrefix(pathname) ? seg : DEFAULT_LOCALE);
+  // 0205: đường dẫn đang xem (trước khi rewrite /about → /ko/about) → layout gốc ghi <link rel="canonical">
+  headers.set("x-pathname", pathname);
 
   if (hasLocalePrefix(pathname) || isStandalone(pathname)) {
     return NextResponse.next({ request: { headers } });
