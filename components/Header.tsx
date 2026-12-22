@@ -177,7 +177,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
         }`}
       >
         {/* 헤더는 max-w 제한 없이 화면 폭을 그대로 쓴다 (메뉴가 긴 로케일의 여유 확보) */}
-        <div ref={rowRef} className="relative flex items-center gap-x-3 lg:gap-x-6 px-4 sm:px-6 min-h-20">
+        <div ref={rowRef} className="relative flex items-center gap-x-3 lg:gap-x-4 xl:gap-x-6 px-4 sm:px-6 min-h-20">
             {/* 로고 — 항상 맨 앞. 폭 경쟁에서 밀리지 않도록 shrink-0 */}
             <Link
               href={locale === DEFAULT_LOCALE ? "/" : `/${locale}`}
@@ -219,6 +219,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
             </Link>
 
             {/* 데스크톱 네비 — 로고/유틸이 자리를 먼저 차지하고, 남은 폭에서 메뉴가 스스로 감긴다 */}
+            {/* 0210: 1024–1279px chữ 15px, khoảng đệm hẹp hơn → menu VI một hàng từ ~1080px (trước rớt "Liên Hệ" xuống hàng 2 dưới ~1150px); từ 1280px giữ như cũ */}
             <nav
               className="hidden lg:flex flex-1 min-w-0 justify-center py-2"
               onMouseLeave={() => setHovered(null)}
@@ -247,7 +248,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                           setOpenMenu(null);
                           openContact();
                         }}
-                        className="whitespace-nowrap rounded-md bg-(--brand) px-[18px] py-2 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
+                        className="whitespace-nowrap rounded-md bg-(--brand) px-3.5 xl:px-[18px] py-2 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
                       >
                         {item.label}
                       </button>
@@ -261,7 +262,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                       <Link
                         href={item.href}
                         onMouseEnter={() => setHovered(item.label)}
-                        className={`flex items-center whitespace-nowrap px-2.5 2xl:px-3.5 py-4 text-[16px] font-medium transition-colors duration-200 ${
+                        className={`flex items-center whitespace-nowrap px-1 xl:px-2.5 2xl:px-3.5 py-4 text-[15px] xl:text-[16px] font-medium transition-colors duration-200 ${
                           filled ? "text-(--brand)" : "text-(--hdr-fg)"
                         }`}
                         onClick={() => setOpenMenu(null)}
@@ -282,7 +283,7 @@ export default function Header({ menus, locale, enabledLocales, currentUser }: H
                         setHovered(item.label);
                         if (openMenu) setOpenMenu(item.label);
                       }}
-                      className={`flex items-center gap-1.5 whitespace-nowrap px-2.5 2xl:px-3.5 py-4 text-[16px] font-medium transition-colors duration-200 ${
+                      className={`flex items-center gap-1.5 whitespace-nowrap px-1 xl:px-2.5 2xl:px-3.5 py-4 text-[15px] xl:text-[16px] font-medium transition-colors duration-200 ${
                         filled ? "text-(--brand)" : "text-(--hdr-fg)"
                       }`}
                     >
