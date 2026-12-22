@@ -98,6 +98,11 @@ export default async function NewsDetailPage({ params }: Props) {
       return `<h2 id="${id}" data-n="${String(n).padStart(2, "0")}"${cleaned}>${inner}</h2>`;
     });
   }
+  // 0209: ảnh trong bài không có chữ thay thế (alt rỗng/thiếu) → dùng tiêu đề bài
+  const altText = item.title.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  body = body.replace(/<img\b[^>]*>/gi, (tag) =>
+    /\balt\s*=\s*"[^"]+"/i.test(tag) ? tag : tag.replace(/\s+alt\s*=\s*""/i, "").replace(/^<img\b/i, `<img alt="${altText}"`),
+  );
   const myTopics = parseTopics(item.topics);
   // Tin liên quan: Kiến Thức → cùng chủ đề / loại bài; tin khác → cùng thị trường, rồi cùng loại tin, rồi mới nhất
   const others = allPosts.filter((p) => p.id !== item.id);
@@ -181,7 +186,7 @@ export default async function NewsDetailPage({ params }: Props) {
               <div className="relative aspect-[16/9] overflow-hidden bg-[#4C4C3C]">
                 {img ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                  <img src={img} alt={r.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

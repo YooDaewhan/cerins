@@ -187,7 +187,7 @@ export default async function CertificationDetailPage({ params }: Props) {
                           /* eslint-disable-next-line @next/next/no-img-element */
                           <img
                             src={CERT_MARKS[c.page.slug]}
-                            alt=""
+                            alt={c.translation.title}
                             className="h-11 w-11 object-contain"
                           />
                         )}

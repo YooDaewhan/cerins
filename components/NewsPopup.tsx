@@ -112,7 +112,7 @@ function HeaderBar({ post, href }: { post: Post; href: string }) {
       </header>
       {post.thumbnail && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={post.thumbnail} alt="" className="h-40 w-full object-cover" />
+        <img src={post.thumbnail} alt={post.title} className="h-40 w-full object-cover" />
       )}
       <div className="flex-1 p-4">
         <Body post={post} />
@@ -128,7 +128,7 @@ function HeroImage({ post, href }: { post: Post; href: string }) {
       <Link href={href} className="relative block h-52">
         {post.thumbnail ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.thumbnail} alt="" className="h-full w-full object-cover" />
+          <img src={post.thumbnail} alt={post.title} className="h-full w-full object-cover" />
         ) : (
           <div className="h-full w-full bg-gradient-to-br from-(--brand) to-(--brand-dark)" />
         )}
@@ -157,7 +157,7 @@ function SideAccent({ post, href }: { post: Post; href: string }) {
       <div className="min-w-0 flex-1">
         {post.thumbnail && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.thumbnail} alt="" className="h-36 w-full object-cover" />
+          <img src={post.thumbnail} alt={post.title} className="h-36 w-full object-cover" />
         )}
         <div className="space-y-2.5 p-4">
           <span className="inline-block rounded bg-(--brand)/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-(--brand)">

@@ -228,7 +228,7 @@ export function AboutAccreditation({ locale }: { locale: LocaleCode }) {
               {(() => {
                 const inner = c.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={c.logo} alt="" loading="lazy" />
+                  <img src={c.logo} alt={a.names[c.i]} loading="lazy" />
                 ) : (
                   <>
                     {c.badge && ACCR_ICON[c.badge] && (

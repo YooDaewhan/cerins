@@ -56,12 +56,12 @@ function MarketTitle({ row }: { row: NewsListRow }) {
 type View = "grid" | "list";
 
 /** Card image: first picture of the post (thumbnail or first image in the text). */
-function CardImage({ src }: { src: string }) {
+function CardImage({ src, alt }: { src: string; alt: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
-      alt=""
+      alt={alt}
       loading="lazy"
       className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
     />
@@ -269,7 +269,7 @@ export default function NewsListClient({ rows, locale, head }: NewsListClientPro
               <div className="ph">
                 {item.images.length > 0 ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.images[0]} alt="" loading="lazy" />
+                  <img src={item.images[0]} alt={item.title} loading="lazy" />
                 ) : null}
               </div>
               <div className="bd">
@@ -292,7 +292,7 @@ export default function NewsListClient({ rows, locale, head }: NewsListClientPro
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-[#4C4C3C]">
                 {item.images.length > 0 ? (
-                  <CardImage src={item.images[0]} />
+                  <CardImage src={item.images[0]} alt={item.title} />
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -317,7 +317,7 @@ export default function NewsListClient({ rows, locale, head }: NewsListClientPro
             <Link key={item.id} href={localized(`/news/${item.slug}`, locale)} className="nl2-card group">
               <div className="nl2-ph">
                 {item.images.length > 0 ? (
-                  <CardImage src={item.images[0]} />
+                  <CardImage src={item.images[0]} alt={item.title} />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

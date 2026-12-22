@@ -41,7 +41,7 @@ export default function NewsRoom({ posts, locale }: NewsRoomProps) {
           aria-hidden={dup || undefined}
           tabIndex={dup ? -1 : undefined}
         >
-          {img && <img src={img} alt="" loading="lazy" />}
+          {img && <img src={img} alt={dup ? "" : item.title} loading="lazy" />}
           <div className="nt-ov">
             {mk && <span className={`nt-mk${item.market === "global" ? " g" : ""}`}>{mk}</span>}
             <b>{mk ? stripMarketPrefix(item.title, mk) : item.title}</b>
