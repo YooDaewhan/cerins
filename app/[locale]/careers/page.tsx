@@ -17,9 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
   const t = libraryText(locale as LocaleCode);
   const locales = await getEnabledLocales();
+  const jobs = await Promise.all(locales.map(async (l) => ({ c: l.code, n: (await getPosts("jobs", l.code).catch(() => [])).length })));
+  const withContent = jobs.filter(({ c, n }) => n > 0 || COLLAB_TEXT[c]).map(({ c }) => c);
   return {
     title: `${t.careers} | CERINS`,
-    alternates: { languages: Object.fromEntries(locales.map((l) => [l.code, buildLocalizedPath(l.code, "/careers")])) },
+    // 0207: hreflang chỉ cho ngôn ngữ có nội dung (khung cộng tác viên hoặc tin tuyển dụng), giống sitemap
+    alternates: { languages: Object.fromEntries(withContent.map((c) => [c, buildLocalizedPath(c, "/careers")])) },
   };
 }
 

@@ -6,6 +6,8 @@ import LoginForm from "./LoginForm";
 
 export const metadata: Metadata = {
   title: "로그인 - CERINS",
+  // 0207: trang đăng nhập/đăng ký không đưa vào kết quả tìm kiếm
+  robots: { index: false, follow: true },
 };
 
 interface Props {

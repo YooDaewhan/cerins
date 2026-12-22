@@ -7,6 +7,8 @@ import SignupForm from "./SignupForm";
 
 export const metadata: Metadata = {
   title: "회원가입 - CERINS",
+  // 0207: trang đăng nhập/đăng ký không đưa vào kết quả tìm kiếm
+  robots: { index: false, follow: true },
 };
 
 interface Props {

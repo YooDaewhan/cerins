@@ -8,6 +8,7 @@ import {
 } from "@/src/lib/mockRepository";
 import { buildLocalizedPath } from "@/src/lib/i18n";
 import { SITE_URL } from "@/src/lib/site";
+import { COLLAB_TEXT } from "@/src/lib/libraryText";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [locales, pages] = await Promise.all([getEnabledLocales(), listPublishedPages()]);
@@ -52,5 +53,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  return [...pageEntries, ...postEntries];
+  // 0207: Thư Viện (7 ngôn ngữ đều có video + tài liệu) và Tuyển Dụng (chỉ ngôn ngữ có khung cộng tác viên hoặc tin tuyển dụng)
+  const jobsByLocale = await Promise.all(localeCodes.map(async (code) => ({ code, n: (await getPosts("jobs", code).catch(() => [])).length })));
+  const careerCodes = jobsByLocale.filter(({ code, n }) => n > 0 || COLLAB_TEXT[code]).map(({ code }) => code);
+  const fixed = (path: string, codes: typeof localeCodes): MetadataRoute.Sitemap =>
+    codes.map((code) => ({
+      url: SITE_URL + buildLocalizedPath(code, path),
+      alternates: { languages: Object.fromEntries(codes.map((alt) => [alt, SITE_URL + buildLocalizedPath(alt, path)])) },
+    }));
+
+  return [...pageEntries, ...fixed("/library", localeCodes), ...fixed("/careers", careerCodes), ...postEntries];
 }
