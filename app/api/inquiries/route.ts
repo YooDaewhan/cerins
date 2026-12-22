@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPool } from "@/src/lib/db";
+import { getCurrentUser } from "@/src/lib/auth";
 import { sendMail, type MailAttachment } from "@/src/lib/mail";
 import { getStorageRoot, resolveStoredPath } from "@/src/lib/requestStorage";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -102,6 +103,8 @@ export async function POST(req: Request) {
   }
 
   const name = clip(body.name, 190);
+  // 0212: ô "name" nay là họ tên; khách đã đăng nhập thì ghi thêm ID tài khoản vào email báo
+  const loginId = (await getCurrentUser().catch(() => null))?.login_id ?? null;
   const email = clip(body.email, 190);
   const service = clip(body.service, 120);
   const market = clip(body.market, 120);
@@ -162,7 +165,8 @@ export async function POST(req: Request) {
         replyTo: email,
         text: [
           `분류: ${category}`,
-          `아이디: ${name}`,
+          `성명: ${name}`,
+          `아이디: ${loginId ?? "-"}`,
           `회사: ${company ?? "-"}`,
           `직위: ${department ?? "-"}`,
           `이메일: ${email}`,
