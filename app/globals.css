@@ -845,6 +845,8 @@ html:not(:has(.chat-float)) .cl-float { right: 20px; }
 .cl-dark h2 { color: #fff; }
 .cl-svc h2 { text-align: center; font-size: 40px; font-weight: 800; margin-bottom: 48px; }
 .cl-svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; text-align: center; }
+/* 0221: khung chỉ còn 1 thẻ (trang Châu Âu sau 0219) → đặt giữa */
+.cl-svc-grid > :only-child { grid-column: 1 / -1; max-width: 420px; margin: 0 auto; }
 .cl-svc-grid b { display: block; font-size: 18px; margin: 14px 0 6px; color: #fff; }
 .cl-svc-grid p { color: #c9d1e0; font-size: 14.5px; line-height: 1.6; }
 .cl-svc-grid a.cl-more { display: inline-block; margin-top: 10px; color: #f3c969; font-size: 14px; font-weight: 600; }

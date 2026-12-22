@@ -12,6 +12,11 @@ interface Props {
 
 export const dynamic = "force-dynamic";
 
+const CAREERS_DESC: Record<string, string> = {
+  vi: "Cơ hội việc làm và cộng tác tại CERINS Việt Nam trong lĩnh vực giám định và chứng nhận sản phẩm.",
+  en: "Careers at CERINS: job openings and freelance cooperation in inspection and product certification.",
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
@@ -21,6 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const withContent = jobs.filter(({ c, n }) => n > 0 || COLLAB_TEXT[c]).map(({ c }) => c);
   return {
     title: `${t.careers} | CERINS`,
+    // 0221 (Brian duyệt 22/12): mô tả riêng VI/EN; ngôn ngữ khác dùng mô tả mặc định
+    ...(CAREERS_DESC[locale] ? { description: CAREERS_DESC[locale] } : {}),
     // 0207: hreflang chỉ cho ngôn ngữ có nội dung (khung cộng tác viên hoặc tin tuyển dụng), giống sitemap
     alternates: { languages: Object.fromEntries(withContent.map((c) => [c, buildLocalizedPath(c, "/careers")])) },
   };

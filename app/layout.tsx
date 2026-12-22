@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   openGraph: { siteName: "CERINS", type: "website", images: "/cerins_logo.png" },
   title: "CERINS — Global Certification & Inspection Partner",
   description:
-    "CERINS provides professional certification, inspection, documentation, project management and customs brokerage services for companies entering global markets.",
+    // 0221 (Brian duyệt 22/12): bỏ "customs brokerage" (dịch vụ thông quan đã bỏ từ 0162)
+    "CERINS provides certification, inspection, testing and training services for companies exporting to the Eurasian Economic Union, Central Asia and other markets, with 7 offices in 7 countries.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
