@@ -4109,3 +4109,15 @@ body:has(.cl .vn-cta) .footer-cta { background: #0a1f44; }
   .post-content table.sb-tbl .sb-l { display: block; font-weight: 700; color: #0a1f44; font-size: 13px; }
 }
 .post-content .sb-g li { text-align: left; }
+
+/* 0211: nút chat gộp trên điện thoại (Brian chọn B 22/12) */
+.chat-merge { display: none; }
+.chat-merge-btn { width: 44px; height: 44px; border-radius: 50%; background: #0a1f44; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.chat-merge-item { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #dde0e6; border-radius: 999px; padding: 6px 12px 6px 6px; box-shadow: 0 4px 14px rgba(0,0,0,.15); font-size: 14px; font-weight: 600; color: #0a1f44; }
+.chat-merge-ic { width: 30px; height: 30px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; }
+.chat-merge-ic svg { width: 18px; height: 18px; }
+@media (max-width: 767px) {
+  .chat-float.has-merge { right: 10px; }
+  .chat-float.has-merge .chat-stack { display: none; }
+  .chat-float.has-merge .chat-merge { display: flex; }
+}

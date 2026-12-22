@@ -72,16 +72,54 @@ function ChatButton({ contact }: { contact: ChatContact }) {
   );
 }
 
+// 0211 (Brian chọn B, 22/12): điện thoại (<768px) có từ 2 nút trở lên → gộp thành 1 nút chat tròn navy;
+// bấm mở danh sách Zalo / WhatsApp, bấm × để đóng. Máy tính, máy tính bảng giữ các nút như cũ.
+function MergedChat({ contacts }: { contacts: ChatContact[] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="chat-merge flex flex-col items-end gap-2">
+      {open &&
+        contacts.map((c) => {
+          const href = c.kind === "zalo" ? `https://zalo.me/${c.phone}` : c.kind === "whatsapp" ? `https://wa.me/${c.phone}` : null;
+          if (!href) return null;
+          return (
+            <a key={c.kind} href={href} target="_blank" rel="noopener noreferrer" className="chat-merge-item" onClick={() => setOpen(false)}>
+              <span className="chat-merge-ic" style={{ background: COLOR[c.kind] }}>
+                {c.kind === "zalo" ? <span className="text-[10px] font-bold">Zalo</span> : <Icon kind={c.kind} />}
+              </span>
+              {NAME[c.kind]}
+            </a>
+          );
+        })}
+      <button type="button" className="chat-merge-btn" aria-expanded={open} aria-label={contacts.map((c) => NAME[c.kind]).join(" / ")} onClick={() => setOpen((v) => !v)}>
+        {open ? (
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth={2.4} aria-hidden>
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden>
+            <path d="M4 4h16a2 2 0 012 2v10a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V6a2 2 0 012-2z" />
+          </svg>
+        )}
+      </button>
+    </div>
+  );
+}
+
 export default function ChatFloat({ locale }: { locale: LocaleCode }) {
   const pathname = usePathname() ?? "";
   const contacts = CHAT_CONTACTS[locale] ?? [];
   if (/\/admin(\/|$)/.test(pathname) || contacts.length === 0) return null;
+  const merge = contacts.length > 1 && contacts.every((c) => c.kind !== "wechat");
 
   return (
-    <div className="chat-float fixed bottom-6 right-5 z-[90] flex flex-col items-end gap-3">
-      {contacts.map((c) => (
-        <ChatButton key={c.kind} contact={c} />
-      ))}
+    <div className={`chat-float fixed bottom-6 right-5 z-[90] flex flex-col items-end gap-3${merge ? " has-merge" : ""}`}>
+      <div className="chat-stack flex flex-col items-end gap-3">
+        {contacts.map((c) => (
+          <ChatButton key={c.kind} contact={c} />
+        ))}
+      </div>
+      {merge && <MergedChat contacts={contacts} />}
     </div>
   );
 }
