@@ -20,6 +20,7 @@ import type { LocaleCode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
 import { marketLabel } from "@/src/lib/markets";
 import { NEWS_UI, kindLabel, parseTopics, fmtNewsDate } from "@/src/lib/knowledge";
+import { brandTitle } from "@/src/lib/seoTitle";
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       languages: Object.fromEntries(langs.map((c) => [c, buildLocalizedPath(c, `/news/${id}`)])),
     },
-    title: `${post.title} — CERINS News`,
+    title: brandTitle(post.title),
     description: post.summary,
     openGraph: {
       siteName: "CERINS",

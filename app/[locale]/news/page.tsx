@@ -12,6 +12,7 @@ import { marketLabel } from "@/src/lib/markets";
 import { isKnowledgeIndustry, isKnowledgeKind, parseTopics } from "@/src/lib/knowledge";
 import { getIndustryMap } from "@/src/lib/postIndustry";
 import { Suspense } from "react";
+import { brandTitle } from "@/src/lib/seoTitle";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await getPageWithTranslation("news", locale as LocaleCode);
   if (!page) return {};
   return {
-    title: page.translation.meta_title,
+    title: brandTitle(page.translation.meta_title, page.translation.title),
     description: page.translation.meta_description,
     alternates: {
       languages: Object.fromEntries(

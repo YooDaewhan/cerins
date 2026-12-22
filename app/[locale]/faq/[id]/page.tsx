@@ -11,6 +11,7 @@ import {
 } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
+import { brandTitle } from "@/src/lib/seoTitle";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPostBySlug("faq", id, locale as LocaleCode);
   if (!post) return {};
   return {
-    title: `${post.title} — CERINS FAQ`,
+    title: brandTitle(post.title),
     description: post.summary,
   };
 }

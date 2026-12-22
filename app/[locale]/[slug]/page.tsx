@@ -15,6 +15,7 @@ import { isLanding, prepareLanding, splitCertLead } from "@/src/lib/certLead";
 import { landingText, siteText } from "@/src/lib/siteText";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
+import { brandTitle } from "@/src/lib/seoTitle";
 
 // 템플릿 'simple' 전용 최상위 페이지: /{slug} (예: /consulting).
 // 정적 세그먼트(/about, /news …)가 우선이므로 기존 라우트와 충돌하지 않는다.
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await getPageWithTranslation(slug, locale as LocaleCode);
   if (!page || page.page.template !== "simple") return {};
   return {
-    title: page.translation.meta_title,
+    title: brandTitle(page.translation.meta_title, page.translation.title),
     description: page.translation.meta_description,
     alternates: {
       languages: Object.fromEntries(

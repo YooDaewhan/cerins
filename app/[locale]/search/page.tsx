@@ -18,7 +18,7 @@ interface Props {
 }
 
 export const metadata: Metadata = {
-  title: "Search",
+  title: "Search | CERINS",
   robots: { index: false },
 };
 

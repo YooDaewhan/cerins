@@ -10,6 +10,7 @@ import { isLocale } from "@/src/lib/i18n";
 import PageHero from "@/components/PageHero";
 import FaqListClient, { type FaqListRow } from "./FaqListClient";
 import type { LocaleCode } from "@/src/lib/types";
+import { brandTitle } from "@/src/lib/seoTitle";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await getPageWithTranslation("faq", locale as LocaleCode);
   if (!page) return {};
   return {
-    title: page.translation.meta_title,
+    title: brandTitle(page.translation.meta_title, page.translation.title),
     description: page.translation.meta_description,
     alternates: {
       languages: Object.fromEntries(

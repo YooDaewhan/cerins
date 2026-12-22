@@ -15,6 +15,7 @@ import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { siteText } from "@/src/lib/siteText";
 import { isLanding, prepareLanding } from "@/src/lib/certLead";
+import { brandTitle, titleCountry } from "@/src/lib/seoTitle";
 
 // 0127: trang có banner cao hơn để ảnh rõ hơn (Brian duyệt 08/12/2026 cho trang CE).
 const TALL_HERO_ITEMS = new Set(["cemark"]);
@@ -42,12 +43,12 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, item } = await params;
+  const { locale, country, item } = await params;
   if (!isLocale(locale)) return {};
   const page = await getPageWithTranslation(item, locale as LocaleCode);
   if (!page) return {};
   return {
-    title: page.translation.meta_title,
+    title: brandTitle(page.translation.meta_title, page.translation.title, titleCountry(country, locale as LocaleCode)),
     description: page.translation.meta_description,
     alternates: {
       languages: Object.fromEntries(

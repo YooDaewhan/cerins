@@ -13,6 +13,7 @@ import { isLanding, prepareLanding, splitCertLead } from "@/src/lib/certLead";
 import { landingText, siteText } from "@/src/lib/siteText";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
+import { brandTitle } from "@/src/lib/seoTitle";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await getPageWithTranslation(slug, locale as LocaleCode);
   if (!page) return {};
   return {
-    title: page.translation.meta_title,
+    title: brandTitle(page.translation.meta_title, page.translation.title),
     description: page.translation.meta_description,
     alternates: {
       languages: Object.fromEntries(

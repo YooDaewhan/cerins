@@ -35,6 +35,7 @@ function shortIntro(html: string): string {
 import { mapCountriesForSlug } from "@/components/worldGeo";
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
+import { brandTitle } from "@/src/lib/seoTitle";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const home = await getPageWithTranslation("home", locale as LocaleCode);
   if (!home) return {};
   return {
-    title: home.translation.meta_title,
+    title: brandTitle(home.translation.meta_title, home.translation.title),
     description: home.translation.meta_description,
     alternates: {
       languages: Object.fromEntries(

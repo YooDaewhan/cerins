@@ -10,6 +10,7 @@ import {
 import { isLocale } from "@/src/lib/i18n";
 import type { LocaleCode } from "@/src/lib/types";
 import { megaText, certPageText, COUNTRY_IMAGES, COUNTRY_TAG } from "@/src/lib/megaMenu";
+import { brandTitle } from "@/src/lib/seoTitle";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await getPageWithTranslation("certification", locale as LocaleCode);
   if (!page) return {};
   return {
-    title: page.translation.meta_title,
+    title: brandTitle(page.translation.meta_title, page.translation.title),
     description: page.translation.meta_description,
     alternates: {
       languages: Object.fromEntries(
