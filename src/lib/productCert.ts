@@ -56,7 +56,6 @@ export const PC_CARDS: PcCard[] = [
     name: { text: "ce" }, desc: { svc: "cemark" }, markets: ["europe"],
     links: [
       { svc: "cemark", path: "europe/cemark" },
-      { svc: "eu-technical-file", path: "europe/eu-technical-file" },
     ],
   },
   // 0166 (Brian 18/12): bỏ CCC, BIS – CERINS không làm, không theo đuổi; trang Trung Quốc/Ấn Độ đã ẩn (301 sang Giám Định).

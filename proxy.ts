@@ -35,6 +35,10 @@ const MOVED_PAGES: Record<string, string> = {
   "/certification/indiacerti": "/inspection/mandatory-inspection",
   "/certification/indiacerti/india-bis-isi": "/inspection/mandatory-inspection",
   "/certification/indiacerti/india-bis-crs": "/inspection/mandatory-inspection",
+  // 0214 (Brian 22/12): ẩn 3 trang Châu Âu gần như trống
+  "/certification/europe/eu-technical-file": "/certification/europe",
+  "/certification/europe/eu-notified-body": "/certification/europe",
+  "/certification/europe/eu-ce-training": "/training",
 };
 
 export function proxy(request: NextRequest) {
