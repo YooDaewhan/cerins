@@ -33,10 +33,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
+  // 0206: hreflang cho bài viết = các ngôn ngữ có cùng slug
+  const postLocales = new Map<string, string[]>();
+  for (const { code, posts } of postsByLocale)
+    for (const post of posts) postLocales.set(post.slug, [...(postLocales.get(post.slug) ?? []), code]);
   const postEntries: MetadataRoute.Sitemap = postsByLocale.flatMap(({ code, posts }) =>
     posts.map((post) => ({
       url: SITE_URL + buildLocalizedPath(code, `/news/${post.slug}`),
       lastModified: new Date(post.updated_at),
+      alternates: {
+        languages: Object.fromEntries(
+          (postLocales.get(post.slug) ?? [code]).map((alt) => [
+            alt,
+            SITE_URL + buildLocalizedPath(alt as typeof code, `/news/${post.slug}`),
+          ]),
+        ),
+      },
     })),
   );
 

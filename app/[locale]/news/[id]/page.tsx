@@ -6,7 +6,9 @@ import Link from "next/link";
 import ContactButton from "@/components/ContactButton";
 import {
   buildLocalizedPath,
+  getEnabledLocales,
   getPostBySlug,
+  getPostLocales,
   getPosts,
 } from "@/src/lib/mockRepository";
 import { isLocale } from "@/src/lib/i18n";
@@ -32,7 +34,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const image =
     post.thumbnail ||
     splitNewsMedia(post.content, post.title, post.thumbnail).media.find((m) => m.kind === "img")?.src;
+  // 0206: hreflang chỉ cho ngôn ngữ đã có bản dịch bài này
+  const [have, enabled] = await Promise.all([getPostLocales("news", id), getEnabledLocales()]);
+  const langs = enabled.map((l) => l.code).filter((c) => have.includes(c));
   return {
+    alternates: {
+      languages: Object.fromEntries(langs.map((c) => [c, buildLocalizedPath(c, `/news/${id}`)])),
+    },
     title: `${post.title} — CERINS News`,
     description: post.summary,
     openGraph: {

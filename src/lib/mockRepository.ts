@@ -371,6 +371,15 @@ export async function getPostBySlug(
   return rows.length ? (rows[0] as unknown as Post) : null;
 }
 
+// 0206: các ngôn ngữ đã có bản dịch (đã đăng) của một bài – cho hreflang trang bài viết.
+export async function getPostLocales(boardCode: string, slug: string): Promise<LocaleCode[]> {
+  const [rows] = await getPool().query<RowDataPacket[]>(
+    "SELECT locale FROM posts WHERE board_code = ? AND slug = ? AND is_published = 1",
+    [boardCode, slug],
+  );
+  return rows.map((r) => (r as { locale: LocaleCode }).locale);
+}
+
 export async function getPostAuthor(postId: number): Promise<string> {
   const [rows] = await getPool().query<RowDataPacket[]>(
     "SELECT author FROM posts WHERE id = ?",
