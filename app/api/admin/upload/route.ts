@@ -76,7 +76,8 @@ export async function POST(req: Request) {
   await mkdir(uploadsDir, { recursive: true });
   const filePath = path.join(uploadsDir, safeName);
 
-  const buffer = Buffer.from(await file.arrayBuffer());
+  let buffer: Buffer = Buffer.from(await file.arrayBuffer());
+  if (isImage) buffer = await shrinkImage(buffer, mime);
   await writeFile(filePath, buffer);
 
   const url = `/uploads/${safeName}`;
@@ -85,6 +86,31 @@ export async function POST(req: Request) {
     url,
     kind: isVideo ? "video" : "image",
     mime,
-    size: file.size,
+    size: buffer.length,
   });
+}
+
+// 0204: ảnh tải lên quá lớn (ảnh điện thoại 3000–4000px, 2–11 MB) → thu về rộng tối đa 1920px,
+// nén lại cùng định dạng (giữ đuôi file). Chỉ thay khi bản mới nhỏ hơn; GIF/SVG giữ nguyên; lỗi thì giữ bản gốc.
+const MAX_UPLOAD_WIDTH = 1920;
+
+async function shrinkImage(input: Buffer, mime: string): Promise<Buffer> {
+  if (mime !== "image/jpeg" && mime !== "image/jpg" && mime !== "image/png" && mime !== "image/webp") return input;
+  try {
+    const sharp = (await import("sharp")).default;
+    const meta = await sharp(input).metadata();
+    const tooWide = (meta.width ?? 0) > MAX_UPLOAD_WIDTH;
+    if (!tooWide && input.length < 400 * 1024) return input;
+    let img = sharp(input).rotate();
+    if (tooWide) img = img.resize({ width: MAX_UPLOAD_WIDTH, withoutEnlargement: true });
+    const out =
+      mime === "image/png"
+        ? await img.png({ compressionLevel: 9 }).toBuffer()
+        : mime === "image/webp"
+          ? await img.webp({ quality: 82 }).toBuffer()
+          : await img.jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+    return out.length < input.length ? Buffer.from(out) : input;
+  } catch {
+    return input;
+  }
 }
