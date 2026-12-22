@@ -38,7 +38,7 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 - Thêm dòng ngôn ngữ thiếu: `SET @t := MAX(id)+1` rồi INSERT … WHERE NOT EXISTS, sau đó UPDATE (không dựa vào UPDATE khi dòng chưa có).
 
 ### Triển khai
-1. Làm việc trong worktree `D:\Claude\wt-0202` (thư mục chính `D:\cerins-website` đang chậm hơn origin và còn thay đổi cũ chưa commit của kế hoạch "gỡ tư vấn đợt 1" ngày 16/12 – không dùng, không commit).
+1. Làm việc trong worktree `D:\Claude\wt-0202` hoặc thư mục chính `D:\cerins-website` (đã đồng bộ 22/12; thay đổi cũ "gỡ tư vấn đợt 1" ngày 16/12 cất ở `git stash` "cu-16-12-go-tu-van-dot-1", 2 file SQL ở `D:\Claude\cerins-patches\cu-16-12\` – không dùng nữa). Trước khi làm luôn `git pull --ff-only`.
 2. `git fetch` + `git pull --ff-only` → tag `truoc-XXXX` → commit (chỉ `git add` file của mình; người commit `cerinsvn`; cuối thư `Co-Authored-By`) → `git push origin HEAD:v3` + push tag. **Push xong mới đưa lệnh cho Brian.**
 3. Script `cai-XXXX.sh` / `hoantac-XXXX.sh` (xuống dòng LF) ở `D:\Claude\cerins-patches\`: `git merge --ff-only origin/v3`, chạy migration, `npm run build`, `pm2 restart cerins`. Brian chạy:
    `scp -P 2222 D:\Claude\cerins-patches\<file>.sh cerins@115.178.66.69:~/cerins-patches/; if ($?) { ssh -t -p 2222 cerins@115.178.66.69 "bash -lic 'bash ~/cerins-patches/<file>.sh'" }`
