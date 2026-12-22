@@ -32,6 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// 0218 (Brian 22/12): nút thẻ trang Giới Thiệu theo ngôn ngữ (trước bản nào cũng "Read more")
+const READ_MORE: Record<string, string> = {
+  vi: "Xem Thêm", en: "Read more", ko: "더 보기", ru: "Подробнее", kk: "Толығырақ", zh: "了解更多", ja: "詳しく見る",
+};
+
 export default async function AboutIndexPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -70,7 +75,7 @@ export default async function AboutIndexPage({ params }: Props) {
                 {item.translation.meta_description}
               </p>
               <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-(--brand)">
-                Read more
+                {READ_MORE[code] ?? READ_MORE.en}
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
