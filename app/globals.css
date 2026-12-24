@@ -4210,3 +4210,10 @@ body:has(.cl .vn-cta) .footer-cta { background: #0a1f44; }
   .post-content:has(.rc-chems) .ctb { display: table; table-layout: fixed; width: 100%; overflow: visible; }
   .post-content:has(.rc-chems) .ctb td, .post-content:has(.rc-chems) .ctb th { overflow-wrap: anywhere; hyphens: auto; }
 }
+
+/* 0230: bai EUDR nhieu ngon ngu – ngat tu, bang .ctb vua man hinh dien thoai (ru/kk tu dai). Chi bai co cong cu EUDR */
+.post-content:has(iframe[data-cerins-tool="eudr"]) { hyphens: auto; overflow-wrap: break-word; }
+@media (max-width: 760px) {
+  .post-content:has(iframe[data-cerins-tool="eudr"]) .ctb { display: table; table-layout: fixed; width: 100%; overflow: visible; }
+  .post-content:has(iframe[data-cerins-tool="eudr"]) .ctb td, .post-content:has(iframe[data-cerins-tool="eudr"]) .ctb th { overflow-wrap: anywhere; hyphens: auto; }
+}
