@@ -1,0 +1,7 @@
+-- 0234b: dang bai PFAS My (Brian duyet) + them link sang bai nay trong the Hoa Ky cua bai det-may-xuat-khau-yeu-cau-thi-truong (chi VI, khong sua noi dung khac).
+--   Sao luu: bk_0234b_posts. Hoan tac: -hoantac.sql
+SET NAMES utf8mb4;
+CREATE TABLE IF NOT EXISTS bk_0234b_posts AS SELECT id, content, is_published FROM posts WHERE board_code = 'news' AND locale = 'vi' AND slug IN ('det-may-xuat-khau-yeu-cau-thi-truong', 'pfas-my-6-bang-siet-tu-01-01-2027');
+UPDATE posts SET is_published = 1 WHERE board_code = 'news' AND locale = 'vi' AND slug = 'pfas-my-6-bang-siet-tu-01-01-2027';
+UPDATE posts SET content = REPLACE(content, 'New York cấm PFAS cố ý thêm vào quần áo từ 01/01/2025</span></p>', 'New York cấm PFAS cố ý thêm vào quần áo từ 01/01/2025</span></p><p><i>Xem thêm</i><span><a href="/vi/news/pfas-my-6-bang-siet-tu-01-01-2027" target="_self" rel="noopener noreferrer">PFAS tại Mỹ từ 01/01/2027: 6 bang siết thêm, hàng nào bị ảnh hưởng</a></span></p>') WHERE board_code = 'news' AND locale = 'vi' AND slug = 'det-may-xuat-khau-yeu-cau-thi-truong' AND LOCATE('New York cấm PFAS cố ý thêm vào quần áo từ 01/01/2025</span></p>', content) > 0 AND LOCATE('/news/pfas-my-6-bang-siet-tu-01-01-2027', content) = 0;
+SELECT slug, is_published, LOCATE('/news/pfas-my-6-bang-siet-tu-01-01-2027', content) > 0 AS co_link FROM posts WHERE board_code = 'news' AND locale = 'vi' AND slug IN ('det-may-xuat-khau-yeu-cau-thi-truong', 'pfas-my-6-bang-siet-tu-01-01-2027');

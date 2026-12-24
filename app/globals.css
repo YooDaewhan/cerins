@@ -4224,3 +4224,10 @@ body:has(.cl .vn-cta) .footer-cta { background: #0a1f44; }
   .post-content:has(a[href*="reg_del/2026/2035"]) .ctb { display: table; table-layout: fixed; width: 100%; overflow: visible; }
   .post-content:has(a[href*="reg_del/2026/2035"]) .ctb td, .post-content:has(a[href*="reg_del/2026/2035"]) .ctb th { overflow-wrap: anywhere; hyphens: auto; }
 }
+
+/* 0234: bai PFAS My – bang 3 cot vua man hinh dien thoai, khong cuon ngang. Chi bai co link WAC 173-337 */
+.post-content:has(a[href*="cite=173-337"]) { overflow-wrap: break-word; }
+@media (max-width: 760px) {
+  .post-content:has(a[href*="cite=173-337"]) .ctb { display: table; table-layout: fixed; width: 100%; overflow: visible; }
+  .post-content:has(a[href*="cite=173-337"]) .ctb th, .post-content:has(a[href*="cite=173-337"]) .ctb td { overflow-wrap: anywhere; hyphens: auto; padding-left: 8px; padding-right: 8px; font-size: 13px; }
+}
