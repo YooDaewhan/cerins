@@ -4237,3 +4237,10 @@ header form input[type="search"]:focus-visible { outline: none; }
 
 /* 0236 (Brian 24/12): tieu de "Tin Tuc Moi Nhat" trang chu duoc xuong dong tren dien thoai – ban KK/RU dai lam trang rong hon man hinh */
 @media (max-width: 640px) { .nt-hd h2 { white-space: normal; min-width: 0; line-height: 1.2; } }
+
+/* 0238: bai PSC tre em nhieu ngon ngu – bang .ctb vua man hinh dien thoai. Chi bai co link METI kodomoPSCbedguardstroller */
+.post-content:has(a[href*="kodomoPSCbedguardstroller"]) { overflow-wrap: break-word; }
+@media (max-width: 760px) {
+  .post-content:has(a[href*="kodomoPSCbedguardstroller"]) .ctb { display: table; table-layout: fixed; width: 100%; overflow: visible; }
+  .post-content:has(a[href*="kodomoPSCbedguardstroller"]) .ctb th, .post-content:has(a[href*="kodomoPSCbedguardstroller"]) .ctb td { overflow-wrap: anywhere; hyphens: auto; padding-left: 8px; padding-right: 8px; font-size: 13px; }
+}
