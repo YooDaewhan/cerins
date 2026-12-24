@@ -96,6 +96,7 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 
 | Bản | Nội dung | Trạng thái |
 |---|---|---|
+| 0233–0233c | Bài PSC trẻ em (đồ chơi xuất Nhật dưới 3 tuổi), chỉ VI; thêm thị trường `jp` (Nhật Bản) trong `markets.ts`; ảnh `psc-toys.jpg` (ảnh Brian chụp); link "Xem thêm" ở thẻ Nhật Bản bài `an-toan-do-choi-14-thi-truong` (VI) | Đã cài, đã đăng, kiểm tra 24/12 |
 | 0231–0232 | Bài MCCP (EU 2026/2035, POPs), 7 ngôn ngữ, ảnh `mccp-lumo.jpg` | Đã cài, đã đăng, kiểm tra 24/12 |
 | 0229–0230 | Bài EUDR + công cụ tọa độ `public/tools/eudr/` (VI/EN; 6 bản dịch nhúng `?lang=en`), 7 ngôn ngữ, ảnh `eudr-lumo.jpg`; nút email "Hỏi về EUDR" | Đã cài, đã đăng, kiểm tra 24/12 |
 | 0226–0228 | Bài REACH CMR (EU 2026/2754): kiểu `rc-*` cuối globals.css, 7 ngôn ngữ, ảnh `reach-cmr-lumo.jpg` | Đã cài, đã đăng, kiểm tra 24/12 |
@@ -112,7 +113,8 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 ## 6. Việc còn mở
 
 **Đang làm / sắp làm**
-- [ ] **Đợt 3 – chuyển tên miền www.cerins.net: BÊN HÀN QUỐC LÀM** (Brian 22/12). Không cần đổi DNS, chỉ sửa cấu hình Caddy trên server. Hướng dẫn tiếng Hàn gửi HQ + kế hoạch + kết quả kiểm tra server: trong `D:ai websiteeview-website\` và `D:\Claude\cerins-patches\kiemtra-dot3.txt` (chỉ lưu trên máy, không đưa lên git). Phía mình: bảng 301 web cũ (`dot3-bang-chuyen-huong-301-ban-nhap.tsv`, chờ Brian duyệt) đưa vào `next.config.ts` trước ngày chuyển; sau chuyển kiểm tra 7 ngôn ngữ, og:image, Search Console.
+- [ ] **Đợt 3 – chuyển tên miền www.cerins.net: BÊN HÀN QUỐC LÀM** (Brian 22/12). Không cần đổi DNS, chỉ sửa cấu hình Caddy trên server. Hướng dẫn tiếng Hàn gửi HQ + kế hoạch + kết quả kiểm tra server: trong `D:ai website
+eview-website\` và `D:\Claude\cerins-patches\kiemtra-dot3.txt` (chỉ lưu trên máy, không đưa lên git). Phía mình: bảng 301 web cũ (`dot3-bang-chuyen-huong-301-ban-nhap.tsv`, chờ Brian duyệt) đưa vào `next.config.ts` trước ngày chuyển; sau chuyển kiểm tra 7 ngôn ngữ, og:image, Search Console.
 - [ ] 27/12: kiểm tra khung video Giáng Sinh trang chủ đã tự tắt.
 - [ ] Team Kazakhstan xác nhận số công nhận + phạm vi trên trang TR CU (0222) và trang Công Nhận; gửi hình dấu GOST-K.
 
