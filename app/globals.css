@@ -4234,3 +4234,6 @@ body:has(.cl .vn-cta) .footer-cta { background: #0a1f44; }
 
 /* 0235 (Brian 24/12): o tim kiem tren header – bo vien focus vuong ben trong khung bo tron (khung da doi mau khi focus) */
 header form input[type="search"]:focus-visible { outline: none; }
+
+/* 0236 (Brian 24/12): tieu de "Tin Tuc Moi Nhat" trang chu duoc xuong dong tren dien thoai – ban KK/RU dai lam trang rong hon man hinh */
+@media (max-width: 640px) { .nt-hd h2 { white-space: normal; min-width: 0; line-height: 1.2; } }
