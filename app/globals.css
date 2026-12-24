@@ -4231,3 +4231,6 @@ body:has(.cl .vn-cta) .footer-cta { background: #0a1f44; }
   .post-content:has(a[href*="cite=173-337"]) .ctb { display: table; table-layout: fixed; width: 100%; overflow: visible; }
   .post-content:has(a[href*="cite=173-337"]) .ctb th, .post-content:has(a[href*="cite=173-337"]) .ctb td { overflow-wrap: anywhere; hyphens: auto; padding-left: 8px; padding-right: 8px; font-size: 13px; }
 }
+
+/* 0235 (Brian 24/12): o tim kiem tren header – bo vien focus vuong ben trong khung bo tron (khung da doi mau khi focus) */
+header form input[type="search"]:focus-visible { outline: none; }

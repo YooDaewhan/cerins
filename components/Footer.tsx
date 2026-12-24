@@ -71,6 +71,17 @@ function Column({ title, items }: { title: string; items: LinkItem[] }) {
   );
 }
 
+// 0235 (Brian 24/12): cột dịch vụ ở chân trang đổi tên, menu trên vẫn giữ "Đào Tạo Và Dịch Vụ".
+const FOOTER_SERVICES_TITLE: Record<string, string> = {
+  vi: "Dịch Vụ Của Chúng Tôi",
+  en: "Our Services",
+  ko: "당사 서비스",
+  ru: "Наши услуги",
+  kk: "Біздің қызметтер",
+  zh: "我们的服务",
+  ja: "当社のサービス",
+};
+
 export default function Footer({ menus, locale, currentUser }: FooterProps) {
   const contactHref = localized("/contact", locale);
   const newsHref = localized("/news", locale);
@@ -166,7 +177,7 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
             )}
           </div>
 
-          {services && <Column title={services.label} items={serviceItems} />}
+          {services && <Column title={FOOTER_SERVICES_TITLE[locale] ?? services.label} items={serviceItems} />}
           {support && <Column title={support.label} items={supportItems} />}
 
           <div>
