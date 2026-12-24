@@ -1,0 +1,4 @@
+-- 0231b: dang bai MCCP (Brian duyet 24/12). Hoan tac: -hoantac.sql (tro lai nhap)
+SET NAMES utf8mb4;
+UPDATE posts SET is_published = 1 WHERE board_code = 'news' AND locale = 'vi' AND slug = 'mccp-eu-cam-tu-16-12-2026-cap-cao-su-keo-son';
+SELECT id, locale, is_published, published_at, thumbnail FROM posts WHERE board_code = 'news' AND slug = 'mccp-eu-cam-tu-16-12-2026-cap-cao-su-keo-son';
