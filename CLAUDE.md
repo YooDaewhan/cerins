@@ -96,6 +96,7 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 
 | Bản | Nội dung | Trạng thái |
 |---|---|---|
+| 0237–0238 | Bài PFAS Mỹ và PSC trẻ em thêm 6 ngôn ngữ (en, ko, ru, kk, zh, ja), đã đăng; CSS bảng riêng bài PSC (`:has(a[href*="kodomoPSCbedguardstroller"])`) | Đã cài, kiểm tra 24/12 |
 | 0236 | Trang chủ điện thoại: tiêu đề Tin Tức được xuống dòng (bản KK/RU làm trang rộng hơn màn hình 6–10px) | Đã cài, kiểm tra 24/12 |
 | 0235 | Chân trang: cột dịch vụ đổi thành "Dịch Vụ Của Chúng Tôi" (7 ngôn ngữ, `Footer.tsx`, menu trên giữ nguyên); ô tìm kiếm header bỏ viền focus vuông | Đã cài, kiểm tra 24/12 |
 | 0234–0234e | Bài PFAS Mỹ (6 bang từ 01/01/2027), chỉ VI; thị trường `us` (Mỹ); CSS bảng riêng bài; bỏ 4 nguồn không chính thống + ý New Mexico tạm dừng nhãn (mục còn "Ba chỗ dễ hiểu nhầm"); ảnh `pfas-my-lumo.jpg`; link "Xem thêm" thẻ Hoa Kỳ bài dệt may (VI) | Đã cài, đã đăng, kiểm tra 24/12 |
