@@ -96,6 +96,7 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 
 | Bản | Nội dung | Trạng thái |
 |---|---|---|
+| 0236 | Trang chủ điện thoại: tiêu đề Tin Tức được xuống dòng (bản KK/RU làm trang rộng hơn màn hình 6–10px) | Đã cài, kiểm tra 24/12 |
 | 0235 | Chân trang: cột dịch vụ đổi thành "Dịch Vụ Của Chúng Tôi" (7 ngôn ngữ, `Footer.tsx`, menu trên giữ nguyên); ô tìm kiếm header bỏ viền focus vuông | Đã cài, kiểm tra 24/12 |
 | 0234 | Bài PFAS Mỹ (6 bang từ 01/01/2027) – NHÁP, chỉ VI; thị trường `us`; CSS bảng riêng bài; SQL đăng + link từ bài dệt may sẵn (`…pfas-my-dang.sql`). Chờ Brian: 4 nguồn không chính thống, ảnh đại diện | Nháp đã cài 24/12 |
 | 0233–0233c | Bài PSC trẻ em (đồ chơi xuất Nhật dưới 3 tuổi), chỉ VI; thêm thị trường `jp` (Nhật Bản) trong `markets.ts`; ảnh `psc-toys.jpg` (ảnh Brian chụp); link "Xem thêm" ở thẻ Nhật Bản bài `an-toan-do-choi-14-thi-truong` (VI) | Đã cài, đã đăng, kiểm tra 24/12 |
