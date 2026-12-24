@@ -87,6 +87,8 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 - Chunk CSS đổi tên sau mỗi build → mockup chèn nội dung vào trang thật bằng `cdp.mjs` thay vì lưu HTML tĩnh.
 - Canva hay lỗi/chèn chữ vào ảnh, hết lượt AI → luôn xem ảnh trước khi dùng.
 - EUR-Lex chặn bot: lấy văn bản EU qua publications.europa.eu (CELEX).
+- Bài Brian gửi kèm câu "Cần tư vấn…" → bỏ (Brian chốt 24/12 với REACH, EUDR). Ảnh Lumo hay có chữ → xóa chữ hoặc cắt trước khi dùng.
+- Bảng `.ctb` bản RU/KK dễ tràn ở 390px → CSS riêng cho bài (`:has(...)`, `hyphens:auto`, `table-layout:fixed`).
 
 ---
 
@@ -94,6 +96,8 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 
 | Bản | Nội dung | Trạng thái |
 |---|---|---|
+| 0229–0230 | Bài EUDR + công cụ tọa độ `public/tools/eudr/` (VI/EN; 6 bản dịch nhúng `?lang=en`), 7 ngôn ngữ, ảnh `eudr-lumo.jpg`; nút email "Hỏi về EUDR" | Đã cài, đã đăng, kiểm tra 24/12 |
+| 0226–0228 | Bài REACH CMR (EU 2026/2754): kiểu `rc-*` cuối globals.css, 7 ngôn ngữ, ảnh `reach-cmr-lumo.jpg` | Đã cài, đã đăng, kiểm tra 24/12 |
 | 0222 | Kazakhstan TR CU / TR CU Ex viết lại 7 ngôn ngữ | Đã cài, kiểm tra 22/12 |
 | 0221 | Thẻ Châu Âu đặt giữa; mô tả mặc định web; mô tả /careers | Đã cài, kiểm tra 22/12 |
 | 0220 | Bài CBAM + công cụ tra mã CN (chỉ VI) | Đã cài, đã đăng 22/12 |
