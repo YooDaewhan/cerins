@@ -1,0 +1,7 @@
+-- 0233b: dang bai PSC tre em (Brian duyet) + them link sang bai nay trong the Nhat Ban cua bai an-toan-do-choi-14-thi-truong (chi VI, khong sua noi dung khac).
+--   Sao luu: bk_0233b_posts. Hoan tac: -hoantac.sql
+SET NAMES utf8mb4;
+CREATE TABLE IF NOT EXISTS bk_0233b_posts AS SELECT id, content, is_published FROM posts WHERE board_code = 'news' AND locale = 'vi' AND slug IN ('an-toan-do-choi-14-thi-truong', 'do-choi-xuat-nhat-dau-psc-tre-em-duoi-3-tuoi');
+UPDATE posts SET is_published = 1 WHERE board_code = 'news' AND locale = 'vi' AND slug = 'do-choi-xuat-nhat-dau-psc-tre-em-duoi-3-tuoi';
+UPDATE posts SET content = REPLACE(content, '<p><b>Lưu ý</b><span>Tuổi sử dụng phải ghi bằng tiếng Nhật</span></p></div>', '<p><b>Lưu ý</b><span>Tuổi sử dụng phải ghi bằng tiếng Nhật</span></p><p><b>Xem thêm</b><span><a href="/vi/news/do-choi-xuat-nhat-dau-psc-tre-em-duoi-3-tuoi" target="_self" rel="noopener noreferrer">Đồ chơi xuất Nhật cho trẻ dưới 3 tuổi: dấu PSC trẻ em và việc nhà máy cần làm</a></span></p></div>') WHERE board_code = 'news' AND locale = 'vi' AND slug = 'an-toan-do-choi-14-thi-truong' AND LOCATE('<p><b>Lưu ý</b><span>Tuổi sử dụng phải ghi bằng tiếng Nhật</span></p></div>', content) > 0 AND LOCATE('/news/do-choi-xuat-nhat-dau-psc-tre-em-duoi-3-tuoi', content) = 0;
+SELECT slug, is_published, LOCATE('/news/do-choi-xuat-nhat-dau-psc-tre-em-duoi-3-tuoi', content) > 0 AS co_link FROM posts WHERE board_code = 'news' AND locale = 'vi' AND slug IN ('an-toan-do-choi-14-thi-truong', 'do-choi-xuat-nhat-dau-psc-tre-em-duoi-3-tuoi');
