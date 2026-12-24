@@ -96,6 +96,7 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 
 | Bản | Nội dung | Trạng thái |
 |---|---|---|
+| 0231–0232 | Bài MCCP (EU 2026/2035, POPs), 7 ngôn ngữ, ảnh `mccp-lumo.jpg` | Đã cài, đã đăng, kiểm tra 24/12 |
 | 0229–0230 | Bài EUDR + công cụ tọa độ `public/tools/eudr/` (VI/EN; 6 bản dịch nhúng `?lang=en`), 7 ngôn ngữ, ảnh `eudr-lumo.jpg`; nút email "Hỏi về EUDR" | Đã cài, đã đăng, kiểm tra 24/12 |
 | 0226–0228 | Bài REACH CMR (EU 2026/2754): kiểu `rc-*` cuối globals.css, 7 ngôn ngữ, ảnh `reach-cmr-lumo.jpg` | Đã cài, đã đăng, kiểm tra 24/12 |
 | 0222 | Kazakhstan TR CU / TR CU Ex viết lại 7 ngôn ngữ | Đã cài, kiểm tra 22/12 |
