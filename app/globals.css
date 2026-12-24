@@ -4203,3 +4203,10 @@ body:has(.cl .vn-cta) .footer-cta { background: #0a1f44; }
   .post-content .rc-node::before { left: -30px; top: 4px; }
   .post-content .rc-op { min-width: 70px; }
 }
+
+/* 0228: bai REACH CMR nhieu ngon ngu – ngat tu theo ngon ngu (ru/kk tu dai), bang .ctb vua man hinh dien thoai. Chi bai co .rc-chems */
+.post-content:has(.rc-chems) { hyphens: auto; overflow-wrap: break-word; }
+@media (max-width: 760px) {
+  .post-content:has(.rc-chems) .ctb { display: table; table-layout: fixed; width: 100%; overflow: visible; }
+  .post-content:has(.rc-chems) .ctb td, .post-content:has(.rc-chems) .ctb th { overflow-wrap: anywhere; hyphens: auto; }
+}
