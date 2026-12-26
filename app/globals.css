@@ -1236,6 +1236,8 @@ html:not(:has(.chat-float)) .cl-float { right: 20px; }
 .gd-block ol:not(.steps) > li::before { content: counter(g); position: absolute; left: 0; top: 7px; width: 24px; height: 24px; border-radius: 50%; background: var(--t); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 .gd-block p { margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: #2f3d42; }
 .gd-block h2 + p { margin-top: 0; }
+/* 0241: video quy trinh (PSIC, CEC) dat ngay duoi tieu de muc Quy Trinh */
+.gd-block video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; margin: 0 0 18px; background: #0e2a3a; }
 .gd-block table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 4px; }
 .gd-block th { background: var(--t); color: #fff; text-align: left; padding: 11px 14px; font-weight: 700; }
 .gd-block td { padding: 11px 14px; border-bottom: 1px solid #e3ecee; vertical-align: top; line-height: 1.55; }
