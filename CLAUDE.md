@@ -96,6 +96,8 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 
 | Bản | Nội dung | Trạng thái |
 |---|---|---|
+| 0241 | Video quy trình e-PSIC và CEC (bản EN cho 7 ngôn ngữ) dưới tiêu đề mục 06 Quy Trình của 2 trang Giám Định Bắt Buộc Ấn Độ; 720p, preload none, ảnh bìa | Đã cài, kiểm tra 26/12 |
+| 0240–0240b | Bài TR CU 032 sửa đổi + bài 800 tiêu chuẩn Máy EU: **nháp** (máy EU chỉ đăng khi Brian báo, sau 31/12) | Chờ Brian chạy `cai-0240b.sh` |
 | 0237–0238 | Bài PFAS Mỹ và PSC trẻ em thêm 6 ngôn ngữ (en, ko, ru, kk, zh, ja), đã đăng; CSS bảng riêng bài PSC (`:has(a[href*="kodomoPSCbedguardstroller"])`) | Đã cài, kiểm tra 24/12 |
 | 0236 | Trang chủ điện thoại: tiêu đề Tin Tức được xuống dòng (bản KK/RU làm trang rộng hơn màn hình 6–10px) | Đã cài, kiểm tra 24/12 |
 | 0235 | Chân trang: cột dịch vụ đổi thành "Dịch Vụ Của Chúng Tôi" (7 ngôn ngữ, `Footer.tsx`, menu trên giữ nguyên); ô tìm kiếm header bỏ viền focus vuông | Đã cài, kiểm tra 24/12 |
