@@ -119,6 +119,7 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 ## 6. Việc còn mở
 
 **Đang làm / sắp làm**
+- [ ] **Thứ Hai 28/12: Brian xem lại 2 bài nháp 0240** (TR CU 032 sửa đổi; 800 tiêu chuẩn Máy EU). Chưa chạy `cai-0240b.sh` (gồm cả 0240) → Brian chạy rồi mới mở link xem trước. Còn hỏi: ảnh đại diện, câu mời liên hệ đã bỏ; bài máy EU chỉ đăng khi Brian báo (sau 31/12, đối chiếu lại Công báo); bài đăng mạng xã hội máy EU sửa 56 → 59.
 - [ ] **Đợt 3 – chuyển tên miền www.cerins.net: BÊN HÀN QUỐC LÀM** (Brian 22/12). Không cần đổi DNS, chỉ sửa cấu hình Caddy trên server. Hướng dẫn tiếng Hàn gửi HQ + kế hoạch + kết quả kiểm tra server: trong `D:ai website
 eview-website\` và `D:\Claude\cerins-patches\kiemtra-dot3.txt` (chỉ lưu trên máy, không đưa lên git). Phía mình: bảng 301 web cũ (`dot3-bang-chuyen-huong-301-ban-nhap.tsv`, chờ Brian duyệt) đưa vào `next.config.ts` trước ngày chuyển; sau chuyển kiểm tra 7 ngôn ngữ, og:image, Search Console.
 - [ ] 27/12: kiểm tra khung video Giáng Sinh trang chủ đã tự tắt.
