@@ -1,7 +1,7 @@
 // 뉴스 시장(국가/지역) 태그 — Thị trường của bài tin. 글 단위(모든 언어판 동일).
 import type { LocaleCode } from "@/src/lib/types";
 
-export const NEWS_MARKETS = ["vn", "ru", "kz", "uz", "in", "cn", "kr", "jp", "us", "sa", "eu", "global"] as const;
+export const NEWS_MARKETS = ["vn", "ru", "kz", "uz", "in", "cn", "kr", "jp", "us", "sa", "uk", "id", "eu", "global"] as const;
 export type NewsMarket = (typeof NEWS_MARKETS)[number];
 
 const L: Record<NewsMarket, Record<string, string>> = {
@@ -15,6 +15,8 @@ const L: Record<NewsMarket, Record<string, string>> = {
   jp: { vi: "Nhật Bản", en: "Japan", ko: "일본", ru: "Япония", kk: "Жапония", zh: "日本", ja: "日本" },
   us: { vi: "Mỹ", en: "USA", ko: "미국", ru: "США", kk: "АҚШ", zh: "美国", ja: "米国" },
   sa: { vi: "Ả Rập Xê Út", en: "Saudi Arabia", ko: "사우디아라비아", ru: "Саудовская Аравия", kk: "Сауд Арабиясы", zh: "沙特阿拉伯", ja: "サウジアラビア" },
+  uk: { vi: "Anh", en: "UK", ko: "영국", ru: "Великобритания", kk: "Ұлыбритания", zh: "英国", ja: "英国" },
+  id: { vi: "Indonesia", en: "Indonesia", ko: "인도네시아", ru: "Индонезия", kk: "Индонезия", zh: "印度尼西亚", ja: "インドネシア" },
   eu: { vi: "EU", en: "EU", ko: "EU", ru: "ЕС", kk: "ЕО", zh: "欧盟", ja: "EU" },
   global: { vi: "Quốc tế", en: "Global", ko: "국제", ru: "Международные", kk: "Халықаралық", zh: "国际", ja: "国際" },
 };

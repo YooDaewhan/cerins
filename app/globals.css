@@ -4337,3 +4337,8 @@ header form input[type="search"]:focus-visible { outline: none; }
 .n2-mast .name { color: #13233f; }
 .n2-tags { margin-bottom: 0; }
 [data-mode="dark"] .n2-mast .name { color: #ffffff; }
+
+/* 0246: bai SASO may lanh (A Rap Xe Ut) – bang .ctb vua man hinh dien thoai (so hieu SASO khong ngat dong). Chi bai co link saso-events-367 */
+@media (max-width: 640px) {
+  .post-content:has(a[href*="saso-events-367"]) .ctb td, .post-content:has(a[href*="saso-events-367"]) .ctb th { padding: 10px 7px; hyphens: auto; }
+}
