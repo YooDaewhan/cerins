@@ -96,6 +96,7 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 
 | Bản | Nội dung | Trạng thái |
 |---|---|---|
+| 0244 | Bỏ ghi chú trong Tài Liệu Tham Khảo / Nguồn (chỉ giữ số hiệu + tên văn bản), 7 ngôn ngữ, 199 bài-ngôn ngữ, 554 chỗ (gồm 2 bài nháp 0240); `bk_0244_posts`; công cụ `D:\cerins-web-mockup4-bo-ghi-chu-tltk\` | Đã cài, kiểm tra 28/12 |
 | 0243 | Trang đọc **Kiến Thức kiểu báo** (mẫu News 2): tên mục to Playfair Display, tiêu đề lớn giữa 2 đường kẻ, cột tóm tắt + ảnh lớn, chữ cái đầu to, tiêu đề mục "08 \| TÊN MỤC" số đỏ; CSS `.n2-*` cuối globals.css | Đã cài, kiểm tra 28/12 |
 | 0242–0242a | Trang đọc **Tin Tức kiểu bản tin** (mẫu News 1): dòng đầu = loại tin + thị trường (đỏ, không ngày), tiêu đề Lora giữa 2 đường kẻ, ảnh viền navy, ô mở đầu xanh nhạt có ngoặc kép, nền trắng; CSS `.n1-*`. (Brian lỡ chạy hoantac-0242 → sửa bằng `sua-0242.sh`) | Đã cài, kiểm tra 28/12 |
 | 0241 | Video quy trình e-PSIC và CEC (bản EN cho 7 ngôn ngữ) dưới tiêu đề mục 06 Quy Trình của 2 trang Giám Định Bắt Buộc Ấn Độ; 720p, preload none, ảnh bìa | Đã cài, kiểm tra 26/12 |
@@ -121,7 +122,6 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 ## 6. Việc còn mở
 
 **Đang làm / sắp làm**
-- [ ] **0244: bỏ ghi chú trong Tài Liệu Tham Khảo** (Brian 28/12, vd "(bản BS EN do BSI phát hành)") – 17 bài Kiến Thức, 77 dòng, 7 ngôn ngữ; gửi bảng trước/sau cho Brian duyệt. Hỏi: làm cả Tin Tức không?
 - [ ] **Thứ Hai 28/12: Brian xem lại 2 bài nháp 0240** (TR CU 032 sửa đổi; 800 tiêu chuẩn Máy EU). Chưa chạy `cai-0240b.sh` (gồm cả 0240) → Brian chạy rồi mới mở link xem trước. Còn hỏi: ảnh đại diện, câu mời liên hệ đã bỏ; bài máy EU chỉ đăng khi Brian báo (sau 31/12, đối chiếu lại Công báo); bài đăng mạng xã hội máy EU sửa 56 → 59.
 - [ ] **Đợt 3 – chuyển tên miền www.cerins.net: BÊN HÀN QUỐC LÀM** (Brian 22/12). Không cần đổi DNS, chỉ sửa cấu hình Caddy trên server. Hướng dẫn tiếng Hàn gửi HQ + kế hoạch + kết quả kiểm tra server: trong `D:ai website
 eview-website\` và `D:\Claude\cerins-patches\kiemtra-dot3.txt` (chỉ lưu trên máy, không đưa lên git). Phía mình: bảng 301 web cũ (`dot3-bang-chuyen-huong-301-ban-nhap.tsv`, chờ Brian duyệt) đưa vào `next.config.ts` trước ngày chuyển; sau chuyển kiểm tra 7 ngôn ngữ, og:image, Search Console.
