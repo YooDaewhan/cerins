@@ -4340,7 +4340,7 @@ header form input[type="search"]:focus-visible { outline: none; }
 
 /* 0246: bai SASO may lanh (A Rap Xe Ut) – bang .ctb vua man hinh dien thoai (so hieu SASO khong ngat dong). Chi bai co link saso-events-367 */
 @media (max-width: 640px) {
-  .post-content:has(a[href*="saso-events-367"]) .ctb td, .post-content:has(a[href*="saso-events-367"]) .ctb th { padding: 10px 7px; hyphens: auto; }
+  .post-content:has(a[href*="saso-events-367"]) .ctb td, .post-content:has(a[href*="saso-events-367"]) .ctb th { padding: 10px 7px; hyphens: auto; overflow-wrap: anywhere; }
 }
 
 /* 0246c: 3 bai Anh / Han Quoc / Indonesia nhieu ngon ngu – bang .ctb vua man hinh dien thoai (ru/kk tu dai). So hieu tieu chuan van nowrap. */
