@@ -21,6 +21,10 @@ import { siteText } from "@/src/lib/siteText";
 import { marketLabel } from "@/src/lib/markets";
 import { NEWS_UI, kindLabel, parseTopics, fmtNewsDate } from "@/src/lib/knowledge";
 import { brandTitle } from "@/src/lib/seoTitle";
+import { Lora } from "next/font/google";
+
+// 0242: Tin Tức kiểu bản tin (mẫu News 1) – chữ có chân cho tiêu đề
+const lora = Lora({ subsets: ["latin", "latin-ext", "vietnamese", "cyrillic"], weight: ["500", "600"], variable: "--font-n1", display: "swap" });
 
 export const dynamic = "force-dynamic";
 
@@ -189,7 +193,7 @@ export default async function NewsDetailPage({ params }: Props) {
   );
 
   const relatedSection = related.length > 0 && (
-    <section className="mt-10">
+    <section className={isKnowledge ? "mt-10" : "mt-10 n1-rel"}>
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-bold text-[#13233f]">{isKnowledge ? u.related : u.relatedNews}</h2>
         <Link
@@ -316,8 +320,9 @@ export default async function NewsDetailPage({ params }: Props) {
     );
   }
 
+  // 0242: Tin Tức kiểu bản tin (mẫu News 1, Brian duyệt 28/12) – CSS .n1-* trong globals.css
   return (
-    <div className="bg-white">
+    <div className={`n1-page ${lora.variable}`}>
       {extras}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
         <nav className="flex items-center gap-2 text-xs text-gray-400 mb-6">
@@ -328,54 +333,31 @@ export default async function NewsDetailPage({ params }: Props) {
           <span className="text-gray-600 truncate max-w-xs">{item.title}</span>
         </nav>
 
-        <article className="bg-white border border-[#dde0e6] rounded-2xl overflow-hidden">
-          <div className="border-b border-gray-100 px-8 py-6">
-            <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span
-                className={`text-xs font-semibold px-2.5 py-0.5 rounded ${
-                  item.category === "regulation"
-                    ? "bg-[#E2014C] text-white"
-                    : item.category === "other"
-                      ? "bg-gray-500 text-white"
-                      : isKnowledge
-                        ? "bg-[#f6efdc] text-[#8a6d1f]"
-                        : "bg-[#efeee8] text-[#4C4C3C]"
-                }`}
-              >
-                {catText}
+        <article className="n1-art">
+          <header className="n1-head">
+            <div className="n1-top">
+              <span>
+                {author} · {fmtNewsDate(item.published_at, code)}
               </span>
-              {isKnowledge && kindLabel(item.kind, code) && (
-                <span className="text-xs font-semibold border border-[#8a6d1f] text-[#8a6d1f] px-2.5 py-0.5 rounded">
-                  {kindLabel(item.kind, code)}
-                </span>
-              )}
+              <svg viewBox="0 0 180 14" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="7" x2="72" y2="7" stroke="currentColor" strokeWidth="1.2" />
+                <line x1="108" y1="7" x2="180" y2="7" stroke="currentColor" strokeWidth="1.2" />
+                <path d="M90 1 L97 7 L90 13 L83 7 Z" fill="currentColor" />
+                <circle cx="77" cy="7" r="2" fill="currentColor" />
+                <circle cx="103" cy="7" r="2" fill="currentColor" />
+              </svg>
+              <span>{mkt}</span>
+            </div>
+            <div className="n1-cat">
+              {catText}
               {myTopics.map((x) => (
-                <span key={x} className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">#{x}</span>
+                <span key={x}> · #{x}</span>
               ))}
-              {mkt && (
-                <span className="text-xs font-semibold bg-[#4C4C3C] text-white px-2.5 py-0.5 rounded">{mkt}</span>
-              )}
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-[#13233f] leading-snug mb-4">
-              {item.title}
-            </h1>
-            <div className="flex flex-wrap items-center gap-4 text-sm text-gray-400">
-              <span className="flex items-center gap-1.5">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
-                {author}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                {fmtNewsDate(item.published_at, code)}
-              </span>
-            </div>
-          </div>
+            <h1>{item.title}</h1>
+          </header>
 
-          <div className="px-8 py-8">
+          <div className="n1-main">
             <NewsGallery media={gallery.media} title={item.title} placeholder={catText} />
             {toc.length >= 2 && (
               <nav className="mb-8 border border-gray-200 bg-white px-5 py-4">
@@ -390,7 +372,7 @@ export default async function NewsDetailPage({ params }: Props) {
               </nav>
             )}
             <div
-              lang={code} className={`post-content news-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-700 leading-relaxed text-base`}
+              lang={code} className={`post-content news-body n1-body ${code === "zh" || code === "ja" ? "cjk " : ""}text-gray-700 leading-relaxed text-base`}
               dangerouslySetInnerHTML={{ __html: body }}
             />
           </div>
