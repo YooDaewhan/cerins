@@ -96,11 +96,12 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 
 | Bản | Nội dung | Trạng thái |
 |---|---|---|
+| 0245–0245a | Đăng bài TR CU 032/2013 sửa đổi (QĐ 124), 7 ngôn ngữ (6 bản dịch mới), ngày đăng 28/12; ảnh `tr-cu-032.jpg` (ảnh Brian, đã xóa chữ trên biển). Bài Máy EU: đã dịch 6 ngôn ngữ (`D:\cerins-web-tintuc	r-cu-032-may-eu\dich\may-*.html`), vẫn nháp chờ Công báo 31/12 | Đã cài, kiểm tra 28/12 |
 | 0244 | Bỏ ghi chú trong Tài Liệu Tham Khảo / Nguồn (chỉ giữ số hiệu + tên văn bản), 7 ngôn ngữ, 199 bài-ngôn ngữ, 554 chỗ (gồm 2 bài nháp 0240); `bk_0244_posts`; công cụ `D:\cerins-web-mockup4-bo-ghi-chu-tltk\` | Đã cài, kiểm tra 28/12 |
 | 0243–0243a | Trang đọc **Kiến Thức kiểu báo** (mẫu News 2): tên mục to Playfair Display, tiêu đề lớn giữa 2 đường kẻ, cột tóm tắt + ảnh lớn, chữ cái đầu to, tiêu đề mục "08 \| TÊN MỤC" số đỏ; 0243a: đầu trang mẫu B (loại bài + tác giả đỏ, tên mục navy), bỏ dòng tác giả dưới hashtag; CSS `.n2-*` cuối globals.css | Đã cài, kiểm tra 28/12 |
 | 0242–0242a | Trang đọc **Tin Tức kiểu bản tin** (mẫu News 1): dòng đầu = loại tin + thị trường (đỏ, không ngày), tiêu đề Lora giữa 2 đường kẻ, ảnh viền navy, ô mở đầu xanh nhạt có ngoặc kép, nền trắng; CSS `.n1-*`. (Brian lỡ chạy hoantac-0242 → sửa bằng `sua-0242.sh`) | Đã cài, kiểm tra 28/12 |
 | 0241 | Video quy trình e-PSIC và CEC (bản EN cho 7 ngôn ngữ) dưới tiêu đề mục 06 Quy Trình của 2 trang Giám Định Bắt Buộc Ấn Độ; 720p, preload none, ảnh bìa | Đã cài, kiểm tra 26/12 |
-| 0240–0240b | Bài TR CU 032 sửa đổi + bài 800 tiêu chuẩn Máy EU: **nháp** (máy EU chỉ đăng khi Brian báo, sau 31/12) | Chờ Brian chạy `cai-0240b.sh` |
+| 0240–0240b | Bài TR CU 032 sửa đổi + bài 800 tiêu chuẩn Máy EU: nháp (TR CU 032 đăng ở 0245; máy EU chỉ đăng khi Brian báo, sau 31/12) | Đã cài |
 | 0237–0238 | Bài PFAS Mỹ và PSC trẻ em thêm 6 ngôn ngữ (en, ko, ru, kk, zh, ja), đã đăng; CSS bảng riêng bài PSC (`:has(a[href*="kodomoPSCbedguardstroller"])`) | Đã cài, kiểm tra 24/12 |
 | 0236 | Trang chủ điện thoại: tiêu đề Tin Tức được xuống dòng (bản KK/RU làm trang rộng hơn màn hình 6–10px) | Đã cài, kiểm tra 24/12 |
 | 0235 | Chân trang: cột dịch vụ đổi thành "Dịch Vụ Của Chúng Tôi" (7 ngôn ngữ, `Footer.tsx`, menu trên giữ nguyên); ô tìm kiếm header bỏ viền focus vuông | Đã cài, kiểm tra 24/12 |
