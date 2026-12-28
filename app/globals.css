@@ -4342,3 +4342,9 @@ header form input[type="search"]:focus-visible { outline: none; }
 @media (max-width: 640px) {
   .post-content:has(a[href*="saso-events-367"]) .ctb td, .post-content:has(a[href*="saso-events-367"]) .ctb th { padding: 10px 7px; hyphens: auto; }
 }
+
+/* 0246c: 3 bai Anh / Han Quoc / Indonesia nhieu ngon ngu – bang .ctb vua man hinh dien thoai (ru/kk tu dai). So hieu tieu chuan van nowrap. */
+@media (max-width: 640px) {
+  .post-content:is(:has(a[href*="uksi/2026/867"]), :has(a[href*="kats.go.kr"]), :has(a[href*="permenperin-no-22"])) .ctb td,
+  .post-content:is(:has(a[href*="uksi/2026/867"]), :has(a[href*="kats.go.kr"]), :has(a[href*="permenperin-no-22"])) .ctb th { padding: 10px 7px; hyphens: auto; overflow-wrap: anywhere; }
+}
