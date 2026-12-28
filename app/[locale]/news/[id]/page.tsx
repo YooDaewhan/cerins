@@ -335,24 +335,10 @@ export default async function NewsDetailPage({ params }: Props) {
 
         <article className="n1-art">
           <header className="n1-head">
+            {/* 0242a: Brian 28/12 – dòng đầu chỉ còn loại tin (trái) + thị trường (phải), cùng màu; bỏ tác giả/ngày và hoa văn */}
             <div className="n1-top">
-              <span>
-                {author} · {fmtNewsDate(item.published_at, code)}
-              </span>
-              <svg viewBox="0 0 180 14" preserveAspectRatio="none" aria-hidden="true">
-                <line x1="0" y1="7" x2="72" y2="7" stroke="currentColor" strokeWidth="1.2" />
-                <line x1="108" y1="7" x2="180" y2="7" stroke="currentColor" strokeWidth="1.2" />
-                <path d="M90 1 L97 7 L90 13 L83 7 Z" fill="currentColor" />
-                <circle cx="77" cy="7" r="2" fill="currentColor" />
-                <circle cx="103" cy="7" r="2" fill="currentColor" />
-              </svg>
-              <span>{mkt}</span>
-            </div>
-            <div className="n1-cat">
-              {catText}
-              {myTopics.map((x) => (
-                <span key={x}> · #{x}</span>
-              ))}
+              <span>{catText}</span>
+              {mkt && <span>{mkt}</span>}
             </div>
             <h1>{item.title}</h1>
           </header>
