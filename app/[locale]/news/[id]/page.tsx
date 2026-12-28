@@ -21,9 +21,11 @@ import { siteText } from "@/src/lib/siteText";
 import { marketLabel } from "@/src/lib/markets";
 import { NEWS_UI, kindLabel, parseTopics, fmtNewsDate } from "@/src/lib/knowledge";
 import { brandTitle } from "@/src/lib/seoTitle";
-import { Lora } from "next/font/google";
+import { Lora, Playfair_Display } from "next/font/google";
 
 // 0242: Tin Tức kiểu bản tin (mẫu News 1) – chữ có chân cho tiêu đề
+// 0243: Kiến Thức kiểu báo (mẫu News 2)
+const playfair = Playfair_Display({ subsets: ["latin", "latin-ext", "vietnamese", "cyrillic"], weight: ["600", "700", "800"], variable: "--font-n2", display: "swap" });
 const lora = Lora({ subsets: ["latin", "latin-ext", "vietnamese", "cyrillic"], weight: ["500", "600"], variable: "--font-n1", display: "swap" });
 
 export const dynamic = "force-dynamic";
@@ -265,30 +267,42 @@ export default async function NewsDetailPage({ params }: Props) {
       </li>
     ));
     return (
-      <div className="bg-white">
+      <div className={`bg-white n2-page ${playfair.variable}`}>
         {extras}
-        <header className="kn-hero" style={heroImg ? { backgroundImage: `url("${heroImg}")` } : undefined}>
-          <div>
-            <nav className="kn-crumb">
-              <Link href={buildLocalizedPath(code, "/")}>{u.home}</Link>
-              <span>/</span>
-              <Link href={buildLocalizedPath(code, "/news")}>{u.news}</Link>
-              <span>/</span>
-              <Link href={buildLocalizedPath(code, "/news?cat=knowledge")}>{u.catKnowledge}</Link>
-            </nav>
-            <div className="kn-tags">
-              <span className="k">{u.catKnowledge}</span>
-              {kindLabel(item.kind, code) && <span>{kindLabel(item.kind, code)}</span>}
-              {myTopics.map((x) => (
-                <span key={x}>#{x}</span>
-              ))}
-            </div>
-            <h1>{item.title}</h1>
-            {item.summary && <p className="sum">{item.summary}</p>}
-            <div className="kn-meta">
-              <span><b>{author}</b></span>
+        {/* 0243: Kiến Thức kiểu báo (mẫu News 2, Brian duyệt 28/12) – CSS .n2-* trong globals.css */}
+        <header className="n2-head">
+          <nav className="n2-crumb">
+            <Link href={buildLocalizedPath(code, "/")}>{u.home}</Link>
+            <span>/</span>
+            <Link href={buildLocalizedPath(code, "/news")}>{u.news}</Link>
+            <span>/</span>
+            <Link href={buildLocalizedPath(code, "/news?cat=knowledge")}>{u.catKnowledge}</Link>
+          </nav>
+          <div className="n2-mast">
+            <span className="l">{kindLabel(item.kind, code)}</span>
+            <span className="name">{u.catKnowledge}</span>
+            <span className="r">{author}</span>
+          </div>
+          <h1>{item.title}</h1>
+          <div className="n2-grid">
+            <div className="n2-side">
+              {item.summary && <p className="sum">{item.summary}</p>}
+              {myTopics.length > 0 && (
+                <div className="n2-tags">
+                  {myTopics.map((x) => (
+                    <span key={x}>#{x}</span>
+                  ))}
+                </div>
+              )}
               {/* 0178: Kiến Thức không hiện ngày đăng (Brian 19/12) */}
+              <div className="n2-by">{author}</div>
             </div>
+            {heroImg ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="n2-fig" src={heroImg} alt={item.title} />
+            ) : (
+              <div className="n2-fig" />
+            )}
           </div>
         </header>
         <div className="kn-wrap">
