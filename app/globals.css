@@ -4252,8 +4252,7 @@ header form input[type="search"]:focus-visible { outline: none; }
 .n1-page { --n1: #2d4a66; --n1-bg: #ffffff; --n1-q: #dcebf1; --n1-serif: var(--font-n1), "Noto Serif SC", "Noto Serif JP", "Songti SC", "Yu Mincho", serif; background: var(--n1-bg); }
 .n1-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 3px solid var(--n1); font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .16em; text-transform: uppercase; color: #E2014C; }
 .n1-top span:last-child:not(:first-child) { text-align: right; }
-.n1-head h1 { padding-top: 22px; }
-.n1-head h1 { font-family: var(--n1-serif); font-weight: 600; color: var(--n1); text-align: center; font-size: 34px; line-height: 1.28; max-width: 760px; margin: 0 auto; padding: 6px 0 18px; overflow-wrap: break-word; hyphens: auto; }
+.n1-head h1 { font-family: var(--n1-serif); font-weight: 600; color: var(--n1); text-align: center; font-size: 34px; line-height: 1.28; max-width: 760px; margin: 0 auto; padding: 22px 0 18px; overflow-wrap: break-word; hyphens: auto; }
 .n1-head::after { content: ""; display: block; height: 9px; border-top: 3px solid var(--n1); border-bottom: 3px solid var(--n1); }
 .n1-main { padding-top: 26px; }
 .n1-main .news-gallery .ng-tile, .n1-main .news-gallery > div { border-radius: 0; }
