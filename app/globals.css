@@ -4348,3 +4348,8 @@ header form input[type="search"]:focus-visible { outline: none; }
   .post-content:is(:has(a[href*="uksi/2026/867"]), :has(a[href*="kats.go.kr"]), :has(a[href*="permenperin-no-22"])) .ctb td,
   .post-content:is(:has(a[href*="uksi/2026/867"]), :has(a[href*="kats.go.kr"]), :has(a[href*="permenperin-no-22"])) .ctb th { padding: 10px 7px; hyphens: auto; overflow-wrap: anywhere; }
 }
+
+/* 0248: bai CBAM mau bao cao phat thai – bang .ctb ban RU/KK vua man hinh dien thoai. Chi bai co link cbam-operators-emissions-report-template */
+@media (max-width: 640px) {
+  .post-content:has(a[href*="cbam-operators-emissions-report-template"]) .ctb td, .post-content:has(a[href*="cbam-operators-emissions-report-template"]) .ctb th { padding: 10px 7px; hyphens: auto; overflow-wrap: anywhere; }
+}
