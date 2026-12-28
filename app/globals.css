@@ -4332,3 +4332,8 @@ header form input[type="search"]:focus-visible { outline: none; }
 [data-mode="dark"] .n2-page .kn-toc a, [data-mode="dark"] .n2-page .kn-main .post-content > p:first-child { color: #dfe4ee; }
 /* 0243: Tin Tức – dòng cuối ô mở đầu canh trái trên điện thoại */
 @media (max-width: 640px) { :is(.n1-body > p:first-child, .n1-body > div:only-child > p.lead:first-child) { text-align-last: left; } }
+/* 0243a: đầu trang Kiến Thức mẫu B (Brian 28/12): loại bài + tác giả màu đỏ, tên mục màu navy */
+.n2-mast .l, .n2-mast .r { color: var(--n2-red); }
+.n2-mast .name { color: #13233f; }
+.n2-tags { margin-bottom: 0; }
+[data-mode="dark"] .n2-mast .name { color: #ffffff; }

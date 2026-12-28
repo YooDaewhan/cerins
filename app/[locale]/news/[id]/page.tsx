@@ -294,8 +294,7 @@ export default async function NewsDetailPage({ params }: Props) {
                   ))}
                 </div>
               )}
-              {/* 0178: Kiến Thức không hiện ngày đăng (Brian 19/12) */}
-              <div className="n2-by">{author}</div>
+              {/* 0243a: bỏ dòng tác giả dưới hashtag (Brian 28/12) – tác giả đã có ở đầu trang. 0178: Kiến Thức không hiện ngày đăng */}
             </div>
             {heroImg ? (
               // eslint-disable-next-line @next/next/no-img-element
