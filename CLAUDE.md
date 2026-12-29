@@ -61,6 +61,7 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 10. **Không đụng vào QMS** `qms.cerins-vn.com`.
 11. Brian trao đổi bằng tiếng Việt; báo cáo ngắn gọn: kết quả và việc anh cần làm.
 12. Ảnh: ưu tiên ảnh thật của Brian / ảnh có bản quyền rõ; ảnh đại diện tin không chữ, không quốc huy; ảnh có nhân viên chỉ dùng trong tin tức. Banner Brian tự thiết kế, Claude chỉ cắt + cài.
+13. **Mỗi bài làm xong gửi Brian 1 file HTML tiếng Việt để xem lại** (Brian 29/12): `node D:\Claude\cong-cu\tao-file-xem-lai.mjs <spec.json>` → `D:\cerins-web-mockup\<bản>-<tên>\xem-lai-*.html` (mẫu spec: `D:\cerins-web-tintuc\bai-29-12\xem-lai-spec.json`).
 
 ---
 
