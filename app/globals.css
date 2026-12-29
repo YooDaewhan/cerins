@@ -4372,3 +4372,8 @@ header form input[type="search"]:focus-visible { outline: none; }
   .post-content .steps.tl-ngang .n { grid-row: 1 / span 2; margin: 0; }
   .post-content .steps.tl-ngang b, .post-content .steps.tl-ngang small { text-align: left; }
 }
+
+/* 0249b: 4 bai 29/12 (bao bi PPWR, IEC 62920, IEC 60704-2-7, IEC 60034-14) – bang .ctb vua man hinh dien thoai (RU/KK/EN). Nhan biet bai qua link tham khao rieng. */
+@media (max-width: 640px) {
+  .post-content:has(a[href*="PI_COM%3AC%282026%293702"]) .ctb td, .post-content:has(a[href*="PI_COM%3AC%282026%293702"]) .ctb th, .post-content:has(a[href*="publication/72232"]) .ctb td, .post-content:has(a[href*="publication/72232"]) .ctb th, .post-content:has(a[href*="publication/117739"]) .ctb td, .post-content:has(a[href*="publication/117739"]) .ctb th, .post-content:has(a[href*="publication/117863"]) .ctb td, .post-content:has(a[href*="publication/117863"]) .ctb th { padding: 10px 7px; hyphens: auto; overflow-wrap: anywhere; }
+}
