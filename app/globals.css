@@ -4353,3 +4353,22 @@ header form input[type="search"]:focus-visible { outline: none; }
 @media (max-width: 640px) {
   .post-content:has(a[href*="cbam-operators-emissions-report-template"]) .ctb td, .post-content:has(a[href*="cbam-operators-emissions-report-template"]) .ctb th { padding: 10px 7px; hyphens: auto; overflow-wrap: anywhere; }
 }
+
+/* 0249a: timeline ngang (bai bao bi phan huy sinh hoc, muc "Cac moc can nho"). Dien thoai: doc. */
+.post-content .steps.tl-ngang { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 0; margin: 24px 0 12px; }
+.post-content .steps.tl-ngang::before { content: ""; position: absolute; left: 8%; right: 8%; top: 15px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #0a1f44, #2f6b9a 55%, #E2014C); }
+.post-content .steps.tl-ngang li { border: 0; border-radius: 0; background: transparent; padding: 0 6px; }
+.post-content .steps.tl-ngang li:not(:last-child):after { display: none; }
+.post-content .steps.tl-ngang .n { position: relative; z-index: 1; width: 32px; height: 32px; margin: 0 auto 12px; background: #0a1f44; box-shadow: 0 0 0 5px #fff; font-size: 13px; }
+.post-content .steps.tl-ngang li.hl { border: 0; }
+.post-content .steps.tl-ngang li.hl .n { background: #E2014C; }
+.post-content .steps.tl-ngang b { font-size: 15px; color: #0a1f44; }
+.post-content .steps.tl-ngang li.hl b { color: #E2014C; }
+.post-content .steps.tl-ngang small { font-size: 13px; }
+@media (max-width: 640px) {
+  .post-content .steps.tl-ngang { display: block; margin-left: 4px; }
+  .post-content .steps.tl-ngang::before { left: 15px; right: auto; top: 10px; bottom: 30px; width: 3px; height: auto; background: linear-gradient(180deg, #0a1f44, #2f6b9a 55%, #E2014C); }
+  .post-content .steps.tl-ngang li { display: grid; grid-template-columns: 32px minmax(0,1fr); column-gap: 14px; text-align: left; padding: 0 0 16px; }
+  .post-content .steps.tl-ngang .n { grid-row: 1 / span 2; margin: 0; }
+  .post-content .steps.tl-ngang b, .post-content .steps.tl-ngang small { text-align: left; }
+}
