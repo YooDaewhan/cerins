@@ -4377,3 +4377,8 @@ header form input[type="search"]:focus-visible { outline: none; }
 @media (max-width: 640px) {
   .post-content:has(a[href*="PI_COM%3AC%282026%293702"]) .ctb td, .post-content:has(a[href*="PI_COM%3AC%282026%293702"]) .ctb th, .post-content:has(a[href*="publication/72232"]) .ctb td, .post-content:has(a[href*="publication/72232"]) .ctb th, .post-content:has(a[href*="publication/117739"]) .ctb td, .post-content:has(a[href*="publication/117739"]) .ctb th, .post-content:has(a[href*="publication/117863"]) .ctb td, .post-content:has(a[href*="publication/117863"]) .ctb th { padding: 10px 7px; hyphens: auto; overflow-wrap: anywhere; }
 }
+
+/* 0250b: 2 bai 29/12 (CPSC eFiling, An Do BIS) – bang .ctb vua man hinh dien thoai (RU/KK). Nhan biet bai qua link tham khao rieng. */
+@media (max-width: 640px) {
+  .post-content:has(a[href*="eFiling_Quick_Start_Guide"]) .ctb td, .post-content:has(a[href*="eFiling_Quick_Start_Guide"]) .ctb th, .post-content:has(a[href*="WriteReadData/2026/278411"]) .ctb td, .post-content:has(a[href*="WriteReadData/2026/278411"]) .ctb th { padding: 10px 7px; hyphens: auto; overflow-wrap: anywhere; }
+}
