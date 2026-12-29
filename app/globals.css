@@ -4382,3 +4382,9 @@ header form input[type="search"]:focus-visible { outline: none; }
 @media (max-width: 640px) {
   .post-content:has(a[href*="eFiling_Quick_Start_Guide"]) .ctb td, .post-content:has(a[href*="eFiling_Quick_Start_Guide"]) .ctb th, .post-content:has(a[href*="WriteReadData/2026/278411"]) .ctb td, .post-content:has(a[href*="WriteReadData/2026/278411"]) .ctb th { padding: 10px 7px; hyphens: auto; overflow-wrap: anywhere; }
 }
+
+/* 0251b: bai Kien Thuc nhan det may 29/12 – bang .ctb vua man hinh dien thoai (EN/RU/KK). Nhan biet bai qua link 16 CFR 423 (govinfo). */
+@media (max-width: 640px) {
+  .post-content:has(a[href*="CFR-2026-title16-vol1-part423"]) .ctb { table-layout: fixed; width: 100%; }
+  .post-content:has(a[href*="CFR-2026-title16-vol1-part423"]) .ctb td, .post-content:has(a[href*="CFR-2026-title16-vol1-part423"]) .ctb th { padding: 9px 6px; font-size: 13px; hyphens: auto; overflow-wrap: anywhere; }
+}
