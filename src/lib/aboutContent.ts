@@ -101,7 +101,7 @@ const vi: AboutContent = {
   docsTitle: "Hồ sơ năng lực công ty",
   intro: [
     "Được thành lập năm 2006, CERINS kế thừa nền tảng kinh nghiệm và chuyên môn trong lĩnh vực chứng nhận tại Nga từ năm 1994. Tên gọi CERINS kết hợp hai thuật ngữ <b>CER</b>tification (Chứng nhận) và <b>INS</b>pection (Giám định), là hai lĩnh vực cốt lõi để CERINS đồng hành cùng doanh nghiệp xuất nhập khẩu.",
-    "Khởi đầu từ thị trường Nga và Liên minh Kinh tế Á-Âu (EAEU), CERINS đã mở rộng hoạt động sang Trung Á, châu Âu, Ấn Độ, Trung Quốc và Việt Nam, và tiếp tục phát triển mạng lưới văn phòng, đối tác tại các thị trường mới. Với tổ chức chứng nhận và phòng thử nghiệm được công nhận của riêng mình, cùng mối quan hệ làm việc trực tiếp với các đối tác, CERINS giúp hồ sơ của khách hàng đúng yêu cầu ngay từ đầu, từ chứng nhận, giám định, thử nghiệm, hồ sơ kỹ thuật đến thông quan.",
+    "Khởi đầu từ thị trường Nga và Liên minh Kinh tế Á-Âu (EAEU), CERINS đã mở rộng hoạt động sang Trung Á, châu Âu, Ấn Độ, Trung Quốc và Việt Nam, và tiếp tục phát triển mạng lưới văn phòng, đối tác tại các thị trường mới. Với tổ chức chứng nhận và phòng thử nghiệm được công nhận của riêng mình, cùng mối quan hệ làm việc trực tiếp với các đối tác, CERINS giúp hồ sơ của khách hàng đúng yêu cầu ngay từ đầu, từ chứng nhận, giám định đến thử nghiệm.",
     "Đội ngũ chuyên gia của CERINS theo sát thay đổi quy định tại từng thị trường, tư vấn đúng loại chứng nhận cho từng sản phẩm và đồng hành cùng khách hàng từ khâu chuẩn bị hồ sơ đến khi được cấp phép.",
   ],
   vision: {
@@ -180,7 +180,7 @@ const en: AboutContent = {
   docsTitle: "Company Profile",
   intro: [
     "Founded in 2006, CERINS builds on the certification experience and expertise it has gained in Russia since 1994. The name CERINS combines <b>CER</b>tification and <b>INS</b>pection — the two core fields through which CERINS supports exporters and importers.",
-    "Starting from Russia and the Eurasian Economic Union (EAEU), CERINS has expanded into Central Asia, Europe, India, China and Vietnam, and continues to grow its network of offices and partners in new markets. With its own accredited certification bodies and testing laboratory, and direct working relationships with partners, CERINS makes sure clients' documents meet requirements from the start — from certification, inspection and testing to technical documentation and customs clearance.",
+    "Starting from Russia and the Eurasian Economic Union (EAEU), CERINS has expanded into Central Asia, Europe, India, China and Vietnam, and continues to grow its network of offices and partners in new markets. With its own accredited certification bodies and testing laboratory, and direct working relationships with partners, CERINS makes sure clients' documents meet requirements from the start — from certification and inspection to testing.",
     "Our experts follow regulatory changes in every market, advise on the right certification for each product and support clients from document preparation until approval.",
   ],
   vision: {
@@ -259,7 +259,7 @@ const ko: AboutContent = {
   docsTitle: "회사 소개서",
   intro: [
     "2006년에 설립된 CERINS는 1994년부터 러시아에서 쌓아 온 인증 경험과 전문성을 이어받았습니다. CERINS라는 이름은 <b>CER</b>tification(인증)과 <b>INS</b>pection(검사)을 결합한 것으로, 수출입 기업과 함께하는 두 가지 핵심 분야를 뜻합니다.",
-    "러시아와 유라시아경제연합(EAEU)에서 출발한 CERINS는 중앙아시아, 유럽, 인도, 중국, 베트남으로 사업을 확대했으며, 새로운 시장에서 사무소와 파트너 네트워크를 계속 넓혀 가고 있습니다. 자체 인정 인증기관과 시험소, 그리고 파트너와의 직접적인 협력을 바탕으로 인증·검사·시험부터 기술 문서, 통관까지 고객의 서류가 처음부터 요건에 맞도록 지원합니다.",
+    "러시아와 유라시아경제연합(EAEU)에서 출발한 CERINS는 중앙아시아, 유럽, 인도, 중국, 베트남으로 사업을 확대했으며, 새로운 시장에서 사무소와 파트너 네트워크를 계속 넓혀 가고 있습니다. 자체 인정 인증기관과 시험소, 그리고 파트너와의 직접적인 협력을 바탕으로 인증·검사부터 시험까지 고객의 서류가 처음부터 요건에 맞도록 지원합니다.",
     "CERINS의 전문가들은 각 시장의 규정 변화를 면밀히 파악하고, 제품별로 알맞은 인증을 안내하며, 서류 준비부터 인허가 취득까지 고객과 함께합니다.",
   ],
   vision: {
@@ -338,7 +338,7 @@ const ru: AboutContent = {
   docsTitle: "Презентация компании",
   intro: [
     "Компания CERINS основана в 2006 году и опирается на опыт и компетенции в области сертификации, накопленные в России с 1994 года. Название CERINS объединяет слова <b>CER</b>tification (сертификация) и <b>INS</b>pection (инспекция) — два ключевых направления, в которых CERINS помогает экспортёрам и импортёрам.",
-    "Начав с России и Евразийского экономического союза (ЕАЭС), CERINS расширила деятельность на Центральную Азию, Европу, Индию, Китай и Вьетнам и продолжает развивать сеть офисов и партнёров на новых рынках. Собственные аккредитованные органы по сертификации и испытательная лаборатория, а также прямое взаимодействие с партнёрами позволяют CERINS с самого начала обеспечивать соответствие документов клиентов требованиям — от сертификации, инспекции и испытаний до технической документации и таможенного оформления.",
+    "Начав с России и Евразийского экономического союза (ЕАЭС), CERINS расширила деятельность на Центральную Азию, Европу, Индию, Китай и Вьетнам и продолжает развивать сеть офисов и партнёров на новых рынках. Собственные аккредитованные органы по сертификации и испытательная лаборатория, а также прямое взаимодействие с партнёрами позволяют CERINS с самого начала обеспечивать соответствие документов клиентов требованиям — от сертификации и инспекции до испытаний.",
     "Эксперты CERINS отслеживают изменения требований на каждом рынке, подбирают подходящий вид сертификации для каждой продукции и сопровождают клиентов от подготовки документов до получения разрешений.",
   ],
   vision: {
@@ -417,7 +417,7 @@ const kk: AboutContent = {
   docsTitle: "Компания туралы буклет",
   intro: [
     "2006 жылы құрылған CERINS 1994 жылдан бері Ресейде жинақталған сертификаттау тәжірибесі мен біліктілігін жалғастырады. CERINS атауы <b>CER</b>tification (сертификаттау) және <b>INS</b>pection (инспекция) сөздерінен құралған — бұл CERINS экспорттаушы және импорттаушы кәсіпорындарға қолдау көрсететін екі негізгі сала.",
-    "Ресей мен Еуразиялық экономикалық одақтан (ЕАЭО) бастаған CERINS қызметін Орталық Азияға, Еуропаға, Үндістанға, Қытайға және Вьетнамға кеңейтті және жаңа нарықтарда кеңселер мен серіктестер желісін дамытуды жалғастыруда. Өзінің аккредиттелген сертификаттау органдары мен сынақ зертханасының, сондай-ақ серіктестермен тікелей жұмыстың арқасында CERINS клиенттер құжаттарының талаптарға басынан бастап сәйкес келуін қамтамасыз етеді — сертификаттау, инспекция және сынақтан бастап техникалық құжаттама мен кедендік рәсімдеуге дейін.",
+    "Ресей мен Еуразиялық экономикалық одақтан (ЕАЭО) бастаған CERINS қызметін Орталық Азияға, Еуропаға, Үндістанға, Қытайға және Вьетнамға кеңейтті және жаңа нарықтарда кеңселер мен серіктестер желісін дамытуды жалғастыруда. Өзінің аккредиттелген сертификаттау органдары мен сынақ зертханасының, сондай-ақ серіктестермен тікелей жұмыстың арқасында CERINS клиенттер құжаттарының талаптарға басынан бастап сәйкес келуін қамтамасыз етеді — сертификаттау мен инспекциядан бастап сынаққа дейін.",
     "CERINS сарапшылары әр нарықтағы талаптардың өзгерісін қадағалап, әр өнімге сәйкес сертификаттау түрін ұсынады және клиенттерді құжаттарды дайындаудан бастап рұқсат алғанға дейін сүйемелдейді.",
   ],
   vision: {
@@ -496,7 +496,7 @@ const zh: AboutContent = {
   docsTitle: "公司简介",
   intro: [
     "CERINS成立于2006年，传承了自1994年起在俄罗斯积累的认证经验与专业能力。CERINS由<b>CER</b>tification（认证）和<b>INS</b>pection（检验）组合而成，代表我们服务进出口企业的两大核心领域。",
-    "CERINS从俄罗斯和欧亚经济联盟（EAEU）起步，业务已拓展至中亚、欧洲、印度、中国和越南，并持续在新市场发展办事处与合作伙伴网络。凭借自有的获认可认证机构和测试实验室，以及与合作伙伴的直接合作，CERINS确保客户文件从一开始就符合要求——从认证、检验、测试到技术文件和清关。",
+    "CERINS从俄罗斯和欧亚经济联盟（EAEU）起步，业务已拓展至中亚、欧洲、印度、中国和越南，并持续在新市场发展办事处与合作伙伴网络。凭借自有的获认可认证机构和测试实验室，以及与合作伙伴的直接合作，CERINS确保客户文件从一开始就符合要求——从认证、检验到测试。",
     "CERINS的专家团队密切关注各市场的法规变化，为每种产品推荐合适的认证类型，并从文件准备到获得许可全程陪伴客户。",
   ],
   vision: {
@@ -575,7 +575,7 @@ const ja: AboutContent = {
   docsTitle: "会社案内",
   intro: [
     "2006年に設立されたCERINSは、1994年からロシアで培ってきた認証の経験と専門性を受け継いでいます。CERINSという名称は<b>CER</b>tification（認証）と<b>INS</b>pection（検査）を組み合わせたもので、輸出入企業を支える2つの中核分野を表しています。",
-    "ロシアとユーラシア経済連合（EAEU）から始まったCERINSは、中央アジア、欧州、インド、中国、ベトナムへと事業を拡大し、新たな市場で事務所とパートナーのネットワークを広げ続けています。自社の認定認証機関と試験所、そしてパートナーとの直接の連携により、認証・検査・試験から技術文書、通関まで、お客様の書類が最初から要件を満たすようサポートします。",
+    "ロシアとユーラシア経済連合（EAEU）から始まったCERINSは、中央アジア、欧州、インド、中国、ベトナムへと事業を拡大し、新たな市場で事務所とパートナーのネットワークを広げ続けています。自社の認定認証機関と試験所、そしてパートナーとの直接の連携により、認証・検査から試験まで、お客様の書類が最初から要件を満たすようサポートします。",
     "CERINSの専門家は各市場の規制変更を常に把握し、製品ごとに適切な認証を案内し、書類準備から許可取得までお客様に寄り添います。",
   ],
   vision: {
