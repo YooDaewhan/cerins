@@ -106,7 +106,7 @@ const vi: AboutContent = {
   ],
   vision: {
     visionLabel: "Tầm Nhìn",
-    vision: "Trở thành đối tác tin cậy của doanh nghiệp trong thương mại quốc tế với giải pháp một đầu mối: chứng nhận, giám định, thử nghiệm, hỗ trợ thủ tục hải quan và cấp phép, góp phần giúp giao thương xuyên biên giới an toàn, thuận lợi và hiệu quả.",
+    vision: "Trở thành đối tác tin cậy của doanh nghiệp trong thương mại quốc tế với giải pháp một đầu mối: chứng nhận, giám định, thử nghiệm và hỗ trợ cấp phép, góp phần giúp giao thương xuyên biên giới an toàn, thuận lợi và hiệu quả.",
     missionTitle: "Sứ Mệnh",
     missionLead: "CERINS mang đến dịch vụ chuyên nghiệp, khách quan và đáng tin cậy, giúp doanh nghiệp đáp ứng các yêu cầu về chất lượng, an toàn, kỹ thuật và pháp lý của từng thị trường.",
     mission: [
@@ -185,7 +185,7 @@ const en: AboutContent = {
   ],
   vision: {
     visionLabel: "Vision",
-    vision: "To be a trusted partner for businesses in international trade, offering a one-stop solution — certification, inspection, testing, customs support and permits — that makes cross-border trade safe, smooth and efficient.",
+    vision: "To be a trusted partner for businesses in international trade, offering a one-stop solution — certification, inspection, testing and permit support — that makes cross-border trade safe, smooth and efficient.",
     missionTitle: "Mission",
     missionLead: "CERINS delivers professional, impartial and reliable services that help businesses meet the quality, safety, technical and legal requirements of every market.",
     mission: [
@@ -264,7 +264,7 @@ const ko: AboutContent = {
   ],
   vision: {
     visionLabel: "비전",
-    vision: "인증, 검사, 시험, 통관 지원, 인허가까지 원스톱 솔루션으로 국제 무역에서 기업이 신뢰하는 파트너가 되어, 안전하고 원활하며 효율적인 국경 간 교역에 기여합니다.",
+    vision: "인증, 검사, 시험, 인허가 지원까지 원스톱 솔루션으로 국제 무역에서 기업이 신뢰하는 파트너가 되어, 안전하고 원활하며 효율적인 국경 간 교역에 기여합니다.",
     missionTitle: "미션",
     missionLead: "CERINS는 전문적이고 공정하며 신뢰할 수 있는 서비스로 기업이 각 시장의 품질·안전·기술·법적 요건을 충족하도록 돕습니다.",
     mission: [
@@ -343,7 +343,7 @@ const ru: AboutContent = {
   ],
   vision: {
     visionLabel: "Видение",
-    vision: "Стать надёжным партнёром для бизнеса в международной торговле, предлагая решения в одном окне — сертификация, инспекция, испытания, таможенное сопровождение и разрешительная документация — для безопасной, удобной и эффективной трансграничной торговли.",
+    vision: "Стать надёжным партнёром для бизнеса в международной торговле, предлагая решения в одном окне — сертификация, инспекция, испытания и содействие в получении разрешительной документации — для безопасной, удобной и эффективной трансграничной торговли.",
     missionTitle: "Миссия",
     missionLead: "CERINS предоставляет профессиональные, беспристрастные и надёжные услуги, помогая компаниям соответствовать требованиям каждого рынка к качеству, безопасности, техническим и правовым нормам.",
     mission: [
@@ -422,7 +422,7 @@ const kk: AboutContent = {
   ],
   vision: {
     visionLabel: "Пайым",
-    vision: "Сертификаттау, инспекция, сынақ, кедендік рәсімдеуге көмек және рұқсат беру бойынша бір терезе шешімімен халықаралық саудада кәсіпорындардың сенімді серіктесі болу және шекаралық сауданың қауіпсіз, ыңғайлы әрі тиімді болуына үлес қосу.",
+    vision: "Сертификаттау, инспекция, сынақ және рұқсат алуға көмек бойынша бір терезе шешімімен халықаралық саудада кәсіпорындардың сенімді серіктесі болу және шекаралық сауданың қауіпсіз, ыңғайлы әрі тиімді болуына үлес қосу.",
     missionTitle: "Миссия",
     missionLead: "CERINS кәсіби, бейтарап және сенімді қызметтер көрсетіп, кәсіпорындарға әр нарықтың сапа, қауіпсіздік, техникалық және құқықтық талаптарын орындауға көмектеседі.",
     mission: [
@@ -501,7 +501,7 @@ const zh: AboutContent = {
   ],
   vision: {
     visionLabel: "愿景",
-    vision: "通过认证、检验、测试、清关协助及许可办理的一站式解决方案，成为国际贸易中值得企业信赖的合作伙伴，助力安全、顺畅、高效的跨境贸易。",
+    vision: "通过认证、检验、测试、许可办理协助的一站式解决方案，成为国际贸易中值得企业信赖的合作伙伴，助力安全、顺畅、高效的跨境贸易。",
     missionTitle: "使命",
     missionLead: "CERINS提供专业、公正、可靠的服务，帮助企业满足各市场在质量、安全、技术和法规方面的要求。",
     mission: [
@@ -580,7 +580,7 @@ const ja: AboutContent = {
   ],
   vision: {
     visionLabel: "ビジョン",
-    vision: "認証、検査、試験、通関サポート、許認可までのワンストップソリューションで、国際貿易において企業から信頼されるパートナーとなり、安全・円滑・効率的な越境取引に貢献します。",
+    vision: "認証、検査、試験、許認可サポートまでのワンストップソリューションで、国際貿易において企業から信頼されるパートナーとなり、安全・円滑・効率的な越境取引に貢献します。",
     missionTitle: "ミッション",
     missionLead: "CERINSは、専門的で公正かつ信頼できるサービスを通じて、企業が各市場の品質・安全・技術・法規制の要件を満たせるよう支援します。",
     mission: [
