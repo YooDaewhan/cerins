@@ -7,7 +7,7 @@ export type ToolLocale = "vi" | "en";
 export const TOOL_LOCALES: ToolLocale[] = ["vi", "en"];
 export const isToolLocale = (l: string): l is ToolLocale => l === "vi" || l === "en";
 
-export type ToolIcon = "cbam" | "cost" | "eudr" | "container";
+export type ToolIcon = "cbam" | "cost" | "eudr" | "container" | "furniture";
 export type ToolMarket = "eu" | "global";
 
 type T<V = string> = Record<ToolLocale, V>;
@@ -120,6 +120,38 @@ export const TOOLS: ToolDef[] = [
       en: "Based on Regulation (EU) 2023/1115 and the product list amended by Delegated Regulation (EU) 2026/2102.",
     },
     articles: ["eudr-chong-pha-rung-go-ca-phe-cao-su-30-12-2026"],
+  },
+  {
+    // 0260 (Brian 30/12): đưa lên ngay, không chờ bài en-581-2026-ban-ghe-ngoai-troi (bài chưa cài; link bài tự hiện khi đăng)
+    slug: "en581",
+    file: "/tools/en581/cong-cu-en581.html",
+    height: 1100,
+    icon: "furniture",
+    market: "eu",
+    updated: "2026-12-24",
+    isNew: true,
+    name: { vi: "Tra Phép Thử Bàn Ghế Ngoài Trời EN 581", en: "EN 581 Outdoor Furniture Test Finder" },
+    desc: {
+      vi: "Xem ghế, bàn ngoài trời của bạn phải thử lại những gì theo EN 581-2:2026 và EN 581-3:2026.",
+      en: "See which tests your outdoor chairs and tables need again under EN 581-2:2026 and EN 581-3:2026.",
+    },
+    steps: {
+      vi: [
+        "Chọn sản phẩm (ghế ngồi, ghế vải xếp, ghế nằm, bàn) và nơi sử dụng.",
+        "Nhập kích thước và đánh dấu đặc điểm của sản phẩm, ví dụ tay vịn, mặt kính, chân gấp.",
+        "Xem phép thử mới, thay đổi, giữ nguyên hoặc được bỏ so với bản cũ, rồi chép danh sách.",
+      ],
+      en: [
+        "Choose the product (chair, deckchair, lounger, table) and the intended use.",
+        "Enter the dimensions and tick the product features, e.g. armrests, glass top, folding legs.",
+        "See which tests are new, changed, unchanged or removed against the previous editions, then copy the list.",
+      ],
+    },
+    source: {
+      vi: "So sánh EN 581-2:2026 với EN 581-2:2015+AC:2016 (ghế) và EN 581-3:2026 với EN 581-3:2017 (bàn).",
+      en: "Comparison of EN 581-2:2026 with EN 581-2:2015+AC:2016 (seating) and EN 581-3:2026 with EN 581-3:2017 (tables).",
+    },
+    articles: ["en-581-2026-ban-ghe-ngoai-troi"],
   },
   {
     slug: "container",

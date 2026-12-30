@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>EN 581:2026 – CERINS</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55;color:#23272f;background:transparent}
+.t{background:#f4f6f9;border:1px solid #e1e5ea;border-radius:14px;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+h1{font-size:20px;line-height:1.3;margin:0;color:#0a1f44}
+.lang{display:flex;flex:none;border:1px solid #c3cad4;border-radius:8px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:9px 13px;font-family:inherit;font-weight:600;font-size:13px;color:#4a5260;cursor:pointer}
+.lang button[aria-pressed=true]{background:#0a1f44;color:#fff}
+.c{background:#fff;border:1px solid #e1e5ea;border-radius:12px;padding:16px 18px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 10px;color:#0a1f44}
+label{font-size:14px;display:block;margin-bottom:5px}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid #8b94a3;border-radius:10px;background:#fff;color:#23272f;width:100%}
+textarea{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6;resize:vertical}
+.o{display:flex;flex-wrap:wrap;gap:8px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.h{font-size:14px;color:#4a5260;margin:8px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-weight:600;font-size:15px;padding:10px 16px;min-height:44px;border-radius:10px;border:1px solid #0a1f44;background:#fff;color:#0a1f44;text-decoration:none;cursor:pointer}
+.btn:hover{background:#eef3fc}.btn.p{background:#0a1f44;color:#fff}.btn.s{font-weight:500;font-size:14px;border-color:#c3cad4;color:#23272f}
+.r{border:2px solid #0a1f44;margin-bottom:0}.r h2{font-size:18px;margin-bottom:4px}
+.map{background:#eef6f0;border:1px solid #d5e5da;border-radius:10px;width:100%;display:block}
+.pl{width:100%;text-align:left;border:1px solid #e1e5ea;background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:6px;font:inherit;font-size:15px;color:#23272f;cursor:pointer;display:flex;gap:10px;align-items:center}
+.pl[aria-pressed=true]{border-color:#0a1f44;box-shadow:inset 0 0 0 1px #0a1f44}.pl b{flex:1;min-width:0;overflow-wrap:anywhere}.pl span{font-size:14px;color:#4a5260;white-space:nowrap}
+.d{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ok .d,.d.ok{background:#1f8a5b}.warn .d,.d.warn{background:#a15c00}.err .d,.d.err{background:#c4003b}
+.k{display:flex;gap:10px;padding:6px 0;font-size:15px;align-items:flex-start}.list{max-height:330px;overflow:auto;padding:2px}
+.n{font-size:13px;color:#4a5260;margin:12px 2px 0}.e{color:#c4003b;font-size:14px;margin:8px 0 0}
+:focus-visible{outline:3px solid #6f9be8;outline-offset:2px}
+@media(max-width:480px){.t{padding:12px}.c{padding:14px}h1{font-size:18px}#act .btn{width:100%}}
+
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.seg button{font:inherit;font-size:15px;font-weight:600;padding:9px 14px;min-height:44px;border-radius:10px;border:1px solid #c3cad4;background:#fff;color:#23272f;cursor:pointer}
+.seg button[aria-pressed=true]{background:#0a1f44;border-color:#0a1f44;color:#fff}
+.ck{display:flex;gap:9px;align-items:center;font-size:15px;margin:0;min-height:40px;cursor:pointer}.ck input{width:20px;height:20px;flex:none;accent-color:#0a1f44}
+.row{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:10px 0;border-top:1px solid #e1e5ea;font-size:15px}.row small{display:block;font-size:14px;color:#4a5260}
+.tag{justify-self:start;align-self:start;font-size:13px;font-weight:700;border-radius:7px;padding:3px 8px;white-space:nowrap}
+.new{background:#fde8ee;color:#b00034}.chg{background:#fff1d9;color:#7d4700}.same{background:#e9edf3;color:#3d4656}.drop{background:#e6f5ec;color:#14663f}.rec{background:#e7effc;color:#123f8a}.ban{background:#b00034;color:#fff}
+.lb{font-size:14px;font-weight:600;margin:0 0 6px}
+@media(max-width:480px){.row{grid-template-columns:1fr;gap:5px}}
+</style>
+</head>
+<body>
+<main class="t" id="tool">
+<div class="top"><h1 data-t="title"></h1><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="vi" lang="vi">VI</button><button type="button" data-l="en" lang="en">EN</button></div></div>
+<section class="c"><h2 data-t="q1"></h2><div class="seg" id="ty" role="group"></div>
+<p class="lb" data-t="use"></p><div class="seg" id="us" role="group"></div>
+<div class="g" id="nums"></div><div class="g" id="cks" style="gap:0 14px;margin-top:8px"></div><p class="e" id="er" role="alert"></p></section>
+<section class="c r"><div role="status"><h2 id="rt"></h2><p id="rd" style="margin:0 0 8px"></p></div><div id="ls"></div>
+<div class="o" style="margin-top:14px"><a class="btn p" id="mail" target="_top"></a><button type="button" class="btn" id="cp"></button></div>
+<p class="n" data-t="lim"></p></section>
+</main>
+<script>
+/* So sánh EN 581-2:2026 với 2015+AC:2016 và EN 581-3:2026 với 2017. Mỗi phép thử: [trạng thái, tên VI, tên EN, ghi chú VI, ghi chú EN] */
+var $=function(i){return document.getElementById(i)};
+var L={vi:{title:'Bàn ghế của bạn phải thử lại gì?',q1:'Chọn sản phẩm',use:'Nơi sử dụng',lim:'Danh sách rút gọn để chuẩn bị mẫu và hỏi báo giá. Phòng thử nghiệm quyết định chương trình thử theo toàn văn tiêu chuẩn. Chưa gồm yêu cầu về độ bền thời tiết, hóa chất và đệm rời.',
+mail:'Hỏi CERINS về thử nghiệm',cp:'Chép danh sách',cpd:'Đã chép',cpe:'Trình duyệt không cho chép',num:'Hãy nhập số lớn hơn 0.',
+T:{chair:'Ghế ngồi',deck:'Ghế vải xếp',lounger:'Ghế nằm',table:'Bàn'},U:{camp:'Cắm trại',dom:'Gia đình',con:'Công cộng, khách sạn'},
+N:{h:'Chiều cao mặt ngồi (mm)',th:'Chiều cao mặt bàn (mm)',len:'Chiều dài hoặc đường kính (mm)',wid:'Chiều rộng (mm)'},
+C:{arm:'Có tay vịn',adj:'Lưng ngả nhiều nấc',rock:'Ghế bập bênh hoặc ngả ra sau',fold:'Chân gấp',lift:'Có bánh xe, được nhấc khi có người nằm',round:'Bàn tròn',glass:'Mặt kính',ped:'Một trụ giữa hoặc chân lệch một bên',ext:'Có ngăn kéo hoặc phần kéo ra',anc:'Có mặt bàn phụ',par:'Có lỗ cắm dù',tf:'Bàn gấp',cas:'Có bánh xe'},
+S:{ban:'Không được',new:'Mới',chg:'Thay đổi',same:'Giữ nguyên',drop:'Được bỏ',rec:'Khuyến nghị'},
+r1:function(n,c){return n+' phép thử mới, '+c+' phép thử thay đổi'},r0:'Không có phép thử mới',rb:'Thiết kế này không đạt bản 2026',
+d:'So với bản cũ (ghế 2015, bàn 2017). Báo cáo cũ chưa bao gồm các mục này.',db:'Bàn cắm trại không được có kính. Cần đổi vật liệu mặt bàn trước khi thử.',sub:'Hỏi thử nghiệm EN 581:2026'},
+en:{title:'What does your outdoor furniture need to retest?',q1:'Choose your product',use:'Intended use',lim:'A short list to help you prepare samples and ask for a quote. The laboratory sets the test programme from the full standard. Weather resistance, chemicals and loose cushions are not covered.',
+mail:'Ask CERINS about testing',cp:'Copy the list',cpd:'Copied',cpe:'Your browser blocked copying',num:'Enter a number greater than 0.',
+T:{chair:'Chair',deck:'Deckchair',lounger:'Lounger',table:'Table'},U:{camp:'Camping',dom:'Domestic',con:'Contract, hotels'},
+N:{h:'Seat height (mm)',th:'Table height (mm)',len:'Length or diameter (mm)',wid:'Width (mm)'},
+C:{arm:'With armrests',adj:'Multi-position backrest',rock:'Rocking or tilting chair',fold:'Folding legs',lift:'On wheels, lifted with a person in it',round:'Round table',glass:'Glass top',ped:'Central column or cantilever',ext:'With drawers or pull-out parts',anc:'With an ancillary surface',par:'With a parasol hole',tf:'Folding table',cas:'On castors'},
+S:{ban:'Not allowed',new:'New',chg:'Changed',same:'Unchanged',drop:'Removed',rec:'Advised'},
+r1:function(n,c){return n+' new and '+c+' changed tests'},r0:'No new tests',rb:'This design does not meet the 2026 edition',
+d:'Compared with the previous editions (seating 2015, tables 2017). An old report does not cover these items.',db:'Camping tables may not contain glass. Change the top material before testing.',sub:'EN 581:2026 testing enquiry'}};
+var S={lang:/[?&]lang=en/.test(location.search)?'en':'vi',ty:'chair',us:'dom',n:{h:450,th:740,len:1500,wid:900},c:{}};
+var F={chair:{n:['h'],c:['arm','adj','rock']},deck:{n:[],c:['arm']},lounger:{n:[],c:['arm','adj','fold','lift']},table:{n:['th','len','wid'],c:['round','glass','ped','ext','anc','par','tf','cas']}};
+function tests(){var r=[],c=S.c,u=S.us,camp=u==='camp',h=+S.n.h;
+function a(s,v,e,nv,ne){r.push([s,v,e,nv||'',ne||''])}
+var gen=function(){a('same','An toàn chung theo EN 581-1: cạnh sắc, lỗ ống, kẹp ngón tay','General safety to EN 581-1: edges, tube holes, finger traps')};
+if(S.ty!=='table'){gen();
+ var st=['Có thêm giới hạn lực khi ghế bị lật trong lúc thử','Force limits added for seats that tip during the test'];
+ a(camp?'same':'chg',S.ty==='lounger'?'Tải tĩnh mặt nằm và lưng':'Tải tĩnh mặt ngồi và lưng','Static load on seat and back',camp?'':st[0],camp?'':st[1]);
+ var du=['Lực đẩy lưng giảm nhẹ, số chu kỳ không đổi','Slightly lower backrest force, same number of cycles'];
+ if(S.ty==='lounger'){
+  a('chg','Tải tĩnh bổ sung mặt nằm và gác chân','Additional static load on seat and leg rest','Đặt lực ở vị trí bất lợi nhất, bỏ phần giữ tải 30 phút','Load at the most adverse position; the 30-minute hold is gone');
+  a(camp?'same':'chg','Độ bền mặt nằm và lưng','Seat and back durability',camp?'':du[0],camp?'':du[1]);
+  a('same','Độ bền bổ sung mặt nằm','Additional seat durability');
+  if(c.adj)a('same','Độ bền cơ cấu chỉnh lưng','Backrest mechanism durability');
+  if(c.arm){if(!camp)a('same','Tải tĩnh tay vịn','Armrest static load');a('same','Độ bền tay vịn','Armrest durability')}
+  a('same','Va đập','Impact');
+  if(c.lift)a('same','Nhấc ghế khi có tải','Lifting when loaded');
+  if(c.fold)a('rec','Chân gấp không tự gập khi bị đẩy ngang','Folding legs stay open under a horizontal push','Phụ lục tham khảo, khách mua có thể yêu cầu','Informative annex; buyers may ask for it');
+  a('chg','Ổn định phía trước, hai bên và phía sau','Forward, sideways and rearward stability','Chuyển sang EN 1022:2023, cách đo riêng của bản cũ bị bỏ','Now to EN 1022:2023; the old in-house method is deleted');
+ }else{
+  a('same','Tải tĩnh mép trước mặt ngồi','Seat front edge static load');
+  if(S.ty==='chair'&&!camp&&h>720)a('chg','Tải tĩnh thanh gác chân (nếu có)','Foot rest static load (if fitted)','Quy định thêm lực giữ trên mặt ngồi','Counter-load on the seat now specified');
+  if(S.ty==='chair'&&!camp&&h>700&&h<=720)a('drop','Tải tĩnh thanh gác chân','Foot rest static load','Bản 2026 chỉ áp dụng khi mặt ngồi cao trên 720 mm','The 2026 edition applies it only above 720 mm seat height');
+  if(c.arm&&!camp)a('same','Tải tĩnh tay vịn','Armrest static load');
+  a(camp?'same':'chg','Độ bền mặt ngồi và lưng','Combined seat and back durability',camp?'':du[0],camp?'':du[1]);
+  if(S.ty==='chair'&&c.adj)a('same','Độ bền lưng nhiều nấc','Multi-position backrest durability');
+  if(c.arm)a('same','Độ bền tay vịn','Armrest durability');
+  a('same','Tải tĩnh chân ghế, hướng trước và hướng bên','Leg static load, forward and sideways');
+  if(S.ty==='deck'){
+   a('new','Thanh khóa không bật ra khi kéo lên và đẩy ngang','Locking bar holds under upward and horizontal force','Thử trước và sau phép thử độ bền khóa','Done before and after the lock durability test');
+   a('new','Độ bền cơ cấu khóa','Locking system durability');
+   a('new','Va đập bên','Side impact','Bản đính chính nâng từ 1 lên 10 lần, cần báo phòng thử nghiệm','The correction raises this from 1 to 10 cycles; tell your laboratory');
+   a('new','Tải đứng lên khung lưng','Vertical load on the backrest frame');
+   a('new','Lực cài và tháo thanh khóa bằng tay','Force to engage and release the locking bar by hand')}
+  if(S.ty==='chair'&&h>600)a('new','Va đập mặt ngồi','Seat impact','Bản cũ miễn cho ghế có mặt ngồi cao trên 600 mm, bản 2026 bỏ quy định miễn này','The old edition exempted seats above 600 mm; the exemption is gone');
+  else a('same','Va đập mặt ngồi','Seat impact');
+  if(S.ty==='chair')a('new','Ổn định góc trước','Corner stability');
+  a('chg','Ổn định phía trước và hai bên','Forward and sideways stability','Chuyển sang EN 1022:2023','Now to EN 1022:2023');
+  a('chg','Ổn định phía sau','Rearward stability',S.ty==='deck'||c.rock||c.adj?'Chuyển sang EN 1022:2023, thử cả ở tư thế ngả':'Chuyển sang EN 1022:2023',S.ty==='deck'||c.rock||c.adj?'Now to EN 1022:2023, including the reclined position':'Now to EN 1022:2023')}
+ a('chg','Hướng dẫn sử dụng','Instructions for use','Thêm cách dùng cơ cấu chỉnh và số ghế xếp chồng tối đa, nếu có','Add adjustment steps and the maximum stack, where applicable');
+}else{
+ var th=+S.n.th,l=+S.n.len,w=c.round?l:+S.n.wid,A=(c.round?Math.PI/4*l*l:l*w)/1e6,big=A>0.3,ob=A>0.25,t=big?(th<=950?1:2):3;
+ if(c.glass&&camp)a('ban','Kính trong bàn cắm trại','Glass in a camping table');
+ gen();
+ if(t===2&&camp)a('same','Tải tĩnh mặt bàn chính','Static load on the main surface','Không có mức tải cho loại bàn này','No load is set for this type');
+ else if(t===3&&ob)a('chg','Tải tĩnh mặt bàn chính','Static load on the main surface','Ngưỡng bàn nhỏ tăng lên 0,30 m², bàn này chuyển sang nhóm bàn nhỏ','The small-table limit rises to 0.30 m², so this table now counts as small');
+ else if(t===3&&u==='dom')a('chg','Tải tĩnh mặt bàn chính','Static load on the main surface','Mức tải cho bàn nhỏ gia đình giảm','Lower load for small domestic tables');
+ else a('same','Tải tĩnh mặt bàn chính','Static load on the main surface');
+ if(l>1600){if(th>950)a('drop','Tải tĩnh bổ sung cho bàn dài trên 1,6 m','Additional static load for tables over 1.6 m','Không áp dụng cho bàn cố định cao trên 950 mm','Not applied to fixed tables above 950 mm');else a('same','Tải tĩnh bổ sung cho bàn dài trên 1,6 m','Additional static load for tables over 1.6 m')}
+ if(c.anc)a('same','Tải tĩnh mặt bàn phụ','Static load on the ancillary surface');
+ if(t===3)a('drop','Độ bền ngang','Horizontal durability','Bàn nhỏ không còn phải thử','No longer applied to small tables');
+ else a(camp?'chg':'same','Độ bền ngang','Horizontal durability',camp?'Khối lượng đặt lên bàn cắm trại giảm':'',camp?'Lower load mass for camping tables':'');
+ if(c.ped&&!camp&&t!==3)a('new','Độ bền đứng cho bàn một trụ hoặc chân lệch','Vertical durability for pedestal or cantilever tables');
+ if(!camp){if(c.glass){a('chg','Phân loại kính: kính an toàn hoặc kính khác','Glass class: safety glass or other glass','Kính khác được dùng nếu chịu được va đập ở độ cao rơi lớn hơn','Other glass is accepted if it passes impact from a greater height');a('new','Va đập mặt kính','Impact on the glass top')}else a('new','Va đập mặt bàn','Impact on the table top')}
+ if(th<=950)a('same','Ổn định dưới tải đứng','Stability under vertical load');else a('chg','Ổn định dưới tải đứng','Stability under vertical load','Bàn cao trên 950 mm dùng một nửa mức lực','Tables above 950 mm use half the force');
+ if(c.ext)a('chg','Ổn định khi kéo ngăn ra','Stability with parts pulled out','Mức lực thay đổi','Test force changed');
+ if(c.par)a('same','Ổn định khi cắm dù','Stability with a parasol','Nếu bàn không tự giữ được dù, phải có cảnh báo dùng đế dù','If the table cannot hold a parasol alone, a warning to use a base is required');
+ if(c.tf)a('rec','Độ bền gấp mở','Folding durability','Phụ lục tham khảo, khách mua có thể yêu cầu','Informative annex; buyers may ask for it');
+ if(c.cas)a('rec','Độ bền bàn có bánh xe','Durability of tables on castors','Phụ lục tham khảo, khách mua có thể yêu cầu','Informative annex; buyers may ask for it');
+ a('chg','Hướng dẫn sử dụng','Instructions for use','Thêm tần suất siết lại ốc vít, nếu cần','Add how often to retighten fittings, if needed');}
+return r}
+var ORD={ban:0,new:1,chg:2,rec:3,same:4,drop:5};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function draw(){var t=L[S.lang],bad=F[S.ty].n.some(function(k){return !(S.c.round&&k==='wid')&&!(+S.n[k]>0)});$('er').textContent=bad?t.num:'';
+ if(bad){$('rt').textContent='';$('rd').textContent='';$('ls').innerHTML='';$('mail').parentNode.hidden=true;return}$('mail').parentNode.hidden=false;
+ var i=S.lang==='vi'?1:2,r=tests().map(function(x,k){return [x,k]}).sort(function(a,b){return ORD[a[0][0]]-ORD[b[0][0]]||a[1]-b[1]}).map(function(x){return x[0]});
+ var k=function(s){return r.filter(function(x){return x[0]===s}).length},ban=k('ban');
+ $('rt').textContent=ban?t.rb:(k('new')+k('chg')?t.r1(k('new'),k('chg')):t.r0);$('rd').textContent=ban?t.db:t.d;
+ $('ls').innerHTML=r.map(function(x){return '<div class="row"><span class="tag '+x[0]+'">'+t.S[x[0]]+'</span><div>'+esc(x[i])+(x[i+2]?'<small>'+esc(x[i+2])+'</small>':'')+'</div></div>'}).join('');
+ var f=F[S.ty],txt=[t.T[S.ty]+' – '+t.U[S.us]].concat(f.n.filter(function(q){return !(S.c.round&&q==='wid')}).map(function(q){return t.N[q]+': '+S.n[q]}),f.c.filter(function(q){return S.c[q]}).map(function(q){return t.C[q]}),[''],r.map(function(x){return '['+t.S[x[0]]+'] '+x[i]})).join('\r\n');
+ S.txt='EN 581:2026\r\n'+txt;$('mail').textContent=t.mail;$('mail').href='mailto:inquiry@cerins.net?subject='+encodeURIComponent(t.sub)+'&body='+encodeURIComponent(txt);$('cp').textContent=t.cp}
+function btns(id,o,key){$(id).innerHTML='';Object.keys(o).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=o[k];b.dataset.k=k;b.setAttribute('aria-pressed',S[key]===k);b.onclick=function(){S[key]=k;if(key==='ty')S.c={};build();$(id).querySelector('[data-k='+k+']').focus()};$(id).appendChild(b)})}
+function build(){var t=L[S.lang],f=F[S.ty];document.documentElement.lang=S.lang;document.title=t.title+' – CERINS';
+ document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.dataset.t]});document.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===S.lang)});
+ btns('ty',t.T,'ty');btns('us',t.U,'us');
+ $('nums').innerHTML=f.n.map(function(k){return '<div id="w_'+k+'"'+(k==='wid'&&S.c.round?' hidden':'')+'><label for="n_'+k+'">'+t.N[k]+'</label><input id="n_'+k+'" type="number" min="1" inputmode="numeric" value="'+S.n[k]+'"></div>'}).join('');
+ f.n.forEach(function(k){$('n_'+k).oninput=function(){S.n[k]=this.value;draw()}});
+ $('cks').innerHTML=f.c.map(function(k){return '<label class="ck"><input type="checkbox" id="c_'+k+'"'+(S.c[k]?' checked':'')+'>'+t.C[k]+'</label>'}).join('');
+ f.c.forEach(function(k){$('c_'+k).onchange=function(){S.c[k]=this.checked;if(k==='round')$('w_wid').hidden=this.checked;draw()}});draw()}
+document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){S.lang=b.dataset.l;build()}});
+$('cp').onclick=function(){var b=this,t=L[S.lang],ok=function(){b.textContent=t.cpd},no=function(){var a=document.createElement('textarea');a.value=S.txt;document.body.appendChild(a);a.select();var o=false;try{o=document.execCommand('copy')}catch(e){}a.remove();b.textContent=o?t.cpd:t.cpe};if(navigator.clipboard)navigator.clipboard.writeText(S.txt).then(ok,no);else no()};
+function size(){if(parent!==window)parent.postMessage({type:'cbam-tool-height',height:Math.ceil($('tool').getBoundingClientRect().height)+2},'*')}
+if(window.ResizeObserver)new ResizeObserver(size).observe($('tool'));window.addEventListener('load',size);build();
+</script>
+</body>
+</html>
