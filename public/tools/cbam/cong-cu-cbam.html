@@ -89,9 +89,9 @@ rOut:'Hàng chưa thuộc CBAM',dOut:'EU dự kiến mở rộng thêm 417 dòng
 rEx:'Khách hàng EU có thể được miễn CBAM',dEx:'Ngưỡng 50 tấn tính theo từng năm. Nếu vượt, nghĩa vụ áp dụng cho toàn bộ hàng nhập trong năm đó. Nên hỏi khách xác nhận tổng lượng và vẫn lưu số liệu.',
 rIn:function(n,m){return 'Hàng thuộc CBAM, đã có '+n+'/'+m+' mục số liệu'},rSec:function(n,m){return 'Nhóm hàng thuộc CBAM, đã có '+n+'/'+m+' mục số liệu'},
 dIn:'Việc cần làm tiếp:',dU:'Hãy hỏi khách hàng EU về ngưỡng 50 tấn. Việc cần làm tiếp:',dSec:' Nên nhập mã HS ở bước 1 để kiểm tra chắc chắn.',
-dl:'Tải danh sách việc cần làm',mail:'Gửi CERINS tư vấn',mn:'Nút tư vấn mở ứng dụng email của bạn. Có thể gửi trực tiếp đến '+MAIL+'.',
+dl:'Tải danh sách việc cần làm',mail:'Liên hệ CERINS',mn:'Nút liên hệ mở ứng dụng email của bạn. Có thể gửi trực tiếp đến '+MAIL+'.',
 note:'Danh mục theo Phụ lục I Quy định (EU) 2023/956, bản hợp nhất 20/10/2025; mã được so theo 6 số đầu. Kết quả chỉ để tham khảo. Công cụ không lưu thông tin bạn nhập.',
-subj:'Tư vấn CBAM',hello:'Kính gửi CERINS,\n\nChúng tôi cần tư vấn về CBAM.',f:['Công ty','Người liên hệ, điện thoại','Hàng xuất sang EU','Mã HS','Khách EU nhập trên 50 tấn/năm','Kết quả','Còn thiếu'],doc:'Việc cần làm cho CBAM',file:'viec-can-lam-CBAM.doc',tpl:'Tải mẫu Excel',none:'Không'},
+subj:'Câu hỏi về CBAM',hello:'Kính gửi CERINS,\n\nChúng tôi có câu hỏi về CBAM.',f:['Công ty','Người liên hệ, điện thoại','Hàng xuất sang EU','Mã HS','Khách EU nhập trên 50 tấn/năm','Kết quả','Còn thiếu'],doc:'Việc cần làm cho CBAM',file:'viec-can-lam-CBAM.doc',tpl:'Tải mẫu Excel',none:'Không'},
 en:{
 title:'CBAM quick check',q1:'1. What does your plant sell to the EU?',codeL:'Or enter the HS code (at least 4 digits)',
 q2:'2. Does your EU customer import more than 50 tonnes of CBAM goods a year?',q2h:'Count all iron and steel, aluminium, cement and fertilisers the customer imports from every supplier in a calendar year, not only your goods.',
@@ -114,9 +114,9 @@ rOut:'Not covered by CBAM yet',dOut:'The EU plans to add 417 steel and aluminium
 rEx:'Your EU customer may be exempt',dEx:'The 50-tonne threshold applies per year. If it is exceeded, the obligations cover all goods imported that year. Ask your customer to confirm the total, and keep your data anyway.',
 rIn:function(n,m){return 'Covered by CBAM: '+n+' of '+m+' data items ready'},rSec:function(n,m){return 'Product group covered by CBAM: '+n+' of '+m+' data items ready'},
 dIn:'What to do next:',dU:'Ask your EU customer about the 50-tonne threshold. What to do next:',dSec:' Enter the HS code in step 1 to be certain.',
-dl:'Download the to-do list',mail:'Ask CERINS for advice',mn:'The button opens your email app. You can also write to '+MAIL+'.',
+dl:'Download the to-do list',mail:'Contact CERINS',mn:'The button opens your email app. You can also write to '+MAIL+'.',
 note:'List based on Annex I of Regulation (EU) 2023/956, consolidated version of 20 October 2025; codes are compared on the first 6 digits. For reference only. This tool does not store what you enter.',
-subj:'CBAM advice',hello:'Dear CERINS,\n\nWe would like advice on CBAM.',f:['Company','Contact person, phone','Goods sold to the EU','HS code','EU customer imports over 50 tonnes/year','Result','Still missing'],doc:'CBAM to-do list',file:'CBAM-to-do-list.doc',tpl:'Download the Excel template',none:'None'}};
+subj:'CBAM question',hello:'Dear CERINS,\n\nWe have a question about CBAM.',f:['Company','Contact person, phone','Goods sold to the EU','HS code','EU customer imports over 50 tonnes/year','Result','Still missing'],doc:'CBAM to-do list',file:'CBAM-to-do-list.doc',tpl:'Download the Excel template',none:'None'}};
 var $=function(i){return document.getElementById(i)},S={lang:/^en/i.test(new URLSearchParams(location.search).get('lang')||'')?'en':'vi',sec:'',thr:'',c:[0,0,0,0,0,0,0]};
 function starts(a,b){return a.indexOf(b)===0}
 /* trả về {s:'in'|'out'|'part'|'kao'|'short', k:nhóm} */

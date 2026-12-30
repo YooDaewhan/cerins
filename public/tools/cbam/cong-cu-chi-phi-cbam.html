@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tính chi phí CBAM – CERINS</title>
+<style>
+:root{--n:#0a1f44;--r:#b5123b;--o:#4b4b37;--l:#dfe3ea;--s:#5b6577;--b:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Inter,"Segoe UI",Arial,sans-serif;color:#1d2636;background:#fff}
+.w{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}h1{font-size:27px;line-height:1.25;color:var(--n);margin:0 0 4px}h2{font-size:20px;line-height:1.3;color:var(--n);margin:0 0 4px}
+p{margin:0 0 12px}.s{color:var(--s);font-size:14.5px}
+button{font:inherit;cursor:pointer}.tg{display:inline-flex;border:1px solid var(--l);border-radius:9px;overflow:hidden;flex:none}.tg button{border:0;background:#fff;padding:8px 13px;color:var(--n);min-height:40px}.tg button[aria-pressed=true]{background:var(--n);color:#fff}
+:focus-visible{outline:3px solid #7aa2e8;outline-offset:2px}
+.card{border:1px solid var(--l);border-radius:14px;padding:20px;margin-top:18px}
+.in{background:var(--b);display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}.in label,.f label{display:block;font-size:14.5px;font-weight:600;color:var(--n)}
+select,input[type=text]{width:100%;font:inherit;margin-top:5px;padding:9px 10px;border:1px solid #b9c1cf;border-radius:9px;background:#fff;color:inherit;min-height:44px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 18px}.big div{border-radius:12px;padding:14px 16px;background:var(--b)}.big div.k{background:var(--n);color:#fff}.big b{display:block;font-size:30px;line-height:1.25}.big span{font-size:14.5px}
+.ch{display:flex;align-items:flex-end;gap:8px;height:190px}.ch div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13.5px}.ch i{display:block;width:100%;background:var(--o);border-radius:5px 5px 0 0;margin:3px 0}.ch div:first-child i{background:var(--r)}
+.rw{display:grid;grid-template-columns:128px 1fr 62px;gap:10px;align-items:center;margin:7px 0;font-size:15px}.rw i{display:block;height:20px;border-radius:0 5px 5px 0;background:#aeb7c6}.rw.v{font-weight:700;color:var(--r)}.rw.v i{background:var(--r)}.rw span:last-child{text-align:right}
+.hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+input[type=range]{width:100%;accent-color:var(--r);height:32px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:12px 0}.f output{font-size:22px;font-weight:700;color:var(--r)}
+.msg{border-radius:12px;padding:14px 16px;background:#edf6f1;color:#12543a;margin-top:12px}.msg.bad{background:#fbeef1;color:#8a0f2e}.msg b{font-size:19px}
+details{margin-top:18px;border-top:1px solid var(--l);padding-top:12px}summary{cursor:pointer;font-weight:600;color:var(--n)}li{margin:4px 0}
+@media(max-width:640px){.in,.f,.big{grid-template-columns:1fr}.card{padding:16px}h1{font-size:23px}.ch{gap:4px}.ch div{font-size:11.5px}.rw{grid-template-columns:92px 1fr 54px;font-size:14px}.big b{font-size:26px}}
+</style></head><body><div class="w">
+<div class="top"><div><h1 id="t"></h1><p class="s" id="sub"></p></div><div class="tg" id="lg"><button data-l="vi">VI</button><button data-l="en">EN</button></div></div>
+<div class="card in"><label><span id="l1"></span><select id="p"></select></label><label><span id="l0"></span><select id="og"></select></label><label><span id="l2"></span><input type="text" inputmode="numeric" id="q" value="1,000"></label><label><span id="l3"></span><input type="text" inputmode="decimal" id="pr" value="82.32"></label></div>
+<section class="card"><h2 id="h1"></h2><p class="s" id="d1"></p><div class="big" aria-live="polite"><div class="k"><span id="a1"></span><b id="v1"></b></div><div><span id="a2"></span><b id="v2"></b></div></div><div class="ch" id="ch" role="img"></div><p class="s" id="n1" style="margin:12px 0 0"></p></section>
+<section class="card"><div class="hd"><div><h2 id="h2"></h2><p class="s" id="d2" style="margin:0"></p></div><div class="tg" id="md"><button data-m="c"></button><button data-m="e"></button></div></div><div id="rk"></div><p class="s" id="n2" style="margin:10px 0 0"></p></section>
+<section class="card"><h2 id="h3"></h2><p class="s" id="d3"></p><div class="f"><div><label for="sl" id="l4"></label><output id="so" for="sl"></output><input type="range" id="sl" step="0.01"></div><label id="rl"><span id="l5"></span><select id="rt"></select></label></div><div class="msg" id="ms" aria-live="polite"></div></section>
+<details><summary id="sm"></summary><ul class="s" id="ex"></ul></details>
+</div><script>
+/* CẬP NHẬT GIÁ: sửa 82.32 ở ô nhập id="pr" và ở hai dòng "Giá chứng chỉ quý 3/2026", "Q3 2026 certificate price".
+   Nguồn: phát thải mặc định – Quy định (EU) 2026/1740, Phụ lục I. Mức chuẩn (benchmark) – Quy định (EU) 2025/2620, Phụ lục, cột B. */
+var CO=['VN','CN','IN','ID','JP','KR','MY','TW','TH','TR'];
+var S1={C:1.370,D:0.481,E:0.072},S2={C:1.458,D:0.533,E:0.108},S3={C:1.491,D:0.567,E:0.141},S4={C:1.364,D:0.475,E:0.066},A1={K:1.493,L:0.152},A2={K:1.485,L:0.148},A0={K:1.423,L:0.091};
+/* d: giá trị mặc định theo thứ tự CO; r: công nghệ mặc định; null = lấy bảng "Nước khác" o */
+var ST='CCCC'+'CC'+'CCEC',AL='LKKKLLKLLK';
+var P=[
+['7208','Thép cuộn cán nóng','Hot-rolled steel coil','s',S1,ST,[2.35,3.187,4.28,8.23,2.1,2.118,null,2.31,1.92,2.428],8.23],
+['7209','Thép cuộn cán nguội','Cold-rolled steel coil','s',S2,ST,[2.37,3.205,4.28,8.25,2.143,2.144,null,2.333,2.331,2.51],8.25],
+['7210 49','Tôn mạ kẽm','Zinc-coated steel sheet','s',S3,ST,[2.37,3.205,4.28,8.25,2.13,2.144,null,2.333,2.331,2.51],8.25],
+['7214 20','Thép thanh vằn','Reinforcing bar','s',S4,ST,[2.35,3.169,4.27,8.23,2.1,2.118,null,2.298,1.92,2.31],8.23],
+['7216 33','Thép hình chữ H','Steel H sections','s',S4,ST,[2.35,3.169,4.27,8.23,2.1,2.118,null,2.298,1.92,2.31],8.23],
+['7306 30 77','Ống thép hàn','Welded steel tube','s',S3,ST,[2.37,3.565,4.32,8.25,2.13,2.164,null,2.333,2.079,2.244],8.25],
+['7308 90 98','Kết cấu thép','Steel structures','s',S3,ST,[2.84,6.035,5.93,8.25,2.95,3.864,null,2.423,4.29,5.52],8.25],
+['7318 15 88','Bu lông thép cường độ cao','High-tensile steel bolts','s',S4,ST,[2.75,6.375,5.72,8.23,2.8,3.474,null,2.707,2.408,5.43],8.23],
+['7326 90 98','Sản phẩm thép khác','Other articles of steel','s',S3,ST,[2.37,3.076,4.91,8.25,2.13,2.144,null,2.333,1.98,2.583],8.25],
+['7601 20 40','Nhôm billet hợp kim','Aluminium alloy billets','a',A0,AL,[.36,3,1.87,1.7,.36,.36,1.7,.36,.36,1.7],3.198],
+['7604 21 00','Nhôm định hình rỗng','Hollow aluminium profiles','a',A1,AL,[2.04,4.881,3.444,2.07,1.29,1.5,2.72,.71,1.29,3.741],4.881],
+['7606 12 92','Nhôm tấm','Aluminium sheet','a',A2,AL,[2.48,4.12,4.126,2.51,1.73,1.95,3.289,1.15,1.73,2.714],4.986],
+['7616 99 90','Sản phẩm nhôm khác','Other articles of aluminium','a',A2,AL,[2.48,5.559,4.126,2.51,1.73,1.95,3.289,1.15,1.73,3.06],5.559],
+['3102 10 19','Phân urê','Urea','f',{x:.902},'xxxxxxxxxx',[2.43,2.85,2.22,1.58,1.52,1.54,1.54,1.39,1.54,1.51],4.64],
+['3105 20 10','Phân NPK trên 10% đạm','NPK, over 10% nitrogen','f',{x:.434},'xxxxxxxxxx',[1.27,1.53,1.12,1.04,1,1,1.02,.97,1.01,1.12],1.53],
+['3105 30 00','Phân DAP','DAP','f',{x:.339},'xxxxxxxxxx',[.88,1.04,.81,.58,.54,.55,.56,.54,.56,.55],1.04],
+['2523 29 00','Xi măng Portland xám','Grey Portland cement','c',{x:.666},'xxxxxxxxxx',[null,1.42,1.48,null,.89,.94,.95,.89,null,null],1.49]
+];
+var OR={s:'C',a:'K',f:'x',c:'x'};
+var FA={2026:.975,2027:.95,2028:.9,2029:.775,2030:.515,2031:.39,2032:.265,2033:.14,2034:0};
+var L={vi:{t:'Khách EU trả bao nhiêu tiền CBAM cho hàng của bạn?',sub:'Chọn mặt hàng và số tấn. Kết quả hiện ngay.',l1:'Mặt hàng',l0:'Nước sản xuất',l2:'Số tấn bán sang EU mỗi năm',l3:'Giá chứng chỉ (EUR/tấn CO₂)',
+h1:'1. Chi phí nếu không có số liệu riêng',d1:'Khách EU phải dùng giá trị mặc định mà EU gán cho hàng của {c}.',a1:'Năm 2026, mỗi tấn hàng',a2:'Năm 2026, cả lô hàng',n1:'Chi phí mỗi tấn hàng (EUR), giữ nguyên giá chứng chỉ. Chi phí tăng vì EU bỏ dần phần được trừ. Với hàng không phải phân bón, EU còn nâng mức cộng thêm.',
+h2:'2. {c} so với nước khác',d2:'Theo giá trị mặc định, năm 2026.',m:['Chi phí','Phát thải'],nc:'EUR mỗi tấn hàng, đã gồm mức cộng thêm.',ne:'Tấn CO₂ mỗi tấn hàng, chưa gồm mức cộng thêm.',star:' * EU chưa có số riêng cho nước này, dùng bảng "Nước khác".',
+tw:' Phát thải thấp chưa chắc chi phí thấp: phần được trừ còn tùy công nghệ mà EU gán cho từng nước.',
+h3:'3. Nếu nhà máy có số liệu riêng',d3:'Kéo thanh để thử mức phát thải của nhà máy, đã được thẩm tra.',l4:'Phát thải thực tế',l5:'Công nghệ của nhà máy',u:' tấn CO₂/tấn hàng',
+rt:{C:'Lò cao',D:'Sắt hoàn nguyên, lò điện',E:'Thép phế liệu, lò điện',K:'Nhôm nguyên sinh',L:'Nhôm tái chế'},
+ok:function(a,b){return 'Khách bớt được <b>'+a+' EUR</b> mỗi tấn, <b>'+b+' EUR</b> mỗi năm so với giá trị mặc định.'},bad:function(a){return 'Với mức này, dùng số liệu riêng đắt hơn giá trị mặc định <b>'+a+' EUR</b> mỗi tấn. Khách nên giữ giá trị mặc định.'},eq:'Hai cách cho chi phí như nhau.',
+sm:'Cách tính và giới hạn',ex:['Chi phí = (phát thải − phần được trừ) × giá chứng chỉ.','Giá trị mặc định cộng thêm 10% năm 2026, 20% năm 2027, 30% từ 2028. Riêng phân bón cộng 1%.','Phần được trừ = mức chuẩn của EU × tỷ lệ còn lại theo năm: 97.5% năm 2026, giảm về 0% năm 2034.','Mục 3 dùng mức chuẩn chung theo công nghệ. Tính chính thức phải theo từng công đoạn và nguyên liệu, nên kết quả có thể khác.','Từ 2031, EU chưa công bố mức chuẩn và hệ số hiệu chỉnh. Công cụ tạm giữ như giai đoạn 2026–2030.','Chưa tính giá carbon đã trả ở nước sản xuất và chi phí thẩm tra.','Nhà nhập khẩu được miễn nếu tổng hàng CBAM nhập trong năm không quá 50 tấn.','Nguồn: Quy định (EU) 2026/1740, (EU) 2025/2620, Quyết định (EU) 2026/1862, Hướng dẫn CBAM số 4. Giá chứng chỉ quý 3/2026: 82.32 EUR. Kết quả chỉ để tham khảo.'],
+c:{VN:'Việt Nam',CN:'Trung Quốc',IN:'Ấn Độ',ID:'Indonesia',JP:'Nhật Bản',KR:'Hàn Quốc',MY:'Malaysia',TW:'Đài Loan',TH:'Thái Lan',TR:'Thổ Nhĩ Kỳ'},g:{s:'Thép',a:'Nhôm',f:'Phân bón',c:'Xi măng'}},
+en:{t:'How much CBAM will your EU customer pay for your goods?',sub:'Choose a product and tonnage. The result appears at once.',l1:'Product',l0:'Country of production',l2:'Tonnes sold to the EU per year',l3:'Certificate price (EUR/t CO₂)',
+h1:'1. Cost without your own data',d1:'Your EU customer must use the default value the EU assigns to goods from {c}.',a1:'2026, per tonne of goods',a2:'2026, full volume',n1:'Cost per tonne of goods (EUR) at a constant certificate price. It rises because the EU phases out the deduction. Except for fertilisers, it also raises the mark-up.',
+h2:'2. {c} against other countries',d2:'Based on default values, 2026.',m:['Cost','Emissions'],nc:'EUR per tonne of goods, mark-up included.',ne:'Tonnes of CO₂ per tonne of goods, mark-up not included.',star:' * No specific EU value for this country; the "Other countries" table applies.',
+tw:' Lower emissions do not always mean lower cost: the deduction also depends on the technology the EU assigns to each country.',
+h3:'3. If your plant has its own data',d3:'Move the slider to test your plant’s verified emissions.',l4:'Actual emissions',l5:'Technology used',u:' t CO₂ per tonne',
+rt:{C:'Blast furnace',D:'Direct reduced iron, electric furnace',E:'Scrap, electric furnace',K:'Primary aluminium',L:'Recycled aluminium'},
+ok:function(a,b){return 'Your customer saves <b>EUR '+a+'</b> per tonne, <b>EUR '+b+'</b> per year compared with the default value.'},bad:function(a){return 'At this level your own data costs <b>EUR '+a+'</b> more per tonne than the default value. The customer is better off with the default.'},eq:'Both options cost the same.',
+sm:'Method and limits',ex:['Cost = (emissions − deduction) × certificate price.','Default values carry a mark-up of 10% in 2026, 20% in 2027 and 30% from 2028. For fertilisers it is 1%.','Deduction = EU benchmark × remaining share for the year: 97.5% in 2026, falling to 0% in 2034.','Part 3 uses a general benchmark per technology. The official calculation goes process by process and input by input, so results may differ.','The EU has not yet set benchmarks and correction factors from 2031. The tool keeps the 2026–2030 values.','Carbon prices already paid at home and verification costs are not included.','Importers are exempt if their total CBAM goods in a year do not exceed 50 tonnes.','Sources: Regulations (EU) 2026/1740 and (EU) 2025/2620, Decision (EU) 2026/1862, CBAM Guidance No. 4. Q3 2026 certificate price: EUR 82.32. For reference only.'],
+c:{VN:'Viet Nam',CN:'China',IN:'India',ID:'Indonesia',JP:'Japan',KR:'South Korea',MY:'Malaysia',TW:'Taiwan',TH:'Thailand',TR:'Türkiye'},g:{s:'Steel',a:'Aluminium',f:'Fertilisers',c:'Cement'}}};
+var $=function(i){return document.getElementById(i)},lang=/lang=en/.test(location.search)?'en':'vi',mode='c',pi=0,oi=0;
+function f(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function num(i){var x=parseFloat($(i).value.replace(/,/g,''));return x>0?x:0}
+function mk(g,y){return g=='f'?1.01:y==2026?1.1:y==2027?1.2:1.3}
+function cost(e,bm,y){return Math.max(0,e-bm*FA[y])*num('pr')}
+function dv(p,i){var v=p[6][i];return v==null?{e:p[7],r:OR[p[3]],s:1}:{e:v,r:p[5][i]}}
+function dc(p,i,y){var d=dv(p,i);return cost(d.e*mk(p[3],y),p[4][d.r],y)}
+function build(){var t=L[lang];document.documentElement.lang=lang;['t','sub','l0','l1','l2','l3','h1','d1','a1','a2','n1','h2','d2','h3','d3','l4','l5','sm'].forEach(function(k){$(k).textContent=t[k]});$('og').innerHTML=CO.map(function(k,i){return'<option value="'+i+'">'+t.c[k]+'</option>'}).join('');$('og').value=oi;
+$('ex').innerHTML=t.ex.map(function(x){return'<li>'+x+'</li>'}).join('');var h='',g='';P.forEach(function(p,i){if(p[3]!=g){h+=(g?'</optgroup>':'')+'<optgroup label="'+t.g[p[3]]+'">';g=p[3]}h+='<option value="'+i+'">'+p[lang=='vi'?1:2]+' ('+p[0]+')</option>'});$('p').innerHTML=h+'</optgroup>';$('p').value=pi;
+document.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l==lang)});document.querySelectorAll('[data-m]').forEach(function(b,i){b.textContent=t.m[i]});route($('rt').value);draw()}
+function route(keep){var p=P[pi],k=Object.keys(p[4]);$('rl').style.visibility=k.length>1?'':'hidden';$('rt').innerHTML=k.map(function(x){return'<option value="'+x+'">'+(L[lang].rt[x]||'')+'</option>'}).join('');$('rt').value=keep&&k.indexOf(keep)>=0?keep:dv(p,oi).r}
+function pick(){pi=+$('p').value;oi=+$('og').value;var e=dv(P[pi],oi).e;$('sl').min=0;$('sl').max=(e*1.6).toFixed(2);$('sl').value=(e*.8).toFixed(2);route();draw()}
+function draw(){var t=L[lang],p=P[pi],q=num('q'),c=dc(p,oi,2026),nm=t.c[CO[oi]];$('d1').textContent=t.d1.replace('{c}',nm)+(dv(p,oi).s?t.star.replace(' *',''):'');$('h2').textContent=t.h2.replace('{c}',nm);$('v1').textContent=f(c,c<100?1:0)+' EUR';$('v2').textContent=f(c*q)+' EUR';
+var ys=Object.keys(FA),v=ys.map(function(y){return dc(p,oi,+y)}),mx=Math.max.apply(0,v)||1;$('ch').innerHTML=ys.map(function(y,i){return'<div>'+f(v[i])+'<i style="height:'+(v[i]/mx*140)+'px"></i>'+y+'</div>'}).join('');$('ch').setAttribute('aria-label',ys.map(function(y,i){return y+': '+f(v[i])+' EUR'}).join(', '));
+var any=0,r=CO.map(function(k,i){var d=dv(p,i);any|=d.s;return{k:k,s:d.s,v:mode=='c'?dc(p,i,2026):d.e}}).sort(function(a,b){return a.v-b.v}),m=Math.max.apply(0,r.map(function(x){return x.v}))||1;
+$('rk').innerHTML=r.map(function(x){return'<div class="rw'+(x.k==CO[oi]?' v':'')+'"><span>'+t.c[x.k]+(x.s?' *':'')+'</span><i style="width:'+Math.max(1,x.v/m*100)+'%"></i><span>'+f(x.v,mode=='c'?0:2)+'</span></div>'}).join('');$('n2').textContent=(mode=='c'?t.nc:t.ne)+(any?t.star:'')+(p[3]=='s'||p[3]=='a'?t.tw:'');
+document.querySelectorAll('[data-m]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m==mode)});
+var e=+$('sl').value;$('so').textContent=f(e,2)+t.u;var a=c-cost(e,p[4][$('rt').value],2026),M=$('ms');M.className='msg'+(a<-.05?' bad':'');M.innerHTML=Math.abs(a)<.05?t.eq:a>0?t.ok(f(a,1),f(a*q)):t.bad(f(-a,1))}
+$('p').onchange=$('og').onchange=pick;$('rt').onchange=draw;$('sl').oninput=draw;$('pr').oninput=draw;$('q').oninput=function(){var d=this.value.replace(/\D/g,'').slice(0,9);this.value=d?f(+d):'';draw()};
+document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){lang=b.dataset.l;build()}});document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mode=b.dataset.m;draw()}});
+build();pick();
+function H(){if(parent!==window)parent.postMessage({type:'cbam-tool-height',height:Math.ceil(document.querySelector('.w').getBoundingClientRect().height)+4},location.origin==='null'?'*':location.origin)}
+if(window.ResizeObserver)new ResizeObserver(H).observe(document.querySelector('.w'));addEventListener('load',H);
+</script></body></html>
