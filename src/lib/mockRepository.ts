@@ -327,7 +327,6 @@ export async function getMenus(locale: LocaleCode): Promise<MenuNode[]> {
 // (Khiếu nại, kháng nghị công khai chỉ áp dụng cho hoạt động giám định, chứng nhận của CERINS VN.)
 export const LOCALE_ONLY_PAGES: Record<string, LocaleCode[]> = {
   "complaints-appeals": ["vi", "en"],
-  tools: ["vi", "en"], // 0259: Công Cụ Tra Cứu – chỉ VI, EN (ẩn mục menu ở ngôn ngữ khác)
 };
 
 export function isHiddenForLocale(href: string, locale: LocaleCode): boolean {

@@ -1,0 +1,20 @@
+-- 0264 (Brian 30/12): menu Tin Tuc - muc /tools cho ko, ru, kk, zh, ja (truoc chi vi, en). Sao luu: bk_0264_menu_tr. Hoan tac: -hoantac.sql
+SET NAMES utf8mb4;
+SET @m := (SELECT id FROM menus WHERE url = '/tools' LIMIT 1);
+CREATE TABLE IF NOT EXISTS bk_0264_menu_tr AS SELECT id, menu_id, locale, label FROM menu_translations WHERE menu_id = @m;
+SET @t := (SELECT MAX(id) + 1 FROM menu_translations);
+INSERT INTO menu_translations (id, menu_id, locale, label) SELECT @t, @m, 'ko', '컴플라이언스 도구' FROM DUAL WHERE @m IS NOT NULL AND NOT EXISTS (SELECT 1 FROM menu_translations WHERE menu_id = @m AND locale = 'ko');
+UPDATE menu_translations SET label = '컴플라이언스 도구' WHERE menu_id = @m AND locale = 'ko';
+SET @t := (SELECT MAX(id) + 1 FROM menu_translations);
+INSERT INTO menu_translations (id, menu_id, locale, label) SELECT @t, @m, 'ru', 'Инструменты Проверки' FROM DUAL WHERE @m IS NOT NULL AND NOT EXISTS (SELECT 1 FROM menu_translations WHERE menu_id = @m AND locale = 'ru');
+UPDATE menu_translations SET label = 'Инструменты Проверки' WHERE menu_id = @m AND locale = 'ru';
+SET @t := (SELECT MAX(id) + 1 FROM menu_translations);
+INSERT INTO menu_translations (id, menu_id, locale, label) SELECT @t, @m, 'kk', 'Тексеру Құралдары' FROM DUAL WHERE @m IS NOT NULL AND NOT EXISTS (SELECT 1 FROM menu_translations WHERE menu_id = @m AND locale = 'kk');
+UPDATE menu_translations SET label = 'Тексеру Құралдары' WHERE menu_id = @m AND locale = 'kk';
+SET @t := (SELECT MAX(id) + 1 FROM menu_translations);
+INSERT INTO menu_translations (id, menu_id, locale, label) SELECT @t, @m, 'zh', '合规查询工具' FROM DUAL WHERE @m IS NOT NULL AND NOT EXISTS (SELECT 1 FROM menu_translations WHERE menu_id = @m AND locale = 'zh');
+UPDATE menu_translations SET label = '合规查询工具' WHERE menu_id = @m AND locale = 'zh';
+SET @t := (SELECT MAX(id) + 1 FROM menu_translations);
+INSERT INTO menu_translations (id, menu_id, locale, label) SELECT @t, @m, 'ja', 'コンプライアンスツール' FROM DUAL WHERE @m IS NOT NULL AND NOT EXISTS (SELECT 1 FROM menu_translations WHERE menu_id = @m AND locale = 'ja');
+UPDATE menu_translations SET label = 'コンプライアンスツール' WHERE menu_id = @m AND locale = 'ja';
+SELECT t.locale, t.label FROM menu_translations t WHERE t.menu_id = @m ORDER BY t.locale;

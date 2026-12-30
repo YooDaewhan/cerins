@@ -5,7 +5,7 @@ import JsonLd, { breadcrumbList } from "@/components/JsonLd";
 import ToolFrameHeight from "@/components/ToolFrameHeight";
 import { buildLocalizedPath } from "@/src/lib/mockRepository";
 import { toolArticles, visibleTools } from "@/src/lib/toolsServer";
-import { TOOL_LOCALES, TOOL_MARKET, TOOLS_UI, toolLocale } from "@/src/lib/tools";
+import { TOOL_LOCALES, TOOL_MARKET, TOOLS_UI, toolLang, toolLocale, tr } from "@/src/lib/tools";
 
 // 0259 (Brian 30/12): trang riêng từng công cụ – nhúng file công cụ có sẵn (public/tools/...), không viết lại.
 export const dynamic = "force-dynamic";
@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = await load(locale, slug);
   if (!r) return {};
   return {
-    title: `${r.tool.name[r.code]} | CERINS`,
-    description: r.tool.desc[r.code],
+    title: `${tr(r.tool.name, r.code)} | CERINS`,
+    description: tr(r.tool.desc, r.code),
     alternates: { languages: Object.fromEntries(TOOL_LOCALES.map((l) => [l, buildLocalizedPath(l, `/tools/${slug}`)])) },
   };
 }
@@ -39,7 +39,7 @@ export default async function ToolPage({ params }: Props) {
   const { code, tool } = r;
   const t = TOOLS_UI[code];
   const articles = await toolArticles(tool, code);
-  const name = tool.name[code];
+  const name = tr(tool.name, code);
 
   return (
     <div className="bg-white">
@@ -66,7 +66,10 @@ export default async function ToolPage({ params }: Props) {
         </nav>
         <h1 className="ct-h1">{name}</h1>
         {/* 0262 (Brian 30/12): câu lưu ý dưới tiêu đề; không hiện ngày cập nhật, bỏ ô Nguồn Dữ Liệu */}
-        <p className="ct-note">{t.disclaimer}</p>
+        <p className="ct-note">
+          {t.disclaimer}
+          {t.enNote ? ` ${t.enNote}` : ""}
+        </p>
         <div className="ct-meta">
           <span className={`ct-mk${tool.market === "global" ? " g" : ""}`}>{TOOL_MARKET[tool.market][code]}</span>
         </div>
@@ -74,7 +77,7 @@ export default async function ToolPage({ params }: Props) {
           <div>
             <iframe
               className="ct-frame"
-              src={`${tool.file}?lang=${code}`}
+              src={`${tool.file}?lang=${toolLang(code)}`}
               title={name}
               width="100%"
               height={tool.height}
@@ -85,7 +88,7 @@ export default async function ToolPage({ params }: Props) {
             <div className="ct-box">
               <h2>{t.howTo}</h2>
               <ol>
-                {tool.steps[code].map((s) => (
+                {tr(tool.steps, code).map((s) => (
                   <li key={s}>{s}</li>
                 ))}
               </ol>
@@ -108,7 +111,7 @@ export default async function ToolPage({ params }: Props) {
                 <ul>
                   {tool.services.map((s) => (
                     <li key={s.path}>
-                      <Link href={buildLocalizedPath(code, s.path)}>{s.label[code]}</Link>
+                      <Link href={buildLocalizedPath(code, s.path)}>{tr(s.label, code)}</Link>
                     </li>
                   ))}
                 </ul>

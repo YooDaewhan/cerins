@@ -5,9 +5,9 @@ import JsonLd, { breadcrumbList } from "@/components/JsonLd";
 import ToolsBrowser, { type ToolCardData } from "@/components/ToolsBrowser";
 import { buildLocalizedPath } from "@/src/lib/mockRepository";
 import { visibleTools } from "@/src/lib/toolsServer";
-import { TOOL_LOCALES, TOOL_MARKET, TOOLS_UI, fmtToolDate, toolLocale, type ToolMarket } from "@/src/lib/tools";
+import { TOOL_LOCALES, TOOL_MARKET, TOOLS_UI, toolLocale, tr, type ToolMarket } from "@/src/lib/tools";
 
-// 0259 (Brian 30/12): trang Công Cụ Tra Cứu – chỉ VI, EN.
+// 0259 (Brian 30/12): trang Công Cụ Tra Cứu. 0264: đủ 7 ngôn ngữ (công cụ ở ko/ru/kk/zh/ja hiện bản EN).
 export const dynamic = "force-dynamic";
 
 interface Props {
@@ -38,9 +38,8 @@ export default async function ToolsPage({ params }: Props) {
     icon: x.icon,
     market: x.market,
     marketLabel: TOOL_MARKET[x.market][code],
-    name: x.name[code],
-    desc: x.desc[code],
-    updated: fmtToolDate(x.updated),
+    name: tr(x.name, code),
+    desc: tr(x.desc, code),
     isNew: !!x.isNew,
   }));
   const markets = [...new Set(tools.map((x) => x.market))].map((m: ToolMarket) => ({ key: m, label: TOOL_MARKET[m][code] }));
@@ -66,13 +65,16 @@ export default async function ToolsPage({ params }: Props) {
           {t.title}
         </nav>
         <h1 className="ct-h1">{t.title}</h1>
-        <p className="ct-lead">{t.lead}</p>
+        <p className="ct-lead">
+          {t.lead}
+          {t.enNote ? ` ${t.enNote}` : ""}
+        </p>
         <ToolsBrowser
           tools={data}
           markets={markets}
           t={{
             search: t.search, all: t.all, cards: t.cards, table: t.table, colTool: t.colTool, colMarket: t.colMarket,
-            colUpdated: t.colUpdated, updated: t.updated, open: t.open, isNew: t.isNew, empty: t.empty,
+            open: t.open, isNew: t.isNew, empty: t.empty,
           }}
         />
       </div>

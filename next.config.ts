@@ -14,7 +14,8 @@ const noindexNonCanonical = {
 
 // 0259: file công cụ gốc (public/tools/**/*.html) không vào chỉ mục – nội dung đã có ở trang /[vi|en]/tools/<công cụ>.
 const noindexToolFiles = {
-  source: "/tools/:path*",
+  // 0264: chỉ file .html – trang tiếng Hàn /tools, /tools/<công cụ> (không tiền tố) vẫn được lập chỉ mục
+  source: "/tools/:path(.*\\.html)",
   headers: [{ key: "X-Robots-Tag", value: "noindex" }],
 };
 

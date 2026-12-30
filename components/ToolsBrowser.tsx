@@ -14,14 +14,13 @@ export interface ToolCardData {
   marketLabel: string;
   name: string;
   desc: string;
-  updated: string;
   isNew: boolean;
 }
 
 interface Props {
   tools: ToolCardData[];
   markets: { key: ToolMarket; label: string }[];
-  t: { search: string; all: string; cards: string; table: string; colTool: string; colMarket: string; colUpdated: string; updated: string; open: string; isNew: string; empty: string };
+  t: { search: string; all: string; cards: string; table: string; colTool: string; colMarket: string; open: string; isNew: string; empty: string };
 }
 
 const KEY = "cerins-tools-view";
