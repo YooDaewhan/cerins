@@ -4388,3 +4388,59 @@ header form input[type="search"]:focus-visible { outline: none; }
   .post-content:has(a[href*="CFR-2026-title16-vol1-part423"]) .ctb { table-layout: fixed; width: 100%; }
   .post-content:has(a[href*="CFR-2026-title16-vol1-part423"]) .ctb td, .post-content:has(a[href*="CFR-2026-title16-vol1-part423"]) .ctb th { padding: 9px 6px; font-size: 13px; hyphens: auto; overflow-wrap: anywhere; }
 }
+
+/* 0259 (Brian 30/12): Công Cụ Tra Cứu – /[vi|en]/tools và trang riêng từng công cụ (components/ToolsBrowser.tsx) */
+.ct-crumb{font-size:13px;color:#7a8291;margin-bottom:10px}.ct-crumb a{color:#7a8291}.ct-crumb a:hover{color:var(--brand)}.ct-crumb span{margin:0 6px}
+.ct-h1{font-size:30px;font-weight:700;color:#13233f;margin:0 0 6px;line-height:1.25}
+.ct-lead{font-size:15px;color:#4a5260;margin:0 0 28px;max-width:720px}
+.ct-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 22px}
+.ct-search{flex:1 1 280px;display:flex;align-items:center;gap:8px;border:1px solid #d5dae2;border-radius:999px;padding:0 16px;height:44px;background:#fff;color:#7a8291}.ct-search svg{width:18px;height:18px;flex:none}
+.ct-search input{border:0;outline:0;flex:1;font:inherit;font-size:14px;color:#23272f;background:transparent;min-width:0}
+.ct-search:focus-within{border-color:#13233f}
+.ct-chips{display:flex;flex-wrap:wrap;gap:8px}.ct-chip{font-size:14px;font-weight:500;border:1px solid #d5dae2;background:#fff;color:#23272f;border-radius:999px;padding:0 16px;height:40px;cursor:pointer}.ct-chip.on{background:#13233f;border-color:#13233f;color:#fff}
+.ct-view{display:flex;border:1px solid #d5dae2;border-radius:10px;overflow:hidden;margin-left:auto}.ct-view button{display:flex;align-items:center;gap:6px;border:0;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#4a5260;padding:0 14px;height:40px;cursor:pointer}.ct-view button svg{width:16px;height:16px}.ct-view button.on{background:#13233f;color:#fff}
+.ct-empty{font-size:15px;color:#4a5260;padding:24px 0}
+.ct-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ct-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #e1e5ea;border-radius:16px;padding:22px;transition:box-shadow .2s,border-color .2s}
+.ct-card:hover{border-color:#c3cad4;box-shadow:0 10px 30px rgba(10,31,68,.08)}
+.ct-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.ct-ic{width:48px;height:48px;border-radius:12px;background:#eef3fc;color:#0a1f44;display:flex;align-items:center;justify-content:center;flex:none}.ct-ic svg{width:26px;height:26px}
+.ct-mk{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--brand,#b5103c);border-radius:4px;padding:3px 8px;text-transform:uppercase;white-space:nowrap}
+.ct-mk.g{background:#0a1f44}
+.ct-name{font-size:18px;font-weight:700;color:#13233f;margin:0 0 8px;line-height:1.35}.ct-name a:hover{color:var(--brand)}
+.ct-desc{font-size:14px;line-height:1.6;color:#4a5260;margin:0 0 18px;flex:1}
+.ct-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #edf0f3;padding-top:14px}
+.ct-date{font-size:12.5px;color:#7a8291}
+.ct-btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#fff;background:#0a1f44;border-radius:8px;padding:9px 14px;white-space:nowrap}.ct-btn:hover{background:#13233f;color:#fff}
+.ct-new{position:absolute;top:-10px;left:22px;font-size:11px;font-weight:700;background:#1f8a5b;color:#fff;border-radius:999px;padding:2px 10px}
+.ct-new-in{position:static;margin-left:8px;vertical-align:2px}
+.ct-tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e1e5ea;border-radius:14px;overflow:hidden}
+.ct-tbl th{text-align:left;font-size:13px;font-weight:600;color:#fff;background:#13233f;padding:12px 16px}
+.ct-tbl td{border-top:1px solid #edf0f3;padding:14px 16px;vertical-align:middle;font-size:14px}
+.ct-tbl td.c4{text-align:right}
+.ct-tbl tr:hover td{background:#f8f9fb}
+.ct-tn{display:flex;gap:12px;align-items:center}.ct-tn .ct-ic{width:38px;height:38px;border-radius:10px}.ct-tn .ct-ic svg{width:21px;height:21px}
+.ct-tn b{display:block;font-size:15px;color:#13233f}.ct-tn b a:hover{color:var(--brand)}.ct-tn small{display:block;font-size:13px;color:#5a6270;line-height:1.5}
+.ct-tbl .ct-btn{padding:8px 12px}
+.ct-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+.ct-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.ct-frame{width:100%;border:0;display:block}
+.ct-side{display:flex;flex-direction:column;gap:16px}
+.ct-box{background:#fff;border:1px solid #e1e5ea;border-radius:14px;padding:18px}
+.ct-box h2{font-size:16px;font-weight:700;color:#13233f;margin:0 0 10px}
+.ct-box ol{list-style:decimal}.ct-box ul{list-style:disc}
+.ct-box ol,.ct-box ul{margin:0;padding-left:20px;font-size:14px;line-height:1.6;color:#3d4350}.ct-box li{margin-bottom:6px}
+.ct-box p{font-size:14px;line-height:1.6;color:#3d4350;margin:0}
+.ct-box a{color:var(--brand,#b5103c)}.ct-box a:hover{text-decoration:underline}
+.ct-warn{background:#f4f6f9;border-left:4px solid #0a1f44}
+.ct-cta{display:flex;justify-content:center;font-size:15px;font-weight:600;color:#fff;background:var(--brand,#b5103c);border-radius:10px;padding:12px 16px}.ct-cta:hover{color:#fff;opacity:.92}
+@media(max-width:1023px){.ct-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-wrap{grid-template-columns:1fr}}
+@media(max-width:639px){
+  .ct-grid{grid-template-columns:1fr;gap:16px}.ct-h1{font-size:24px}.ct-lead{margin-bottom:20px}.ct-card{padding:18px}
+  .ct-view{margin-left:0}.ct-bar{gap:10px}
+  .ct-tbl thead{display:none}.ct-tbl,.ct-tbl tbody,.ct-tbl td{display:block}
+  .ct-tbl tr{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px 12px;align-items:center;border-top:1px solid #edf0f3;padding:12px 14px}
+  .ct-tbl tr:first-child{border-top:0}.ct-tbl tr:hover td{background:transparent}
+  .ct-tbl td{border:0;padding:0}.ct-tbl td.c1{grid-column:1/-1}.ct-tbl td.c2{grid-column:1}.ct-tbl td.c3{grid-column:2}.ct-tbl td.c4{grid-column:4}
+  .ct-tn small{display:none}
+}

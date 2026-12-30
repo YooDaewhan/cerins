@@ -9,6 +9,8 @@ import {
 import { buildLocalizedPath } from "@/src/lib/i18n";
 import { SITE_URL } from "@/src/lib/site";
 import { COLLAB_TEXT } from "@/src/lib/libraryText";
+import { TOOL_LOCALES } from "@/src/lib/tools";
+import { visibleTools } from "@/src/lib/toolsServer";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [locales, pages] = await Promise.all([getEnabledLocales(), listPublishedPages()]);
@@ -62,5 +64,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: { languages: Object.fromEntries(codes.map((alt) => [alt, SITE_URL + buildLocalizedPath(alt, path)])) },
     }));
 
-  return [...pageEntries, ...fixed("/library", localeCodes), ...fixed("/careers", careerCodes), ...postEntries];
+  // 0259: Công Cụ Tra Cứu (chỉ VI, EN) + trang riêng từng công cụ đang hiện
+  const toolCodes = localeCodes.filter((c) => (TOOL_LOCALES as string[]).includes(c));
+  const toolEntries = [
+    ...fixed("/tools", toolCodes),
+    ...(await visibleTools()).flatMap((t) => fixed(`/tools/${t.slug}`, toolCodes)),
+  ];
+
+  return [...pageEntries, ...fixed("/library", localeCodes), ...fixed("/careers", careerCodes), ...toolEntries, ...postEntries];
 }

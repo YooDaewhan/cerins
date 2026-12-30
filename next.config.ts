@@ -12,8 +12,14 @@ const noindexNonCanonical = {
   headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
 };
 
+// 0259: file công cụ gốc (public/tools/**/*.html) không vào chỉ mục – nội dung đã có ở trang /[vi|en]/tools/<công cụ>.
+const noindexToolFiles = {
+  source: "/tools/:path*",
+  headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+};
+
 const nextConfig: NextConfig = {
-  headers: async () => [noindexNonCanonical],
+  headers: async () => [noindexNonCanonical, noindexToolFiles],
   // Old PHP-site URLs (e.g. /main?mc_code=1010) still sit in Google's index →
   // send them home instead of a 404.
   // ponytail: no per-mc_code mapping; add one if a specific old page needs its own target.
