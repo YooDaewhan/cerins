@@ -115,9 +115,6 @@ export default function ToolsBrowser({ tools, markets, t }: Props) {
               </h2>
               <p className="ct-desc">{x.desc}</p>
               <div className="ct-foot">
-                <span className="ct-date">
-                  {t.updated}: {x.updated}
-                </span>
                 {btn(x)}
               </div>
             </div>
@@ -129,7 +126,6 @@ export default function ToolsBrowser({ tools, markets, t }: Props) {
             <tr>
               <th>{t.colTool}</th>
               <th>{t.colMarket}</th>
-              <th>{t.colUpdated}</th>
               <th>
                 <span className="sr-only">{t.open}</span>
               </th>
@@ -153,9 +149,6 @@ export default function ToolsBrowser({ tools, markets, t }: Props) {
                   </div>
                 </td>
                 <td className="c2">{chip(x.market, x.marketLabel)}</td>
-                <td className="c3">
-                  <span className="ct-date">{x.updated}</span>
-                </td>
                 <td className="c4">{btn(x)}</td>
               </tr>
             ))}

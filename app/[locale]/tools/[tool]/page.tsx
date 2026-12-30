@@ -5,7 +5,7 @@ import JsonLd, { breadcrumbList } from "@/components/JsonLd";
 import ToolFrameHeight from "@/components/ToolFrameHeight";
 import { buildLocalizedPath } from "@/src/lib/mockRepository";
 import { toolArticles, visibleTools } from "@/src/lib/toolsServer";
-import { TOOL_LOCALES, TOOL_MARKET, TOOLS_UI, fmtToolDate, toolLocale } from "@/src/lib/tools";
+import { TOOL_LOCALES, TOOL_MARKET, TOOLS_UI, toolLocale } from "@/src/lib/tools";
 
 // 0259 (Brian 30/12): trang riêng từng công cụ – nhúng file công cụ có sẵn (public/tools/...), không viết lại.
 export const dynamic = "force-dynamic";
@@ -65,11 +65,10 @@ export default async function ToolPage({ params }: Props) {
           {name}
         </nav>
         <h1 className="ct-h1">{name}</h1>
+        {/* 0262 (Brian 30/12): câu lưu ý dưới tiêu đề; không hiện ngày cập nhật, bỏ ô Nguồn Dữ Liệu */}
+        <p className="ct-note">{t.disclaimer}</p>
         <div className="ct-meta">
           <span className={`ct-mk${tool.market === "global" ? " g" : ""}`}>{TOOL_MARKET[tool.market][code]}</span>
-          <span className="ct-date">
-            {t.updated}: {fmtToolDate(tool.updated)}
-          </span>
         </div>
         <div className="ct-wrap">
           <div>
@@ -90,15 +89,6 @@ export default async function ToolPage({ params }: Props) {
                   <li key={s}>{s}</li>
                 ))}
               </ol>
-            </div>
-            <div className="ct-box">
-              <h2>{t.source}</h2>
-              <p>
-                {tool.source[code]} {t.updated}: {fmtToolDate(tool.updated)}.
-              </p>
-            </div>
-            <div className="ct-box ct-warn">
-              <p>{t.disclaimer}</p>
             </div>
             {articles.length > 0 && (
               <div className="ct-box">
