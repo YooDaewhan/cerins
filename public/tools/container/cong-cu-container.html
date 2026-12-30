@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kiểm tra số container – CERINS</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55;color:#23272f;background:transparent}
+.t{background:#f4f6f9;border:1px solid #e1e5ea;border-radius:14px;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+h1{font-size:20px;line-height:1.3;margin:0;color:#0a1f44}
+.sub{font-size:14px;color:#4a5260;margin:4px 0 14px}
+.lang{display:flex;flex:none;border:1px solid #c3cad4;border-radius:8px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:9px 13px;font-family:inherit;font-weight:600;font-size:13px;color:#4a5260;cursor:pointer}
+.lang button[aria-pressed=true]{background:#0a1f44;color:#fff}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;font-family:inherit;font-weight:600;font-size:15px;padding:10px 12px;min-height:44px;border:1px solid #c3cad4;border-radius:10px;background:#fff;color:#23272f;cursor:pointer}
+.tabs button[aria-selected=true]{background:#0a1f44;border-color:#0a1f44;color:#fff}
+.c{background:#fff;border:1px solid #e1e5ea;border-radius:12px;padding:16px 18px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 10px;color:#0a1f44}
+label.l{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#0a1f44}
+.in{font:inherit;font-size:20px;letter-spacing:.08em;font-weight:600;width:100%;padding:11px 14px;border:1px solid #8b94a3;border-radius:10px;text-transform:uppercase}
+.in::placeholder{letter-spacing:.04em;font-weight:400;color:#a0a7b3;text-transform:none}
+textarea.in{font-size:15px;letter-spacing:.04em;min-height:170px;resize:vertical;font-family:ui-monospace,Consolas,monospace}
+.h{font-size:13px;color:#4a5260;margin:6px 0 0}
+.st{display:flex;align-items:center;gap:10px;border-radius:10px;padding:12px 14px;font-weight:700;font-size:17px;margin:0 0 12px}
+.st.ok{background:#eefaf3;color:#17683f;border:1px solid #bfe5cf}
+.st.bad{background:#fff3f6;color:#b0003a;border:1px solid #f4c3d2}
+.st.warn{background:#fff8e6;color:#7a5300;border:1px solid #f0dca6}
+.st.info{background:#eef3fc;color:#0a1f44;border:1px solid #cfdcf3}
+.st i{flex:none;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-size:15px}
+.st.ok i{background:#1f8a5b}.st.bad i{background:#E20044}.st.warn i{background:#b37a00}.st.info i{background:#0a1f44}
+.st small{display:block;font-weight:500;font-size:14px;color:#3d4350}
+.parts{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.8fr) minmax(0,1.1fr);gap:8px;margin-bottom:12px;align-items:stretch}
+.p{border-radius:10px;padding:10px 10px 9px;text-align:center;border:1px solid #e1e5ea;background:#f8f9fb;min-width:0}
+.p b{display:block;font-family:ui-monospace,Consolas,monospace;font-size:22px;letter-spacing:.12em;color:#0a1f44;white-space:nowrap}
+.p span{display:block;font-size:12px;line-height:1.35;color:#4a5260;margin-top:4px}
+.p.e{border-color:#f4c3d2;background:#fff3f6}.p.e b{color:#b0003a}
+.p.k{border-color:#0a1f44}
+.ex{font-size:14px;margin:0;padding-left:20px;color:#3d4350}
+.ex li{margin-bottom:4px}
+details{margin-top:12px;font-size:14px}
+summary{cursor:pointer;font-weight:600;color:#0a1f44}
+.cal{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;text-align:center}
+.cal th,.cal td{border:1px solid #e1e5ea;padding:5px 2px}
+.cal th{background:#f4f6f9;font-weight:600;color:#4a5260}
+.cal td:first-child,.cal th:first-child{text-align:left;padding-left:6px;white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-weight:600;font-size:15px;padding:10px 16px;min-height:44px;border-radius:10px;border:1px solid #0a1f44;background:#fff;color:#0a1f44;cursor:pointer}
+.btn.pr{background:#0a1f44;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.sum span{font-size:14px;font-weight:600;border-radius:999px;padding:4px 12px;background:#f4f6f9}
+.sum .g{background:#eefaf3;color:#17683f}.sum .r{background:#fff3f6;color:#b0003a}.sum .y{background:#fff8e6;color:#7a5300}
+.tw{max-height:420px;overflow:auto;border:1px solid #e1e5ea;border-radius:10px}
+.res{width:100%;border-collapse:collapse;font-size:14px}
+.res th{position:sticky;top:0;background:#0a1f44;color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+.res td{border-top:1px solid #edf0f3;padding:7px 10px;vertical-align:top}
+.res td:nth-child(2){font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.nt{display:none;font-size:12px;color:#4a5260;margin-top:3px;white-space:normal}
+.tag.ok{background:#eefaf3;color:#17683f}.tag.bad{background:#fff3f6;color:#b0003a}.tag.warn{background:#fff8e6;color:#7a5300}.tag.info{background:#eef3fc;color:#0a1f44}
+.n{font-size:13px;color:#4a5260;margin:10px 2px 0}
+.note{background:#fff;border:1px solid #e1e5ea;border-left:4px solid #0a1f44;border-radius:10px;padding:10px 14px;font-size:13px;color:#3d4350;margin:0}
+:focus-visible{outline:3px solid #6f9be8;outline-offset:2px}
+@media(max-width:480px){.res th:first-child,.res td:first-child,.res th:last-child,.res td:last-child{display:none}.nt{display:block}.t{padding:12px}.c{padding:14px}h1{font-size:18px}.parts{grid-template-columns:1fr 1fr}.p b{font-size:20px}.btn{flex:1}.res td,.res th{padding:6px 7px}.res{font-size:13px}}
+</style>
+</head>
+<body>
+<main class="t" id="tool">
+<div class="top"><h1 id="tt"></h1><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="vi" lang="vi">VI</button><button type="button" data-l="en" lang="en">EN</button></div></div>
+<p class="sub" id="sub"></p>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="t1" aria-controls="one"></button><button type="button" role="tab" id="t2" aria-controls="many"></button></div>
+
+<section id="one">
+<div class="c"><label class="l" for="num" id="numL"></label>
+<input class="in" id="num" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="CSQU 305438 3" aria-describedby="numH">
+<p class="h" id="numH"></p></div>
+<div class="c" id="out" aria-live="polite"></div>
+</section>
+
+<section id="many" hidden>
+<div class="c"><label class="l" for="list" id="listL"></label>
+<textarea class="in" id="list" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CSQU3054383&#10;MSKU6011672&#10;TEMU3108684"></textarea>
+<p class="h" id="listH"></p>
+<div class="btns"><button type="button" class="btn pr" id="run"></button><button type="button" class="btn" id="clr"></button></div></div>
+<div class="c" id="bout" hidden aria-live="polite"><div class="sum" id="sum"></div><div class="tw"><table class="res"><thead><tr><th>#</th><th id="h1"></th><th id="h2"></th><th id="h3"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="btns"><button type="button" class="btn" id="cp"></button><button type="button" class="btn" id="csv"></button></div><p class="h" id="cpm" role="status"></p></div>
+</section>
+
+<p class="note" id="note"></p>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},lang=/lang=en/.test(location.search)?'en':'vi',tab='one',last=[];
+var MAXN=500,W=[1,2,4,8,16,32,64,128,256,512];
+var V={A:10,B:12,C:13,D:14,E:15,F:16,G:17,H:18,I:19,J:20,K:21,L:23,M:24,N:25,O:26,P:27,Q:28,R:29,S:30,T:31,U:32,V:34,W:35,X:36,Y:37,Z:38};
+var L={
+vi:{tt:'Kiểm tra số container',sub:'Kiểm tra số kiểm tra (chữ số cuối) của số container theo quy tắc ISO 6346. Dữ liệu bạn nhập không được gửi đi hay lưu lại.',
+t1:'Một số',t2:'Nhiều số',numL:'Số container',numH:'Nhập 11 ký tự, ví dụ CSQU3054383. Có thể gõ chữ thường, khoảng trắng, dấu gạch hoặc dấu chấm. Nhập 10 ký tự để tính số kiểm tra.',
+listL:'Danh sách số container',listH:'Mỗi dòng một số, tối đa 500 dòng.',run:'Kiểm Tra',clr:'Xóa',h1:'Số container',h2:'Kết quả',h3:'Ghi chú',cp:'Sao Chép Kết Quả',csv:'Tải CSV',
+cpd:'Đã sao chép.',cpf:'Không sao chép được. Hãy dùng nút Tải CSV.',
+p:['Mã chủ sở hữu','Loại thiết bị','Số sê-ri','Số kiểm tra'],
+cat:{U:'U: container chở hàng',J:'J: thiết bị rời gắn với container',Z:'Z: rơ-moóc, khung xe chở container'},
+ok:'Đúng số kiểm tra',okS:function(c){return 'Số kiểm tra '+c+' khớp với 10 ký tự đầu.'},
+bad:'Sai số kiểm tra',badS:function(g,c,f){return 'Số kiểm tra ghi trên số là '+g+', số tính được là '+c+'. Số đúng: '+f+'.'},
+miss:'Thiếu số kiểm tra',missS:function(c,f){return 'Số kiểm tra tính được là '+c+'. Số đầy đủ: '+f+'.'},
+err:'Số không hợp lệ',
+e:{empty:'Chưa nhập số.',chars:function(x){return 'Có ký tự không dùng được: '+x+'.'},short:function(n){return 'Thiếu ký tự: số container có 11 ký tự, bạn mới nhập '+n+'.'},long:function(n){return 'Thừa ký tự: số container có 11 ký tự, bạn nhập '+n+'.'},
+own:'3 ký tự đầu (mã chủ sở hữu) phải là chữ cái.',catL:'Ký tự thứ 4 (loại thiết bị) phải là chữ cái.',cat:function(x){return 'Ký hiệu loại thiết bị "'+x+'" không hợp lệ: chỉ có U, J hoặc Z.'},ser:'Ký tự thứ 5 đến 10 (số sê-ri) phải là chữ số.',chk:'Ký tự thứ 11 (số kiểm tra) phải là chữ số.'},
+calc:'Cách tính số kiểm tra',cRow:['Ký tự','Giá trị','Hệ số','Tích'],cSum:function(s,r,c){return 'Tổng '+s+'. Chia 11 dư '+r+(r==10?', dư 10 nên số kiểm tra là 0.':'. Số kiểm tra là '+c+'.')},
+tag:{ok:'Đúng',bad:'Sai',miss:'Thiếu số kiểm tra',err:'Không hợp lệ'},
+sum:function(a,b,c,d){return [['g','Đúng: '+a],['r','Sai: '+b],['y','Thiếu số kiểm tra: '+c],['','Không hợp lệ: '+d]]},
+over:function(n){return 'Danh sách có '+n+' dòng. Chỉ kiểm tra 500 dòng đầu.'},
+csvH:['STT','Số nhập','Số đã làm sạch','Kết quả','Số kiểm tra tính được','Ghi chú'],file:'kiem-tra-so-container.csv',
+note:'Kết quả chỉ để tham khảo. Số kiểm tra đúng chỉ cho biết số được ghi đúng quy tắc, không chứng minh container có thật, đã đăng ký hay đủ điều kiện sử dụng.'},
+en:{tt:'Container number check',sub:'Checks the check digit (last digit) of a container number under the ISO 6346 rule. Nothing you enter is sent or stored.',
+t1:'One number',t2:'Many numbers',numL:'Container number',numH:'Enter 11 characters, e.g. CSQU3054383. Lower case, spaces, hyphens and dots are fine. Enter 10 characters to work out the check digit.',
+listL:'List of container numbers',listH:'One number per line, up to 500 lines.',run:'Check',clr:'Clear',h1:'Container number',h2:'Result',h3:'Note',cp:'Copy Results',csv:'Download CSV',
+cpd:'Copied.',cpf:'Could not copy. Please use Download CSV.',
+p:['Owner code','Equipment category','Serial number','Check digit'],
+cat:{U:'U: freight container',J:'J: detachable freight container-related equipment',Z:'Z: trailer or chassis'},
+ok:'Check digit is correct',okS:function(c){return 'Check digit '+c+' matches the first 10 characters.'},
+bad:'Check digit is wrong',badS:function(g,c,f){return 'The number shows '+g+'; the calculated check digit is '+c+'. Correct number: '+f+'.'},
+miss:'Check digit missing',missS:function(c,f){return 'The calculated check digit is '+c+'. Full number: '+f+'.'},
+err:'Invalid number',
+e:{empty:'No number entered.',chars:function(x){return 'Contains characters that cannot be used: '+x+'.'},short:function(n){return 'Too short: a container number has 11 characters; you entered '+n+'.'},long:function(n){return 'Too long: a container number has 11 characters; you entered '+n+'.'},
+own:'The first 3 characters (owner code) must be letters.',catL:'Character 4 (equipment category) must be a letter.',cat:function(x){return 'Equipment category "'+x+'" is not valid: only U, J or Z.'},ser:'Characters 5 to 10 (serial number) must be digits.',chk:'Character 11 (check digit) must be a digit.'},
+calc:'How the check digit is calculated',cRow:['Character','Value','Weight','Product'],cSum:function(s,r,c){return 'Sum '+s+'. Remainder after dividing by 11: '+r+(r==10?'; a remainder of 10 gives check digit 0.':'. Check digit: '+c+'.')},
+tag:{ok:'Correct',bad:'Wrong',miss:'Check digit missing',err:'Invalid'},
+sum:function(a,b,c,d){return [['g','Correct: '+a],['r','Wrong: '+b],['y','Check digit missing: '+c],['','Invalid: '+d]]},
+over:function(n){return 'The list has '+n+' lines. Only the first 500 are checked.'},
+csvH:['No.','Input','Cleaned','Result','Calculated check digit','Note'],file:'container-number-check.csv',
+note:'For reference only. A correct check digit only shows that the number is written according to the rule. It does not prove that the container exists, is registered or is fit for use.'}};
+
+function clean(s){return String(s).toUpperCase().replace(/[\s.\-–—_]/g,'')}
+function digit(s){var t=0;for(var i=0;i<10;i++){var ch=s[i];t+=(/\d/.test(ch)?+ch:V[ch])*W[i]}var r=t%11;return{sum:t,r:r,c:r==10?0:r}}
+// kiem tra mot so: tra ve {s, kind: ok|bad|miss|err, msg, c, f}
+function check(raw){var t=L[lang],e=t.e,s=clean(raw);
+ if(!s)return{s:s,kind:'err',msg:e.empty};
+ var badc=s.replace(/[A-Z0-9]/g,'');if(badc)return{s:s,kind:'err',msg:e.chars(Array.from(new Set(badc.split(''))).join(' '))};
+ if(s.length<10)return{s:s,kind:'err',msg:e.short(s.length)};
+ if(s.length>11)return{s:s,kind:'err',msg:e.long(s.length)};
+ if(!/^[A-Z]{3}/.test(s))return{s:s,kind:'err',msg:e.own,pos:0};
+ if(!/[A-Z]/.test(s[3]))return{s:s,kind:'err',msg:e.catL,pos:1};
+ if('UJZ'.indexOf(s[3])<0)return{s:s,kind:'err',msg:e.cat(s[3]),pos:1};
+ if(!/^\d{6}$/.test(s.slice(4,10)))return{s:s,kind:'err',msg:e.ser,pos:2};
+ var d=digit(s),f=s.slice(0,10)+d.c;
+ if(s.length==10)return{s:s,kind:'miss',msg:t.missS(d.c,f),c:d.c,f:f,d:d};
+ if(!/\d/.test(s[10]))return{s:s,kind:'err',msg:e.chk,pos:3};
+ if(+s[10]==d.c)return{s:s,kind:'ok',msg:t.okS(d.c),c:d.c,f:f,d:d};
+ return{s:s,kind:'bad',msg:t.badS(s[10],d.c,f),c:d.c,f:f,d:d}}
+
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function one(){var t=L[lang],v=$('num').value,o=$('out');if(!clean(v)){o.hidden=true;size();return}o.hidden=false;var r=check(v),s=r.s;
+ var ic={ok:'✓',bad:'✕',miss:'?',err:'!'}[r.kind],cl={ok:'ok',bad:'bad',miss:'info',err:'warn'}[r.kind],ti={ok:t.ok,bad:t.bad,miss:t.miss,err:t.err}[r.kind];
+ var h='<div class="st '+cl+'"><i aria-hidden="true">'+ic+'</i><div>'+ti+'<small>'+esc(r.msg)+'</small></div></div>';
+ if(s.length>=10&&s.length<=11&&!/[^A-Z0-9]/.test(s)){var seg=[s.slice(0,3),s[3],s.slice(4,10),s.length==11?s[10]:'–'];
+  h+='<div class="parts">'+seg.map(function(x,i){var er=r.pos===i||(i==3&&r.kind=='bad');return'<div class="p'+(er?' e':'')+(i==3?' k':'')+'"><b>'+esc(x)+(i==3&&(r.kind=='bad'||r.kind=='miss')?' → '+r.c:'')+'</b><span>'+t.p[i]+'</span></div>'}).join('')+'</div>';
+  if('UJZ'.indexOf(s[3])>=0)h+='<ul class="ex"><li>'+t.cat[s[3]]+'</li></ul>';
+  if(r.d){h+='<details><summary>'+t.calc+'</summary><table class="cal"><tr><th>'+t.cRow[0]+'</th>'+s.slice(0,10).split('').map(function(c){return'<th>'+c+'</th>'}).join('')+'</tr><tr><td>'+t.cRow[1]+'</td>'+s.slice(0,10).split('').map(function(c){return'<td>'+(/\d/.test(c)?c:V[c])+'</td>'}).join('')+'</tr><tr><td>'+t.cRow[2]+'</td>'+W.map(function(w){return'<td>'+w+'</td>'}).join('')+'</tr><tr><td>'+t.cRow[3]+'</td>'+s.slice(0,10).split('').map(function(c,i){return'<td>'+(/\d/.test(c)?+c:V[c])*W[i]+'</td>'}).join('')+'</tr></table><p class="h">'+t.cSum(r.d.sum,r.d.r,r.d.c)+'</p></details>'}}
+ o.innerHTML=h;size()}
+
+function many(){var t=L[lang],lines=$('list').value.split(/\r?\n/).filter(function(x){return x.trim()}),n=lines.length,warn='';
+ if(!n){$('bout').hidden=true;size();return}
+ if(n>MAXN){warn=t.over(n);lines=lines.slice(0,MAXN)}
+ last=lines.map(function(x,i){var r=check(x);r.raw=x.trim();r.i=i+1;return r});
+ var cnt={ok:0,bad:0,miss:0,err:0};last.forEach(function(r){cnt[r.kind]++});
+ $('sum').innerHTML=t.sum(cnt.ok,cnt.bad,cnt.miss,cnt.err).map(function(x){return'<span class="'+x[0]+'">'+x[1]+'</span>'}).join('')+(warn?'<span class="y">'+warn+'</span>':'');
+ $('rows').innerHTML=last.map(function(r){var cl={ok:'ok',bad:'bad',miss:'info',err:'warn'}[r.kind];return'<tr><td>'+r.i+'</td><td>'+esc(r.s||r.raw)+'</td><td><span class="tag '+cl+'">'+t.tag[r.kind]+'</span>'+(r.kind=='ok'?'':'<span class="nt">'+esc(r.msg)+'</span>')+'</td><td>'+(r.kind=='ok'?'':esc(r.msg))+'</td></tr>'}).join('');
+ $('bout').hidden=false;$('cpm').textContent='';size()}
+function rowsOut(){var t=L[lang];return last.map(function(r){return[r.i,r.raw,r.s,t.tag[r.kind],r.c==null?'':r.c,r.kind=='ok'?'':r.msg]})}
+function copy(){var t=L[lang],txt=[[t.h1,t.h2,t.h3]].concat(last.map(function(r){return[r.s||r.raw,t.tag[r.kind],r.kind=='ok'?'':r.msg]})).map(function(a){return a.join('\t')}).join('\n');
+ function done(ok){$('cpm').textContent=ok?t.cpd:t.cpf}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){done(1)},function(){done(fb(txt))});else done(fb(txt))}
+function fb(txt){try{var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+function csv(){var t=L[lang],q=function(x){x=String(x);return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
+ var body=[t.csvH].concat(rowsOut()).map(function(a){return a.map(q).join(',')}).join('\r\n');
+ var b=new Blob(['﻿'+body],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=t.file;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)}
+
+function build(){var t=L[lang];document.documentElement.lang=lang;document.title=t.tt+' – CERINS';
+ ['tt','sub','t1','t2','numL','numH','listL','listH','run','clr','h1','h2','h3','cp','csv','note'].forEach(function(k){$(k).textContent=t[k]});
+ document.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l==lang)});show(tab);one();if(last.length)many()}
+function show(x){tab=x;$('one').hidden=x!='one';$('many').hidden=x!='many';$('t1').setAttribute('aria-selected',x=='one');$('t2').setAttribute('aria-selected',x=='many');size()}
+document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){lang=b.dataset.l;build()}});
+$('t1').onclick=function(){show('one')};$('t2').onclick=function(){show('many')};
+$('num').oninput=one;$('run').onclick=many;$('clr').onclick=function(){$('list').value='';last=[];$('bout').hidden=true;size()};$('cp').onclick=copy;$('csv').onclick=csv;
+function size(){if(parent!==window)parent.postMessage({type:'cbam-tool-height',height:Math.ceil($('tool').getBoundingClientRect().height)+2},'*')}
+if(window.ResizeObserver)new ResizeObserver(size).observe($('tool'));addEventListener('load',size);
+build();
+</script>
+</body>
+</html>
