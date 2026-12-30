@@ -137,6 +137,7 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 ## 6. Việc còn mở
 
 **Đang làm / sắp làm**
+- [ ] **31/12: NHẮC BRIAN CHẠY `cai-0264.sh`** (Công Cụ Tra Cứu 7 ngôn ngữ, đã push c019bf4, mockup duyệt 30/12 `D:/cerins-web-mockup/0264-cong-cu-7-ngon-ngu/`). Chạy xong: kiểm tra 7 ngôn ngữ × 1280/390 (menu Tin Tức có mục mới, /tools + 5 trang công cụ, khung công cụ ko/ru/kk/zh/ja = EN, câu "giao diện tiếng Anh", không tràn ngang), X-Robots-Tag: `/tools/*.html` noindex, `/tools` (ko) **không** noindex; sitemap 7 ngôn ngữ. Sau đó ghi 0264 vào mục 5. Bước sau (Brian đồng ý hướng): dịch dần từng công cụ sang 7 ngôn ngữ (cách 1).
 - [ ] **Thứ Hai 28/12: Brian xem lại 2 bài nháp 0240** (TR CU 032 sửa đổi; 800 tiêu chuẩn Máy EU). Chưa chạy `cai-0240b.sh` (gồm cả 0240) → Brian chạy rồi mới mở link xem trước. Còn hỏi: ảnh đại diện, câu mời liên hệ đã bỏ; bài máy EU chỉ đăng khi Brian báo (sau 31/12, đối chiếu lại Công báo); bài đăng mạng xã hội máy EU sửa 56 → 59.
 - [ ] **Đợt 3 – chuyển tên miền www.cerins.net: BÊN HÀN QUỐC LÀM** (Brian 22/12). Không cần đổi DNS, chỉ sửa cấu hình Caddy trên server. Hướng dẫn tiếng Hàn gửi HQ + kế hoạch + kết quả kiểm tra server: trong `D:ai website
 eview-website\` và `D:\Claude\cerins-patches\kiemtra-dot3.txt` (chỉ lưu trên máy, không đưa lên git). Phía mình: bảng 301 web cũ (`dot3-bang-chuyen-huong-301-ban-nhap.tsv`, chờ Brian duyệt) đưa vào `next.config.ts` trước ngày chuyển; sau chuyển kiểm tra 7 ngôn ngữ, og:image, Search Console.
