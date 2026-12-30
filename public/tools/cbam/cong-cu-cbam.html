@@ -53,8 +53,7 @@ a{color:#0a1f44}
 <section class="c" id="s3"><h2 data-t="q3"></h2><div class="k" id="chk"></div></section>
 <section class="c r"><div role="status"><h2 id="rt"></h2><p id="rd"></p></div>
 <div id="todo"><div class="bar" id="barw"><div id="bar"></div></div><ol id="list"></ol></div>
-<div class="o" id="act"><button type="button" class="btn" id="dl" data-t="dl"></button><a class="btn p" id="mail" target="_top" data-t="mail"></a></div>
-<p class="n" id="mn" data-t="mn"></p></section>
+<div class="o" id="act"><button type="button" class="btn p" id="dl" data-t="dl"></button></div></section>
 <p class="n" data-t="note"></p>
 </main>
 <script>
@@ -147,10 +146,9 @@ function render(){var t=L[S.lang],r=calc();
  $('todo').hidden=!r.steps.length;$('bar').style.width=r.pct+'%';
  $('list').textContent='';r.steps.forEach(function(x,i){var li=document.createElement('li');
   if(i===r.miss.length){var a=document.createElement('a');a.href=TPL;a.target='_blank';a.rel='noopener';a.textContent=x;li.appendChild(a)}else li.textContent=x;$('list').appendChild(li)});
- $('act').hidden=$('mn').hidden=!r.act;$('dl').hidden=!r.steps.length;
+ $('act').hidden=!r.act;$('dl').hidden=!r.steps.length;
  var code=$('code').value.trim(),v=['','',r.k?t.sec[r.k]:'',code,r.full&&!r.big?(t.thr[S.thr]||''):'',r.t];
  var b=t.hello+'\n\n'+v.map(function(x,i){return t.f[i]+': '+x}).join('\n')+(r.steps.length?'\n'+t.f[6]+': '+(r.miss.map(function(x){return x[0]}).join('; ')||t.none):'')+'\n';
- $('mail').href='mailto:'+MAIL+'?subject='+encodeURIComponent(t.subj)+'&body='+encodeURIComponent(b.replace(/\n/g,'\r\n'));
  document.querySelectorAll('[data-v]').forEach(function(e){e.setAttribute('aria-pressed',(e.dataset.g==='sec'?r.k:S.thr)===e.dataset.v)});
  size()}
 function chips(id,g,o){$(id).textContent='';Object.keys(o).forEach(function(k){if(k==='elec')return;var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.g=g;b.dataset.v=k;b.textContent=o[k];

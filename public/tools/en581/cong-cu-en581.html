@@ -50,7 +50,7 @@ textarea{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:
 <p class="lb" data-t="use"></p><div class="seg" id="us" role="group"></div>
 <div class="g" id="nums"></div><div class="g" id="cks" style="gap:0 14px;margin-top:8px"></div><p class="e" id="er" role="alert"></p></section>
 <section class="c r"><div role="status"><h2 id="rt"></h2><p id="rd" style="margin:0 0 8px"></p></div><div id="ls"></div>
-<div class="o" style="margin-top:14px"><a class="btn p" id="mail" target="_top"></a><button type="button" class="btn" id="cp"></button></div>
+<div class="o" style="margin-top:14px"><button type="button" class="btn p" id="cp"></button></div>
 <p class="n" data-t="lim"></p></section>
 </main>
 <script>
@@ -136,13 +136,13 @@ return r}
 var ORD={ban:0,new:1,chg:2,rec:3,same:4,drop:5};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function draw(){var t=L[S.lang],bad=F[S.ty].n.some(function(k){return !(S.c.round&&k==='wid')&&!(+S.n[k]>0)});$('er').textContent=bad?t.num:'';
- if(bad){$('rt').textContent='';$('rd').textContent='';$('ls').innerHTML='';$('mail').parentNode.hidden=true;return}$('mail').parentNode.hidden=false;
+ if(bad){$('rt').textContent='';$('rd').textContent='';$('ls').innerHTML='';$('cp').parentNode.hidden=true;return}$('cp').parentNode.hidden=false;
  var i=S.lang==='vi'?1:2,r=tests().map(function(x,k){return [x,k]}).sort(function(a,b){return ORD[a[0][0]]-ORD[b[0][0]]||a[1]-b[1]}).map(function(x){return x[0]});
  var k=function(s){return r.filter(function(x){return x[0]===s}).length},ban=k('ban');
  $('rt').textContent=ban?t.rb:(k('new')+k('chg')?t.r1(k('new'),k('chg')):t.r0);$('rd').textContent=ban?t.db:t.d;
  $('ls').innerHTML=r.map(function(x){return '<div class="row"><span class="tag '+x[0]+'">'+t.S[x[0]]+'</span><div>'+esc(x[i])+(x[i+2]?'<small>'+esc(x[i+2])+'</small>':'')+'</div></div>'}).join('');
  var f=F[S.ty],txt=[t.T[S.ty]+' – '+t.U[S.us]].concat(f.n.filter(function(q){return !(S.c.round&&q==='wid')}).map(function(q){return t.N[q]+': '+S.n[q]}),f.c.filter(function(q){return S.c[q]}).map(function(q){return t.C[q]}),[''],r.map(function(x){return '['+t.S[x[0]]+'] '+x[i]})).join('\r\n');
- S.txt='EN 581:2026\r\n'+txt;$('mail').textContent=t.mail;$('mail').href='mailto:inquiry@cerins.net?subject='+encodeURIComponent(t.sub)+'&body='+encodeURIComponent(txt);$('cp').textContent=t.cp}
+ S.txt='EN 581:2026\r\n'+txt;$('cp').textContent=t.cp}
 function btns(id,o,key){$(id).innerHTML='';Object.keys(o).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=o[k];b.dataset.k=k;b.setAttribute('aria-pressed',S[key]===k);b.onclick=function(){S[key]=k;if(key==='ty')S.c={};build();$(id).querySelector('[data-k='+k+']').focus()};$(id).appendChild(b)})}
 function build(){var t=L[S.lang],f=F[S.ty];document.documentElement.lang=S.lang;document.title=t.title+' – CERINS';
  document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.dataset.t]});document.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===S.lang)});

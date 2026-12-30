@@ -48,7 +48,7 @@ textarea{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:
 <section class="c r"><div role="status"><h2 id="rt"></h2><p id="rd" style="margin:0 0 10px"></p></div>
 <div id="res"><div class="g"><div><svg class="map" id="map" viewBox="0 0 360 250" role="img"></svg><p class="h" id="mc"></p></div><div><div id="pls" class="list"></div><p class="h" id="more"></p></div></div>
 <div id="ck" style="margin:10px 0 4px"></div></div>
-<div class="o" id="act" style="margin-top:12px"><button type="button" class="btn p" id="dG"></button><button type="button" class="btn" id="dD" data-t="dD"></button><a class="btn" id="mail" target="_top" data-t="mail"></a></div>
+<div class="o" id="act" style="margin-top:12px"><button type="button" class="btn p" id="dG"></button><button type="button" class="btn" id="dD" data-t="dD"></button></div>
 <p class="n" data-t="lim"></p></section>
 <p class="n" data-t="note"></p>
 </main>
@@ -153,7 +153,6 @@ function show(){var t=L[S.lang],P=S.P,n=P.length,e=P.filter(function(p){return p
  var b=$('pls'),top=b.scrollTop;b.textContent='';P.slice(0,200).forEach(function(p,i){var l=p.lv(),x=el('button','pl '+l);x.type='button';x.setAttribute('aria-pressed',i===S.sel);var d=el('i','d',IC[l]);d.style.fontStyle='normal';d.setAttribute('aria-label',t.st[l]);x.appendChild(d);x.appendChild(el('b','',nm(p)));x.appendChild(el('span','',p.ha?F(fmt(p.ha))+' ha':p.n+' '+t.pts));x.onclick=function(){S.sel=i;show()};b.appendChild(x)});b.scrollTop=top;$('more').textContent=n>200?t.more(n-200):'';
  var c=$('ck');c.textContent='';if(n){var p=P[S.sel];draw(p);var h=el('h2','',nm(p));h.style.margin='6px 0 2px';c.appendChild(h);p.m.slice().sort(function(a,b){var o={err:0,warn:1,ok:2};return o[a[0]]-o[b[0]]}).forEach(function(x){var r=el('div','k'),d=el('i','d '+x[0],IC[x[0]]);d.style.fontStyle='normal';d.setAttribute('aria-hidden','true');r.appendChild(d);r.appendChild(el('span','',msg(x)));c.appendChild(r)})}
  var q=hs($('hs').value);$('hsR').textContent=!q?'':q.s==='in'?t.hIn+t.com[q.k]+'.':q.s==='late'?t.hLate+t.com[q.k]+'.':{gone:t.hGone,no:t.hNo,part:t.hPart,short:t.hShort}[q.s];
- $('mail').href='mailto:'+MAIL+'?subject='+encodeURIComponent(t.subj)+'&body='+encodeURIComponent(t.body($('hs').value.trim(),n,e).replace(/\n/g,'\r\n'));
  $('bC').hidden=!S.raw&&!$('co').value;$('fileI').hidden=!S.file;$('man').hidden=!!S.file;$('fileI').textContent=S.file?t.fi(S.file,n):'';size()}
 function upd(){run();show()}
 function err(k){$('er').textContent=k?L[S.lang][k]:'';S.er=k}
