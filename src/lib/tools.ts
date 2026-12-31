@@ -41,6 +41,7 @@ export const TOOLS: ToolDef[] = [
   {
     slug: "cbam",
     file: "/tools/cbam/cong-cu-cbam.html",
+    langs: ["vi", "en", "ko", "ru", "kk", "zh", "ja"], // 0268
     height: 460,
     icon: "cbam",
     market: "eu",

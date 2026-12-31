@@ -5,7 +5,7 @@ import JsonLd, { breadcrumbList } from "@/components/JsonLd";
 import ToolsBrowser, { type ToolCardData } from "@/components/ToolsBrowser";
 import { buildLocalizedPath } from "@/src/lib/mockRepository";
 import { visibleTools } from "@/src/lib/toolsServer";
-import { TOOL_LOCALES, TOOL_MARKET, TOOLS_UI, toolLocale, tr, type ToolMarket } from "@/src/lib/tools";
+import { TOOL_LOCALES, TOOL_MARKET, TOOLS_UI, toolLang, toolLocale, tr, type ToolMarket } from "@/src/lib/tools";
 
 // 0259 (Brian 30/12): trang Công Cụ Tra Cứu. 0264: đủ 7 ngôn ngữ (công cụ ở ko/ru/kk/zh/ja hiện bản EN).
 export const dynamic = "force-dynamic";
@@ -67,7 +67,8 @@ export default async function ToolsPage({ params }: Props) {
         <h1 className="ct-h1">{t.title}</h1>
         <p className="ct-lead">
           {t.lead}
-          {t.enNote ? ` ${t.enNote}` : ""}
+          {/* 0268: chỉ nhắc "giao diện tiếng Anh" khi còn công cụ đang hiện chưa có ngôn ngữ này */}
+          {t.enNote && tools.some((x) => toolLang(code, x) !== code) ? ` ${t.enNote}` : ""}
         </p>
         <ToolsBrowser
           tools={data}
