@@ -133,6 +133,7 @@ export const TOOLS: ToolDef[] = [
     // 0260 (Brian 30/12): đưa lên ngay, không chờ bài en-581-2026-ban-ghe-ngoai-troi (bài chưa cài; link bài tự hiện khi đăng)
     slug: "en581",
     file: "/tools/en581/cong-cu-en581.html",
+    langs: ["vi", "en", "ko", "ru", "kk", "zh", "ja"], // 0266
     height: 1100,
     icon: "furniture",
     market: "eu",
