@@ -5,10 +5,8 @@
 // with up to 5 attachments of 10 MB (PDF, Word, Excel, images).
 // 0181: on desktop (>= 640px) the window can be dragged by its title bar; it re-centres on every open.
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { LocaleCode } from "@/src/lib/types";
-import { buildLocalizedPath } from "@/src/lib/i18n";
 import { CONTACT_DIRECTORY, OFFICE_NAMES, REGIONAL_OFFICES } from "@/src/lib/contactDirectory";
 import { CHAT_CONTACTS } from "@/src/lib/social";
 
@@ -21,7 +19,7 @@ type L = {
   title: string; lead: string; name: string; company: string; email: string; phone: string;
   service: string; market: string; message: string; messagePh: string; attach: string; attachHint: string;
   send: string; sending: string; ok: string; fail: string; tooMany: string; tooBig: string; badType: string;
-  account: string; accountLink: string; close: string; required: string;
+  close: string; required: string;
   services: string[]; markets: string[];
 };
 
@@ -33,7 +31,7 @@ const T: Record<LocaleCode, L> = {
     attachHint: "PDF, Word, Excel, ảnh · tối đa 5 tệp, mỗi tệp 10 MB", send: "Gửi", sending: "Đang gửi...",
     ok: "Đã gửi. Chúng tôi sẽ liên hệ với bạn sớm.", fail: "Gửi không thành công. Vui lòng thử lại.",
     tooMany: "Tối đa 5 tệp.", tooBig: "Tệp quá 10 MB:", badType: "Định dạng không hỗ trợ:",
-    account: "Đã có tài khoản?", accountLink: "Gửi yêu cầu chi tiết", close: "Đóng", required: "Vui lòng điền các ô bắt buộc (*).",
+    close: "Đóng", required: "Vui lòng điền các ô bắt buộc (*).",
     services: ["Chứng Nhận", "Giám Định Bắt Buộc", "Giám Định Thương Mại", "Thử Nghiệm", "Đào Tạo", "Khác"],
     markets: ["Việt Nam", "Nga / EAEU", "Kazakhstan", "Trung Á", "Ấn Độ", "Trung Quốc", "Châu Âu", "Khác"],
   },
@@ -44,7 +42,7 @@ const T: Record<LocaleCode, L> = {
     attachHint: "PDF, Word, Excel, images · up to 5 files, 10 MB each", send: "Send", sending: "Sending...",
     ok: "Sent. We will contact you shortly.", fail: "Sending failed. Please try again.",
     tooMany: "Up to 5 files.", tooBig: "File over 10 MB:", badType: "File type not supported:",
-    account: "Have an account?", accountLink: "Submit a detailed request", close: "Close", required: "Please fill in the required fields (*).",
+    close: "Close", required: "Please fill in the required fields (*).",
     services: ["Certification", "Mandatory Inspection", "Commercial Inspection", "Testing", "Training", "Other"],
     markets: ["Vietnam", "Russia / EAEU", "Kazakhstan", "Central Asia", "India", "China", "Europe", "Other"],
   },
@@ -55,7 +53,7 @@ const T: Record<LocaleCode, L> = {
     attachHint: "PDF, Word, Excel, 이미지 · 최대 5개, 개당 10MB", send: "보내기", sending: "전송 중...",
     ok: "전송되었습니다. 곧 연락드리겠습니다.", fail: "전송에 실패했습니다. 다시 시도해 주세요.",
     tooMany: "최대 5개 파일입니다.", tooBig: "10MB 초과 파일:", badType: "지원하지 않는 형식:",
-    account: "계정이 있으신가요?", accountLink: "상세 의뢰하기", close: "닫기", required: "필수 항목(*)을 입력해 주세요.",
+    close: "닫기", required: "필수 항목(*)을 입력해 주세요.",
     services: ["인증", "의무 검사", "상업 검사", "시험", "교육", "기타"],
     markets: ["베트남", "러시아 / EAEU", "카자흐스탄", "중앙아시아", "인도", "중국", "유럽", "기타"],
   },
@@ -66,7 +64,7 @@ const T: Record<LocaleCode, L> = {
     attachHint: "PDF, Word, Excel, изображения · до 5 файлов по 10 МБ", send: "Отправить", sending: "Отправка...",
     ok: "Отправлено. Мы скоро свяжемся с вами.", fail: "Не удалось отправить. Попробуйте ещё раз.",
     tooMany: "Не более 5 файлов.", tooBig: "Файл больше 10 МБ:", badType: "Формат не поддерживается:",
-    account: "Есть аккаунт?", accountLink: "Подать подробную заявку", close: "Закрыть", required: "Заполните обязательные поля (*).",
+    close: "Закрыть", required: "Заполните обязательные поля (*).",
     services: ["Сертификация", "Обязательная инспекция", "Коммерческая инспекция", "Испытания", "Обучение", "Другое"],
     markets: ["Вьетнам", "Россия / ЕАЭС", "Казахстан", "Центральная Азия", "Индия", "Китай", "Европа", "Другое"],
   },
@@ -77,7 +75,7 @@ const T: Record<LocaleCode, L> = {
     attachHint: "PDF, Word, Excel, суреттер · 5 файлға дейін, әрқайсысы 10 МБ", send: "Жіберу", sending: "Жіберілуде...",
     ok: "Жіберілді. Жақында хабарласамыз.", fail: "Жіберу сәтсіз. Қайталап көріңіз.",
     tooMany: "Ең көбі 5 файл.", tooBig: "10 МБ-тан асатын файл:", badType: "Қолдау көрсетілмейтін пішім:",
-    account: "Тіркелгіңіз бар ма?", accountLink: "Толық өтінім жіберу", close: "Жабу", required: "Міндетті өрістерді (*) толтырыңыз.",
+    close: "Жабу", required: "Міндетті өрістерді (*) толтырыңыз.",
     services: ["Сертификаттау", "Міндетті инспекция", "Коммерциялық инспекция", "Сынақтар", "Оқыту", "Басқа"],
     markets: ["Вьетнам", "Ресей / ЕАЭО", "Қазақстан", "Орталық Азия", "Үндістан", "Қытай", "Еуропа", "Басқа"],
   },
@@ -88,7 +86,7 @@ const T: Record<LocaleCode, L> = {
     attachHint: "PDF、Word、Excel、图片 · 最多5个文件，每个10 MB", send: "发送", sending: "发送中……",
     ok: "已发送，我们会尽快与您联系。", fail: "发送失败，请重试。",
     tooMany: "最多5个文件。", tooBig: "文件超过10 MB：", badType: "不支持的格式：",
-    account: "已有账户？", accountLink: "提交详细申请", close: "关闭", required: "请填写必填项（*）。",
+    close: "关闭", required: "请填写必填项（*）。",
     services: ["认证", "强制检验", "商业检验", "检测", "培训", "其他"],
     markets: ["越南", "俄罗斯 / 欧亚经济联盟", "哈萨克斯坦", "中亚", "印度", "中国", "欧洲", "其他"],
   },
@@ -99,7 +97,7 @@ const T: Record<LocaleCode, L> = {
     attachHint: "PDF、Word、Excel、画像 · 最大5ファイル、各10 MB", send: "送信", sending: "送信中…",
     ok: "送信しました。追ってご連絡いたします。", fail: "送信できませんでした。もう一度お試しください。",
     tooMany: "最大5ファイルです。", tooBig: "10 MBを超えるファイル：", badType: "対応していない形式：",
-    account: "アカウントをお持ちですか？", accountLink: "詳細な依頼を送る", close: "閉じる", required: "必須項目（*）を入力してください。",
+    close: "閉じる", required: "必須項目（*）を入力してください。",
     services: ["認証", "強制検査", "商業検査", "試験", "研修", "その他"],
     markets: ["ベトナム", "ロシア / EAEU", "カザフスタン", "中央アジア", "インド", "中国", "欧州", "その他"],
   },
@@ -306,13 +304,8 @@ export default function ContactModal({ locale }: { locale: LocaleCode }) {
 
         {msg && <p className={`mt-3 text-sm ${msg.ok ? "text-green-700" : "text-red-600"}`}>{msg.text}</p>}
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs text-gray-500">
-            {t.account}{" "}
-            <Link href={buildLocalizedPath(locale, "/requests")} onClick={() => setOpen(false)} className="font-semibold text-(--brand) underline">
-              {t.accountLink}
-            </Link>
-          </span>
+        {/* 0272 (Brian 31/12): bỏ dòng "Đã có tài khoản? Gửi yêu cầu chi tiết" – khách không cần đăng nhập */}
+        <div className="mt-4 flex justify-end">
           <button type="submit" disabled={sending} className="rounded-md bg-(--brand) px-6 py-2 text-sm font-bold text-white hover:opacity-90 disabled:opacity-60">
             {sending ? t.sending : t.send}
           </button>

@@ -209,12 +209,7 @@ export default function Footer({ menus, locale, currentUser }: FooterProps) {
               {LEGAL[locale]?.terms ?? t.terms}
             </Link>
             <CookieSettingsButton locale={locale} className="hover:text-(--brand) transition-colors" />
-            {/* 로그인: 상단 바에서 푸터로 이동 (고객·직원용 작은 링크) */}
-            {!currentUser && (
-              <Link href={localized("/login", locale)} className="hover:text-(--brand) transition-colors">
-                {all.user.login}
-              </Link>
-            )}
+            {/* 0272 (Brian 31/12): bỏ link Đăng Nhập; nhân viên/admin vào thẳng /<ngôn ngữ>/admin */}
           </div>
         </div>
       </div>
