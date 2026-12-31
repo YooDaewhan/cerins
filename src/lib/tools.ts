@@ -12,8 +12,8 @@ export const isToolLocale = (l: string): l is LocaleCode => (TOOL_LOCALES as str
 export const toolLang = (l: LocaleCode, tool?: { langs?: LocaleCode[] }): LocaleCode =>
   tool?.langs?.includes(l) ? l : l === "vi" ? "vi" : "en";
 
-export type ToolIcon = "cbam" | "cost" | "eudr" | "container" | "furniture";
-export type ToolMarket = "eu" | "global";
+export type ToolIcon = "cbam" | "cost" | "eudr" | "container" | "furniture" | "risk";
+export type ToolMarket = "eu" | "global" | "vn";
 
 type T<V = string> = Record<ToolLang, V> & Partial<Record<LocaleCode, V>>;
 /** chữ theo ngôn ngữ trang, thiếu thì lấy EN */
@@ -38,6 +38,43 @@ export interface ToolDef {
 }
 
 export const TOOLS: ToolDef[] = [
+  {
+    // 0269 (Brian 31/12): chỉ tên/mã HS -> rủi ro cao/trung bình; chi tiết thì liên hệ CERINS (nút trong công cụ).
+    // Dữ liệu: du-lieu-rui-ro.json xuất từ Excel QMS (bản rà soát song ngữ 24/12) bằng D:/cerins-web-tintuc/cong-cu-rui-ro-vn/tao-du-lieu.py
+    slug: "rui-ro-vn",
+    file: "/tools/rui-ro-vn/cong-cu-rui-ro-vn.html",
+    height: 760,
+    icon: "risk",
+    market: "vn",
+    updated: "2026-12-31",
+    isNew: true,
+    name: { vi: "Tra Cứu Mức Rủi Ro Hàng Hóa Việt Nam", en: "Vietnam Product Risk Level Lookup" },
+    desc: {
+      vi: "Nhập tên sản phẩm hoặc mã HS để biết hàng thuộc danh mục rủi ro cao hay rủi ro trung bình tại Việt Nam.",
+      en: "Enter a product name or HS code to see whether the goods are on Vietnam's high-risk or medium-risk list.",
+    },
+    steps: {
+      vi: [
+        "Nhập tên sản phẩm (có dấu hoặc không dấu) hoặc mã HS, ít nhất 4 số.",
+        "Xem mức rủi ro của từng dòng sản phẩm tìm thấy: rủi ro cao hoặc rủi ro trung bình.",
+        "Cần thông tin chi tiết (quy chuẩn, phương thức đánh giá, hồ sơ), liên hệ CERINS.",
+      ],
+      en: [
+        "Enter a product name or an HS code (at least 4 digits).",
+        "See the risk level of each matching product line: high risk or medium risk.",
+        "For details (technical regulation, assessment scheme, documents), contact CERINS.",
+      ],
+    },
+    source: {
+      vi: "Danh mục hàng hóa rủi ro trung bình, rủi ro cao do các bộ ban hành năm 2026 theo Nghị định 37/2026/NĐ-CP.",
+      en: "Lists of medium-risk and high-risk goods issued by the ministries in 2026 under Decree 37/2026/ND-CP.",
+    },
+    articles: ["hang-rui-ro-trung-binh-rui-ro-cao-2026"],
+    services: [
+      { path: "/certification/vietnam/vietnam-lotrinh", label: { vi: "Chứng Nhận Hợp Quy", en: "Conformity Certification (QCVN)" } },
+      { path: "/certification/vietnam/vietnam-cr", label: { vi: "Dấu Hợp Quy CR", en: "CR Mark" } },
+    ],
+  },
   {
     slug: "cbam",
     file: "/tools/cbam/cong-cu-cbam.html",
@@ -204,6 +241,13 @@ export const getTool = (slug: string) => TOOLS.find((t) => t.slug === slug);
 // 0265: công cụ đã dịch (langs) -> tên nút trong "Cách Dùng" theo chữ đã dịch trong công cụ.
 type More = Partial<Record<LocaleCode, { name: string; desc: string; steps: string[] }>>;
 const TOOLS_MORE: Record<string, More> = {
+  "rui-ro-vn": {
+    ko: { name: "베트남 제품 위험 등급 조회", desc: "제품명 또는 HS 코드를 입력하면 베트남의 고위험 또는 중위험 목록에 해당하는지 알 수 있습니다.", steps: ["제품명 또는 HS 코드(4자리 이상)를 입력합니다.", "찾은 제품별 위험 등급(고위험 또는 중위험)을 확인합니다.", "세부 정보(기술규정, 평가 방식, 서류)가 필요하면 CERINS에 문의하세요."] },
+    ru: { name: "Проверка уровня риска товаров во Вьетнаме", desc: "Введите название товара или код ТН ВЭД, чтобы узнать, входит ли товар во вьетнамский перечень высокого или среднего риска.", steps: ["Введите название товара или код ТН ВЭД (не менее 4 цифр).", "Посмотрите уровень риска для каждой найденной позиции: высокий или средний.", "За подробностями (технический регламент, схема оценки, документы) обращайтесь в CERINS."] },
+    kk: { name: "Вьетнамдағы тауар тәуекел деңгейін тексеру", desc: "Тауар атауын немесе СЭҚ ТН кодын енгізіп, тауардың Вьетнамның жоғары немесе орташа тәуекел тізбесіне жататынын біліңіз.", steps: ["Тауар атауын немесе СЭҚ ТН кодын енгізіңіз (кемінде 4 сан).", "Табылған әр позицияның тәуекел деңгейін көріңіз: жоғары немесе орташа.", "Толық ақпарат (техникалық регламент, бағалау сызбасы, құжаттар) үшін CERINS-ке хабарласыңыз."] },
+    zh: { name: "越南商品风险等级查询", desc: "输入产品名称或 HS 编码，即可了解商品是否属于越南高风险或中风险目录。", steps: ["输入产品名称或 HS 编码（至少4位）。", "查看每个匹配产品的风险等级：高风险或中风险。", "如需详细信息（技术法规、评估方式、文件），请联系 CERINS。"] },
+    ja: { name: "ベトナム製品リスクレベル検索", desc: "製品名またはHSコードを入力すると、ベトナムの高リスクまたは中リスクのリストに該当するかがわかります。", steps: ["製品名またはHSコード（4桁以上）を入力します。", "見つかった製品ごとのリスクレベル（高リスクまたは中リスク）を確認します。", "詳細（技術規則、評価方式、書類）が必要な場合は CERINS にお問い合わせください。"] },
+  },
   cbam: {
     ko: { name: "CBAM 빠른 확인", desc: "몇 가지 질문에 답하면 귀사 제품이 CBAM 대상인지, 무엇을 준비해야 하는지 알 수 있습니다.", steps: ["EU에 판매하는 제품군을 고르거나 HS 코드(4자리 이상)를 입력합니다.", "EU 고객이 연간 50톤 넘게 CBAM 대상 제품을 수입하는지 선택합니다.", "공장이 이미 가진 데이터를 체크하고, 다음 할 일을 확인한 뒤 목록을 내려받습니다."] },
     ru: { name: "Быстрая проверка CBAM", desc: "Ответьте на несколько вопросов, чтобы узнать, подпадает ли ваш товар под CBAM и что нужно подготовить.", steps: ["Выберите группу товаров, которые вы продаёте в ЕС, или введите код ТН ВЭД (не менее 4 цифр).", "Укажите, ввозит ли ваш покупатель в ЕС более 50 тонн товаров CBAM в год.", "Отметьте данные, которые уже есть у завода, посмотрите следующие шаги и скачайте список."] },
@@ -241,6 +285,8 @@ const TOOLS_MORE: Record<string, More> = {
   },
 };
 const SERVICES_MORE: Record<string, Partial<Record<LocaleCode, string>>> = {
+  "/certification/vietnam/vietnam-lotrinh": { ko: "적합성 인증(기술규정)", ru: "Сертификация соответствия", kk: "Техникалық регламентке сәйкестікті сертификаттау", zh: "合规认证（技术法规）", ja: "適合性認証（技術規則）" },
+  "/certification/vietnam/vietnam-cr": { ko: "CR 마크", ru: "Знак CR", kk: "CR белгісі", zh: "CR标志", ja: "CRマーク" },
   "/inspection/general-inspection/container-loading-supervision": { ko: "컨테이너 적입 감독", ru: "Надзор За Загрузкой Контейнеров", kk: "Контейнерге Тиеуді Қадағалау", zh: "监装", ja: "コンテナ積付け監督" },
   "/inspection/general-inspection/pre-shipment-inspection": { ko: "선적 전 검사", ru: "Предотгрузочная Инспекция", kk: "Тиеу Алдындағы Инспекция", zh: "装运前检验", ja: "船積前検査" },
 };
@@ -255,6 +301,7 @@ for (const t of TOOLS) {
 
 export const TOOL_MARKET: Record<ToolMarket, Record<LocaleCode, string>> = {
   eu: { vi: "EU", en: "EU", ko: "EU", ru: "ЕС", kk: "ЕО", zh: "欧盟", ja: "EU" },
+  vn: { vi: "Việt Nam", en: "Vietnam", ko: "베트남", ru: "Вьетнам", kk: "Вьетнам", zh: "越南", ja: "ベトナム" },
   global: { vi: "Quốc Tế", en: "Global", ko: "국제", ru: "Международные", kk: "Халықаралық", zh: "国际", ja: "国際" },
 };
 

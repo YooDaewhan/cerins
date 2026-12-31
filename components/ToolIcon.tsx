@@ -32,6 +32,13 @@ export default function ToolIcon({ k }: { k: IconKey }) {
           <path d="M6 9v6M10 9v6M14 9v6M18 9v6" />
         </svg>
       );
+    case "risk":
+      return (
+        <svg {...p}>
+          <path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z" />
+          <path d="M12 8v5M12 16.5v.01" />
+        </svg>
+      );
     case "furniture":
       return (
         <svg {...p}>

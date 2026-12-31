@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tra cứu mức rủi ro hàng hóa Việt Nam – CERINS</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55;color:#23272f;background:transparent}
+.t{background:#f4f6f9;border:1px solid #e1e5ea;border-radius:14px;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+h1{font-size:20px;line-height:1.3;margin:0;color:#0a1f44}
+.sub{font-size:14px;color:#4a5260;margin:4px 0 14px}
+.lang{display:flex;flex:none;border:1px solid #c3cad4;border-radius:8px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:9px 13px;font-family:inherit;font-weight:600;font-size:13px;color:#4a5260;cursor:pointer}
+.lang button[aria-pressed=true]{background:#0a1f44;color:#fff}
+.c{background:#fff;border:1px solid #e1e5ea;border-radius:12px;padding:16px 18px;margin-bottom:12px}
+label.l{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#0a1f44}
+.in{font:inherit;font-size:17px;width:100%;padding:11px 14px;border:1px solid #8b94a3;border-radius:10px}
+.in::placeholder{color:#a0a7b3}
+.h{font-size:13px;color:#4a5260;margin:6px 0 0}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px;color:#4a5260;align-items:center}
+.ex button{font:inherit;font-size:13px;border:1px solid #c3cad4;background:#fff;border-radius:999px;padding:4px 11px;cursor:pointer;color:#0a1f44}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;color:#3d4350}
+.b{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px;white-space:nowrap}
+.b.H{background:#fff3f6;color:#b0003a;border:1px solid #f4c3d2}
+.b.M{background:#fff8e6;color:#7a5300;border:1px solid #f0dca6}
+.it{border-top:1px solid #e9ecf0;padding:12px 0;display:flex;gap:12px;align-items:flex-start}
+.it:first-of-type{border-top:0;padding-top:0}
+.it .x{flex:1;min-width:0}
+.it .g{font-weight:600;color:#0a1f44;font-size:15px;overflow-wrap:anywhere}.it .g.cl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.it .d{font-size:13px;color:#5a6270;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .m{font:inherit;font-size:13px;color:#0a1f44;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.it .hs{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#4a5260;margin-top:3px;overflow-wrap:anywhere}
+.it .hs mark{background:#e6eefc;color:#0a1f44;border-radius:3px;padding:0 2px}
+.more{font-size:13px;color:#4a5260;margin:10px 0 0}
+.st{display:flex;gap:10px;border-radius:10px;padding:12px 14px;font-size:15px;margin:0;background:#eef3fc;color:#0a1f44;border:1px solid #cfdcf3}
+.st b{display:block}
+.ct{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#0a1f44;color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.ct p{margin:0;font-size:15px}
+.ct a{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;padding:10px 18px;min-height:44px;border-radius:10px;background:#E20044;color:#fff;text-decoration:none;white-space:nowrap}
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;color:#3d4350}
+.lv div{background:#fff;border:1px solid #e1e5ea;border-radius:10px;padding:10px 12px}
+.lv .b{margin-bottom:4px}
+.note{font-size:12.5px;color:#5a6270;margin:10px 2px 0}
+@media(max-width:520px){.t{padding:12px}.c{padding:14px}.lv{grid-template-columns:1fr}.it{flex-direction:column;gap:4px}}
+</style>
+<style>.emb .lang{display:none!important}</style><script>if(window.self!==window.top)document.documentElement.classList.add("emb")</script>
+</head>
+<body>
+<div class="t" id="tool">
+  <div class="top"><div><h1 id="ti"></h1><p class="sub" id="su"></p></div>
+    <div class="lang" role="group"><button type="button" data-l="vi">VI</button><button type="button" data-l="en">EN</button></div></div>
+  <div class="c">
+    <label class="l" for="q" id="ql"></label>
+    <input class="in" id="q" type="search" autocomplete="off">
+    <p class="h" id="qh"></p>
+    <div class="ex" id="ex"></div>
+  </div>
+  <div class="c" id="res" hidden></div>
+  <div class="ct"><p id="ctp"></p><a id="cta" target="_top" href="/vi/contact"></a></div>
+  <div class="lv" id="lv"></div>
+  <p class="note" id="nt"></p>
+</div>
+<script>
+var L={
+vi:{ti:'Tra cứu mức rủi ro hàng hóa Việt Nam',su:'Nhập tên sản phẩm hoặc mã HS để biết hàng thuộc danh mục rủi ro cao hay rủi ro trung bình.',
+ql:'Tên sản phẩm hoặc mã HS',ph:'Ví dụ: nồi cơm điện, 8516.50',qh:'Mã HS nhập ít nhất 4 số. Tên sản phẩm nhập có dấu hoặc không dấu.',ex:'Thử:',exs:['nồi cơm điện','lò vi sóng','mũ bảo hiểm','8516.60'],
+H:'Rủi ro cao',M:'Rủi ro trung bình',n:function(a,h,m){return a+' kết quả'+(h?' · '+h+' rủi ro cao':'')+(m?' · '+m+' rủi ro trung bình':'')},
+top:function(k){return 'Hiển thị '+k+' kết quả đầu tiên. Nhập cụ thể hơn để thu hẹp.'},more:'Xem thêm',less:'Thu gọn',
+nf:'Chưa có trong dữ liệu tra cứu',nfd:'Sản phẩm có thể không thuộc danh mục rủi ro trung bình, rủi ro cao, hoặc chưa được cập nhật trong dữ liệu. Vui lòng liên hệ CERINS để được kiểm tra.',
+short:'Nhập ít nhất 2 ký tự, hoặc 4 số đầu của mã HS.',
+ctp:'Cần thông tin chi tiết (quy chuẩn, phương thức đánh giá, hồ sơ)? Vui lòng liên hệ CERINS.',cta:'Liên Hệ CERINS',
+lH:'Đăng ký kiểm tra nhà nước về chất lượng khi nhập khẩu; chỉ thông quan khi có kết quả đạt.',lM:'Thông quan bình thường; công bố hợp quy trước khi đưa ra thị trường.',
+nt:'Kết quả chỉ để tham khảo, không thay thế văn bản chính thức. Mức rủi ro theo danh mục do các bộ ban hành theo Nghị định 37/2026/NĐ-CP. Không kết luận chỉ dựa vào mã HS.'},
+en:{ti:'Vietnam product risk level lookup',su:'Enter a product name or HS code to see whether the goods are on the high-risk or medium-risk list.',
+ql:'Product name or HS code',ph:'e.g. rice cooker, 8516.50',qh:'Enter at least 4 digits of the HS code.',ex:'Try:',exs:['rice cooker','microwave','helmet','8516.60'],
+H:'High risk',M:'Medium risk',n:function(a,h,m){return a+' result'+(a>1?'s':'')+(h?' · '+h+' high risk':'')+(m?' · '+m+' medium risk':'')},
+top:function(k){return 'Showing the first '+k+' results. Be more specific to narrow them down.'},more:'Show more',less:'Show less',
+nf:'Not found in the lookup data',nfd:'The product may not be on the medium-risk or high-risk lists, or it has not been added to the data yet. Please contact CERINS to check.',
+short:'Enter at least 2 characters, or the first 4 digits of the HS code.',
+ctp:'Need details (technical regulation, assessment scheme, documents)? Please contact CERINS.',cta:'Contact CERINS',
+lH:'State quality inspection at import; customs clearance only after a passing result.',lM:'Normal customs clearance; declaration of conformity before placing on the market.',
+nt:'Results are for reference only and do not replace official documents. Risk levels follow the lists issued by the ministries under Decree 37/2026/ND-CP. Do not decide on the HS code alone.'}};
+var $=function(i){return document.getElementById(i)},D=[],IX=[],MAX=40;
+var S={lang:(function(l){return /^(vi|en)$/.test(l)?l:/^en/.test(l)?'en':'vi'})((new URLSearchParams(location.search).get('lang')||'').toLowerCase())};
+function low(s){return String(s).toLowerCase().normalize('NFC').replace(/[^0-9a-zÀ-ɏḀ-ỿ.\s]/g,' ').replace(/\s+/g,' ')}
+function norm(s){return low(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/iz/g,'is')}
+function last(s){var a=String(s).split('›');return a[a.length-1].trim().replace(/^[a-zđ]\)\s*/i,'')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function size(){if(parent!==window)parent.postMessage({type:'cbam-tool-height',height:Math.ceil($('tool').getBoundingClientRect().height)+2},'*')}
+function search(q){
+  var t=L[S.lang],r=$('res'),raw=q.trim();
+  if(!raw){r.hidden=true;size();return}
+  var dg=raw.replace(/[\s.]/g,'').slice(0,8).replace(/^(\d{4}\d*?)(?:00)+$/,'$1'),isHS=/^\d+$/.test(dg),hits=[];
+  if(isHS){
+    if(dg.length<4){r.hidden=false;r.innerHTML='<p class="st">'+esc(t.short)+'</p>';size();return}
+    D.forEach(function(x,i){var m=x[4].filter(function(h){var c=h.replace(/\./g,'');return c.indexOf(dg)===0||dg.indexOf(c)===0});if(m.length)hits.push({i:i,m:m,s:x[5]==='H'?0:1})});
+  }else{
+    var ac=/[^\x00-\x7f]/.test(raw),f=ac?low:norm,k=ac?'a':'n',w=f(raw).trim().split(/\s+/).filter(Boolean);
+    if(w.join('').length<2){r.hidden=false;r.innerHTML='<p class="st">'+esc(t.short)+'</p>';size();return}
+    var ph=' '+w.join(' ');
+    D.forEach(function(x,i){var a=IX[i][k];if(a.all.indexOf(ph)>=0)hits.push({i:i,m:[],s:(a.p.indexOf(ph)>=0?0:2)+(x[5]==='H'?0:1)})});
+    if(!hits.length)D.forEach(function(x,i){var a=IX[i][k];if(w.every(function(q){return a.all.indexOf(' '+q)>=0}))hits.push({i:i,m:[],s:4+(x[5]==='H'?0:1)})});
+  }
+  hits.sort(function(a,b){return a.s-b.s||a.i-b.i});
+  if(!hits.length){r.hidden=false;r.innerHTML='<div class="st"><span><b>'+esc(t.nf)+'</b>'+esc(t.nfd)+'</span></div>';size();return}
+  var nh=hits.filter(function(h){return D[h.i][5]==='H'}).length,h='<div class="sum">'+esc(t.n(hits.length,nh,hits.length-nh))+'</div>';
+  hits.slice(0,MAX).forEach(function(o){var x=D[o.i],en=S.lang==='en',g0=en?x[2]:x[0],d0=en?x[3]:x[1],g=last(d0||g0),d=d0?g0:'';
+    var hs=x[4].map(function(c){return o.m.indexOf(c)>=0?'<mark>'+c+'</mark>':c}).join(', ');
+    h+='<div class="it"><span class="b '+x[5]+'">'+esc(t[x[5]])+'</span><div class="x"><div class="g cl">'+esc(g)+'</div><button type="button" class="m" hidden>'+esc(t.more)+'</button>'+(d?'<div class="d">'+esc(d)+'</div>':'')+(hs?'<div class="hs">HS '+hs+'</div>':'')+'</div></div>'});
+  if(hits.length>MAX)h+='<p class="more">'+esc(t.top(MAX))+'</p>';
+  r.hidden=false;r.innerHTML=h;
+  [].forEach.call(r.querySelectorAll('.g.cl'),function(e){var b=e.nextElementSibling;if(e.scrollHeight>e.clientHeight+2){b.hidden=false;b.onclick=function(){var o=e.classList.toggle('cl');b.textContent=o?t.more:t.less;size()}}});
+  size();
+}
+function draw(){var t=L[S.lang];document.documentElement.lang=S.lang;
+  ['ti','su','ql','qh','ctp','cta','nt'].forEach(function(k){$(k).textContent=t[k]});$('q').placeholder=t.ph;
+  $('cta').href='/'+S.lang+'/contact';
+  $('ex').innerHTML='<span>'+esc(t.ex)+'</span>'+t.exs.map(function(e){return '<button type="button">'+esc(e)+'</button>'}).join('');
+  [].forEach.call($('ex').querySelectorAll('button'),function(b){b.onclick=function(){$('q').value=b.textContent;search(b.textContent)}});
+  $('lv').innerHTML='<div><span class="b H">'+esc(t.H)+'</span><br>'+esc(t.lH)+'</div><div><span class="b M">'+esc(t.M)+'</span><br>'+esc(t.lM)+'</div>';
+  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.dataset.l===S.lang)});
+  search($('q').value);size()}
+[].forEach.call(document.querySelectorAll('.lang button'),function(b){b.onclick=function(){S.lang=b.dataset.l;draw()}});
+var tm;$('q').addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){search($('q').value)},150)});
+window.addEventListener('resize',size);
+draw();
+fetch('/tools/rui-ro-vn/du-lieu-rui-ro.json').then(function(r){return r.json()}).then(function(d){D=d;IX=d.map(function(x){var p=last(x[1]||x[0])+' | '+last(x[3]||x[2]),a=x[0]+' | '+x[1]+' | '+x[2]+' | '+x[3];return{a:{p:' '+low(p),all:' '+low(a)},n:{p:' '+norm(p),all:' '+norm(a)}}});search($('q').value)});
+</script>
+</body>
+</html>
