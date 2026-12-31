@@ -172,6 +172,8 @@ function draw(){var t=L[S.lang];document.documentElement.lang=S.lang;
 [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.onclick=function(){S.lang=b.dataset.l;draw()}});
 var tm;$('q').addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){search($('q').value)},150)});
 window.addEventListener('resize',size);
+// 0271: trong khung trên web -> mở popup Liên Hệ của trang (cùng tên miền); mở riêng -> sang trang /contact
+$('cta').addEventListener('click',function(e){if(parent!==window){try{parent.postMessage({type:'cerins-open-contact'},location.origin);e.preventDefault()}catch(x){}}});
 draw();
 fetch('/tools/rui-ro-vn/du-lieu-rui-ro.json').then(function(r){return r.json()}).then(function(d){D=d;IX=d.map(function(x){var p=last(x[1]||x[0])+' | '+last(x[3]||x[2]),a=x[0]+' | '+x[1]+' | '+x[2]+' | '+x[3];return{a:{p:' '+low(p),all:' '+low(a)},n:{p:' '+norm(p),all:' '+norm(a)}}});search($('q').value)});
 </script>

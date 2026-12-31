@@ -8,6 +8,7 @@ import {
 } from "@/src/lib/mockRepository";
 import { getCurrentUser } from "@/src/lib/auth";
 import { isLocale } from "@/src/lib/i18n";
+import { CONTACT_DIRECTORY, OFFICE_NAMES } from "@/src/lib/contactDirectory";
 import type { LocaleCode } from "@/src/lib/types";
 import { brandTitle } from "@/src/lib/seoTitle";
 
@@ -31,17 +32,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// 0213 (Brian 22/12): email mọi văn phòng = inquiry@cerins.net; Ấn Độ không ghi dòng email (bỏ "(sắp có)").
-// 이메일/전화는 언어 공통, 라벨(사무소명)만 언어별. offices 배열 순서와 아래 T.offices 순서 일치.
-const CONTACT_DIRECTORY = [
-  { email: "inquiry@cerins.net", tel: "+82 2 337 4611" },
-  { email: "inquiry@cerins.net", tel: "+7 499 957 84 05" },
-  { email: "inquiry@cerins.net", tel: "+7 727 220 68 25" },
-  { email: null, tel: "+91 9033 790 007" },
-  { email: "inquiry@cerins.net", tel: "+84 28 3620 2526" },
-  { email: "inquiry@cerins.net", tel: "+86 21 5039 0399" },
-  { email: "inquiry@cerins.net", tel: "+998 95 194 3747" },
-];
 
 // 이 페이지 전용 UI 문구 (제목/부제는 이미 번역 DB에서 옴).
 const T: Record<
@@ -54,7 +44,6 @@ const T: Record<
     regionalOffices: string;
     sendMessage: string;
     responseNote: string;
-    offices: string[];
   }
 > = {
   ko: {
@@ -65,7 +54,6 @@ const T: Record<
     regionalOffices: "지역 사무소",
     sendMessage: "메시지 보내기",
     responseNote: "보통 1 영업일 이내에 답변드립니다.",
-    offices: ["본사", "러시아", "카자흐스탄", "인도", "베트남", "중국", "우즈베키스탄"],
   },
   en: {
     breadcrumb: "Contact",
@@ -75,7 +63,6 @@ const T: Record<
     regionalOffices: "Regional Offices",
     sendMessage: "Send a Message",
     responseNote: "We typically respond within 1 business day.",
-    offices: ["Head Office", "CERINS Russia", "CERINS Kazakhstan", "CERINS India", "CERINS Vietnam", "CERINS China", "CERINS Uzbekistan"],
   },
   ja: {
     breadcrumb: "お問い合わせ",
@@ -85,7 +72,6 @@ const T: Record<
     regionalOffices: "地域事務所",
     sendMessage: "メッセージを送る",
     responseNote: "通常、1営業日以内に返信いたします。",
-    offices: ["本社", "セリンス ロシア", "セリンス カザフスタン", "セリンス インド", "セリンス ベトナム", "セリンス 中国", "セリンス ウズベキスタン"],
   },
   zh: {
     breadcrumb: "联系",
@@ -95,7 +81,6 @@ const T: Record<
     regionalOffices: "地区办事处",
     sendMessage: "发送消息",
     responseNote: "我们通常在1个工作日内回复。",
-    offices: ["总部", "俄罗斯 CERINS", "哈萨克斯坦 CERINS", "印度 CERINS", "越南 CERINS", "中国 CERINS", "乌兹别克斯坦 CERINS"],
   },
   ru: {
     breadcrumb: "Контакты",
@@ -105,7 +90,6 @@ const T: Record<
     regionalOffices: "Региональные офисы",
     sendMessage: "Отправить сообщение",
     responseNote: "Обычно мы отвечаем в течение одного рабочего дня.",
-    offices: ["Головной офис", "СЕРИНС Россия", "СЕРИНС Казахстан", "СЕРИНС Индия", "СЕРИНС Вьетнам", "СЕРИНС Китай", "СЕРИНС Узбекистан"],
   },
   kk: {
     breadcrumb: "Байланыс",
@@ -115,7 +99,6 @@ const T: Record<
     regionalOffices: "Аймақтық кеңселер",
     sendMessage: "Хабарлама жіберу",
     responseNote: "Әдетте бір жұмыс күні ішінде жауап береміз.",
-    offices: ["Бас кеңсе", "CERINS Ресей", "CERINS Қазақстан", "CERINS Үндістан", "CERINS Вьетнам", "CERINS Қытай", "CERINS Өзбекстан"],
   },
   vi: {
     breadcrumb: "Liên hệ",
@@ -125,7 +108,6 @@ const T: Record<
     regionalOffices: "Văn phòng khu vực",
     sendMessage: "Gửi tin nhắn",
     responseNote: "Chúng tôi thường phản hồi trong vòng 1 ngày làm việc.",
-    offices: ["Trụ sở chính", "CERINS Nga", "CERINS Kazakhstan", "CERINS Ấn Độ", "CERINS Việt Nam", "CERINS Trung Quốc", "CERINS Uzbekistan"],
   },
 };
 
@@ -149,6 +131,7 @@ export default async function ContactPage({ params }: Props) {
     : null;
 
   const t = T[code];
+  const offices = OFFICE_NAMES[code];
 
   return (
     <>
@@ -173,10 +156,10 @@ export default async function ContactPage({ params }: Props) {
 
             <div className="space-y-4">
               <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">{t.regionalOffices}</p>
-              <OfficeItem label={t.offices[0]} {...CONTACT_DIRECTORY[0]} />
+              <OfficeItem label={offices[0]} {...CONTACT_DIRECTORY[0]} />
               <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                 {CONTACT_DIRECTORY.slice(1).map((office, i) => (
-                  <OfficeItem key={t.offices[i + 1]} label={t.offices[i + 1]} {...office} />
+                  <OfficeItem key={offices[i + 1]} label={offices[i + 1]} {...office} />
                 ))}
               </div>
             </div>

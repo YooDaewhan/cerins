@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import ContactButton from "@/components/ContactButton";
 import { searchSite, type SearchCondition } from "@/src/lib/mockRepository";
 import { buildLocalizedPath, isLocale } from "@/src/lib/i18n";
 import { siteText } from "@/src/lib/siteText";
@@ -103,7 +104,6 @@ export default async function SearchPage({ params, searchParams }: Props) {
   // 검색 결과의 유형 라벨(한국어)을 현재 언어로.
   const KO_TYPE: Record<string, string> = { 홈: "home", 회사소개: "about", 인증: "certification", 검사: "inspection", 서비스: "services", 뉴스: "news", FAQ: "faq", 문의: "contact", 페이지: "simple" };
   const typeLabel = (k: string) => t.types[KO_TYPE[k] ?? ""] ?? k;
-  const contactHref = buildLocalizedPath(code, "/contact");
   const sp = await searchParams;
   const conditions = parseConditions(one(sp.terms), one(sp.q));
   const query = conditionsToText(conditions);
@@ -209,9 +209,8 @@ export default async function SearchPage({ params, searchParams }: Props) {
         {query && (
           <p className="mt-10 text-center text-sm text-gray-500">
             {t.notFound}{" "}
-            <Link href={contactHref} className="font-semibold text-(--brand) hover:underline">
-              {t.contactLink}
-            </Link>
+            {/* 0271: mở popup Liên Hệ như nút trên menu */}
+            <ContactButton className="cursor-pointer font-semibold text-(--brand) hover:underline" label={t.contactLink} />
           </p>
         )}
       </div>

@@ -9,6 +9,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { LocaleCode } from "@/src/lib/types";
 import { buildLocalizedPath } from "@/src/lib/i18n";
+import { CONTACT_DIRECTORY, OFFICE_NAMES, REGIONAL_OFFICES } from "@/src/lib/contactDirectory";
+import { CHAT_CONTACTS } from "@/src/lib/social";
 
 const EVENT = "cerins:contact";
 export function openContact() {
@@ -32,7 +34,7 @@ const T: Record<LocaleCode, L> = {
     ok: "Đã gửi. Chúng tôi sẽ liên hệ với bạn sớm.", fail: "Gửi không thành công. Vui lòng thử lại.",
     tooMany: "Tối đa 5 tệp.", tooBig: "Tệp quá 10 MB:", badType: "Định dạng không hỗ trợ:",
     account: "Đã có tài khoản?", accountLink: "Gửi yêu cầu chi tiết", close: "Đóng", required: "Vui lòng điền các ô bắt buộc (*).",
-    services: ["Chứng Nhận", "Giám Định Bắt Buộc", "Giám Định Thương Mại", "Tư Vấn", "Logistics", "Khác"],
+    services: ["Chứng Nhận", "Giám Định Bắt Buộc", "Giám Định Thương Mại", "Thử Nghiệm", "Đào Tạo", "Khác"],
     markets: ["Việt Nam", "Nga / EAEU", "Kazakhstan", "Trung Á", "Ấn Độ", "Trung Quốc", "Châu Âu", "Khác"],
   },
   en: {
@@ -43,7 +45,7 @@ const T: Record<LocaleCode, L> = {
     ok: "Sent. We will contact you shortly.", fail: "Sending failed. Please try again.",
     tooMany: "Up to 5 files.", tooBig: "File over 10 MB:", badType: "File type not supported:",
     account: "Have an account?", accountLink: "Submit a detailed request", close: "Close", required: "Please fill in the required fields (*).",
-    services: ["Certification", "Mandatory Inspection", "Commercial Inspection", "Consulting", "Logistics", "Other"],
+    services: ["Certification", "Mandatory Inspection", "Commercial Inspection", "Testing", "Training", "Other"],
     markets: ["Vietnam", "Russia / EAEU", "Kazakhstan", "Central Asia", "India", "China", "Europe", "Other"],
   },
   ko: {
@@ -54,7 +56,7 @@ const T: Record<LocaleCode, L> = {
     ok: "전송되었습니다. 곧 연락드리겠습니다.", fail: "전송에 실패했습니다. 다시 시도해 주세요.",
     tooMany: "최대 5개 파일입니다.", tooBig: "10MB 초과 파일:", badType: "지원하지 않는 형식:",
     account: "계정이 있으신가요?", accountLink: "상세 의뢰하기", close: "닫기", required: "필수 항목(*)을 입력해 주세요.",
-    services: ["인증", "의무 검사", "상업 검사", "컨설팅", "물류", "기타"],
+    services: ["인증", "의무 검사", "상업 검사", "시험", "교육", "기타"],
     markets: ["베트남", "러시아 / EAEU", "카자흐스탄", "중앙아시아", "인도", "중국", "유럽", "기타"],
   },
   ru: {
@@ -65,7 +67,7 @@ const T: Record<LocaleCode, L> = {
     ok: "Отправлено. Мы скоро свяжемся с вами.", fail: "Не удалось отправить. Попробуйте ещё раз.",
     tooMany: "Не более 5 файлов.", tooBig: "Файл больше 10 МБ:", badType: "Формат не поддерживается:",
     account: "Есть аккаунт?", accountLink: "Подать подробную заявку", close: "Закрыть", required: "Заполните обязательные поля (*).",
-    services: ["Сертификация", "Обязательная инспекция", "Коммерческая инспекция", "Консалтинг", "Логистика", "Другое"],
+    services: ["Сертификация", "Обязательная инспекция", "Коммерческая инспекция", "Испытания", "Обучение", "Другое"],
     markets: ["Вьетнам", "Россия / ЕАЭС", "Казахстан", "Центральная Азия", "Индия", "Китай", "Европа", "Другое"],
   },
   kk: {
@@ -76,7 +78,7 @@ const T: Record<LocaleCode, L> = {
     ok: "Жіберілді. Жақында хабарласамыз.", fail: "Жіберу сәтсіз. Қайталап көріңіз.",
     tooMany: "Ең көбі 5 файл.", tooBig: "10 МБ-тан асатын файл:", badType: "Қолдау көрсетілмейтін пішім:",
     account: "Тіркелгіңіз бар ма?", accountLink: "Толық өтінім жіберу", close: "Жабу", required: "Міндетті өрістерді (*) толтырыңыз.",
-    services: ["Сертификаттау", "Міндетті инспекция", "Коммерциялық инспекция", "Кеңес беру", "Логистика", "Басқа"],
+    services: ["Сертификаттау", "Міндетті инспекция", "Коммерциялық инспекция", "Сынақтар", "Оқыту", "Басқа"],
     markets: ["Вьетнам", "Ресей / ЕАЭО", "Қазақстан", "Орталық Азия", "Үндістан", "Қытай", "Еуропа", "Басқа"],
   },
   zh: {
@@ -87,7 +89,7 @@ const T: Record<LocaleCode, L> = {
     ok: "已发送，我们会尽快与您联系。", fail: "发送失败，请重试。",
     tooMany: "最多5个文件。", tooBig: "文件超过10 MB：", badType: "不支持的格式：",
     account: "已有账户？", accountLink: "提交详细申请", close: "关闭", required: "请填写必填项（*）。",
-    services: ["认证", "强制检验", "商业检验", "咨询", "物流", "其他"],
+    services: ["认证", "强制检验", "商业检验", "检测", "培训", "其他"],
     markets: ["越南", "俄罗斯 / 欧亚经济联盟", "哈萨克斯坦", "中亚", "印度", "中国", "欧洲", "其他"],
   },
   ja: {
@@ -98,7 +100,7 @@ const T: Record<LocaleCode, L> = {
     ok: "送信しました。追ってご連絡いたします。", fail: "送信できませんでした。もう一度お試しください。",
     tooMany: "最大5ファイルです。", tooBig: "10 MBを超えるファイル：", badType: "対応していない形式：",
     account: "アカウントをお持ちですか？", accountLink: "詳細な依頼を送る", close: "閉じる", required: "必須項目（*）を入力してください。",
-    services: ["認証", "強制検査", "商業検査", "コンサルティング", "物流", "その他"],
+    services: ["認証", "強制検査", "商業検査", "試験", "研修", "その他"],
     markets: ["ベトナム", "ロシア / EAEU", "カザフスタン", "中央アジア", "インド", "中国", "欧州", "その他"],
   },
 };
@@ -125,7 +127,15 @@ export default function ContactModal({ locale }: { locale: LocaleCode }) {
       setPos({ x: 0, y: 0 });
     };
     window.addEventListener(EVENT, on);
-    return () => window.removeEventListener(EVENT, on);
+    // 0271: công cụ nhúng (iframe cùng tên miền, /tools/...) gửi {type:"cerins-open-contact"} để mở popup này
+    const onMsg = (e: MessageEvent) => {
+      if (e.origin === window.location.origin && e.data?.type === "cerins-open-contact") on();
+    };
+    window.addEventListener("message", onMsg);
+    return () => {
+      window.removeEventListener(EVENT, on);
+      window.removeEventListener("message", onMsg);
+    };
   }, []);
 
   useEffect(() => {
@@ -306,6 +316,29 @@ export default function ContactModal({ locale }: { locale: LocaleCode }) {
           <button type="submit" disabled={sending} className="rounded-md bg-(--brand) px-6 py-2 text-sm font-bold text-white hover:opacity-90 disabled:opacity-60">
             {sending ? t.sending : t.send}
           </button>
+        </div>
+
+        {/* 0271 (Brian 31/12): thông tin liên hệ cuối popup – email chung, số chat theo ngôn ngữ, 7 văn phòng (theo trang Liên Hệ) */}
+        <div className="-mx-5 -mb-5 mt-5 rounded-b-xl border-t border-gray-200 bg-gray-50 px-5 pt-3.5 pb-4 sm:-mx-6 sm:-mb-6 sm:px-6">
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-gray-400">{REGIONAL_OFFICES[locale] ?? REGIONAL_OFFICES.en}</p>
+          <div className="mb-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#0a1f44]">
+            <a href="mailto:inquiry@cerins.net" className="font-semibold hover:text-(--brand)">✉ inquiry@cerins.net</a>
+            {(CHAT_CONTACTS[locale] ?? []).map((c) => (
+              <span key={c.kind}>
+                <b className="font-semibold">{c.kind === "zalo" ? "Zalo" : c.kind === "whatsapp" ? "WhatsApp" : "WeChat"}</b> {c.display}
+              </span>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-4">
+            {CONTACT_DIRECTORY.map((o, i) => (
+              <div key={o.tel} className="min-w-0">
+                <div className="truncate text-xs font-semibold text-(--brand)">{(OFFICE_NAMES[locale] ?? OFFICE_NAMES.en)[i]}</div>
+                <a href={`tel:${o.tel.replace(/\s/g, "")}`} className="whitespace-nowrap text-xs text-gray-500 hover:text-(--brand)">
+                  {o.tel}
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
       </form>
     </div>

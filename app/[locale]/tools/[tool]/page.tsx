@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd, { breadcrumbList } from "@/components/JsonLd";
 import ToolFrameHeight from "@/components/ToolFrameHeight";
+import ContactButton from "@/components/ContactButton";
 import { buildLocalizedPath } from "@/src/lib/mockRepository";
 import { toolArticles, visibleTools } from "@/src/lib/toolsServer";
 import { TOOL_LOCALES, TOOL_MARKET, TOOLS_UI, toolLang, toolLocale, tr } from "@/src/lib/tools";
@@ -117,9 +118,8 @@ export default async function ToolPage({ params }: Props) {
                 </ul>
               </div>
             )}
-            <Link className="ct-cta" href={buildLocalizedPath(code, "/contact")}>
-              {t.contact}
-            </Link>
+            {/* 0271 (Brian 31/12): mọi nút Liên Hệ mở popup */}
+            <ContactButton className="ct-cta w-full cursor-pointer" label={t.contact} />
           </aside>
         </div>
       </div>
