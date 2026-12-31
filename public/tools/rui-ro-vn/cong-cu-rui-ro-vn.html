@@ -83,9 +83,54 @@ nf:'Not found in the lookup data',nfd:'The product may not be on the medium-risk
 short:'Enter at least 2 characters, or the first 4 digits of the HS code.',
 ctp:'Need details (technical regulation, assessment scheme, documents)? Please contact CERINS.',cta:'Contact CERINS',
 lH:'State quality inspection at import; customs clearance only after a passing result.',lM:'Normal customs clearance; declaration of conformity before placing on the market.',
-nt:'Results are for reference only and do not replace official documents. Risk levels follow the lists issued by the ministries under Decree 37/2026/ND-CP. Do not decide on the HS code alone.'}};
+nt:'Results are for reference only and do not replace official documents. Risk levels follow the lists issued by the ministries under Decree 37/2026/ND-CP. Do not decide on the HS code alone.'},
+ko:{ti:'베트남 제품 위험 등급 조회',su:'제품명 또는 HS 코드를 입력하면 고위험 또는 중위험 목록에 해당하는지 알 수 있습니다.',
+ql:'제품명(영어 또는 베트남어) 또는 HS 코드',ph:'예: rice cooker, 8516.50',qh:'HS 코드는 4자리 이상 입력하세요. 제품명은 영어 또는 베트남어로 입력하세요.',ex:'예시:',exs:['rice cooker','microwave','helmet','8516.60'],
+H:'고위험',M:'중위험',n:function(a,h,m){return '결과 '+a+'건'+(h?' · 고위험 '+h+'건':'')+(m?' · 중위험 '+m+'건':'')},
+top:function(k){return '처음 '+k+'건만 표시합니다. 더 구체적으로 입력하세요.'},more:'더 보기',less:'접기',
+nf:'조회 데이터에 없습니다',nfd:'제품이 중위험·고위험 목록에 해당하지 않거나 아직 데이터에 추가되지 않았을 수 있습니다. 확인이 필요하면 CERINS에 문의하세요.',
+short:'2자 이상 입력하거나 HS 코드 앞 4자리를 입력하세요.',
+ctp:'세부 정보(기술규정, 평가 방식, 서류)가 필요하신가요? CERINS에 문의하세요.',cta:'CERINS 문의',
+lH:'수입 시 국가 품질검사를 등록하고, 합격 결과를 받아야 통관됩니다.',lM:'일반 통관 후, 시장 출시 전에 적합성 선언을 합니다.',
+nt:'결과는 참고용이며 공식 문서를 대체하지 않습니다. 위험 수준은 시행령 제37/2026/NĐ-CP호에 따라 각 부처가 공포한 목록을 따릅니다. HS 코드만으로 판단하지 마세요.'},
+ru:{ti:'Проверка уровня риска товаров во Вьетнаме',su:'Введите наименование товара или код HS, чтобы узнать, входит ли товар в перечень высокого или среднего риска.',
+ql:'Наименование товара (на английском или вьетнамском) или код HS',ph:'Например: rice cooker, 8516.50',qh:'Код HS — не менее 4 цифр. Наименование вводите на английском или вьетнамском языке.',ex:'Пример:',exs:['rice cooker','microwave','helmet','8516.60'],
+H:'Высокий риск',M:'Средний риск',n:function(a,h,m){return 'Найдено: '+a+(h?' · высокий риск: '+h:'')+(m?' · средний риск: '+m:'')},
+top:function(k){return 'Показаны первые '+k+' результатов. Уточните запрос.'},more:'Подробнее',less:'Свернуть',
+nf:'Нет в данных для поиска',nfd:'Товар может не входить в перечни среднего и высокого риска или ещё не добавлен в данные. Для проверки обратитесь в CERINS.',
+short:'Введите не менее 2 символов или первые 4 цифры кода HS.',
+ctp:'Нужны подробности (технический регламент, схема оценки, документы)? Обратитесь в CERINS.',cta:'Связаться с CERINS',
+lH:'Регистрация на государственный контроль качества при ввозе; таможенное оформление только после положительного результата.',lM:'Обычное таможенное оформление; декларирование соответствия до выпуска на рынок.',
+nt:'Результаты носят справочный характер и не заменяют официальные документы. Уровень риска определяется по перечням министерств, утверждённым в соответствии с Постановлением № 37/2026/NĐ-CP. Не делайте вывод только по коду HS.'},
+kk:{ti:'Вьетнамдағы тауар тәуекел деңгейін тексеру',su:'Тауар атауын немесе HS кодын енгізіп, тауардың жоғары немесе орташа тәуекел тізбесіне жататынын біліңіз.',
+ql:'Тауар атауы (ағылшын немесе вьетнам тілінде) немесе HS коды',ph:'Мысалы: rice cooker, 8516.50',qh:'HS коды кемінде 4 сан. Атауын ағылшын немесе вьетнам тілінде енгізіңіз.',ex:'Мысал:',exs:['rice cooker','microwave','helmet','8516.60'],
+H:'Жоғары тәуекел',M:'Орташа тәуекел',n:function(a,h,m){return 'Табылды: '+a+(h?' · жоғары тәуекел: '+h:'')+(m?' · орташа тәуекел: '+m:'')},
+top:function(k){return 'Алғашқы '+k+' нәтиже көрсетілді. Сұрауды нақтылаңыз.'},more:'Толығырақ',less:'Жасыру',
+nf:'Іздеу деректерінде жоқ',nfd:'Тауар орташа және жоғары тәуекел тізбелеріне жатпауы мүмкін немесе деректерге әлі қосылмаған. Тексеру үшін CERINS-ке хабарласыңыз.',
+short:'Кемінде 2 таңба немесе HS кодының алғашқы 4 санын енгізіңіз.',
+ctp:'Толық ақпарат (техникалық регламент, бағалау сызбасы, құжаттар) керек пе? CERINS-ке хабарласыңыз.',cta:'CERINS-ке хабарласу',
+lH:'Әкелу кезінде сапаны мемлекеттік бақылауға тіркелу; оң нәтиже болғанда ғана кедендік ресімдеу.',lM:'Әдеттегі кедендік ресімдеу; нарыққа шығарар алдында сәйкестікті декларациялау.',
+nt:'Нәтижелер анықтама үшін ғана берілген және ресми құжаттарды алмастырмайды. Тәуекел деңгейі Қаулы № 37/2026/NĐ-CP бойынша министрліктер бекіткен тізбелерге сәйкес. Тек HS кодына қарап шешім қабылдамаңыз.'},
+zh:{ti:'越南商品风险等级查询',su:'输入产品名称或 HS 编码，即可了解商品是否属于高风险或中等风险目录。',
+ql:'产品名称（英文或越南文）或 HS 编码',ph:'例如：rice cooker、8516.50',qh:'HS 编码至少输入4位。产品名称请用英文或越南文输入。',ex:'示例：',exs:['rice cooker','microwave','helmet','8516.60'],
+H:'高风险',M:'中等风险',n:function(a,h,m){return '共 '+a+' 条结果'+(h?' · 高风险 '+h+' 条':'')+(m?' · 中等风险 '+m+' 条':'')},
+top:function(k){return '仅显示前 '+k+' 条结果，请输入更具体的内容。'},more:'展开',less:'收起',
+nf:'查询数据中未找到',nfd:'该产品可能不属于中等风险、高风险目录，或尚未录入数据。如需核实，请联系 CERINS。',
+short:'请至少输入2个字符，或 HS 编码前4位。',
+ctp:'需要详细信息（技术法规、评估方式、文件）？请联系 CERINS。',cta:'联系 CERINS',
+lH:'进口时登记国家质量检验，取得合格结果后方可通关。',lM:'正常通关，投放市场前进行合规声明。',
+nt:'结果仅供参考，不能替代官方文件。风险等级以各部依据第37/2026/NĐ-CP号议定发布的目录为准。请勿仅凭 HS 编码下结论。'},
+ja:{ti:'ベトナム製品リスクレベル検索',su:'製品名またはHSコードを入力すると、高リスクまたは中リスクのリストに該当するかがわかります。',
+ql:'製品名（英語またはベトナム語）またはHSコード',ph:'例：rice cooker、8516.50',qh:'HSコードは4桁以上入力してください。製品名は英語またはベトナム語で入力してください。',ex:'例：',exs:['rice cooker','microwave','helmet','8516.60'],
+H:'高リスク',M:'中リスク',n:function(a,h,m){return a+'件'+(h?' · 高リスク '+h+'件':'')+(m?' · 中リスク '+m+'件':'')},
+top:function(k){return '最初の'+k+'件を表示しています。より具体的に入力してください。'},more:'もっと見る',less:'閉じる',
+nf:'検索データに見つかりません',nfd:'この製品は中リスク・高リスクのリストに該当しないか、まだデータに追加されていない可能性があります。確認は CERINS にお問い合わせください。',
+short:'2文字以上、またはHSコードの上4桁を入力してください。',
+ctp:'詳細（技術規則、評価方式、書類）が必要ですか？ CERINS にお問い合わせください。',cta:'CERINS に問い合わせる',
+lH:'輸入時に国家品質検査を登録し、合格結果を得て初めて通関できます。',lM:'通常どおり通関し、市場投入前に適合宣言を行います。',
+nt:'結果は参考情報であり、公式文書に代わるものではありません。リスクレベルは政令37/2026/NĐ-CPに基づき各省が公布したリストに従います。HSコードだけで判断しないでください。'}};
 var $=function(i){return document.getElementById(i)},D=[],IX=[],MAX=40;
-var S={lang:(function(l){return /^(vi|en)$/.test(l)?l:/^en/.test(l)?'en':'vi'})((new URLSearchParams(location.search).get('lang')||'').toLowerCase())};
+var S={lang:(function(l){return /^(vi|en|ko|ru|kk|zh|ja)$/.test(l)?l:/^en/.test(l)?'en':'vi'})((new URLSearchParams(location.search).get('lang')||'').toLowerCase())};
 function low(s){return String(s).toLowerCase().normalize('NFC').replace(/[^0-9a-zÀ-ɏḀ-ỿ.\s]/g,' ').replace(/\s+/g,' ')}
 function norm(s){return low(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/iz/g,'is')}
 function last(s){var a=String(s).split('›');return a[a.length-1].trim().replace(/^[a-zđ]\)\s*/i,'')}
@@ -108,7 +153,7 @@ function search(q){
   hits.sort(function(a,b){return a.s-b.s||a.i-b.i});
   if(!hits.length){r.hidden=false;r.innerHTML='<div class="st"><span><b>'+esc(t.nf)+'</b>'+esc(t.nfd)+'</span></div>';size();return}
   var nh=hits.filter(function(h){return D[h.i][5]==='H'}).length,h='<div class="sum">'+esc(t.n(hits.length,nh,hits.length-nh))+'</div>';
-  hits.slice(0,MAX).forEach(function(o){var x=D[o.i],en=S.lang==='en',g0=en?x[2]:x[0],d0=en?x[3]:x[1],g=last(d0||g0),d=d0?g0:'';
+  hits.slice(0,MAX).forEach(function(o){var x=D[o.i],en=S.lang!=='vi',g0=en?x[2]:x[0],d0=en?x[3]:x[1],g=last(d0||g0),d=d0?g0:'';
     var hs=x[4].map(function(c){return o.m.indexOf(c)>=0?'<mark>'+c+'</mark>':c}).join(', ');
     h+='<div class="it"><span class="b '+x[5]+'">'+esc(t[x[5]])+'</span><div class="x"><div class="g cl">'+esc(g)+'</div><button type="button" class="m" hidden>'+esc(t.more)+'</button>'+(d?'<div class="d">'+esc(d)+'</div>':'')+(hs?'<div class="hs">HS '+hs+'</div>':'')+'</div></div>'});
   if(hits.length>MAX)h+='<p class="more">'+esc(t.top(MAX))+'</p>';
@@ -118,7 +163,7 @@ function search(q){
 }
 function draw(){var t=L[S.lang];document.documentElement.lang=S.lang;
   ['ti','su','ql','qh','ctp','cta','nt'].forEach(function(k){$(k).textContent=t[k]});$('q').placeholder=t.ph;
-  $('cta').href='/'+S.lang+'/contact';
+  $('cta').href=(S.lang==='ko'?'':'/'+S.lang)+'/contact';
   $('ex').innerHTML='<span>'+esc(t.ex)+'</span>'+t.exs.map(function(e){return '<button type="button">'+esc(e)+'</button>'}).join('');
   [].forEach.call($('ex').querySelectorAll('button'),function(b){b.onclick=function(){$('q').value=b.textContent;search(b.textContent)}});
   $('lv').innerHTML='<div><span class="b H">'+esc(t.H)+'</span><br>'+esc(t.lH)+'</div><div><span class="b M">'+esc(t.M)+'</span><br>'+esc(t.lM)+'</div>';
