@@ -68,7 +68,7 @@ export default async function ToolPage({ params }: Props) {
         {/* 0262 (Brian 30/12): câu lưu ý dưới tiêu đề; không hiện ngày cập nhật, bỏ ô Nguồn Dữ Liệu */}
         <p className="ct-note">
           {t.disclaimer}
-          {t.enNote ? ` ${t.enNote}` : ""}
+          {t.enNote && toolLang(code, tool) !== code ? ` ${t.enNote}` : ""}
         </p>
         <div className="ct-meta">
           <span className={`ct-mk${tool.market === "global" ? " g" : ""}`}>{TOOL_MARKET[tool.market][code]}</span>
@@ -77,7 +77,7 @@ export default async function ToolPage({ params }: Props) {
           <div>
             <iframe
               className="ct-frame"
-              src={`${tool.file}?lang=${toolLang(code)}`}
+              src={`${tool.file}?lang=${toolLang(code, tool)}`}
               title={name}
               width="100%"
               height={tool.height}

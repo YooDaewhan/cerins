@@ -8,8 +8,9 @@ export type ToolLang = "vi" | "en"; // ngôn ngữ có trong file công cụ
 export type ToolLocale = LocaleCode; // ngôn ngữ của trang
 export const TOOL_LOCALES: LocaleCode[] = ["vi", "en", "ko", "ru", "kk", "zh", "ja"];
 export const isToolLocale = (l: string): l is LocaleCode => (TOOL_LOCALES as string[]).includes(l);
-/** ngôn ngữ nhúng công cụ (?lang=): VI giữ VI, còn lại EN */
-export const toolLang = (l: LocaleCode): ToolLang => (l === "vi" ? "vi" : "en");
+/** ngôn ngữ nhúng công cụ (?lang=): ngôn ngữ trang nếu file công cụ có (tool.langs), không thì VI giữ VI, còn lại EN */
+export const toolLang = (l: LocaleCode, tool?: { langs?: LocaleCode[] }): LocaleCode =>
+  tool?.langs?.includes(l) ? l : l === "vi" ? "vi" : "en";
 
 export type ToolIcon = "cbam" | "cost" | "eudr" | "container" | "furniture";
 export type ToolMarket = "eu" | "global";
@@ -21,6 +22,7 @@ export const tr = <V,>(r: T<V>, l: LocaleCode): V => r[l] ?? r.en;
 export interface ToolDef {
   slug: string; // /vi/tools/<slug> – không trùng thư mục public/tools/<...> vì có tiền tố ngôn ngữ
   file: string; // file công cụ trong public (nhúng bằng iframe, ?lang=vi|en)
+  langs?: LocaleCode[]; // 0265: ngôn ngữ có trong file công cụ (mặc định vi, en). Dịch xong công cụ nào thì thêm vào đây
   height: number; // chiều cao khung ban đầu (công cụ tự báo chiều cao thật)
   icon: ToolIcon;
   market: ToolMarket;
@@ -162,6 +164,7 @@ export const TOOLS: ToolDef[] = [
   {
     slug: "container",
     file: "/tools/container/cong-cu-container.html",
+    langs: ["vi", "en", "ko", "ru", "kk", "zh", "ja"], // 0265
     height: 900,
     icon: "container",
     market: "global",
@@ -195,6 +198,7 @@ export const TOOLS: ToolDef[] = [
 export const getTool = (slug: string) => TOOLS.find((t) => t.slug === slug);
 
 // 0264: chữ trang công cụ cho ko, ru, kk, zh, ja. Công cụ hiện tiếng Anh -> tên nút trong "Cách Dùng" giữ chữ tiếng Anh trong ngoặc kép.
+// 0265: công cụ đã dịch (langs) -> tên nút trong "Cách Dùng" theo chữ đã dịch trong công cụ.
 type More = Partial<Record<LocaleCode, { name: string; desc: string; steps: string[] }>>;
 const TOOLS_MORE: Record<string, More> = {
   cbam: {
@@ -219,11 +223,11 @@ const TOOLS_MORE: Record<string, More> = {
     ja: { name: "EUDR 区画座標チェック", desc: "EUの顧客に送る前に、栽培区画の座標が EUDR の形式に合っているか確認します。", steps: ["HSコードを入力し、製品が EUDR の対象か確認します。", "座標を貼り付けるか、ファイル（Excel、CSV、GeoJSON、KML、KMZ）をアップロードします。", "修正が必要な区画を確認し、GeoJSON ファイルとチェック報告書をダウンロードします。"] },
   },
   container: {
-    ko: { name: "컨테이너 번호 확인", desc: "ISO 6346에 따라 컨테이너 번호의 체크 디지트를 하나씩 또는 목록으로 확인합니다.", steps: ["컨테이너 번호를 입력합니다(예: CSQU3054383). 소문자, 공백, 하이픈도 됩니다.", "결과가 \"Correct\"인지 \"Wrong\"인지 확인합니다. 틀리면 올바른 체크 디지트가 표시됩니다.", "여러 번호는 \"Many numbers\"를 선택하고 한 줄에 하나씩 붙여 넣은 뒤 CSV로 내려받습니다."] },
-    ru: { name: "Проверка номера контейнера", desc: "Проверка контрольной цифры номера контейнера по ISO 6346 — по одному номеру или списком.", steps: ["Введите номер контейнера, например CSQU3054383. Можно строчными буквами, с пробелами или дефисами.", "Посмотрите результат: \"Correct\" или \"Wrong\". Если номер неверный, инструмент покажет правильную контрольную цифру.", "Для нескольких номеров выберите \"Many numbers\", вставьте список по одному номеру в строке и скачайте CSV."] },
-    kk: { name: "Контейнер нөмірін тексеру", desc: "ISO 6346 бойынша контейнер нөмірінің бақылау санын тексеру — бір-бірден немесе тізіммен.", steps: ["Контейнер нөмірін енгізіңіз, мысалы CSQU3054383. Кіші әріптер, бос орын не сызықша болса да болады.", "Нәтижені көріңіз: \"Correct\" немесе \"Wrong\". Қате болса, құрал дұрыс бақылау санын көрсетеді.", "Бірнеше нөмір үшін \"Many numbers\" таңдап, әр жолға бір нөмірден қойып, CSV жүктеп алыңыз."] },
-    zh: { name: "集装箱号校验", desc: "按 ISO 6346 校验集装箱号的校验位，可逐个或批量校验。", steps: ["输入集装箱号，例如 CSQU3054383。可输入小写字母、空格或连字符。", "查看结果是 \"Correct\" 还是 \"Wrong\"。如有错误，工具会显示正确的校验位。", "批量校验：选择 \"Many numbers\"，每行粘贴一个号码，然后下载 CSV。"] },
-    ja: { name: "コンテナ番号チェック", desc: "ISO 6346 に基づき、コンテナ番号のチェックデジットを1件ずつ、またはリストで確認します。", steps: ["コンテナ番号を入力します（例：CSQU3054383）。小文字、スペース、ハイフンも使えます。", "結果が \"Correct\" か \"Wrong\" かを確認します。誤りの場合は正しいチェックデジットが表示されます。", "複数の番号は \"Many numbers\" を選び、1行に1件ずつ貼り付けて CSV をダウンロードします。"] },
+    ko: { name: "컨테이너 번호 확인", desc: "ISO 6346에 따라 컨테이너 번호의 체크 디지트를 하나씩 또는 목록으로 확인합니다.", steps: ["컨테이너 번호를 입력합니다(예: CSQU3054383). 소문자, 공백, 하이픈도 됩니다.", "결과가 \"맞음\"인지 \"틀림\"인지 확인합니다. 틀리면 올바른 체크 디지트가 표시됩니다.", "여러 번호는 \"여러 번호\"를 선택하고 한 줄에 하나씩 붙여 넣은 뒤 CSV로 내려받습니다."] },
+    ru: { name: "Проверка номера контейнера", desc: "Проверка контрольной цифры номера контейнера по ISO 6346 — по одному номеру или списком.", steps: ["Введите номер контейнера, например CSQU3054383. Можно строчными буквами, с пробелами или дефисами.", "Посмотрите результат: \"Верно\" или \"Неверно\". Если номер неверный, инструмент покажет правильную контрольную цифру.", "Для нескольких номеров выберите \"Несколько номеров\", вставьте список по одному номеру в строке и скачайте CSV."] },
+    kk: { name: "Контейнер нөмірін тексеру", desc: "ISO 6346 бойынша контейнер нөмірінің бақылау санын тексеру — бір-бірден немесе тізіммен.", steps: ["Контейнер нөмірін енгізіңіз, мысалы CSQU3054383. Кіші әріптер, бос орын не сызықша болса да болады.", "Нәтижені көріңіз: \"Дұрыс\" немесе \"Қате\". Қате болса, құрал дұрыс бақылау санын көрсетеді.", "Бірнеше нөмір үшін \"Бірнеше нөмір\" таңдап, әр жолға бір нөмірден қойып, CSV жүктеп алыңыз."] },
+    zh: { name: "集装箱号校验", desc: "按 ISO 6346 校验集装箱号的校验位，可逐个或批量校验。", steps: ["输入集装箱号，例如 CSQU3054383。可输入小写字母、空格或连字符。", "查看结果是“正确”还是“错误”。如有错误，工具会显示正确的校验位。", "批量校验：选择“批量箱号”，每行粘贴一个号码，然后下载 CSV。"] },
+    ja: { name: "コンテナ番号チェック", desc: "ISO 6346 に基づき、コンテナ番号のチェックデジットを1件ずつ、またはリストで確認します。", steps: ["コンテナ番号を入力します（例：CSQU3054383）。小文字、スペース、ハイフンも使えます。", "結果が「正しい」か「誤り」かを確認します。誤りの場合は正しいチェックデジットが表示されます。", "複数の番号は「複数件」を選び、1行に1件ずつ貼り付けて CSV をダウンロードします。"] },
   },
   en581: {
     ko: { name: "EN 581 야외용 가구 시험 항목 찾기", desc: "EN 581-2:2026 및 EN 581-3:2026에 따라 야외용 의자와 테이블을 다시 시험해야 하는 항목을 확인합니다.", steps: ["제품(의자, 접이식 천 의자, 선베드, 테이블)과 사용 장소를 선택합니다.", "치수를 입력하고 팔걸이, 유리 상판, 접이식 다리 등 제품 특징을 체크합니다.", "구판과 비교해 새 시험, 변경, 유지, 삭제된 항목을 확인하고 목록을 복사합니다."] },

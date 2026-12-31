@@ -48,6 +48,7 @@ summary{cursor:pointer;font-weight:600;color:#0a1f44}
 .cal th,.cal td{border:1px solid #e1e5ea;padding:5px 2px}
 .cal th{background:#f4f6f9;font-weight:600;color:#4a5260}
 .cal td:first-child,.cal th:first-child{text-align:left;padding-left:6px;white-space:nowrap}
+.calw{overflow-x:auto;-webkit-overflow-scrolling:touch}@media(max-width:420px){.cal{font-size:12px}.cal th,.cal td{padding:4px 1px}.cal td:first-child,.cal th:first-child{padding-left:4px}}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-weight:600;font-size:15px;padding:10px 16px;min-height:44px;border-radius:10px;border:1px solid #0a1f44;background:#fff;color:#0a1f44;cursor:pointer}
 .btn.pr{background:#0a1f44;color:#fff}
@@ -95,7 +96,7 @@ summary{cursor:pointer;font-weight:600;color:#0a1f44}
 <p class="note" id="note"></p>
 </main>
 <script>
-var $=function(i){return document.getElementById(i)},lang=/lang=en/.test(location.search)?'en':'vi',tab='one',last=[];
+var $=function(i){return document.getElementById(i)},lang=((location.search.match(/[?&]lang=(vi|en|ko|ru|kk|zh|ja)\b/)||[])[1])||'vi',tab='one',last=[];
 var MAXN=500,W=[1,2,4,8,16,32,64,128,256,512];
 var V={A:10,B:12,C:13,D:14,E:15,F:16,G:17,H:18,I:19,J:20,K:21,L:23,M:24,N:25,O:26,P:27,Q:28,R:29,S:30,T:31,U:32,V:34,W:35,X:36,Y:37,Z:38};
 var L={
@@ -134,7 +135,97 @@ tag:{ok:'Correct',bad:'Wrong',miss:'Check digit missing',err:'Invalid'},
 sum:function(a,b,c,d){return [['g','Correct: '+a],['r','Wrong: '+b],['y','Check digit missing: '+c],['','Invalid: '+d]]},
 over:function(n){return 'The list has '+n+' lines. Only the first 500 are checked.'},
 csvH:['No.','Input','Cleaned','Result','Calculated check digit','Note'],file:'container-number-check.csv',
-note:'For reference only. A correct check digit only shows that the number is written according to the rule. It does not prove that the container exists, is registered or is fit for use.'}};
+note:'For reference only. A correct check digit only shows that the number is written according to the rule. It does not prove that the container exists, is registered or is fit for use.'},
+ko:{tt:'컨테이너 번호 확인',sub:'ISO 6346 규칙에 따라 컨테이너 번호의 체크 디지트(마지막 숫자)를 확인합니다. 입력한 내용은 전송되거나 저장되지 않습니다.',
+t1:'번호 1개',t2:'여러 번호',numL:'컨테이너 번호',numH:'11자를 입력하세요. 예: CSQU3054383. 소문자, 공백, 하이픈, 점이 있어도 됩니다. 10자를 입력하면 체크 디지트를 계산합니다.',
+listL:'컨테이너 번호 목록',listH:'한 줄에 번호 하나, 최대 500줄.',run:'확인',clr:'지우기',h1:'컨테이너 번호',h2:'결과',h3:'비고',cp:'결과 복사',csv:'CSV 다운로드',
+cpd:'복사했습니다.',cpf:'복사하지 못했습니다. CSV 다운로드를 이용하세요.',
+p:['소유자 코드','장비 구분','일련번호','체크 디지트'],
+cat:{U:'U: 화물 컨테이너',J:'J: 컨테이너에 탈착하는 부속 장비',Z:'Z: 트레일러 또는 섀시'},
+ok:'체크 디지트가 맞습니다',okS:function(c){return '체크 디지트 '+c+'이(가) 앞 10자와 일치합니다.'},
+bad:'체크 디지트가 틀립니다',badS:function(g,c,f){return '번호에 적힌 체크 디지트는 '+g+', 계산한 값은 '+c+'입니다. 올바른 번호: '+f+'.'},
+miss:'체크 디지트 없음',missS:function(c,f){return '계산한 체크 디지트는 '+c+'입니다. 전체 번호: '+f+'.'},
+err:'유효하지 않은 번호',
+e:{empty:'번호를 입력하지 않았습니다.',chars:function(x){return '사용할 수 없는 문자가 있습니다: '+x+'.'},short:function(n){return '글자 수 부족: 컨테이너 번호는 11자인데 '+n+'자를 입력했습니다.'},long:function(n){return '글자 수 초과: 컨테이너 번호는 11자인데 '+n+'자를 입력했습니다.'},
+own:'앞 3자(소유자 코드)는 영문자여야 합니다.',catL:'4번째 글자(장비 구분)는 영문자여야 합니다.',cat:function(x){return '장비 구분 "'+x+'"은(는) 유효하지 않습니다. U, J, Z만 가능합니다.'},ser:'5~10번째 글자(일련번호)는 숫자여야 합니다.',chk:'11번째 글자(체크 디지트)는 숫자여야 합니다.'},
+calc:'체크 디지트 계산 방법',cRow:['문자','값','가중치','곱'],cSum:function(s,r,c){return '합계 '+s+'. 11로 나눈 나머지 '+r+(r==10?'. 나머지가 10이면 체크 디지트는 0입니다.':'. 체크 디지트: '+c+'.')},
+tag:{ok:'맞음',bad:'틀림',miss:'체크 디지트 없음',err:'유효하지 않음'},
+sum:function(a,b,c,d){return [['g','맞음: '+a],['r','틀림: '+b],['y','체크 디지트 없음: '+c],['','유효하지 않음: '+d]]},
+over:function(n){return '목록이 '+n+'줄입니다. 처음 500줄만 확인합니다.'},
+csvH:['번호','입력값','정리된 번호','결과','계산한 체크 디지트','비고'],file:'container-number-check.csv',
+note:'참고용 결과입니다. 체크 디지트가 맞다는 것은 번호가 규칙에 맞게 적혔다는 뜻일 뿐, 컨테이너가 실제로 있거나 등록되었거나 사용에 적합하다는 것을 증명하지 않습니다.'},
+ru:{tt:'Проверка номера контейнера',sub:'Проверяет контрольную цифру (последнюю цифру) номера контейнера по правилу ISO 6346. Введённые данные никуда не отправляются и не сохраняются.',
+t1:'Один номер',t2:'Несколько номеров',numL:'Номер контейнера',numH:'Введите 11 символов, например CSQU3054383. Можно строчными буквами, с пробелами, дефисами или точками. Введите 10 символов, чтобы рассчитать контрольную цифру.',
+listL:'Список номеров контейнеров',listH:'По одному номеру в строке, не более 500 строк.',run:'Проверить',clr:'Очистить',h1:'Номер контейнера',h2:'Результат',h3:'Примечание',cp:'Копировать Результаты',csv:'Скачать CSV',
+cpd:'Скопировано.',cpf:'Не удалось скопировать. Используйте кнопку «Скачать CSV».',
+p:['Код владельца','Категория оборудования','Серийный номер','Контрольная цифра'],
+cat:{U:'U: грузовой контейнер',J:'J: съёмное оборудование, связанное с контейнером',Z:'Z: прицеп или шасси'},
+ok:'Контрольная цифра верна',okS:function(c){return 'Контрольная цифра '+c+' соответствует первым 10 символам.'},
+bad:'Контрольная цифра неверна',badS:function(g,c,f){return 'В номере указана цифра '+g+', расчётная контрольная цифра — '+c+'. Правильный номер: '+f+'.'},
+miss:'Нет контрольной цифры',missS:function(c,f){return 'Расчётная контрольная цифра — '+c+'. Полный номер: '+f+'.'},
+err:'Недопустимый номер',
+e:{empty:'Номер не введён.',chars:function(x){return 'Есть недопустимые символы: '+x+'.'},short:function(n){return 'Не хватает символов: в номере контейнера 11 символов, вы ввели '+n+'.'},long:function(n){return 'Лишние символы: в номере контейнера 11 символов, вы ввели '+n+'.'},
+own:'Первые 3 символа (код владельца) должны быть буквами.',catL:'4-й символ (категория оборудования) должен быть буквой.',cat:function(x){return 'Категория оборудования «'+x+'» недопустима: только U, J или Z.'},ser:'Символы с 5-го по 10-й (серийный номер) должны быть цифрами.',chk:'11-й символ (контрольная цифра) должен быть цифрой.'},
+calc:'Как рассчитывается контрольная цифра',cRow:['Символ','Значение','Множитель','Произведение'],cSum:function(s,r,c){return 'Сумма '+s+'. Остаток от деления на 11: '+r+(r==10?'; при остатке 10 контрольная цифра равна 0.':'. Контрольная цифра: '+c+'.')},
+tag:{ok:'Верно',bad:'Неверно',miss:'Нет контрольной цифры',err:'Недопустимо'},
+sum:function(a,b,c,d){return [['g','Верно: '+a],['r','Неверно: '+b],['y','Нет контрольной цифры: '+c],['','Недопустимо: '+d]]},
+over:function(n){return 'В списке '+n+' строк. Проверяются только первые 500.'},
+csvH:['№','Ввод','Очищенный номер','Результат','Расчётная контрольная цифра','Примечание'],file:'container-number-check.csv',
+note:'Только для справки. Верная контрольная цифра означает лишь, что номер записан по правилу. Она не подтверждает, что контейнер существует, зарегистрирован или пригоден к эксплуатации.'},
+kk:{tt:'Контейнер нөмірін тексеру',sub:'ISO 6346 ережесі бойынша контейнер нөмірінің бақылау санын (соңғы цифрын) тексереді. Енгізген деректеріңіз жіберілмейді және сақталмайды.',
+t1:'Бір нөмір',t2:'Бірнеше нөмір',numL:'Контейнер нөмірі',numH:'11 таңба енгізіңіз, мысалы CSQU3054383. Кіші әріп, бос орын, сызықша немесе нүкте болуы мүмкін. Бақылау санын есептеу үшін 10 таңба енгізіңіз.',
+listL:'Контейнер нөмірлерінің тізімі',listH:'Әр жолға бір нөмір, ең көбі 500 жол.',run:'Тексеру',clr:'Тазарту',h1:'Контейнер нөмірі',h2:'Нәтиже',h3:'Ескертпе',cp:'Нәтижелерді Көшіру',csv:'CSV Жүктеп Алу',
+cpd:'Көшірілді.',cpf:'Көшіру мүмкін болмады. «CSV Жүктеп Алу» түймесін пайдаланыңыз.',
+p:['Иесінің коды','Жабдық санаты','Сериялық нөмір','Бақылау саны'],
+cat:{U:'U: жүк контейнері',J:'J: контейнерге қатысты алмалы-салмалы жабдық',Z:'Z: тіркеме немесе шасси'},
+ok:'Бақылау саны дұрыс',okS:function(c){return 'Бақылау саны '+c+' алғашқы 10 таңбаға сәйкес келеді.'},
+bad:'Бақылау саны қате',badS:function(g,c,f){return 'Нөмірде '+g+' көрсетілген, есептелген бақылау саны – '+c+'. Дұрыс нөмір: '+f+'.'},
+miss:'Бақылау саны жоқ',missS:function(c,f){return 'Есептелген бақылау саны – '+c+'. Толық нөмір: '+f+'.'},
+err:'Жарамсыз нөмір',
+e:{empty:'Нөмір енгізілмеген.',chars:function(x){return 'Пайдалануға болмайтын таңбалар бар: '+x+'.'},short:function(n){return 'Таңба жетпейді: контейнер нөмірі 11 таңбадан тұрады, сіз '+n+' таңба енгіздіңіз.'},long:function(n){return 'Таңба артық: контейнер нөмірі 11 таңбадан тұрады, сіз '+n+' таңба енгіздіңіз.'},
+own:'Алғашқы 3 таңба (иесінің коды) әріп болуы керек.',catL:'4-таңба (жабдық санаты) әріп болуы керек.',cat:function(x){return '«'+x+'» жабдық санаты жарамсыз: тек U, J немесе Z.'},ser:'5–10-таңбалар (сериялық нөмір) цифр болуы керек.',chk:'11-таңба (бақылау саны) цифр болуы керек.'},
+calc:'Бақылау саны қалай есептеледі',cRow:['Таңба','Мәні','Көбейткіш','Көбейтінді'],cSum:function(s,r,c){return 'Қосынды '+s+'. 11-ге бөлгендегі қалдық: '+r+(r==10?'; қалдық 10 болса, бақылау саны 0.':'. Бақылау саны: '+c+'.')},
+tag:{ok:'Дұрыс',bad:'Қате',miss:'Бақылау саны жоқ',err:'Жарамсыз'},
+sum:function(a,b,c,d){return [['g','Дұрыс: '+a],['r','Қате: '+b],['y','Бақылау саны жоқ: '+c],['','Жарамсыз: '+d]]},
+over:function(n){return 'Тізімде '+n+' жол бар. Тек алғашқы 500 жол тексеріледі.'},
+csvH:['№','Енгізілген','Тазартылған нөмір','Нәтиже','Есептелген бақылау саны','Ескертпе'],file:'container-number-check.csv',
+note:'Тек анықтама үшін. Бақылау санының дұрыс болуы нөмірдің ереже бойынша жазылғанын ғана көрсетеді. Бұл контейнердің бар екенін, тіркелгенін немесе пайдалануға жарамды екенін дәлелдемейді.'},
+zh:{tt:'集装箱号校验',sub:'按照 ISO 6346 规则校验集装箱号的校验位（最后一位数字）。您输入的内容不会被发送或保存。',
+t1:'单个箱号',t2:'批量箱号',numL:'集装箱号',numH:'输入 11 位字符，例如 CSQU3054383。可使用小写字母、空格、连字符或句点。输入 10 位字符可计算校验位。',
+listL:'集装箱号列表',listH:'每行一个箱号，最多 500 行。',run:'校验',clr:'清除',h1:'集装箱号',h2:'结果',h3:'说明',cp:'复制结果',csv:'下载 CSV',
+cpd:'已复制。',cpf:'无法复制，请使用“下载 CSV”。',
+p:['箱主代码','设备识别码','顺序号','校验位'],
+cat:{U:'U：集装箱',J:'J：可拆卸的集装箱附属设备',Z:'Z：挂车或底盘车'},
+ok:'校验位正确',okS:function(c){return '校验位 '+c+' 与前 10 位字符相符。'},
+bad:'校验位错误',badS:function(g,c,f){return '箱号上的校验位为 '+g+'，计算得出的校验位为 '+c+'。正确箱号：'+f+'。'},
+miss:'缺少校验位',missS:function(c,f){return '计算得出的校验位为 '+c+'。完整箱号：'+f+'。'},
+err:'箱号无效',
+e:{empty:'未输入箱号。',chars:function(x){return '含有不可使用的字符：'+x+'。'},short:function(n){return '字符不足：集装箱号为 11 位，您输入了 '+n+' 位。'},long:function(n){return '字符过多：集装箱号为 11 位，您输入了 '+n+' 位。'},
+own:'前 3 位（箱主代码）必须为字母。',catL:'第 4 位（设备识别码）必须为字母。',cat:function(x){return '设备识别码“'+x+'”无效：只能是 U、J 或 Z。'},ser:'第 5 至 10 位（顺序号）必须为数字。',chk:'第 11 位（校验位）必须为数字。'},
+calc:'校验位计算方法',cRow:['字符','对应值','权数','乘积'],cSum:function(s,r,c){return '合计 '+s+'。除以 11 的余数为 '+r+(r==10?'，余数为 10 时校验位为 0。':'。校验位为 '+c+'。')},
+tag:{ok:'正确',bad:'错误',miss:'缺少校验位',err:'无效'},
+sum:function(a,b,c,d){return [['g','正确：'+a],['r','错误：'+b],['y','缺少校验位：'+c],['','无效：'+d]]},
+over:function(n){return '列表共有 '+n+' 行，只校验前 500 行。'},
+csvH:['序号','输入','整理后箱号','结果','计算所得校验位','说明'],file:'container-number-check.csv',
+note:'结果仅供参考。校验位正确只说明箱号按规则书写，并不证明该集装箱真实存在、已登记或适合使用。'},
+ja:{tt:'コンテナ番号チェック',sub:'ISO 6346 の規則に基づき、コンテナ番号のチェックデジット（最後の数字）を確認します。入力した内容は送信も保存もされません。',
+t1:'1件',t2:'複数件',numL:'コンテナ番号',numH:'11文字を入力してください（例：CSQU3054383）。小文字、スペース、ハイフン、ピリオドが含まれていても構いません。10文字を入力するとチェックデジットを計算します。',
+listL:'コンテナ番号リスト',listH:'1行に1つの番号、最大500行。',run:'チェック',clr:'クリア',h1:'コンテナ番号',h2:'結果',h3:'備考',cp:'結果をコピー',csv:'CSV をダウンロード',
+cpd:'コピーしました。',cpf:'コピーできませんでした。「CSV をダウンロード」をご利用ください。',
+p:['所有者コード','機器区分','シリアル番号','チェックデジット'],
+cat:{U:'U：貨物コンテナ',J:'J：コンテナに付属する着脱式機器',Z:'Z：トレーラーまたはシャーシ'},
+ok:'チェックデジットは正しいです',okS:function(c){return 'チェックデジット '+c+' は最初の10文字と一致します。'},
+bad:'チェックデジットが誤っています',badS:function(g,c,f){return '番号に記載のチェックデジットは '+g+'、計算値は '+c+' です。正しい番号：'+f+'。'},
+miss:'チェックデジットがありません',missS:function(c,f){return '計算したチェックデジットは '+c+' です。完全な番号：'+f+'。'},
+err:'無効な番号',
+e:{empty:'番号が入力されていません。',chars:function(x){return '使用できない文字が含まれています：'+x+'。'},short:function(n){return '文字数不足：コンテナ番号は11文字ですが、入力は'+n+'文字です。'},long:function(n){return '文字数超過：コンテナ番号は11文字ですが、入力は'+n+'文字です。'},
+own:'最初の3文字（所有者コード）は英字である必要があります。',catL:'4文字目（機器区分）は英字である必要があります。',cat:function(x){return '機器区分「'+x+'」は無効です。U、J、Z のいずれかのみ使用できます。'},ser:'5〜10文字目（シリアル番号）は数字である必要があります。',chk:'11文字目（チェックデジット）は数字である必要があります。'},
+calc:'チェックデジットの計算方法',cRow:['文字','数値','重み','積'],cSum:function(s,r,c){return '合計 '+s+'。11で割った余りは '+r+(r==10?'。余りが10の場合、チェックデジットは0です。':'。チェックデジットは '+c+' です。')},
+tag:{ok:'正しい',bad:'誤り',miss:'チェックデジットなし',err:'無効'},
+sum:function(a,b,c,d){return [['g','正しい：'+a],['r','誤り：'+b],['y','チェックデジットなし：'+c],['','無効：'+d]]},
+over:function(n){return 'リストは'+n+'行あります。最初の500行のみチェックします。'},
+csvH:['No.','入力','整形後の番号','結果','計算したチェックデジット','備考'],file:'container-number-check.csv',
+note:'参考情報です。チェックデジットが正しいことは、番号が規則どおりに書かれていることを示すだけで、コンテナが実在する、登録されている、または使用に適していることを証明するものではありません。'}};
 
 function clean(s){return String(s).toUpperCase().replace(/[\s.\-–—_]/g,'')}
 function digit(s){var t=0;for(var i=0;i<10;i++){var ch=s[i];t+=(/\d/.test(ch)?+ch:V[ch])*W[i]}var r=t%11;return{sum:t,r:r,c:r==10?0:r}}
@@ -161,7 +252,7 @@ function one(){var t=L[lang],v=$('num').value,o=$('out');if(!clean(v)){o.hidden=
  if(s.length>=10&&s.length<=11&&!/[^A-Z0-9]/.test(s)){var seg=[s.slice(0,3),s[3],s.slice(4,10),s.length==11?s[10]:'–'];
   h+='<div class="parts">'+seg.map(function(x,i){var er=r.pos===i||(i==3&&r.kind=='bad');return'<div class="p'+(er?' e':'')+(i==3?' k':'')+'"><b>'+esc(x)+(i==3&&(r.kind=='bad'||r.kind=='miss')?' → '+r.c:'')+'</b><span>'+t.p[i]+'</span></div>'}).join('')+'</div>';
   if('UJZ'.indexOf(s[3])>=0)h+='<ul class="ex"><li>'+t.cat[s[3]]+'</li></ul>';
-  if(r.d){h+='<details><summary>'+t.calc+'</summary><table class="cal"><tr><th>'+t.cRow[0]+'</th>'+s.slice(0,10).split('').map(function(c){return'<th>'+c+'</th>'}).join('')+'</tr><tr><td>'+t.cRow[1]+'</td>'+s.slice(0,10).split('').map(function(c){return'<td>'+(/\d/.test(c)?c:V[c])+'</td>'}).join('')+'</tr><tr><td>'+t.cRow[2]+'</td>'+W.map(function(w){return'<td>'+w+'</td>'}).join('')+'</tr><tr><td>'+t.cRow[3]+'</td>'+s.slice(0,10).split('').map(function(c,i){return'<td>'+(/\d/.test(c)?+c:V[c])*W[i]+'</td>'}).join('')+'</tr></table><p class="h">'+t.cSum(r.d.sum,r.d.r,r.d.c)+'</p></details>'}}
+  if(r.d){h+='<details><summary>'+t.calc+'</summary><div class="calw"><table class="cal"><tr><th>'+t.cRow[0]+'</th>'+s.slice(0,10).split('').map(function(c){return'<th>'+c+'</th>'}).join('')+'</tr><tr><td>'+t.cRow[1]+'</td>'+s.slice(0,10).split('').map(function(c){return'<td>'+(/\d/.test(c)?c:V[c])+'</td>'}).join('')+'</tr><tr><td>'+t.cRow[2]+'</td>'+W.map(function(w){return'<td>'+w+'</td>'}).join('')+'</tr><tr><td>'+t.cRow[3]+'</td>'+s.slice(0,10).split('').map(function(c,i){return'<td>'+(/\d/.test(c)?+c:V[c])*W[i]+'</td>'}).join('')+'</tr></table></div><p class="h">'+t.cSum(r.d.sum,r.d.r,r.d.c)+'</p></details>'}}
  o.innerHTML=h;size()}
 
 function many(){var t=L[lang],lines=$('list').value.split(/\r?\n/).filter(function(x){return x.trim()}),n=lines.length,warn='';
