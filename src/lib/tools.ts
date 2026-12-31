@@ -102,6 +102,7 @@ export const TOOLS: ToolDef[] = [
   {
     slug: "eudr",
     file: "/tools/eudr/cong-cu-eudr.html",
+    langs: ["vi", "en", "ko", "ru", "kk", "zh", "ja"], // 0267
     height: 980,
     icon: "eudr",
     market: "eu",
