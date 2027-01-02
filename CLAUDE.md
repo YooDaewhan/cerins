@@ -2,7 +2,7 @@
 
 Cập nhật: 22/12/2026 · Người phụ trách: Brian (Van Phuc), Operation Manager, CERINS Vietnam
 
-**Tình trạng:** web gần hoàn thành. Bản mới nhất **0222** (đã cài, đã kiểm tra 22/12). Brian 21/12: không sửa chữ/bố cục nữa, chỉ thay/thêm hình và làm những việc Brian giao cụ thể. Việc lớn còn lại: chuyển tên miền sang cerins.net (mục 6).
+**Tình trạng:** web gần hoàn thành. Bản mới nhất **0275** (đã cài, đã kiểm tra 02/01/2027). Brian 21/12: không sửa chữ/bố cục nữa, chỉ thay/thêm hình và làm những việc Brian giao cụ thể. Việc lớn còn lại: chuyển tên miền sang cerins.net (mục 6).
 
 Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, migration): **`docs/nhat-ky-ban-cai.md`**. Lịch sử code: `git log`, tag `truoc-XXXX`.
 
@@ -98,6 +98,7 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 
 | Bản | Nội dung | Trạng thái |
 |---|---|---|
+| 0275 | **Đợt 2 – 4 bài 7 ngôn ngữ** ngày 02/01/2027 (Brian duyệt, nguồn `D:/cerins-web-mockup/dot-2-noi-dung-5-bai.md`, dòng [KIỂM] đối chiếu văn bản gốc): `ban-may-vao-thuy-si-tu-20-01-2027` (ch, machinery), `pin-thao-duoc-ho-chieu-pin-eu-18-02-2027` (eu, electrical), `an-do-bis-nhom-qco-so-6559-2026` (in, không ngành), `fcc-phong-thu-nghiem-nuoc-co-di-co-lai-2028` (us, electrical). Bài Thái Lan bỏ (thiếu văn bản TIS 2753/2981/3059). Thị trường mới `th`, `ch` trong `markets.ts`. CSS bảng 390px riêng 4 bài cuối globals.css. **Ảnh đại diện tạm** (Pexels có sẵn, Canva hết lượt AI) – Brian sẽ gửi ảnh thay: chỉ cần thay 4 file `public/images/news/{thuy-si-may-anh,pin-thao-duoc-anh,nhom-an-do-anh,fcc-phong-thu-nghiem-anh}.jpg`. Công cụ + bản dịch `D:/cerins-web-tintuc/dot2-2027-01/`, xem lại `D:/cerins-web-mockup/dot2-5-bai-vi/`, ảnh `D:/cerins-web-mockup/dot2-4-bai-7-ngon-ngu/` | Đã cài, kiểm tra 02/01 (28 trang × 1280/390, không tràn, nhãn thị trường, link nội bộ đúng ngôn ngữ) |
 | 0274 | **Đăng bài A** `800-tieu-chuan-hai-hoa-quy-dinh-may-eu-2023-1230` 7 ngôn ngữ, ngày 02/01/2027 (Brian duyệt): bản VI đã sửa ở 0273 + 6 bản dịch `D:/cerins-web-tintuc/dot1-2027-01/bai-a/`; ảnh thư viện "used machines.jpg" → `may-eu-tieu-chuan-hai-hoa-anh.jpg` (Canva hết lượt AI); ngành machinery. Bài `quy-dinh-may-eu-2023-1230-ap-dung-20-01-2027` 7 ngôn ngữ: câu "Xem thêm bài …" cuối ý 4 "Theo dõi tiêu chuẩn hài hòa". Migration tự kiểm tra, tự trả về `bk_0274_posts`. Công cụ `D:/cerins-web-tintuc/dot1-2027-01/dang-a/`, xem lại `D:/cerins-web-mockup/0274-dang-bai-may-eu/` | Đã cài, kiểm tra 02/01 (bài A + link 7 ngôn ngữ × 1280/390, không tràn, danh sách tin) |
 | 0273 | Đợt 1 sửa 2 bài theo EUR-Lex (Brian 02/01/2027). **Bài B** `nhan-hang-xuat-khau-eu-2027` 7 ngôn ngữ, phần CLP theo Quy định (EU) 2026/2655 (Công báo 29/12/2026, hiệu lực 18/01/2027; định dạng nhãn 19/07/2028; điều khoản nhãn khác 19/01/2030; đổi nhãn 6 → 15 tháng), dòng thời gian CLP 19/07/2028 đặt trước PPWR, tài liệu tham khảo, "cập nhật đến 01/2027". **Bài A** nháp `800-tieu-chuan-…` VI đối chiếu QĐ (EU) 2026/2813 (Công báo 31/12/2026): số đúng (793; 1/93/699; 553; 59; 388; 236 – đếm bằng `D:/cerins-web-tintuc/tr-cu-032-may-eu/dem-oj-2026-2813.py`), thêm 4 chỗ chữ (Brian duyệt), link EUR-Lex; **vẫn nháp**, 6 bản dịch đã sửa ở `D:/cerins-web-tintuc/dot1-2027-01/bai-a/` (dùng khi đăng). Migration tự kiểm tra 8 dòng, sai thì tự trả về `bk_0273_posts`. Tài khoản DB `cerins` **không CREATE DATABASE** → đã thử trên máy (MySQL 8.4.11 bản nén, file sao lưu posts tải từ server), cài bằng `cai-0273b.sh` (đối chiếu sha256 migration + md5 8 dòng). Sao lưu posts: `~/cerins-patches/sao-luu/` | Đã cài, kiểm tra 02/01 (bài B 7 ngôn ngữ × 1280/390, không tràn; bài A 404, không có trong danh sách) |
 | 0272 | **Bỏ đăng nhập khỏi giao diện khách** (Brian 31/12: khách không cần đăng nhập): popup Liên Hệ bỏ dòng "Đã có tài khoản? Gửi yêu cầu chi tiết" (7 ngôn ngữ, chỉ còn nút Gửi); chân trang bỏ link Đăng Nhập. Trang /login, /requests, /mypage vẫn còn, chỉ không có link; nhân viên/admin vào `/<l>/admin`. Mockup bản gọn trang Yêu Cầu Dịch Vụ (không dùng) `D:/cerins-web-mockup/0272-dang-nhap-yeu-cau-dich-vu/` | Đã cài, kiểm tra 31/12 (popup + chân trang 7 ngôn ngữ × 1280/390, không còn link, không tràn) |
@@ -149,6 +150,8 @@ Nhật ký chi tiết từng bản đã cài (nguồn bài, công cụ, tag, mig
 ## 6. Việc còn mở
 
 **Đang làm / sắp làm**
+- [ ] Thay 4 ảnh đại diện tạm bài Đợt 2 (0275) khi Brian gửi ảnh.
+- [ ] Chữ "tư vấn"/thanh CTA còn trong vài bài tin: Brian 02/01/2027 tự rà soát, không đề xuất lại.
 - [ ] Công cụ 7 ngôn ngữ: xong 5/6 (0265–0268, 0270 rủi ro VN). Còn **Tính Chi Phí CBAM** – dịch cùng lúc đăng bài CBAM chi phí (khi có giá Q4): thêm bảng chữ ko/ru/kk/zh/ja trong file + `langs` trong `src/lib/tools.ts`; trang danh sách tự hiện lại câu "giao diện tiếng Anh" khi bài đăng mà công cụ chưa dịch.
 - [ ] Bài CBAM tính chi phí (0257): Brian 31/12 – giá quý 4/2026 chưa có, đang chờ; vẫn nháp.
 - [ ] **Đợt 3 – chuyển tên miền www.cerins.net: BÊN HÀN QUỐC LÀM** (Brian 22/12). Không cần đổi DNS, chỉ sửa cấu hình Caddy trên server. Hướng dẫn tiếng Hàn gửi HQ + kế hoạch + kết quả kiểm tra server: trong `D:ai website
