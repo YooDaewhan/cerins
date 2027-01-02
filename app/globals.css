@@ -4444,3 +4444,15 @@ header form input[type="search"]:focus-visible { outline: none; }
   .ct-tbl td{border:0;padding:0}.ct-tbl td.c1{grid-column:1/-1}.ct-tbl td.c2{grid-column:1}.ct-tbl td.c4{grid-column:4}
   .ct-tn small{display:none}
 }
+
+/* Dot 2 (02/01/2027): 4 bai Thuy Si, pin EU, nhom An Do, FCC nhieu ngon ngu – ngat tu, bang .ctb vua man hinh dien thoai (ru/kk/en tu dai). */
+.post-content:has(a[href*="seco.admin.ch/en/newnsb"]), .post-content:has(a[href*="reg_del/2026/1770"]), .post-content:has(a[href*="WriteReadData/2026/278410"]), .post-content:has(a[href*="FCC-26-73A1"]) { hyphens: auto; overflow-wrap: break-word; }
+@media (max-width: 760px) {
+  .post-content:has(a[href*="seco.admin.ch/en/newnsb"]) .ctb, .post-content:has(a[href*="reg_del/2026/1770"]) .ctb, .post-content:has(a[href*="WriteReadData/2026/278410"]) .ctb, .post-content:has(a[href*="FCC-26-73A1"]) .ctb { display: table; table-layout: fixed; width: 100%; overflow: visible; }
+  .post-content:has(a[href*="seco.admin.ch/en/newnsb"]) .ctb td, .post-content:has(a[href*="reg_del/2026/1770"]) .ctb td, .post-content:has(a[href*="WriteReadData/2026/278410"]) .ctb td, .post-content:has(a[href*="FCC-26-73A1"]) .ctb td, .post-content:has(a[href*="seco.admin.ch/en/newnsb"]) .ctb th, .post-content:has(a[href*="reg_del/2026/1770"]) .ctb th, .post-content:has(a[href*="WriteReadData/2026/278410"]) .ctb th, .post-content:has(a[href*="FCC-26-73A1"]) .ctb th { overflow-wrap: anywhere; hyphens: auto; }
+}
+@media (max-width: 760px) {
+  .post-content:has(a[href*="WriteReadData/2026/278410"]) .ctb th, .post-content:has(a[href*="WriteReadData/2026/278410"]) .ctb td { padding: 8px 6px; }
+  .post-content:has(a[href*="WriteReadData/2026/278410"]) .ctb th:nth-child(1) { width: 11%; } .post-content:has(a[href*="WriteReadData/2026/278410"]) .ctb th:nth-child(2) { width: 35%; } .post-content:has(a[href*="WriteReadData/2026/278410"]) .ctb th:nth-child(3) { width: 28%; } .post-content:has(a[href*="WriteReadData/2026/278410"]) .ctb th:nth-child(4) { width: 26%; }
+  .post-content:has(a[href*="WriteReadData/2026/278410"]) .ctb td:nth-child(3), .post-content:has(a[href*="WriteReadData/2026/278410"]) .ctb td:nth-child(4) { overflow-wrap: normal; hyphens: none; }
+}
